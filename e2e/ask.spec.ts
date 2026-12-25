@@ -68,6 +68,7 @@ test("sources only opens the best passage and previews the rest", async ({ page 
   await expect(sourceToggle(page, /Capstone/)).toHaveAttribute("aria-expanded", "false")
 
   await sourceToggle(page, /Spring Term 2027/).click()
+  await expect(page.getByText("Ends: 3/19/2027 Friday\nCampus: All Campuses")).toBeVisible()
   await expect(page.getByRole("link", { name: /Open page 5 of the PDF on registrar.pitt.edu/ })).toBeVisible()
   await expect(page.getByRole("link", { name: /SCI Undergraduate Forms/ })).toBeVisible()
 })

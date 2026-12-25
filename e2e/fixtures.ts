@@ -7,7 +7,7 @@ const MAJOR_URL = "https://www.sci.pitt.edu/academics/undergraduate-degrees/comp
 const capstone: Source = {
   id: "major-capstone",
   title: "Computer Science major",
-  section: "Capstone Course",
+  section: "Required Courses for the Major › Capstone Course",
   text: "Students must complete a capstone course. An approved three-credit academic internship may be used to satisfy the capstone requirement. Students need approval before the internship begins.",
   url: MAJOR_URL,
   checked: "2026-12-24",
@@ -18,7 +18,7 @@ const capstone: Source = {
 const electives: Source = {
   id: "major-electives",
   title: "Computer Science major",
-  section: "Upper-Level Elective Courses",
+  section: "Required Courses for the Major › Upper-Level Elective Courses",
   text: "Students must complete six upper-level electives.\nInternships and directed studies may not be counted as upper-level electives.",
   url: MAJOR_URL,
   checked: "2026-12-24",
@@ -30,7 +30,7 @@ const calendar: Source = {
   id: "calendar-withdraw",
   title: "Academic Calendar 2026–2027",
   section: "Spring Term 2027, monitored withdrawal deadline",
-  text: "Event: Monitored withdrawal deadline for full-term courses\nDate: Friday, March 19, 2027\nCampus: Pittsburgh",
+  text: "Event: Monitored withdrawal deadline | Begins: 3/19/2027 Friday | Ends: 3/19/2027 Friday | Campus: All Campuses",
   url: "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
   checked: "2026-12-24",
   period: "Spring 2027",

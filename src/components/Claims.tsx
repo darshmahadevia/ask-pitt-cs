@@ -1,5 +1,5 @@
 import type { Claim, Source } from "../api"
-import { keepCourseCodes } from "../format"
+import { keepCourseCodes, placeInDocument } from "../format"
 
 type ClaimsProps = {
   claims: Claim[]
@@ -26,7 +26,7 @@ export function Claims({ claims, sources, citedId, attributed, onCite }: ClaimsP
                 <Citation
                   key={source.id}
                   number={sources.indexOf(source) + 1}
-                  section={source.section}
+                  heading={placeInDocument(source).heading}
                   current={source.id === citedId}
                   onPress={() => onCite(source.id)}
                 />
@@ -41,19 +41,19 @@ export function Claims({ claims, sources, citedId, attributed, onCite }: ClaimsP
 
 type CitationProps = {
   number: number
-  section: string
+  heading: string
   current: boolean
   onPress: () => void
 }
 
-function Citation({ number, section, current, onPress }: CitationProps) {
+function Citation({ number, heading, current, onPress }: CitationProps) {
   return (
     <span className="citation">
       {"\u00a0"}
       <button
         type="button"
         className="marker"
-        aria-label={`Source ${number}, ${section}`}
+        aria-label={`Source ${number}, ${heading}`}
         data-current={current || undefined}
         onClick={onPress}
       >

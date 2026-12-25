@@ -7,7 +7,7 @@ import {
   AccordionTrigger,
 } from "@ui-sdk/react/accordion"
 import type { Source } from "../api"
-import { keepCourseCodes, originalLabel, provenance } from "../format"
+import { keepCourseCodes, originalLabel, passageText, placeInDocument, provenance } from "../format"
 import { ExternalLink } from "./ExternalLink"
 
 type SourceListProps = {
@@ -60,6 +60,7 @@ type SourceItemProps = {
 
 function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
   const elementId = `source-${number}`
+  const { heading, location } = placeInDocument(source)
 
   function revealWhenCited(open: boolean) {
     if (open && cited) document.getElementById(elementId)?.scrollIntoView({ block: "nearest" })
@@ -81,9 +82,9 @@ function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
           </span>
           <span className="source-heading">
             <span className="source-section">
-              <span className="mark">{keepCourseCodes(source.section)}</span>
+              <span className="mark">{keepCourseCodes(heading)}</span>
             </span>
-            <span className="source-title">{source.title}</span>
+            <span className="source-title">{location}</span>
           </span>
           <svg className="chevron" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M3.5 6 8 10.5 12.5 6" />
@@ -97,7 +98,7 @@ function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
       </AccordionHeader>
       <AccordionPanel className="source-panel">
         <div className="source-body">
-          <p className="passage">{source.text}</p>
+          <p className="passage">{passageText(source.text)}</p>
           <p className="provenance">{provenance(source)}</p>
           <ul className="source-links">
             <li>

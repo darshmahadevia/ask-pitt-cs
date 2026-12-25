@@ -1,4 +1,5 @@
 import type { Source } from "../api"
+import { placeInDocument } from "../format"
 import { ExternalLink } from "./ExternalLink"
 
 type SuggestedPagesProps = {
@@ -7,7 +8,7 @@ type SuggestedPagesProps = {
 
 export function SuggestedPages({ sources }: SuggestedPagesProps) {
   const links = sources.flatMap((source) => [
-    { label: `${source.section}, ${source.title}`, url: source.url },
+    { label: `${placeInDocument(source).heading}, ${source.title}`, url: source.url },
     ...source.links,
   ])
 

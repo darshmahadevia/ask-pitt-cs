@@ -16,6 +16,21 @@ export function provenance({ period, checked }: Pick<Source, "period" | "checked
   return period ? `${period}, checked ${day}` : `Undated, checked on ${day}`
 }
 
+/**
+ * Splits a breadcrumb such as "Required Courses › Capstone Course" so the heading that holds the
+ * passage leads, and its parents join the document title.
+ */
+export function placeInDocument({ title, section }: Pick<Source, "title" | "section">) {
+  const parents = section.split(" › ")
+  const heading = parents.pop() ?? section
+  return { heading, location: [title, ...parents].join(" › ") }
+}
+
+/** Puts each field of a calendar row, "Event: … | Begins: …", on its own line. */
+export function passageText(text: string): string {
+  return text.startsWith("Event: ") ? text.replaceAll(" | ", "\n") : text
+}
+
 /** Keeps course codes such as "CS 0445" on one line. */
 export function keepCourseCodes(text: string): string {
   return text.replace(/\b([A-Z]{2,8}) (\d{4})\b/g, `$1${NO_BREAK_SPACE}$2`)

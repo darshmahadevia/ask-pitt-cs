@@ -1,5 +1,5 @@
 import { expect, test } from "vitest"
-import { keepCourseCodes, originalLabel, provenance } from "./format"
+import { keepCourseCodes, originalLabel, passageText, placeInDocument, provenance } from "./format"
 
 test("provenance states the period, or says the page is undated", () => {
   expect(provenance({ period: "Spring 2027", checked: "2026-12-01" })).toBe("Spring 2027, checked Dec 1, 2026")
@@ -8,6 +8,22 @@ test("provenance states the period, or says the page is undated", () => {
 
 test("provenance shows an unreadable date as it was given", () => {
   expect(provenance({ period: null, checked: "last week" })).toBe("Undated, checked on last week")
+})
+
+test("the closest heading leads and its parents join the document title", () => {
+  expect(placeInDocument({ title: "CS major", section: "Required Courses › Capstone Course" })).toEqual({
+    heading: "Capstone Course",
+    location: "CS major › Required Courses",
+  })
+  expect(placeInDocument({ title: "Student Success", section: "CS Peer Tutoring" })).toEqual({
+    heading: "CS Peer Tutoring",
+    location: "Student Success",
+  })
+})
+
+test("only calendar rows are split into lines", () => {
+  expect(passageText("Event: Deadline | Begins: 3/19/2027")).toBe("Event: Deadline\nBegins: 3/19/2027")
+  expect(passageText("Choose A | B.")).toBe("Choose A | B.")
 })
 
 test("course codes stay on one line", () => {
