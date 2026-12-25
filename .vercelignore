@@ -11,3 +11,4 @@ scripts
 .ruff_cache
 **/__pycache__
 .vercel_python_packages
+docs

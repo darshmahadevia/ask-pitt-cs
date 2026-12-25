@@ -63,7 +63,7 @@ The calendar gives no time for the withdrawal deadline. The 5:00 PM Eastern cuto
 
 - **CS major course lists.** The SCI page loads its core-course, math and capstone-course lists from the catalog widget (`acalog`) in the browser. The static HTML only contains "Loading...", and the catalog blocks scripts. The record therefore holds only the text around these lists. `cs-major-mathematics` keeps "as follows: …" where the list would be. Use the catalog CS program link for the full list after checking it manually.
 - **Tutoring.** No source says that CS peer tutoring is free, which courses it covers, or whether walk-ins are accepted. `success-cs-peer-tutoring` supports only "schedule through Navigate360." Answers must state these gaps.
-- **Repeat FAQ.** The Registrar course-repeat FAQ page contains an editor's banner: "Before publishing: … pending sign-off". Only the "What counts as an attempt" answers are used, and they match the Provost regulation, which says "All grades other than R or N will count as an attempt." Prefer citing `provost-course-repeat-attempts` and `forms-withdrawal-counts-as-attempt`.
+- **Repeat FAQ.** The Registrar course-repeat FAQ page contains an editor's banner: "Before publishing: … pending sign-off". Only the "What counts as an attempt" answers are used, and they match the Provost regulation, which says "All grades other than R or N will count as an attempt." Production search excludes that draft. The SCI and Provost repeat-rule period labels identify the effective term and both covered 2026–27 terms.
 - **Provost page header.** The page header reads "Last Modified August 29, 2005" next to "Effective Fall 2025". The 2005 date looks like a typo and is left out of `text`.
 - **Left out as stale or volatile.** The Student Success page says UTA/peer tutor applications are open "for Fall 2024". Also left out: named advisors' office hours, peer advisor bios, the Associate Dean's sign-up slots, ceremony dates and graduate-student appeals.
 - **Over 700 characters.** `internship-undergrad-eligibility` (771) and `appeals-late-withdrawal` (709) keep their full criteria lists.
@@ -71,7 +71,7 @@ The calendar gives no time for the withdrawal deadline. The 5:00 PM Eastern cuto
 
 ## Refresh procedure
 
-1. Run `python scripts/check_policies.py`. It fetches every HTML source and checks that each passage's text, with whitespace removed, still appears on the page. PDF and catalog sources are listed for manual review.
+1. Run `python scripts/check_policies.py`. It fetches each HTML source and checks each fragment separated by an ellipsis, ignoring whitespace. PDF and catalog sources are listed for manual review.
 2. For each "Review:" line, open the page. Re-copy the passage from the current wording and update `section` if headings moved. Set `checked` to the review date. Never edit a reviewed passage automatically.
 3. PDFs: open the PDF, or run `pdftotext -layout -f N -l N`, and compare every field.
 4. New academic year: download the next calendar from registrar.pitt.edu/calendars. Rebuild the eight `calendar-*` rows with new IDs and periods, check each field by hand, and update the table above.
