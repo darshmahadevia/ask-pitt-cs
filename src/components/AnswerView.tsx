@@ -2,36 +2,47 @@ import { useState } from "react"
 import type { Answer } from "../api"
 import { ADVISING_URL, MODE_TITLES, sourcesOnlyNote } from "../content"
 import { followIntoView } from "../motion"
-import { Claims } from "./Claims"
+import { calendarEvents, plainText, usefulLinks } from "../structure"
+import { CopyButton } from "./CopyButton"
 import { ExternalLink } from "./ExternalLink"
+import { Findings } from "./Findings"
+import { KeyDates } from "./KeyDates"
+import { Positions } from "./Positions"
 import { ResultSection } from "./ResultSection"
 import { SourceList } from "./SourceList"
-import { SuggestedPages } from "./SuggestedPages"
+import { UsefulLinks } from "./UsefulLinks"
 
 type AnswerViewProps = {
+  turnId: number
+  question: string
   answer: Answer
 }
 
-export function AnswerView({ answer }: AnswerViewProps) {
+/** Every answer keeps one order: what Pitt says, what to watch for, where to go next, then the evidence. */
+export function AnswerView({ turnId, question, answer }: AnswerViewProps) {
   const { mode, claims, sources, reason } = answer
   const [openIds, setOpenIds] = useState(() => initiallyOpen(answer))
   const [citedId, setCitedId] = useState<string | null>(null)
 
+  const elementId = (number: number) => `source-${turnId}-${number}`
+
   function openCitation(id: string) {
     setOpenIds((ids) => (ids.includes(id) ? ids : [...ids, id]))
     setCitedId(id)
-    const source = document.getElementById(`source-${sources.findIndex((candidate) => candidate.id === id) + 1}`)
+    const source = document.getElementById(elementId(sources.findIndex((candidate) => candidate.id === id) + 1))
     if (!source) return
     source.querySelector("button")?.focus({ preventScroll: true })
     followIntoView(source)
   }
 
   if (mode === "no_match") {
+    const pages = sources.map(({ section, title, url }) => ({ label: `${section}, ${title}`, url }))
+    const links = [...pages, ...usefulLinks(sources), { label: "SCI advising", url: ADVISING_URL }]
     return (
       <ResultSection title={MODE_TITLES[mode]}>
         <p className="lead">The Pitt pages collected here don't answer this.</p>
-        <p className="note">Try naming a course, term or policy.</p>
-        {sources.length > 0 && <SuggestedPages sources={sources} />}
+        <p className="note">Try naming a course, term or policy, or ask Pitt directly.</p>
+        <UsefulLinks links={links} />
       </ResultSection>
     )
   }
@@ -39,6 +50,7 @@ export function AnswerView({ answer }: AnswerViewProps) {
   const sourceList = (
     <SourceList
       sources={sources}
+      elementId={elementId}
       openIds={openIds}
       onOpenIdsChange={setOpenIds}
       citedId={citedId}
@@ -50,21 +62,18 @@ export function AnswerView({ answer }: AnswerViewProps) {
     return (
       <ResultSection title={MODE_TITLES[mode]}>
         <p className="note">{sourcesOnlyNote(reason)}</p>
+        {/* A date from the best match is Pitt's own, so it can stand out without a written answer. */}
+        <KeyDates events={sources.slice(0, 1).flatMap(calendarEvents)} />
         {sourceList}
       </ResultSection>
     )
   }
 
+  const Body = mode === "conflict" ? Positions : Findings
   return (
     <>
-      <ResultSection title={MODE_TITLES[mode]}>
-        <Claims
-          claims={claims}
-          sources={sources}
-          citedId={citedId}
-          attributed={mode === "conflict"}
-          onCite={openCitation}
-        />
+      <ResultSection title={MODE_TITLES[mode]} hideTitle={mode === "answer"}>
+        <Body claims={claims} sources={sources} citedId={citedId} onCite={openCitation} />
         {mode === "partial" && (
           <p className="note">
             Pitt's pages settle only part of this. Add a detail to your question, or confirm the rest with{" "}
@@ -77,8 +86,11 @@ export function AnswerView({ answer }: AnswerViewProps) {
             <ExternalLink href={ADVISING_URL}>SCI advising</ExternalLink> before you rely on either.
           </p>
         )}
+        <UsefulLinks links={usefulLinks(sources)} />
       </ResultSection>
-      <ResultSection title="Sources">{sourceList}</ResultSection>
+      <ResultSection title="Sources" action={<CopyButton text={plainText(question, claims, sources)} />}>
+        {sourceList}
+      </ResultSection>
     </>
   )
 }

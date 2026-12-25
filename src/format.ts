@@ -23,7 +23,20 @@ export function provenance({ period, checked }: Pick<Source, "period" | "checked
 export function placeInDocument({ title, section }: Pick<Source, "title" | "section">) {
   const parents = section.split(" › ")
   const heading = parents.pop() ?? section
+  // A course listing is titled by its course, and filed under the course code again.
+  if (title.startsWith(`${heading} `)) return { heading: calmTitle(title), location: parents.join(" › ") }
   return { heading, location: [title, ...parents].join(" › ") }
+}
+
+const MINOR_WORDS = new Set(["a", "and", "for", "in", "of", "on", "the", "to", "with"])
+
+/** "CS 1541 INTRODUCTION TO…" becomes "CS 1541 Introduction to…". Subject codes stay as they are. */
+export function calmTitle(title: string): string {
+  return title.replace(/\b[A-Z]+\b(?! \d{4})/g, (word, start: number) => {
+    const lower = word.toLowerCase()
+    if (word === "CS") return word
+    return start > 0 && MINOR_WORDS.has(lower) ? lower : word[0] + lower.slice(1)
+  })
 }
 
 /** Puts each field of a calendar row, "Event: … | Begins: …", on its own line. */
@@ -31,9 +44,16 @@ export function passageText(text: string): string {
   return text.startsWith("Event: ") ? text.replaceAll(" | ", "\n") : text
 }
 
-/** Keeps course codes such as "CS 0445" on one line. */
-export function keepCourseCodes(text: string): string {
-  return text.replace(/\b([A-Z]{2,8}) (\d{4})\b/g, `$1${NO_BREAK_SPACE}$2`)
+/** Keeps course codes such as "CS 0445", and times such as "5:00 p.m.", on one line. */
+export function keepTogether(text: string): string {
+  return text
+    .replace(/\b([A-Z]{2,8}) (\d{4})\b/g, `$1${NO_BREAK_SPACE}$2`)
+    .replace(/(\d) ([ap]\.?m\b)/gi, `$1${NO_BREAK_SPACE}$2`)
+}
+
+/** The model writes dates with narrow spaces, which nearly close up in this typeface. */
+export function widenSpaces(text: string): string {
+  return text.replaceAll("\u202f", NO_BREAK_SPACE)
 }
 
 /** Names the destination, including the page when the link opens a PDF at one. */

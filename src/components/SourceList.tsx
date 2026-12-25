@@ -6,12 +6,14 @@ import {
   AccordionTrigger,
 } from "@ui-sdk/react/accordion"
 import type { Source } from "../api"
-import { keepCourseCodes, originalLabel, passageText, placeInDocument, provenance } from "../format"
+import { keepTogether, originalLabel, passageText, placeInDocument, provenance } from "../format"
 import { ExternalLink } from "./ExternalLink"
 import { ChevronIcon, NewTabIcon } from "./Icons"
 
 type SourceListProps = {
   sources: Source[]
+  /** Keeps ids apart when several answers are on the page. */
+  elementId: (number: number) => string
   openIds: string[]
   onOpenIdsChange: (ids: string[]) => void
   /** The source most recently opened from a citation. */
@@ -22,6 +24,7 @@ type SourceListProps = {
 
 export function SourceList({
   sources,
+  elementId,
   openIds,
   onOpenIdsChange,
   citedId,
@@ -40,6 +43,7 @@ export function SourceList({
           key={source.id}
           source={source}
           number={index + 1}
+          elementId={elementId(index + 1)}
           cited={source.id === citedId}
           showPreview={showPreviews}
         />
@@ -51,15 +55,16 @@ export function SourceList({
 type SourceItemProps = {
   source: Source
   number: number
+  elementId: string
   cited: boolean
   showPreview: boolean
 }
 
-function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
+function SourceItem({ source, number, elementId, cited, showPreview }: SourceItemProps) {
   const { heading, location } = placeInDocument(source)
 
   return (
-    <AccordionItem id={`source-${number}`} className="source" value={source.id} data-cited={cited || undefined}>
+    <AccordionItem id={elementId} className="source" value={source.id} data-cited={cited || undefined}>
       <AccordionHeader className="source-header">
         <AccordionTrigger className="source-trigger">
           <span className="marker">
@@ -68,7 +73,7 @@ function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
           </span>
           <span className="source-heading">
             <span className="source-section">
-              <span className="mark">{keepCourseCodes(heading)}</span>
+              <span className="mark">{keepTogether(heading)}</span>
             </span>
             <span className="source-title">{location}</span>
           </span>

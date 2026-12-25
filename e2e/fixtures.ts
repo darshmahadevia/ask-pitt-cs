@@ -59,6 +59,31 @@ const listing: Source = {
   links: [],
 }
 
+const forms: Source = {
+  id: "forms-withdraw",
+  title: "Undergraduate Forms",
+  section: "I need to... › Withdraw from a Course (Monitored Withdrawal)",
+  text: "After the add/drop period, students may withdraw by completing a Monitored Withdrawal Request form. Forms are due at the Dean's Office before 5:00 PM Eastern Time on the deadline.",
+  url: "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+  checked: "2026-12-24",
+  period: null,
+  links: [
+    { label: "University Academic Calendars", url: "https://www.registrar.pitt.edu/calendars" },
+    { label: "Withdraw from SCI courses (CMPINF, CS, INFSCI) form", url: "https://www.sci.pitt.edu/withdraw" },
+  ],
+}
+
+const course: Source = {
+  id: "cs-1501",
+  title: "CS 1501 ALGORITHMS AND DATA STRUCTURES 2",
+  section: "SCI listing only. Catalog comparison unavailable. › CS 1501",
+  text: "The second course on algorithms and data structures.\nCourse Requirements: PREQ: (CS 0441 or CS 0406) and ((CS 0445 or CS 0455 or COE 0445) or (CS 0245 and CS 0207)); (MIN GRADE 'C' or Transfer FOR ALL COURSES LISTED)\nMinimum Credits: 3",
+  url: "https://courses.sci.pitt.edu/courses/view/CS-1501",
+  checked: "2026-12-24",
+  period: null,
+  links: [{ label: "SCI class schedule (all current sections)", url: "https://courses.sci.pitt.edu/" }],
+}
+
 export const answers = {
   answer: {
     mode: "answer",
@@ -88,6 +113,29 @@ export const answers = {
       },
     ],
     sources: [calendar],
+    reason: null,
+  },
+  detailed: {
+    mode: "answer",
+    claims: [
+      { text: "The withdrawal deadline for Spring 2027 is March\u202f19, 2027.", source_ids: ["calendar-withdraw"] },
+      {
+        text: "Complete the Monitored Withdrawal Request form. Submit it to the Dean's Office before 5:00 p.m. Eastern Time.",
+        source_ids: ["forms-withdraw"],
+      },
+    ],
+    sources: [calendar, forms],
+    reason: null,
+  },
+  rule: {
+    mode: "partial",
+    claims: [
+      {
+        text: "SCI lists this rule for CS 1501: (CS 0441 or CS 0406) and ((CS 0445 or CS 0455 or COE 0445) or (CS 0245 and CS 0207)); (MIN GRADE 'C' or Transfer FOR ALL COURSES LISTED). The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
+        source_ids: ["cs-1501"],
+      },
+    ],
+    sources: [course],
     reason: null,
   },
   conflict: {

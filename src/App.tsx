@@ -1,96 +1,145 @@
 import { useRef, useState } from "react"
+import { questionLength } from "./api"
 import { Cathedral } from "./components/Cathedral"
-import { MoreExamples, StarterExamples } from "./components/Examples"
+import { Coverage } from "./components/Coverage"
+import { Examples } from "./components/Examples"
+import { NewChatIcon } from "./components/Icons"
 import { QuestionForm } from "./components/QuestionForm"
-import { Result } from "./components/Result"
+import { Skyline } from "./components/Skyline"
+import { Thread } from "./components/Thread"
+import { FAILURE_MESSAGES, MODE_TITLES } from "./content"
 import { morph } from "./motion"
-import { useAsk } from "./useAsk"
+import { type Turn, useThread } from "./useThread"
+
+/** The Cathedral is fully lit by a question of about this many characters. */
+const FULL_GLOW_LENGTH = 90
 
 export function App() {
   const [draft, setDraft] = useState("")
-  const { state, submit, reset } = useAsk()
-  const [examplesOpen, setExamplesOpen] = useState(false)
+  const [introduced, setIntroduced] = useState(false)
+  const { turns, nextId, answer, reset } = useThread()
   const questionRef = useRef<HTMLTextAreaElement>(null)
-  const asked = state.status !== "idle"
+  const chatting = turns.length > 0
+  const pending = turns.some((turn) => turn.status === "loading")
 
-  function returnToTop() {
-    setExamplesOpen(false)
-    window.scrollTo({ top: 0, behavior: "instant" })
+  /** The question's words leave the box, or the example, and become its bubble in the thread. */
+  function ask(question: string, origin: HTMLElement | null) {
+    if (pending) return
+    if (origin) origin.style.viewTransitionName = `bubble-${nextId}`
+    focusUnlessTouch()
+    void answer({ id: nextId, question }, (commit) =>
+      morph(
+        () => {
+          if (origin) origin.style.viewTransitionName = ""
+          setDraft("")
+          setIntroduced(true)
+          commit()
+        },
+        () => document.getElementById(`turn-${nextId}`)?.scrollIntoView({ block: "start", behavior: "instant" }),
+      ),
+    )
   }
 
-  function submitDraft(question: string) {
-    void submit(question, returnToTop)
+  function retry(turn: Turn) {
+    void answer(turn, async (commit) => commit())
   }
 
   function startOver() {
-    reset(() => {
-      setDraft("")
-      returnToTop()
-    })
-    // On phones this would raise the keyboard over the first screen.
+    reset((commit) =>
+      morph(
+        () => {
+          setDraft("")
+          commit()
+        },
+        () => window.scrollTo({ top: 0, behavior: "instant" }),
+      ),
+    )
+    focusUnlessTouch()
+  }
+
+  /** On phones this would raise the keyboard over the page. */
+  function focusUnlessTouch() {
     if (matchMedia("(pointer: fine)").matches) questionRef.current?.focus({ preventScroll: true })
   }
 
-  /** The example's own words travel up into the question box. */
-  function fillExample(question: string, row: HTMLElement) {
-    const box = questionRef.current
-    if (!box) return
-    box.focus({ preventScroll: true })
-    row.style.viewTransitionName = "question"
-    box.style.viewTransitionName = "none"
-    void morph(() => {
-      row.style.viewTransitionName = ""
-      box.style.viewTransitionName = ""
-      setDraft(question)
-      returnToTop()
-    })
-  }
-
   return (
-    <>
-      <header className="hero" data-asked={asked || undefined}>
+    <div className="app" data-chatting={chatting || undefined} data-intro={!introduced || undefined}>
+      <header className="masthead">
+        {chatting && <div className="bar" />}
         <div className="page">
-          <div className="masthead">
-            <h1>
-              {asked ? (
-                <button type="button" className="home" aria-label="Ask Pitt CS, start over" onClick={startOver}>
-                  Ask Pitt CS
-                </button>
-              ) : (
-                "Ask Pitt CS"
-              )}
-            </h1>
-            <p>Unofficial student project</p>
-          </div>
-          <p className="pitch">Pitt CS answers you can check.</p>
-          <Cathedral />
+          {chatting && <Cathedral glow={0} />}
+          <h1>
+            {chatting ? (
+              <button type="button" className="home" aria-label="Ask Pitt CS, start over" onClick={startOver}>
+                Ask Pitt CS
+              </button>
+            ) : (
+              "Ask Pitt CS"
+            )}
+          </h1>
+          <p className="tagline">Unofficial student project</p>
+          {chatting && (
+            <button type="button" className="new-chat" onClick={startOver}>
+              <NewChatIcon />
+              <span>New chat</span>
+            </button>
+          )}
+        </div>
+      </header>
+      <main>
+        <div className="stage">
+          {!chatting && <Skyline glow={Math.min(1, questionLength(draft) / FULL_GLOW_LENGTH)} />}
+          {chatting ? (
+            <Thread turns={turns} onRetry={retry} onAsk={ask} />
+          ) : (
+            <div className="opening">
+              <p className="pitch">
+                Pitt CS answers <span>you can check.</span>
+              </p>
+              <p className="lede">
+                Ask about deadlines, prerequisites, forms and degree rules. Every answer links to the Pitt page
+                behind it.
+              </p>
+            </div>
+          )}
           <QuestionForm
             ref={questionRef}
             draft={draft}
             onDraftChange={setDraft}
-            onSubmit={submitDraft}
-            pending={state.status === "loading"}
+            onSubmit={(question) => ask(question, questionRef.current)}
+            pending={pending}
+            chatting={chatting}
           />
+          {!chatting && <Examples onAsk={ask} />}
         </div>
-      </header>
-      <main className="page">
-        <Result state={state} draft={draft} onRetry={submitDraft} />
-        {state.status === "idle" ? (
-          <StarterExamples onPick={fillExample} />
-        ) : (
-          <MoreExamples
-            open={examplesOpen}
-            onOpenChange={setExamplesOpen}
-            askedQuestion={state.question}
-            onPick={fillExample}
-          />
-        )}
+        {!chatting && <Coverage />}
       </main>
-      <footer className="page">
-        <p>
-          Not affiliated with the University of Pittsburgh. For approvals and exceptions, ask your advisor.
-        </p>
-      </footer>
-    </>
+      {!chatting && (
+        <footer>
+          <p>
+            Not affiliated with the University of Pittsburgh. For approvals and exceptions, ask your advisor.
+          </p>
+        </footer>
+      )}
+      <p role="status" className="visually-hidden">
+        {announcement(turns.at(-1))}
+      </p>
+    </div>
   )
+}
+
+function announcement(turn: Turn | undefined): string {
+  switch (turn?.status) {
+    case undefined:
+      return ""
+    case "loading":
+      return "Checking Pitt pages"
+    case "failed":
+      return FAILURE_MESSAGES[turn.failure]
+    case "answered": {
+      const count = turn.answer.sources.length
+      const sources = count === 1 ? "1 source" : `${count} sources`
+      return `${MODE_TITLES[turn.answer.mode]}, ${count === 0 ? "no sources" : sources}`
+    }
+  }
 }

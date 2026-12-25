@@ -13,21 +13,35 @@ const STRIPS = [
 const BASE_TOP = 640
 const ARCHES = [13, 38, 63, 88, 113, 138, 163]
 
-/** Lit windows, as [distance from the center, height]. Negative distances fall on the sunlit face. */
-const LIT_WINDOWS = [
-  [-33, 146],
-  [55, 218],
-  [-11, 314],
-  [-78, 384],
-  [33, 458],
-  [-127, 558],
-] as const
+/** Every window, by distance from the center and height. Negative distances fall on the sunlit face. */
+const WINDOWS = STRIPS.flatMap(({ from, to, top, bays }) => {
+  const bay = (to - from) / bays
+  return Array.from({ length: bays }, (_, index) => from + (index + 0.5) * bay).flatMap((x) =>
+    Array.from({ length: Math.floor((540 - top) / 24) }, (_, floor) => top + 16 + floor * 24).flatMap((y) => [
+      { x: -x, y },
+      { x, y },
+    ]),
+  )
+})
+
+/** The order windows come on: a fixed scatter, so neighbors rarely follow each other. */
+const LIGHTING_ORDER = WINDOWS.map((window, index) => ({ ...window, turn: (index * 47 + 29) % 211 })).sort(
+  (a, b) => a.turn - b.turn,
+)
+const ALWAYS_ON = 7
+const MOST_ON = 80
+
+type CathedralProps = {
+  /** From 0 to 1, how much of the building is awake. */
+  glow: number
+}
 
 /**
  * The Cathedral of Learning seen corner-on, so one face catches the light and the other falls into
  * shade. Both faces are the same drawing, mirrored.
  */
-export function Cathedral() {
+export function Cathedral({ glow }: CathedralProps) {
+  const on = ALWAYS_ON + Math.round(glow * (MOST_ON - ALWAYS_ON))
   return (
     <svg className="cathedral" viewBox="0 0 400 760" aria-hidden="true">
       <g className="face-shade" transform={`translate(${CENTER})`}>
@@ -37,8 +51,8 @@ export function Cathedral() {
         <Face />
       </g>
       <g className="lit-windows">
-        {LIT_WINDOWS.map(([x, y]) => (
-          <path key={y} d={`M${CENTER + x} ${y}v18`} />
+        {LIGHTING_ORDER.slice(0, MOST_ON).map(({ x, y }, index) => (
+          <path key={`${x} ${y}`} data-on={index < on || undefined} d={`M${CENTER + x} ${y}v18`} />
         ))}
       </g>
     </svg>

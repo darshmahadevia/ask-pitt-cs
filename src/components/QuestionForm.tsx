@@ -1,10 +1,11 @@
 import { Button } from "@ui-sdk/react/button"
 import { Field, FieldError, FieldLabel } from "@ui-sdk/react/field"
 import { Textarea } from "@ui-sdk/react/textarea"
-import { type Ref, type SubmitEvent, useState } from "react"
+import { type Ref, type RefObject, type SubmitEvent, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { MAX_QUESTION_LENGTH, questionLength } from "../api"
-import { GROQ_DATA_URL } from "../content"
+import { GROQ_DATA_URL, HINTS } from "../content"
 import { ExternalLink } from "./ExternalLink"
+import { SendIcon } from "./Icons"
 
 const SHOW_COUNT_FROM = 400
 
@@ -14,13 +15,18 @@ type QuestionFormProps = {
   onDraftChange: (draft: string) => void
   onSubmit: (question: string) => void
   pending: boolean
+  /** Whether a thread is open above the box. */
+  chatting: boolean
 }
 
-export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending }: QuestionFormProps) {
+export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending, chatting }: QuestionFormProps) {
   const [submitted, setSubmitted] = useState(false)
+  const formRef = useRef<HTMLFormElement>(null)
+  useReportedHeight(formRef)
   const question = draft.trim()
   const length = questionLength(question)
-  const problem = submitted ? describeProblem(length) : null
+  // A question that runs long is pointed out while writing. A missing one, only after asking.
+  const problem = submitted || length > MAX_QUESTION_LENGTH ? describeProblem(length) : null
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -35,42 +41,94 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending }: Q
     onSubmit(question)
   }
 
+  function handleChange(value: string) {
+    setSubmitted(false)
+    onDraftChange(value)
+  }
+
   return (
-    <form className="ask" onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} className="ask" onSubmit={handleSubmit} noValidate>
+      {chatting && <div className="ask-fade" />}
       <Field name="question" invalid={problem ? true : undefined}>
         <FieldLabel className="visually-hidden">Your question</FieldLabel>
-        <div className="ask-box">
-          <Textarea
-            ref={ref}
-            value={draft}
-            onValueChange={onDraftChange}
-            placeholder="When is the last day to withdraw?"
-            rows={2}
-            autoResize
-            submitShortcut="enter"
-            enterKeyHint="go"
-          />
-          <Button type="submit" className="ask-button" disabled={pending} focusableWhenDisabled>
-            Ask
-          </Button>
-        </div>
-        {length >= SHOW_COUNT_FROM && (
-          <p className="ask-count">
-            {length} of {MAX_QUESTION_LENGTH} characters
+        <div className="ask-tray">
+          <div className="ask-box">
+            <div className="ask-field">
+              <Textarea
+                ref={ref}
+                value={draft}
+                onValueChange={handleChange}
+                placeholder={chatting ? "Ask another question" : undefined}
+                rows={1}
+                autoResize
+                submitShortcut="enter"
+                enterKeyHint="send"
+              />
+              {!chatting && draft === "" && <Hints />}
+            </div>
+            <Button
+              type="submit"
+              className="ask-button"
+              aria-label="Ask"
+              data-ready={length > 0 || undefined}
+              disabled={pending}
+              focusableWhenDisabled
+            >
+              <SendIcon />
+            </Button>
+          </div>
+          {problem && (
+            <FieldError match className="ask-problem">
+              {problem}
+            </FieldError>
+          )}
+          {length >= SHOW_COUNT_FROM && (
+            <p className="ask-count">
+              {length} of {MAX_QUESTION_LENGTH} characters
+            </p>
+          )}
+          <p className="privacy">
+            {chatting ? (
+              <>
+                Each question stands alone and isn't saved. It goes to{" "}
+                <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>, so leave out personal details.
+              </>
+            ) : (
+              <>
+                Ask Pitt CS doesn't save your questions. To generate an answer, we send your question and relevant
+                public Pitt excerpts to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>. Leave out names,
+                student IDs and private records.
+              </>
+            )}
           </p>
-        )}
-        {problem && (
-          <FieldError match className="ask-problem">
-            {problem}
-          </FieldError>
-        )}
-        <p className="privacy">
-          Ask Pitt CS doesn't save your questions. To generate an answer, we send your question and relevant
-          public Pitt excerpts to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>. Leave out names, student
-          IDs and private records.
-        </p>
+        </div>
       </Field>
     </form>
+  )
+}
+
+/** Tells the page how much of the thread the box covers, for scrolling and for room under an answer. */
+function useReportedHeight(ref: RefObject<HTMLElement | null>) {
+  function report() {
+    document.documentElement.style.setProperty("--composer", `${ref.current?.offsetHeight ?? 0}px`)
+  }
+  // Right after every render, because a new question scrolls into place before the next frame.
+  useLayoutEffect(report)
+  useEffect(() => {
+    if (!ref.current) return
+    const observer = new ResizeObserver(report)
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [ref])
+}
+
+/** Moves to the next hint each time one has faded out. Without motion, the first one stays. */
+function Hints() {
+  const [index, setIndex] = useState(0)
+  return (
+    <p className="hint" key={index} aria-hidden="true" onAnimationEnd={() => setIndex(index + 1)}>
+      {HINTS[index % HINTS.length]}
+    </p>
   )
 }
 

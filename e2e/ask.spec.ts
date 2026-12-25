@@ -3,11 +3,12 @@ import { expect, type Page, test } from "@playwright/test"
 import { EXAMPLES } from "../src/content"
 import { answers, mockAsk } from "./fixtures"
 
-const QUESTION = EXAMPLES[0]
+const QUESTION = EXAMPLES[0].question
 
 const questionBox = (page: Page) => page.getByRole("textbox", { name: "Your question" })
 const askButton = (page: Page) => page.getByRole("button", { name: "Ask", exact: true })
-const moreToggle = (page: Page) => page.getByRole("button", { name: "Ask something else" })
+const asked = (page: Page) => page.getByRole("heading", { level: 2 })
+const answerHeadings = (page: Page) => page.getByRole("heading", { name: "Answer", exact: true })
 const examples = (page: Page) => page.locator(".examples button")
 const sourceToggle = (page: Page, name: RegExp) => page.getByRole("heading", { level: 3 }).getByRole("button", { name })
 
@@ -18,23 +19,21 @@ async function askQuestion(page: Page, body: unknown, options?: Parameters<typeo
   await askButton(page).click()
 }
 
-test("an example fills the box and waits for the student to ask", async ({ page }) => {
-  let requests = 0
+test("an example is asked in full as soon as it is chosen", async ({ page }) => {
+  const sent: unknown[] = []
   await page.route("**/api/ask", (route) => {
-    requests += 1
+    sent.push(route.request().postDataJSON())
     return route.fulfill({ json: answers.answer })
   })
   await page.goto("/")
   await expect(page.getByText("Leave out names, student IDs and private records.")).toBeVisible()
+  await expect(examples(page)).toHaveCount(EXAMPLES.length)
 
   await page.getByRole("button", { name: QUESTION }).click()
-  await expect(questionBox(page)).toHaveValue(QUESTION)
-  await expect(questionBox(page)).toBeFocused()
-  expect(requests).toBe(0)
-
-  await questionBox(page).press("Enter")
-  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
-  expect(requests).toBe(1)
+  await expect(asked(page)).toHaveText([QUESTION])
+  await expect(answerHeadings(page)).toBeAttached()
+  await expect(questionBox(page)).toHaveValue("")
+  expect(sent).toEqual([{ question: QUESTION }])
 })
 
 test("citations open their own passage, stay open and take focus", async ({ page }) => {
@@ -56,7 +55,7 @@ test("citations open their own passage, stay open and take focus", async ({ page
   await expect(capstone).toHaveAttribute("aria-expanded", "true")
   await expect(electives).toHaveAttribute("aria-expanded", "true")
   await expect(page.getByText("Undated, checked on Dec 24, 2026").first()).toBeVisible()
-  await expect(page.locator("#source-1")).toBeInViewport()
+  await expect(page.locator("#source-1-1")).toBeInViewport()
 
   await capstone.press("Enter")
   await expect(capstone).toHaveAttribute("aria-expanded", "false")
@@ -73,6 +72,11 @@ test("sources only opens the best passage and previews the rest", async ({ page 
   await expect(page.getByText("Ends: 3/19/2027 Friday\nCampus: All Campuses")).toBeVisible()
   await expect(page.getByRole("link", { name: /Open page 5 of the PDF on registrar.pitt.edu/ })).toBeVisible()
   await expect(page.getByRole("link", { name: /SCI Undergraduate Forms/ })).toBeVisible()
+})
+
+test("a deadline stands out even without a written answer", async ({ page }) => {
+  await askQuestion(page, { ...answers.sources, sources: [...answers.sources.sources].reverse() })
+  await expect(page.locator(".dates")).toContainText("Friday, March 19, 2027")
 })
 
 test("a conflict attributes each rule and opens both passages", async ({ page }) => {
@@ -99,6 +103,65 @@ test("no match offers a next step and any helpful pages", async ({ page }) => {
   )
 })
 
+test("an answer leads with its point, then the date, the steps and the forms", async ({ page }) => {
+  await askQuestion(page, answers.detailed)
+  await expect(page.locator(".lead")).toContainText("The withdrawal deadline for Spring 2027 is March\u00a019, 2027.")
+  await expect(page.locator(".dates")).toContainText("Friday, March 19, 2027")
+  await expect(page.locator(".points li")).toHaveCount(2)
+  await expect(page.locator(".points li").last()).toContainText("before 5:00\u00a0p.m. Eastern Time.")
+  await expect(page.getByRole("list", { name: "Useful links" }).getByRole("link")).toHaveCount(2)
+
+  // Every line of the answer still opens the passage it came from.
+  await page.locator(".points li").last().getByRole("button", { name: /^Source 2,/ }).click()
+  await expect(sourceToggle(page, /Withdraw from a Course/)).toBeFocused()
+})
+
+test("a course rule becomes a checklist, with Pitt's wording in its source", async ({ page }) => {
+  await askQuestion(page, answers.rule)
+  await expect(page.locator(".lead")).toContainText("SCI lists all of these as required for CS\u00a01501.")
+  await expect(page.locator(".requirements li")).toHaveText([
+    "CS\u00a00441 or CS\u00a00406",
+    "CS\u00a00445 or CS\u00a00455 or COE\u00a00445 or (CS\u00a00245 and CS\u00a00207)",
+  ])
+  await expect(page.getByText("so I can’t confirm individual eligibility.")).toBeVisible()
+  await sourceToggle(page, /CS.1501 Algorithms and Data Structures 2/).click()
+  await expect(page.getByText("((CS 0445 or CS 0455 or COE 0445) or (CS 0245 and CS 0207))")).toBeVisible()
+})
+
+test("an answer can be copied with its sources", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await askQuestion(page, answers.answer)
+  await page.getByRole("button", { name: "Copy answer" }).click()
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible()
+  const copied = await page.evaluate(() => navigator.clipboard.readText())
+  expect(copied).toContain("Internships cannot count toward your upper-level CS electives. [2]")
+  expect(copied).toContain(`[2] Upper-Level Elective Courses, Computer Science major\n${answers.answer.sources[1]!.url}`)
+})
+
+for (const name of ["detailed", "rule", "conflict", "sources"] as const) {
+  test(`the ${name} answer fits every screen and text size`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await askQuestion(page, answers[name])
+    await expect(page.locator(".result-content")).toBeVisible()
+    // The invisible touch area around a citation may reach past the end of its line.
+    await page.addStyleTag({ content: ".citation .marker::after { inset: 0 !important }" })
+    for (const width of [320, 360, 390, 512, 640, 768, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 844 })
+      for (const scale of [100, 150, 200]) {
+        const problems = await page.evaluate((percent) => {
+          document.documentElement.style.fontSize = `${percent}%`
+          const parts = document.querySelectorAll(".bubble, .lead, .facts, .position, .points li, .useful-links a, .source-heading")
+          return {
+            sideways: document.documentElement.scrollWidth > innerWidth,
+            clipped: [...parts].filter((part) => part.scrollWidth > part.clientWidth + 1).map((part) => part.textContent),
+          }
+        }, scale)
+        expect(problems, `${width}px at ${scale}%`).toEqual({ sideways: false, clipped: [] })
+      }
+    }
+  })
+}
+
 test("loading and completion are announced, and a second submit is ignored", async ({ page }) => {
   let release = () => {}
   const hold = new Promise<void>((resolve) => {
@@ -117,26 +180,50 @@ test("loading and completion are announced, and a second submit is ignored", asy
 
   release()
   await expect(page.getByRole("status").filter({ hasText: "Answer, 2 sources" })).toBeAttached()
-  await expect(questionBox(page)).toHaveValue(QUESTION)
 })
 
-test("a failure keeps the question and can be retried", async ({ page }) => {
+test("a failed question can be tried again in place", async ({ page }) => {
   await askQuestion(page, {}, { status: 500 })
   await expect(page.getByRole("heading", { name: "Couldn't answer" })).toBeVisible()
-  await expect(questionBox(page)).toHaveValue(QUESTION)
 
   await page.unroute("**/api/ask")
   await mockAsk(page, answers.answer)
   await page.getByRole("button", { name: "Try again" }).click()
-  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
+  await expect(answerHeadings(page)).toBeAttached()
+  await expect(asked(page)).toHaveText([QUESTION])
+  await expect(page.getByRole("heading", { name: "Couldn't answer" })).toHaveCount(0)
 })
 
-test("an answer stays tied to the question that produced it", async ({ page }) => {
-  await askQuestion(page, answers.answer)
-  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
-  await expect(page.getByText("You asked")).toHaveCount(0)
+test("each new question joins the thread and rises to the top of it", async ({ page }) => {
+  await askQuestion(page, answers.sources)
+  await expect(page.getByRole("heading", { name: "Sources only" })).toBeVisible()
+
+  await page.unroute("**/api/ask")
+  await mockAsk(page, answers.answer)
   await questionBox(page).fill("What about directed study?")
-  await expect(page.getByText(`You asked ${QUESTION}`)).toBeVisible()
+  await questionBox(page).press("Enter")
+  await expect(asked(page)).toHaveText([QUESTION, "What about directed study?"])
+  await expect(answerHeadings(page)).toBeAttached()
+
+  const bar = await page.locator(".masthead").boundingBox()
+  const bubble = await asked(page).last().boundingBox()
+  const below = bubble!.y - (bar!.y + bar!.height)
+  expect(below).toBeGreaterThan(0)
+  expect(below).toBeLessThan(60)
+
+  // Both answers cite the same pages, and each citation still opens the source under its own answer.
+  await page.getByRole("button", { name: "Source 1, Capstone Course", exact: true }).click()
+  await expect(page.locator("#source-2-1 .source-trigger")).toBeFocused()
+})
+
+test("examples that were asked are not suggested again", async ({ page }) => {
+  await askQuestion(page, answers.answer)
+  await expect(examples(page)).toHaveCount(3)
+  await expect(page.getByRole("button", { name: QUESTION })).toHaveCount(0)
+  await examples(page).first().focus()
+  await page.keyboard.press("Enter")
+  await expect(asked(page)).toHaveText([QUESTION, EXAMPLES[1].question])
+  await expect(examples(page).first()).toHaveAccessibleName(new RegExp(EXAMPLES[2].label))
 })
 
 test("empty and overlong questions are explained before sending", async ({ page }) => {
@@ -187,9 +274,7 @@ test("citations and controls are at least 44px to touch", async ({ page }) => {
   expect(reach).toBe(true)
 
   await citation.click()
-  await moreToggle(page).click()
-  await expect(examples(page).first()).toBeVisible()
-  const controls = page.locator(".ask-button, .source-trigger, .source-panel:visible a, .more-trigger, .examples button")
+  const controls = page.locator(".ask-button, .new-chat, .copy, .useful-links a, .source-trigger, .source-panel:visible a, .examples button")
   for (const control of await controls.all()) {
     expect((await control.boundingBox())?.height, await control.innerText()).toBeGreaterThanOrEqual(44)
   }
@@ -204,15 +289,13 @@ for (const fonts of ["site", "fallback"] as const) {
       for (const scale of [100, 125, 150, 200]) {
         const problems = await page.evaluate((percent) => {
           document.documentElement.style.fontSize = `${percent}%`
-          const headline = document.createRange()
-          headline.selectNodeContents(document.querySelector(".pitch")!)
-          const headlineEnd = Math.max(...[...headline.getClientRects()].map((line) => line.right))
           const tower = document.querySelector(".cathedral")!.getBoundingClientRect()
-          const text = [...document.querySelectorAll("h1, h2, .pitch, .examples button, .coverage, .privacy")]
+          const words = [...document.querySelectorAll(".pitch, .lede, .ask-tray, .examples button")]
+          const text = [...document.querySelectorAll("h1, h2, .pitch, .lede, .examples button, .scope li, .privacy")]
           return {
             sideways: document.documentElement.scrollWidth > innerWidth,
             clipped: text.filter((element) => element.scrollWidth > element.clientWidth + 1).map((e) => e.textContent),
-            covered: tower.width > 0 && headlineEnd > tower.left,
+            covered: words.some((element) => element.getBoundingClientRect().bottom > tower.top),
           }
         }, scale)
         expect(problems, `${width}px at ${scale}%`).toEqual({ sideways: false, clipped: [], covered: false })
@@ -234,67 +317,7 @@ test("enlarged evidence reflows without scrolling sideways", async ({ page }) =>
   expect(sideways).toBeLessThanOrEqual(0)
 })
 
-test("examples are open on a first visit and survive a rejected question", async ({ page }) => {
-  await page.goto("/")
-  await expect(page.getByRole("heading", { name: "Start with an example" })).toBeVisible()
-  await expect(examples(page)).toHaveCount(EXAMPLES.length)
-  await askButton(page).click()
-  await expect(page.getByText("Type a question first.")).toBeVisible()
-  await expect(examples(page).first()).toBeVisible()
-  await expect(moreToggle(page)).toHaveCount(0)
-})
-
-test("examples fold away while loading and stay folded with the result", async ({ page }) => {
-  let release = () => {}
-  const hold = new Promise<void>((resolve) => {
-    release = resolve
-  })
-  await askQuestion(page, answers.answer, { hold })
-  const expectFolded = async () => {
-    await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "false")
-    await expect(examples(page).first()).toBeHidden()
-    await expect(page.getByText("Covers public pages")).toBeHidden()
-  }
-  await expect(page.getByText("Checking pages")).toBeVisible()
-  await expectFolded()
-  release()
-  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
-  await expectFolded()
-
-  await page.unroute("**/api/ask")
-  await mockAsk(page, {}, { status: 500 })
-  await askButton(page).click()
-  await expect(page.getByRole("heading", { name: "Couldn't answer" })).toBeVisible()
-  await expectFolded()
-})
-
-test("picking another example by keyboard fills the box, folds the list and keeps the sources", async ({ page }) => {
-  await askQuestion(page, answers.answer)
-  await expect(sourceToggle(page, /Capstone Course/)).toBeVisible()
-  let requests = 0
-  page.on("request", (request) => {
-    if (request.url().endsWith("/api/ask")) requests += 1
-  })
-
-  await moreToggle(page).focus()
-  await page.keyboard.press("Enter")
-  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "true")
-  await expect(page.getByText("Covers public pages")).toBeVisible()
-  await expect(examples(page)).toHaveCount(EXAMPLES.length - 1)
-  await expect(page.locator(".examples").getByText(QUESTION)).toHaveCount(0)
-
-  await page.keyboard.press("Tab")
-  await expect(examples(page).first()).toBeFocused()
-  await page.keyboard.press("Enter")
-  await expect(questionBox(page)).toHaveValue(EXAMPLES[1])
-  await expect(questionBox(page)).toBeFocused()
-  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "false")
-  await expect(page.getByText(`You asked ${QUESTION}`)).toBeVisible()
-  await expect(sourceToggle(page, /Capstone Course/)).toBeVisible()
-  expect(requests).toBe(0)
-})
-
-test("the site name starts over, even while an answer is on its way", async ({ page }) => {
+test("starting over works even while an answer is on its way", async ({ page }) => {
   let release = () => {}
   const hold = new Promise<void>((resolve) => {
     release = resolve
@@ -302,36 +325,57 @@ test("the site name starts over, even while an answer is on its way", async ({ p
   await askQuestion(page, answers.answer, { hold })
   await expect(page.getByText("Checking pages")).toBeVisible()
   await page.getByRole("button", { name: "Ask Pitt CS, start over" }).click()
-  await expect(page.getByRole("heading", { name: "Start with an example" })).toBeVisible()
+  await expect(examples(page)).toHaveCount(EXAMPLES.length)
   await expect(questionBox(page)).toHaveValue("")
 
   const answered = page.waitForResponse("**/api/ask")
   release()
   await answered
   await questionBox(page).fill("Another question")
-  await expect(page.getByRole("heading", { name: "Answer" })).toHaveCount(0)
+  await expect(asked(page)).toHaveText(["What it knows"])
 
   await askButton(page).click()
-  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
+  await expect(asked(page)).toHaveText(["Another question"])
+  await expect(answerHeadings(page)).toBeAttached()
 })
 
 test("a cited source scrolls fully into view as it opens", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 640 })
   await askQuestion(page, answers.answer)
   await page.getByRole("button", { name: "Source 2, Upper-Level Elective Courses", exact: true }).click()
-  await expect(page.locator("#source-2 .source-panel")).toHaveCSS("opacity", "1")
-  await expect(page.locator("#source-2")).toBeInViewport({ ratio: 1 })
+  await expect(page.locator("#source-1-2 .source-panel")).toHaveCSS("opacity", "1")
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const source = document.querySelector("#source-1-2")!.getBoundingClientRect()
+        const bar = document.querySelector(".masthead")!.getBoundingClientRect()
+        const box = document.querySelector(".ask-tray")!.getBoundingClientRect()
+        return source.top >= bar.bottom && source.bottom <= box.top
+      }),
+    )
+    .toBe(true)
 })
 
-test("asking the same question again folds the reopened list", async ({ page }) => {
+test("nothing covers the answer on a phone held sideways", async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 360 })
   await askQuestion(page, answers.answer)
-  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
-  await moreToggle(page).click()
-  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "true")
-  await askButton(page).click()
-  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "false")
-  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
-  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "false")
+  const claim = page.locator(".lead")
+  await expect(claim).toBeInViewport({ ratio: 1 })
+  const source = page.locator("#source-1-2")
+  await page.locator(".citation button").last().click()
+  await expect(source.locator(".source-panel")).toHaveCSS("opacity", "1")
+  await expect(source).toBeInViewport({ ratio: 0.95 })
+  expect(await page.locator(".ask").evaluate((box) => getComputedStyle(box).position)).toBe("relative")
+})
+
+test("writing a question lights the Cathedral", async ({ page }) => {
+  await page.goto("/")
+  const lit = page.locator(".lit-windows [data-on]")
+  const before = await lit.count()
+  await questionBox(page).fill("When is the last day to withdraw?")
+  expect(await lit.count()).toBeGreaterThan(before)
+  await questionBox(page).fill("")
+  await expect(lit).toHaveCount(before)
 })
 
 test("fonts and every other asset come from the site itself", async ({ page, baseURL }) => {
@@ -341,49 +385,43 @@ test("fonts and every other asset come from the site itself", async ({ page, bas
   await expect(page.getByRole("heading", { name: "Sources only" })).toBeVisible()
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready
-    return ["Texturina", "Schibsted Grotesk", "Source Serif 4"].filter((name) =>
+    return ["Hanken Grotesk", "Source Serif 4"].filter((name) =>
       [...document.fonts].some((font) => font.family.includes(name) && font.status === "loaded"),
     )
   })
-  expect(loaded).toEqual(["Texturina", "Schibsted Grotesk", "Source Serif 4"])
+  expect(loaded).toEqual(["Hanken Grotesk", "Source Serif 4"])
   expect([...origins]).toEqual([baseURL])
 })
 
-for (const colorScheme of ["light", "dark"] as const) {
-  test(`every state passes axe and fits the screen in ${colorScheme} mode`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" })
-    await page.goto("/")
-    await expectAccessible(page, "idle")
+test("every state passes axe, fits the screen and stays light on a dark device", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" })
+  await page.goto("/")
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)")
+  await expectAccessible(page, "idle")
 
-    await askButton(page).click()
-    await expect(page.getByText("Type a question first.")).toBeVisible()
-    await expectAccessible(page, "invalid question")
+  await askButton(page).click()
+  await expect(page.getByText("Type a question first.")).toBeVisible()
+  await expectAccessible(page, "invalid question")
 
-    for (const [name, body] of [...Object.entries(answers), ["failure", null] as const]) {
-      await page.unroute("**/api/ask")
-      await askQuestion(page, body)
-      await expect(page.locator(".result-content")).toBeVisible()
-      const citation = page.locator(".citation button").first()
-      if (await citation.count()) {
-        await citation.click()
-        await expect(page.locator("[data-cited] .source-panel")).toHaveCSS("opacity", "1")
-      }
-      await expectAccessible(page, name)
-      await moreToggle(page).click()
-      await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "true")
-      await expect(page.locator(".more-panel")).toHaveCSS("opacity", "1")
-      await expect(page.locator(".coverage")).toBeVisible()
-      await expectAccessible(page, `${name} with examples open`)
+  for (const [name, body] of [...Object.entries(answers), ["failure", null] as const]) {
+    await page.unroute("**/api/ask")
+    await askQuestion(page, body)
+    await expect(page.locator(".result-content")).toBeVisible()
+    const citation = page.locator(".citation button").first()
+    if (await citation.count()) {
+      await citation.click()
+      await expect(page.locator("[data-cited] .source-panel")).toHaveCSS("opacity", "1")
     }
-  })
-}
+    await expectAccessible(page, name)
+  }
+})
 
 async function expectAccessible(page: Page, state: string) {
   // Contrast is only meaningful once every fade has finished. A panel that is about to fade in has no
   // animation yet, so its opacity and the SDK's transition markers have to be settled as well.
   await page.waitForFunction(() => {
     const fading = [
-      ...document.querySelectorAll(".section-title, .claim, .lead, .note, .sources, .source-panel, .more-panel"),
+      ...document.querySelectorAll(".section-head, .findings, .lead, .note, .sources, .useful-links, .source-panel, .next"),
     ]
     return (
       document.getAnimations().length === 0 &&

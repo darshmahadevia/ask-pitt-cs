@@ -6,7 +6,7 @@ Ask one question about Pitt CS or SCI and get a short answer with clickable evid
 
 ## What a student sees
 
-One question box, five editable examples and a short description of coverage. Answer directly, then give relevant conditions and a next step. Each factual claim links to its supporting passage. Show the document title, heading or page, applicable term, date checked and official link. Link to Pitt for forms and course sections.
+One question box, five example questions and a short description of coverage. Answer directly, then give relevant conditions and a next step. Each factual claim links to its supporting passage. Show the document title, heading or page, applicable term, date checked and official link. Link to Pitt for forms and course sections.
 
 Each question stands alone. When a missing detail would change the answer, name it and let the student edit the question. Explain published prerequisites and degree fit. Leave personal approvals and exceptions to Pitt. No accounts, saved history, transcripts, degree audits, course planning or enrollment actions.
 
@@ -32,9 +32,10 @@ Citation [1] opens **Capstone Course** and [2] opens **Upper-Level Elective Cour
 
 Use React 19 and TypeScript with [UI SDK](https://ui-sdk.dev/docs/react/components/accordion). Pin matching versions of `@ui-sdk/react` and `@ui-sdk/core` at setup. Both were `0.1.0-beta.26` at review. Use [AI for UI](https://aiforui.dev/) (`aiforui`) to review hierarchy, spacing and touch targets once the skill files are available.
 
-- **Asking.** Examples fill the input. Students submit after seeing the privacy notice. Keep the question visible, announce loading and completion to screen readers, and preserve the draft on errors. Keep the answer in normal document flow.
+- **Asking.** The question box starts in the middle of the first screen, with the privacy notice attached to it and examples underneath. An example is asked as soon as it is chosen. The page then becomes a thread: the box moves to the foot of the page, each question sits above its answer, and earlier answers stay until the student starts a new chat or leaves. Say under the box that each question is answered on its own. Announce loading and completion to screen readers, and let a failed question be tried again in place.
+- **Reading an answer.** Every answer keeps one order: the direct answer in bold, any date or course rule it turns on, one point per line, what is still uncertain, up to two forms or links, then the sources. Read dates and course rules from the cited Pitt text, never from the model’s wording. Show a rule word for word when its logic can’t be read with certainty.
 - **Checking a claim.** Each citation opens its source below the answer and focuses the heading button. Label it descriptively, for example “Source 2, Upper-Level Elective Courses”. Use a controlled UI SDK accordion with `multiple` enabled. Clicking a citation again keeps its source open. Students can compare two excerpts at once.
-- **Motion.** Every change of state is one continuous move, made with the browser’s own view transitions: the question box, tower and page travel to their new places, and old content clears before new content lands. Citations scroll to their source while it opens. UI SDK owns keyboard controls and panel state. Animate its measured panel height using the SDK’s starting and ending styles. With reduced motion, only fades remain. Avoid a second toggle handler or animation library.
+- **Motion.** Every change of state is one continuous move, made with the browser’s own view transitions: the sky folds up into the header, the tower becomes its logo, the box drops to the foot of the page, and the words of the question leave it to become a bubble in the thread. Answers are uncovered line by line, then their sources arrive. Citations scroll to their source while it opens. UI SDK owns keyboard controls and panel state. Animate its measured panel height using the SDK’s starting and ending styles. With reduced motion, only fades remain. Avoid a second toggle handler or animation library.
 
 ## Build plan
 

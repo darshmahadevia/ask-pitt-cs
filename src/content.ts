@@ -4,11 +4,47 @@ export const GROQ_DATA_URL = "https://console.groq.com/docs/your-data"
 export const ADVISING_URL = "https://www.sci.pitt.edu/student-resources/academic-advising"
 
 export const EXAMPLES = [
-  "Can my internship count as both my capstone and an upper-level CS elective?",
-  "When and how do I withdraw from a full-term CS class in Spring 2027?",
-  "I got a C in both CS 0445 and MATH 0480. Do I meet the CS 1501 prerequisites?",
-  "Where can I get free help with CS 0445? Do I need an appointment?",
-  "Does a withdrawal in Fall 2026 count as a course attempt?",
+  {
+    label: "Internship as capstone",
+    question: "Can my internship count as both my capstone and an upper-level CS elective?",
+  },
+  {
+    label: "CS 0445 help",
+    question: "Where can I get free help with CS 0445? Do I need an appointment?",
+  },
+  {
+    label: "How to withdraw",
+    question: "When and how do I withdraw from a full-term CS class in Spring 2027?",
+  },
+  {
+    label: "CS 1501 prereqs",
+    question: "I got a C in both CS 0445 and MATH 0480. Do I meet the CS 1501 prerequisites?",
+  },
+  {
+    label: "Do W grades count?",
+    question: "Does a withdrawal in Fall 2026 count as a course attempt?",
+  },
+] as const
+
+/** Shown in turn inside the empty box, to suggest what is worth asking. */
+export const HINTS = [
+  "When can I withdraw?",
+  "Who can take CS 1550?",
+  "Where can I get tutoring?",
+  "How do I declare CS?",
+] as const
+
+export const CAN_ANSWER = [
+  "CS major requirements and the capstone",
+  "Prerequisites and course descriptions",
+  "Withdrawals, appeals and repeated courses",
+  "Forms, advising and tutoring",
+] as const
+
+export const CANNOT_ANSWER = [
+  "Open seats, class times or instructors",
+  "Your grades or student record",
+  "Other majors, graduate programs or campuses",
 ] as const
 
 export const MODE_TITLES: Record<Mode, string> = {
@@ -37,6 +73,6 @@ export const FAILURE_MESSAGES: Record<Failure, string> = {
   offline: "You're offline. Reconnect, then try again.",
   timeout: "The search took too long to respond. Try again.",
   busy: "Too many questions came from your network at once. Wait a minute, then try again.",
-  rejected: "The question couldn't be read. Edit it, then ask again.",
-  server: "The search isn't responding. Your question is still in the box, so try again in a moment.",
+  rejected: "The question couldn't be read. Reword it, then ask again.",
+  server: "The search isn't responding. Try again in a moment.",
 }

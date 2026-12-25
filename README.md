@@ -1,11 +1,11 @@
 # Ask Pitt CS
 
 [![Checks](https://github.com/darshmahadevia/ask-pitt-cs/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/darshmahadevia/ask-pitt-cs/actions/workflows/check.yml)
-[**Try the live app**](https://ask-pitt-cs.vercel.app) · [18-second walkthrough](docs/walkthrough.mp4) · [Retrieval evaluation](evaluation/README.md)
+[**Try the live app**](https://ask-pitt-cs.vercel.app) · [20-second walkthrough](docs/walkthrough.mp4) · [Retrieval evaluation](evaluation/README.md)
 
 Ask a question about studying computer science at the University of Pittsburgh. Get a short answer, then open any citation to read the exact passage on which it relies. No sign-in or saved chat history.
 
-[![Ask Pitt CS homepage with the Cathedral of Learning and a question about withdrawal deadlines](docs/ask-pitt-cs.png)](https://ask-pitt-cs.vercel.app)
+[![Ask Pitt CS homepage with the Cathedral of Learning below a question box and five example questions](docs/ask-pitt-cs.png)](https://ask-pitt-cs.vercel.app)
 
 ## One question, two rules
 
@@ -99,7 +99,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-[GitHub Actions](.github/workflows/check.yml) runs these checks on pushes and pull requests. [Playwright tests](e2e/ask.spec.ts) cover the desktop and mobile interfaces, keyboard navigation, citation focus, reduced motion, enlarged text and axe accessibility checks in light and dark modes.
+[GitHub Actions](.github/workflows/check.yml) runs these checks on pushes and pull requests. [Playwright tests](e2e/ask.spec.ts) cover the desktop and mobile interfaces, keyboard navigation, citation focus, reduced motion, enlarged text and axe accessibility checks.
 
 </details>
 

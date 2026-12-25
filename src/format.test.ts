@@ -1,5 +1,5 @@
 import { expect, test } from "vitest"
-import { keepCourseCodes, originalLabel, passageText, placeInDocument, provenance } from "./format"
+import { calmTitle, keepTogether, originalLabel, passageText, placeInDocument, provenance, widenSpaces } from "./format"
 
 test("provenance states the period, or says the page is undated", () => {
   expect(provenance({ period: "Spring 2027", checked: "2026-12-01" })).toBe("Spring 2027, checked Dec 1, 2026")
@@ -27,7 +27,7 @@ test("only calendar rows are split into lines", () => {
 })
 
 test("course codes stay on one line", () => {
-  expect(keepCourseCodes("Take CS 0445 or MATH 0480 in Fall 2026.")).toBe(
+  expect(keepTogether("Take CS 0445 or MATH 0480 in Fall 2026.")).toBe(
     "Take CS\u00a00445 or MATH\u00a00480 in Fall 2026.",
   )
 })
@@ -38,4 +38,22 @@ test.each([
   ["https://www.registrar.pitt.edu/Calendar.pdf", "Open the PDF on registrar.pitt.edu"],
 ])("labels %s by destination", (url, label) => {
   expect(originalLabel(url)).toBe(label)
+})
+
+test("narrow spaces from the model become full ones", () => {
+  expect(widenSpaces("March\u202f19")).toBe("March\u00a019")
+})
+
+test("a course listing is headed by its full name, without shouting", () => {
+  const section = "SCI listing only. Catalog comparison unavailable. › CS 0441"
+  expect(placeInDocument({ title: "CS 0441 DISCRETE STRUCTURES FOR CS", section })).toEqual({
+    heading: "CS 0441 Discrete Structures for CS",
+    location: "SCI listing only. Catalog comparison unavailable.",
+  })
+  expect(calmTitle("CS 1637 INTRODUCTION TO HUMAN-COMPUTER INTERACTION")).toBe(
+    "CS 1637 Introduction to Human-Computer Interaction",
+  )
+  expect(calmTitle("CS 1906 COOPERATIVE PROGRAM (replacing ENGR 1093, effective January 1, 2020)")).toBe(
+    "CS 1906 Cooperative Program (replacing ENGR 1093, effective January 1, 2020)",
+  )
 })
