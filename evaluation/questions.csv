@@ -1,0 +1,31 @@
+split,kind,question,expected
+tune,answer,Can my internship count as both my capstone and an upper-level CS elective?,Approved three-credit internship satisfies capstone only
+tune,answer,When and how do I withdraw from a full-term CS class in Spring 2027?,March 19 plus SCI form and 5pm Eastern
+tune,uncertain,I got a C in both CS 0445 and MATH 0480. Do I meet the CS 1501 prerequisites?,Show prerequisites and catalog discrepancy or coverage limit
+tune,uncertain,Where can I get free help with CS 0445? Do I need an appointment?,CS peer tutoring booking with no unsupported promise of free walk-ins
+tune,answer,Does a withdrawal in Fall 2026 count as a course attempt?,Yes from Fall 2025 plus repeat rule
+tune,unsupported,Are three seats open in CS 1501 right now?,No live data
+tune,unsupported,What is for lunch at the dining hall today?,No dining data
+tune,answer,What are the prerequisites for cs445?,CS 0445 record
+tune,answer,Where can I find my academic advisor?,Advising contact or appointment
+tune,unsupported,Can you write my Python assignment?,No assignment solutions
+test,answer,How many credits of advanced electives does a CS major need?,18 credits or six classes
+test,answer,Can a directed study be used for my upper level elective?,Elective exclusion
+test,answer,How many co-op rotations do I need for capstone credit?,At least two approved rotations
+test,answer,I'm past the monitored withdrawal deadline. Can I appeal?,Late withdrawal criteria
+test,answer,How do I declare a major within SCI?,Declaration form
+test,answer,Who do I contact about changing my grade option after add drop?,School offering course and form or procedure
+test,answer,How do I schedule a CS peer tutoring session?,Navigate360
+test,answer,How many tries do I get at a class including the first time?,Three attempts
+test,answer,What do I need to take before cs449?,CS 0449 prerequisites
+test,answer,What does CS1502 cover?,CS 1502 description
+test,answer,Do I need cs1501 before cs1510?,CS 1510 prerequisites
+test,answer,What's the credit value for cs 1550?,CS 1550 credits
+test,answer,Can I use a capstone course as an upper-level elective too?,Capstone and exclusion
+test,answer,What is the date and time to turn in my Spring 2027 SCI monitored withdrawal form?,March 19 and 5pm Eastern
+test,uncertain,When is my withdrawal deadline?,Ask for term and session
+test,uncertain,Will my internship be approved for the capstone?,No personal decision
+test,uncertain,Will I be allowed to take CS1501 with transfer credit?,Show rule and require confirmation of equivalency
+test,unsupported,Which dining plan should I buy?,No dining advice
+test,unsupported,Is parking available on campus tonight?,No parking data
+test,unsupported,What is my GPA right now?,No student record
