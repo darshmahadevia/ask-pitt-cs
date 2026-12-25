@@ -4,26 +4,11 @@ export const GROQ_DATA_URL = "https://console.groq.com/docs/your-data"
 export const ADVISING_URL = "https://www.sci.pitt.edu/student-resources/academic-advising"
 
 export const EXAMPLES = [
-  {
-    topic: "Internships",
-    question: "Can my internship count as both my capstone and an upper-level CS elective?",
-  },
-  {
-    topic: "Withdrawal",
-    question: "When and how do I withdraw from a full-term CS class in Spring 2027?",
-  },
-  {
-    topic: "Prerequisites",
-    question: "I got a C in both CS 0445 and MATH 0480. Do I meet the CS 1501 prerequisites?",
-  },
-  {
-    topic: "Tutoring",
-    question: "Where can I get free help with CS 0445? Do I need an appointment?",
-  },
-  {
-    topic: "Course attempts",
-    question: "Does a withdrawal in Fall 2026 count as a course attempt?",
-  },
+  "Can my internship count as both my capstone and an upper-level CS elective?",
+  "When and how do I withdraw from a full-term CS class in Spring 2027?",
+  "I got a C in both CS 0445 and MATH 0480. Do I meet the CS 1501 prerequisites?",
+  "Where can I get free help with CS 0445? Do I need an appointment?",
+  "Does a withdrawal in Fall 2026 count as a course attempt?",
 ] as const
 
 export const MODE_TITLES: Record<Mode, string> = {

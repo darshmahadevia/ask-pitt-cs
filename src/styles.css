@@ -1,13 +1,13 @@
 @import "@ui-sdk/core/layer.css";
-@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+@import "@fontsource-variable/schibsted-grotesk/wght.css";
 @import "@fontsource-variable/source-serif-4/wght.css";
+@import "@fontsource-variable/texturina/opsz.css";
 
 /* Gold always means evidence: the ask that looks for it, the citation, and the passage it opens. */
 :root {
   color-scheme: light dark;
 
   --blue: #003594;
-  --blue-line: #8fabe3;
   --on-blue: #ffffff;
   --on-blue-quiet: #ccd9f5;
   --gold: #ffb81c;
@@ -22,18 +22,23 @@
   --line: #cfd8ea;
   --link: #003594;
 
-  /* The voice of the site, and the words of Pitt's own pages. */
-  --sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  /* Texturina grows out of Gothic manuscript hands, which suits the Cathedral. It is for headings
+     only, because its figures are old style and course codes need plain ones. The sans speaks for
+     the site and the student. The serif is kept for the words of Pitt's own pages. */
+  --display: "Texturina Variable", Georgia, serif;
+  --sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
   --serif: "Source Serif 4 Variable", Georgia, serif;
 
-  --text-small: 0.9375rem;
-  --text-body: 1.0625rem;
-  --text-title: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem);
-  --text-lead: clamp(1.375rem, 1.2rem + 0.85vw, 1.75rem);
+  --text-small: 1rem;
+  --text-body: 1.125rem;
+  --text-question: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);
+  --text-lead: clamp(1.4375rem, 1.25rem + 0.85vw, 1.875rem);
+  --text-title: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
 
-  --gutter: clamp(1.125rem, 4vw, 2.5rem);
-  --label-column: 12rem;
-  --ask-label-height: 2.125rem;
+  --radius: 0.375rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --label-column: 14rem;
+  --ask-label-height: 2.25rem;
   --touch-target: 2.75rem;
 
   /* Curves and budgets from the AI for UI animation standards. Leaving is quicker than arriving. */
@@ -72,7 +77,9 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 var(--text-body) / 1.5 var(--sans);
+  font: 400 var(--text-body) / 1.55 var(--sans);
+  /* Lets a long word break when enlarged text leaves no room for it. */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -139,7 +146,7 @@ a {
 
 .page {
   width: 100%;
-  max-width: calc(62rem + 2 * var(--gutter));
+  max-width: calc(76rem + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
@@ -170,111 +177,119 @@ a {
 /* Question */
 
 .hero {
+  container: hero / inline-size;
+  overflow: clip;
   background: var(--blue);
   color: var(--on-blue);
-  padding-block: calc(1.125rem + env(safe-area-inset-top)) clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* The tower always has a column of its own, so the headline can never run behind it. */
+.hero .page {
+  --hero-end: clamp(1.5rem, 3vw, 2.5rem);
+  position: relative;
+  display: grid;
+  grid-template:
+    "masthead masthead" auto
+    "pitch tower" 1fr
+    "ask ask" auto / minmax(0, 1fr) var(--tower-width, 0px);
+  padding-block: calc(1.25rem + env(safe-area-inset-top)) var(--hero-end);
 }
 
 .masthead {
+  grid-area: masthead;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 0.75rem;
+  column-gap: 0.875rem;
 }
 
 .masthead h1 {
-  font-size: 1.1875rem;
-  font-weight: 750;
+  font: 650 1.5rem / 1.3 var(--display);
 }
 
 .masthead p {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--on-blue-quiet);
 }
 
-/* Measured in rem, so the headline and tower respond to enlarged text as well as to narrow screens. */
 .pitch {
-  position: relative;
-  container-type: inline-size;
+  grid-area: pitch;
+  align-self: end;
+  padding-block: 1.75rem 1.5rem;
+  font: 600 clamp(1.75rem, 11.25cqi, 4rem) / 1 var(--display);
+  letter-spacing: -0.025em;
 }
 
-.pitch p {
-  max-width: 6em;
-  /* Leaves room for the question label, which overlaps the bottom of the pitch. */
-  padding-block: clamp(1.75rem, 3.5vw, 2.5rem) calc(var(--ask-label-height) + clamp(1rem, 2vw, 1.5rem));
-  font-size: clamp(2.25rem, 12vw, 3.25rem);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-}
-
-.hero[data-asked] .pitch {
-  display: none;
-}
-
-/* Stands on the top edge of the question sheet. */
+/* Stands on the top edge of the question sheet until there is room to stand beside it. */
 .cathedral {
   display: none;
+  grid-area: tower;
   position: absolute;
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  height: min(100% - 1rem, 36vw);
-  fill: none;
-  stroke: var(--blue-line);
-  stroke-width: 1.25;
+  inset-block-end: calc(-1 * var(--ask-label-height));
+  width: 100%;
 }
 
-@container (width >= 17.5rem) {
-  .cathedral {
-    display: block;
-  }
+.hero[data-asked] :is(.pitch, .cathedral) {
+  display: none;
 }
 
-@container (width >= 29rem) {
-  .pitch p {
-    max-width: 8em;
-    font-size: clamp(3rem, 1.55rem + 4.6vw, 5rem);
-  }
-
-  .cathedral {
-    height: calc(100% - 0.5rem);
-  }
+.face-lit {
+  --stone: #6f97e2;
+  --edge: #c3d5f8;
+  --opening: #1b4aa8;
 }
 
-@container (width >= 44rem) {
-  .cathedral {
-    inset-inline-end: 3.5rem;
-  }
+.face-shade {
+  --stone: #2a5ab8;
+  --edge: #5f88d6;
+  --opening: #012569;
 }
 
-.cathedral-windows {
-  stroke-dasharray: 5 6;
+.stone {
+  fill: var(--stone);
 }
 
-.cathedral-lit {
+.pier {
+  fill: var(--edge);
+}
+
+.arch {
+  fill: var(--opening);
+}
+
+.windows {
+  stroke: var(--opening);
+  stroke-width: 7;
+  stroke-dasharray: 18 6;
+}
+
+.lit-windows {
   stroke: var(--gold);
-  stroke-width: 4;
+  stroke-width: 7;
 }
 
 .ask {
-  position: relative;
-  margin-top: calc(-1 * var(--ask-label-height));
+  grid-area: ask;
+  min-width: 0;
+}
+
+.ask-label {
+  display: block;
+  height: var(--ask-label-height);
+  font-weight: 600;
 }
 
 .hero[data-asked] .ask {
   margin-top: 1rem;
 }
 
-.ask-label {
-  display: block;
-  height: var(--ask-label-height);
-  font-weight: 650;
+.hero[data-asked] textarea {
+  min-height: 0;
 }
 
 .ask-box {
   overflow: hidden;
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
   background: var(--paper);
   color: var(--ink);
 }
@@ -295,10 +310,8 @@ a {
   resize: none;
   background: none;
   caret-color: var(--link);
-  font-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
-  font-weight: 550;
-  line-height: 1.3;
-  letter-spacing: -0.012em;
+  font: 500 clamp(1.375rem, 1.15rem + 1vw, 1.875rem) / 1.3 var(--sans);
+  letter-spacing: -0.015em;
 }
 
 .ask-box textarea::placeholder {
@@ -309,6 +322,7 @@ a {
 
 .ask-footer {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.875rem;
   padding: 0.75rem clamp(1rem, 2vw, 1.375rem) 0.875rem;
   border-top: 1px solid var(--line);
@@ -316,19 +330,19 @@ a {
 
 .privacy {
   max-width: 76ch;
-  font-size: 0.875rem;
-  line-height: 1.45;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   color: var(--ink-quiet);
 }
 
 .ask-button {
   min-height: 3.25rem;
   padding-inline: 2.25rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   background: var(--gold);
   color: var(--on-gold);
-  font-size: 1.1875rem;
-  font-weight: 750;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .ask-button[data-disabled] {
@@ -354,13 +368,13 @@ a {
 /* Shared page structure: a label column beside the reading column */
 
 main.page {
+  container: main / inline-size;
   padding-block: clamp(1.75rem, 3.5vw, 2.5rem) 2.5rem;
 }
 
 .section-title {
-  font-size: 1.1875rem;
-  font-weight: 750;
-  line-height: 1.3;
+  font: 600 var(--text-title) / 1.2 var(--display);
+  letter-spacing: -0.015em;
 }
 
 .result-section + .result-section {
@@ -374,18 +388,28 @@ main.page {
 
 /* Citations */
 
+/* A lancet window, lit like the ones in the tower. */
 .marker {
+  position: relative;
+  isolation: isolate;
   display: inline-grid;
-  place-items: center;
+  place-items: end center;
   min-width: 1.75rem;
-  height: 1.75rem;
-  padding-inline: 0.375rem;
-  border-radius: 0.25rem;
-  background: var(--gold);
+  height: 2.125rem;
+  padding: 0 0.375rem 0.3125rem;
   color: var(--on-gold);
-  font: 750 1rem / 1 var(--sans);
+  font: 700 1.0625rem / 1 var(--sans);
   letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
+}
+
+.marker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V24A28 28 0 0 1 14 0A28 28 0 0 1 28 24V34z'/%3E%3C/svg%3E") center / 100% 100%;
+  transition: background-color var(--duration-press) ease;
 }
 
 .citation {
@@ -393,20 +417,23 @@ main.page {
 }
 
 .citation .marker {
-  position: relative;
   margin-inline: 0.125rem 0.25rem;
-  vertical-align: 0.06em;
+  vertical-align: -0.1em;
 }
 
 /* Reaches a full touch target without loosening the line. */
 .citation .marker::after {
   content: "";
   position: absolute;
-  inset: calc((1.75rem - var(--touch-target)) / 2) -0.5rem;
+  inset: calc((2.125rem - var(--touch-target)) / 2) -0.5rem;
 }
 
 .citation .marker[data-current] {
-  box-shadow: inset 0 0 0 2px var(--on-gold);
+  color: var(--paper);
+
+  &::before {
+    background: var(--ink);
+  }
 }
 
 /* Highlights the cited heading. Ink and gold change together so the text is never unreadable. */
@@ -435,8 +462,8 @@ main.page {
   max-width: 34em;
   font-size: var(--text-lead);
   font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: -0.014em;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
   text-wrap: pretty;
 }
 
@@ -469,7 +496,7 @@ main.page {
   min-height: 3rem;
   margin-top: 1.25rem;
   padding-inline: 1.5rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   background: var(--link);
   color: var(--paper);
   font-weight: 700;
@@ -479,7 +506,7 @@ main.page {
 
 .sources {
   overflow: hidden;
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
   background: var(--paper-shade);
 }
 
@@ -513,7 +540,7 @@ main.page {
 
 .source-trigger:focus-visible {
   outline-offset: -3px;
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
 }
 
 .source-heading {
@@ -522,9 +549,9 @@ main.page {
 }
 
 .source-section {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  line-height: 1.45;
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.4;
 }
 
 .source-title {
@@ -543,14 +570,14 @@ main.page {
   vector-effect: non-scaling-stroke;
 }
 
-.source[data-open] .chevron {
+:is(.source, .more)[data-open] .chevron {
   transform: scaleY(-1);
   transition-duration: var(--duration-enter);
 }
 
 .source-preview {
   grid-column: 2;
-  font: 400 1rem / 1.5 var(--serif);
+  font: 400 1.0625rem / 1.5 var(--serif);
   color: var(--ink-quiet);
 }
 
@@ -566,21 +593,29 @@ main.page {
   display: none;
 }
 
-/* The SDK measures the panel, which makes height the one layout property animated here. */
+/* The SDK measures each panel, which makes height the one layout property animated here. */
 .source-panel {
-  height: var(--accordion-panel-height);
+  --panel-height: var(--accordion-panel-height);
+}
+
+.more-panel {
+  --panel-height: var(--collapsible-panel-height);
+}
+
+:is(.source-panel, .more-panel) {
+  height: var(--panel-height);
   overflow: hidden;
   transition:
     height var(--duration-enter) var(--ease-out),
     opacity var(--duration-enter) var(--ease-out);
 }
 
-.source-panel:is([data-starting-style], [data-ending-style]) {
+:is(.source-panel, .more-panel):is([data-starting-style], [data-ending-style]) {
   height: 0;
   opacity: 0;
 }
 
-.source-panel[data-ending-style] {
+:is(.source-panel, .more-panel)[data-ending-style] {
   transition-duration: var(--duration-exit);
 }
 
@@ -589,10 +624,11 @@ main.page {
 }
 
 .passage {
+  max-width: 47rem;
   padding: clamp(1rem, 2.5vw, 1.5rem);
   border-radius: 0.375rem;
   background: var(--paper);
-  font: 400 1.1875rem / 1.6 var(--serif);
+  font: 400 1.25rem / 1.6 var(--serif);
   white-space: pre-line;
 }
 
@@ -612,7 +648,7 @@ main.page {
   gap: 0.5rem;
   min-height: var(--touch-target);
   padding: 0.5rem 0.875rem 0.5rem 1.125rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   background: var(--link);
   color: var(--paper);
   font-weight: 650;
@@ -637,19 +673,13 @@ main.page {
 
 /* Examples */
 
-.result:not([data-status="idle"]) + .examples {
-  margin-top: clamp(2.75rem, 6vw, 4rem);
+.starters h2 {
+  font: 600 clamp(1.75rem, 1.5rem + 1.8vw, 3rem) / 1.05 var(--display);
+  letter-spacing: -0.02em;
 }
 
-.examples h2 {
-  font-size: var(--text-title);
-  font-weight: 750;
-  line-height: 1.25;
-  letter-spacing: -0.012em;
-}
-
-.examples ul {
-  margin-top: 0.5rem;
+.starters .examples {
+  margin-top: 0.75rem;
 }
 
 .examples button {
@@ -658,13 +688,17 @@ main.page {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 1rem;
+  column-gap: 1.25rem;
   width: calc(100% + 2 * var(--bleed));
-  min-height: 3.25rem;
+  min-height: 4rem;
   margin-inline: calc(-1 * var(--bleed));
-  padding: 0.625rem var(--bleed);
-  border-radius: 0.625rem;
+  padding: 0.75rem var(--bleed);
+  border-radius: var(--radius);
+  color: var(--link);
+  font: 500 var(--text-question) / 1.35 var(--sans);
+  letter-spacing: -0.008em;
   text-align: start;
+  text-wrap: pretty;
   user-select: none;
   -webkit-user-select: none;
   transition: background-color var(--duration-press) ease;
@@ -682,37 +716,30 @@ main.page {
   background: var(--paper-press);
 }
 
-.examples .icon {
-  grid-area: 1 / 2 / span 2;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0.5rem;
-  border-radius: 0.5rem;
-  background: var(--paper-shade);
-  color: var(--link);
-  stroke-width: 1.75;
-  transition:
-    background-color var(--duration-press) ease,
-    color var(--duration-press) ease;
-}
-
-.example-topic {
-  font-size: var(--text-small);
-  color: var(--ink-quiet);
-}
-
-.example-question {
-  font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--link);
-  text-wrap: pretty;
-}
-
 .coverage {
   max-width: 62ch;
+  text-wrap: pretty;
   margin-top: 1.25rem;
   color: var(--ink-quiet);
+}
+
+.more {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.more-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  color: var(--link);
+  font-weight: 600;
+}
+
+.more-trigger .chevron {
+  margin-top: 0;
+  color: inherit;
 }
 
 footer.page {
@@ -726,7 +753,6 @@ footer.page {
 
 .result {
   position: relative;
-  /* Lets a long word break when enlarged text leaves no room for it. */
   overflow-wrap: anywhere;
 }
 
@@ -808,7 +834,59 @@ footer.page {
   }
 }
 
-@media (min-width: 40rem) {
+/* Columns are measured in rem against their own region, so they give way to enlarged text as well as
+   to narrow screens. The tower goes first. */
+@container hero (width >= 18rem) {
+  .hero:not([data-asked]) .page {
+    --tower-width: 23cqi;
+    column-gap: 0.5rem;
+  }
+
+  /* Uses the page's margin too, which phones have no other room for. */
+  .cathedral {
+    display: block;
+    width: calc(100% + var(--gutter));
+  }
+}
+
+@container hero (width >= 32rem) {
+  .hero:not([data-asked]) .page {
+    --tower-width: min(19cqi, 10rem);
+  }
+
+  .pitch {
+    padding-block-start: 2.5rem;
+    font-size: clamp(3rem, 9.5cqi, 5.5rem);
+  }
+
+  .cathedral {
+    width: 100%;
+  }
+}
+
+@container hero (width >= 64rem) {
+  .hero:not([data-asked]) .page {
+    --tower-width: clamp(19rem, 23cqi, 23rem);
+    grid-template-areas:
+      "masthead tower"
+      "pitch tower"
+      "ask tower";
+    column-gap: clamp(2.5rem, 5cqi, 4.5rem);
+    min-height: calc(var(--tower-width) * 1.9 + 1.25rem);
+  }
+
+  .pitch {
+    max-width: 7em;
+    padding-block-end: 2.25rem;
+    font-size: clamp(5rem, 8.8cqi, 7.25rem);
+  }
+
+  .cathedral {
+    inset-block-end: calc(-1 * var(--hero-end));
+  }
+}
+
+@container hero (width >= 40rem) {
   .ask-footer {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -817,7 +895,7 @@ footer.page {
   }
 }
 
-@media (min-width: 60rem) {
+@container main (width >= 54rem) {
   .result-section {
     display: grid;
     grid-template-columns: var(--label-column) minmax(0, 1fr);
@@ -828,24 +906,27 @@ footer.page {
   }
 
   .section-title {
-    padding-top: 0.375rem;
+    padding-inline-end: 1.5rem;
   }
 
   .result-section + .result-section .section-title {
-    padding-top: 1.0625rem;
+    padding-top: 0.75rem;
   }
 
-  .examples button {
-    grid-template-columns: var(--label-column) minmax(0, 1fr) auto;
-    column-gap: 0;
+  .more {
+    margin-inline-start: var(--label-column);
   }
 
-  .examples .icon {
-    grid-area: auto;
+  .starters {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 3rem;
   }
 
-  .example-topic {
-    font-size: var(--text-body);
+  .starters .examples {
+    grid-area: 1 / 2 / span 2;
+    margin-top: -0.75rem;
   }
 }
 
@@ -856,17 +937,12 @@ footer.page {
   }
 
   .ask-button:hover:not([data-disabled]),
-  .citation .marker:hover {
+  .citation .marker:not([data-current]):hover::before {
     background-color: var(--gold-bright);
   }
 
   .examples button:hover:not(:active) {
     background: var(--paper-shade);
-  }
-
-  .examples button:hover .icon {
-    background: var(--link);
-    color: var(--paper);
   }
 
   .source-trigger:hover:not(:active) {
@@ -884,7 +960,7 @@ footer.page {
     transition: none;
   }
 
-  .source-panel {
+  :is(.source-panel, .more-panel) {
     transition-property: opacity;
   }
 

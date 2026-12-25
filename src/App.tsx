@@ -1,6 +1,6 @@
 import { useRef, useState } from "react"
 import { Cathedral } from "./components/Cathedral"
-import { Examples } from "./components/Examples"
+import { MoreExamples, StarterExamples } from "./components/Examples"
 import { QuestionForm } from "./components/QuestionForm"
 import { Result } from "./components/Result"
 import { useAsk } from "./useAsk"
@@ -8,15 +8,18 @@ import { useAsk } from "./useAsk"
 export function App() {
   const [draft, setDraft] = useState("")
   const { state, submit } = useAsk()
+  const [examplesOpen, setExamplesOpen] = useState(false)
   const questionRef = useRef<HTMLTextAreaElement>(null)
 
   function submitDraft(question: string) {
+    setExamplesOpen(false)
     window.scrollTo({ top: 0 })
     void submit(question)
   }
 
   function fillExample(question: string) {
     setDraft(question)
+    setExamplesOpen(false)
     window.scrollTo({ top: 0 })
     questionRef.current?.focus({ preventScroll: true })
   }
@@ -29,10 +32,8 @@ export function App() {
             <h1>Ask Pitt CS</h1>
             <p>Unofficial student project</p>
           </div>
-          <div className="pitch">
-            <p>Pitt CS answers you can check.</p>
-            <Cathedral />
-          </div>
+          <p className="pitch">Pitt CS answers you can check.</p>
+          <Cathedral />
           <QuestionForm
             ref={questionRef}
             draft={draft}
@@ -44,7 +45,16 @@ export function App() {
       </header>
       <main className="page">
         <Result state={state} draft={draft} onRetry={submitDraft} />
-        <Examples askedQuestion={state.status === "idle" ? null : state.question} onPick={fillExample} />
+        {state.status === "idle" ? (
+          <StarterExamples onPick={fillExample} />
+        ) : (
+          <MoreExamples
+            open={examplesOpen}
+            onOpenChange={setExamplesOpen}
+            askedQuestion={state.question}
+            onPick={fillExample}
+          />
+        )}
       </main>
       <footer className="page">
         <p>

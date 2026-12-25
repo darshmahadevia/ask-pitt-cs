@@ -3,10 +3,12 @@ import { expect, type Page, test } from "@playwright/test"
 import { EXAMPLES } from "../src/content"
 import { answers, mockAsk } from "./fixtures"
 
-const QUESTION = EXAMPLES[0].question
+const QUESTION = EXAMPLES[0]
 
 const questionBox = (page: Page) => page.getByRole("textbox", { name: "Your question" })
 const askButton = (page: Page) => page.getByRole("button", { name: "Ask", exact: true })
+const moreToggle = (page: Page) => page.getByRole("button", { name: "Ask something else" })
+const examples = (page: Page) => page.locator(".examples button")
 const sourceToggle = (page: Page, name: RegExp) => page.getByRole("heading", { level: 3 }).getByRole("button", { name })
 
 async function askQuestion(page: Page, body: unknown, options?: Parameters<typeof mockAsk>[2]) {
@@ -185,32 +187,39 @@ test("citations and controls are at least 44px to touch", async ({ page }) => {
   expect(reach).toBe(true)
 
   await citation.click()
-  const controls = page.locator(".ask-button, .source-trigger, .source-panel:visible a, .examples button")
+  await moreToggle(page).click()
+  await expect(examples(page).first()).toBeVisible()
+  const controls = page.locator(".ask-button, .source-trigger, .source-panel:visible a, .more-trigger, .examples button")
   for (const control of await controls.all()) {
     expect((await control.boundingBox())?.height, await control.innerText()).toBeGreaterThanOrEqual(44)
   }
 })
 
-test("enlarged text reflows without scrolling sideways or meeting the tower", async ({ page }) => {
-  await page.goto("/")
-  for (const width of [320, 390, 640, 768, 1024, 1366]) {
-    await page.setViewportSize({ width, height: 844 })
-    for (const scale of [100, 125, 150, 200]) {
-      const problems = await page.evaluate((percent) => {
-        document.documentElement.style.fontSize = `${percent}%`
-        const headline = document.createRange()
-        headline.selectNodeContents(document.querySelector(".pitch p")!)
-        const lines = [...headline.getClientRects()]
-        const tower = document.querySelector(".cathedral")!.getBoundingClientRect()
-        return {
-          sideways: document.documentElement.scrollWidth > innerWidth,
-          covered: tower.width > 0 && lines.some((line) => line.right > tower.left && line.bottom > tower.top),
-        }
-      }, scale)
-      expect(problems, `${width}px at ${scale}%`).toEqual({ sideways: false, covered: false })
+for (const fonts of ["site", "fallback"] as const) {
+  test(`enlarged text in ${fonts} fonts reflows without overflowing or meeting the tower`, async ({ page }) => {
+    if (fonts === "fallback") await page.route("**/*.woff2", (route) => route.abort())
+    await page.goto("/")
+    for (const width of [320, 360, 390, 512, 640, 768, 960, 1024, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 844 })
+      for (const scale of [100, 125, 150, 200]) {
+        const problems = await page.evaluate((percent) => {
+          document.documentElement.style.fontSize = `${percent}%`
+          const headline = document.createRange()
+          headline.selectNodeContents(document.querySelector(".pitch")!)
+          const headlineEnd = Math.max(...[...headline.getClientRects()].map((line) => line.right))
+          const tower = document.querySelector(".cathedral")!.getBoundingClientRect()
+          const text = [...document.querySelectorAll("h1, h2, .pitch, .examples button, .coverage, .privacy")]
+          return {
+            sideways: document.documentElement.scrollWidth > innerWidth,
+            clipped: text.filter((element) => element.scrollWidth > element.clientWidth + 1).map((e) => e.textContent),
+            covered: tower.width > 0 && headlineEnd > tower.left,
+          }
+        }, scale)
+        expect(problems, `${width}px at ${scale}%`).toEqual({ sideways: false, clipped: [], covered: false })
+      }
     }
-  }
-})
+  })
+}
 
 test("enlarged evidence reflows without scrolling sideways", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 })
@@ -225,11 +234,90 @@ test("enlarged evidence reflows without scrolling sideways", async ({ page }) =>
   expect(sideways).toBeLessThanOrEqual(0)
 })
 
-test("the question already on screen is left out of the examples", async ({ page }) => {
+test("examples are open on a first visit and survive a rejected question", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.getByRole("heading", { name: "Start with an example" })).toBeVisible()
+  await expect(examples(page)).toHaveCount(EXAMPLES.length)
+  await askButton(page).click()
+  await expect(page.getByText("Type a question first.")).toBeVisible()
+  await expect(examples(page).first()).toBeVisible()
+  await expect(moreToggle(page)).toHaveCount(0)
+})
+
+test("examples fold away while loading and stay folded with the result", async ({ page }) => {
+  let release = () => {}
+  const hold = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await askQuestion(page, answers.answer, { hold })
+  const expectFolded = async () => {
+    await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "false")
+    await expect(examples(page).first()).toBeHidden()
+    await expect(page.getByText("Covers public pages")).toBeHidden()
+  }
+  await expect(page.getByText("Checking pages")).toBeVisible()
+  await expectFolded()
+  release()
+  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
+  await expectFolded()
+
+  await page.unroute("**/api/ask")
+  await mockAsk(page, {}, { status: 500 })
+  await askButton(page).click()
+  await expect(page.getByRole("heading", { name: "Couldn't answer" })).toBeVisible()
+  await expectFolded()
+})
+
+test("picking another example by keyboard fills the box, folds the list and keeps the sources", async ({ page }) => {
   await askQuestion(page, answers.answer)
-  await expect(page.getByRole("heading", { name: "Ask something else" })).toBeVisible()
-  await expect(page.locator(".examples button")).toHaveCount(EXAMPLES.length - 1)
+  await expect(sourceToggle(page, /Capstone Course/)).toBeVisible()
+  let requests = 0
+  page.on("request", (request) => {
+    if (request.url().endsWith("/api/ask")) requests += 1
+  })
+
+  await moreToggle(page).focus()
+  await page.keyboard.press("Enter")
+  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "true")
+  await expect(page.getByText("Covers public pages")).toBeVisible()
+  await expect(examples(page)).toHaveCount(EXAMPLES.length - 1)
   await expect(page.locator(".examples").getByText(QUESTION)).toHaveCount(0)
+
+  await page.keyboard.press("Tab")
+  await expect(examples(page).first()).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(questionBox(page)).toHaveValue(EXAMPLES[1])
+  await expect(questionBox(page)).toBeFocused()
+  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "false")
+  await expect(page.getByText(`You asked ${QUESTION}`)).toBeVisible()
+  await expect(sourceToggle(page, /Capstone Course/)).toBeVisible()
+  expect(requests).toBe(0)
+})
+
+test("asking the same question again folds the reopened list", async ({ page }) => {
+  await askQuestion(page, answers.answer)
+  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
+  await moreToggle(page).click()
+  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "true")
+  await askButton(page).click()
+  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "false")
+  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
+  await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "false")
+})
+
+test("fonts and every other asset come from the site itself", async ({ page, baseURL }) => {
+  const origins = new Set<string>()
+  page.on("request", (request) => origins.add(new URL(request.url()).origin))
+  await askQuestion(page, answers.sources)
+  await expect(page.getByRole("heading", { name: "Sources only" })).toBeVisible()
+  const loaded = await page.evaluate(async () => {
+    await document.fonts.ready
+    return ["Texturina", "Schibsted Grotesk", "Source Serif 4"].filter((name) =>
+      [...document.fonts].some((font) => font.family.includes(name) && font.status === "loaded"),
+    )
+  })
+  expect(loaded).toEqual(["Texturina", "Schibsted Grotesk", "Source Serif 4"])
+  expect([...origins]).toEqual([baseURL])
 })
 
 for (const colorScheme of ["light", "dark"] as const) {
@@ -249,6 +337,8 @@ for (const colorScheme of ["light", "dark"] as const) {
       const citation = page.locator(".citation button").first()
       if (await citation.count()) await citation.click()
       await expectAccessible(page, name)
+      await moreToggle(page).click()
+      await expectAccessible(page, `${name} with examples open`)
     }
   })
 }
