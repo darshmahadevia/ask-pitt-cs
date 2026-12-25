@@ -1,0 +1,25 @@
+import { expect, test } from "vitest"
+import { keepCourseCodes, originalLabel, provenance } from "./format"
+
+test("provenance states the period, or says the page is undated", () => {
+  expect(provenance({ period: "Spring 2027", checked: "2026-12-01" })).toBe("Spring 2027, checked Dec 1, 2026")
+  expect(provenance({ period: null, checked: "2026-12-01" })).toBe("Undated, checked on Dec 1, 2026")
+})
+
+test("provenance shows an unreadable date as it was given", () => {
+  expect(provenance({ period: null, checked: "last week" })).toBe("Undated, checked on last week")
+})
+
+test("course codes stay on one line", () => {
+  expect(keepCourseCodes("Take CS 0445 or MATH 0480 in Fall 2026.")).toBe(
+    "Take CS\u00a00445 or MATH\u00a00480 in Fall 2026.",
+  )
+})
+
+test.each([
+  ["https://www.sci.pitt.edu/advising", "Read the original on sci.pitt.edu"],
+  ["https://www.registrar.pitt.edu/Calendar.pdf#page=5", "Open page 5 of the PDF on registrar.pitt.edu"],
+  ["https://www.registrar.pitt.edu/Calendar.pdf", "Open the PDF on registrar.pitt.edu"],
+])("labels %s by destination", (url, label) => {
+  expect(originalLabel(url)).toBe(label)
+})
