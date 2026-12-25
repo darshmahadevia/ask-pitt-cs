@@ -86,7 +86,7 @@ def test_parse_course_record_shape_and_verbatim_prerequisites():
     assert record["title"] == "CS 1501 ALGORITHMS AND DATA STRUCTURES 2"
     assert record["url"] == URL_1501
     assert record["checked"] == "2026-12-25"
-    assert record["period"] == "Undated, checked on 2026-12-25"
+    assert record["period"] is None
     assert "SCI listing only. Catalog comparison unavailable." in record["section"]
     lines = record["text"].splitlines()
     assert lines[0].startswith("As the second in a two-course sequence")
@@ -96,7 +96,9 @@ def test_parse_course_record_shape_and_verbatim_prerequisites():
     ) in lines
     assert lines[-2:] == ["Minimum Credits: 3", "Maximum Credits: 3"]
     assert {"cs 1501", "cs1501"} <= set(record["keywords"])
-    assert any("catalog" in link["url"] and "unavailable" in link["label"] for link in record["links"])
+    assert any(
+        "catalog" in link["url"] and "unavailable" in link["label"] for link in record["links"]
+    )
 
 
 def test_current_sections_are_excluded():
@@ -129,7 +131,10 @@ def test_graduate_career_is_reported_for_filtering():
 
 def test_short_code_keywords_normalize_leading_zero():
     assert rc.keywords_for("CS", "0445", "ALGORITHMS AND DATA STRUCTURES 1")[:4] == [
-        "cs 0445", "cs0445", "cs 445", "cs445",
+        "cs 0445",
+        "cs0445",
+        "cs 445",
+        "cs445",
     ]
 
 
@@ -177,7 +182,7 @@ def test_records_match_schema(records):
 def test_records_label_sci_only_coverage(records):
     for r in records:
         assert "SCI listing only. Catalog comparison unavailable." in r["section"], r["id"]
-        assert r["period"] == f"Undated, checked on {r['checked']}"
+        assert r["period"] is None
 
 
 def test_records_are_undergraduate_with_credits_and_no_sections(records):
@@ -186,7 +191,7 @@ def test_records_are_undergraduate_with_credits_and_no_sections(records):
         assert "Academic Career: Undergraduate" in r["text"], r["id"]
         assert re.search(r"^Minimum Credits: \d+$", r["text"], re.M), r["id"]
         assert not sections.search(r["text"]), r["id"]
-        assert any(link["url"] == r["url"] for link in r["links"])  # section link
+        assert all(link["url"] != r["url"] for link in r["links"])
 
 
 def test_cs_1501_prerequisites_as_published_by_sci(records):

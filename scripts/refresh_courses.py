@@ -36,8 +36,6 @@ USER_AGENT = "ask-pitt-cs-course-refresh/0.1 (unofficial student project)"
 SUBJECT = "CS"
 UNDERGRAD_MAX = 2000  # SCI numbers undergraduate CS courses below 2000.
 
-SECTION = "SCI course listing"
-PERIOD_TEMPLATE = "Undated, checked on {checked}"
 NO_CATALOG = "SCI listing only. Catalog comparison unavailable."
 
 # Courses whose Pitt catalog entry is linked for students. The entry could not be
@@ -144,7 +142,6 @@ def parse_course(html: str, url: str, checked: str) -> dict:
 
     record_id = f"{subject.lower()}-{number}"
     links = [
-        {"label": f"{subject} {number} on SCI courses (description and current sections)", "url": url},
         {"label": "SCI class schedule (all current sections)", "url": SCHEDULE_URL},
     ]
     if record_id in CATALOG_LINKS:
@@ -153,11 +150,11 @@ def parse_course(html: str, url: str, checked: str) -> dict:
     return {
         "id": record_id,
         "title": f"{subject} {number} {name}",
-        "section": f"{SECTION}. {NO_CATALOG}",
+        "section": NO_CATALOG,
         "text": text,
         "url": url,
         "checked": checked,
-        "period": PERIOD_TEMPLATE.format(checked=checked),
+        "period": None,
         "links": links,
         "keywords": keywords_for(subject, number, name),
         "_career": fields.get("Academic Career", ""),
@@ -208,7 +205,7 @@ def render_markdown(records: list[dict], checked: str) -> str:
         "",
     ]
     for r in records:
-        out += [f"### {r['title']}", "", f"*{r['section']} {r['period']}.*", ""]
+        out += [f"### {r['title']}", "", f"[Course description and sections]({r['url']})", ""]
         for line in r["text"].splitlines():
             out += [line, ""]
         out += [f"- [{link['label']}]({link['url']})" for link in r["links"]]
@@ -253,7 +250,9 @@ def main(argv: list[str] | None = None) -> int:
 
     failures: list[str] = []
     records: list[dict] = []
-    with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=30, follow_redirects=True) as client:
+    with httpx.Client(
+        headers={"User-Agent": USER_AGENT}, timeout=30, follow_redirects=True
+    ) as client:
         urls = parse_index(fetch(client, INDEX_URL))
         print(f"index: {len(urls)} {SUBJECT} course pages below {UNDERGRAD_MAX}")
         for url in urls:

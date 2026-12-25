@@ -36,7 +36,7 @@ def main() -> int:
                 continue
             page = compact(BeautifulSoup(response.text, "html.parser").get_text(" "))
             for record in records:
-                if compact(record["text"]) not in page:
+                if any(compact(part) not in page for part in record["text"].split("…")):
                     print("Review:", record["id"], url)
                     failures += 1
     print(f"{len(pages)} pages, {failures} automatic checks require review.")
