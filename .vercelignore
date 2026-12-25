@@ -10,3 +10,4 @@ scripts
 .pytest_cache
 .ruff_cache
 **/__pycache__
+.vercel_python_packages
