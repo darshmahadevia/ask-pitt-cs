@@ -90,3 +90,24 @@ def test_no_request_when_key_or_evidence_is_missing(monkeypatch, source):
     source.text = "x" * 7000
     assert asyncio.run(answer("Question", [source])).reason == "limit"
     post.assert_not_called()
+
+
+def test_an_sci_listing_cannot_decide_personal_eligibility(monkeypatch, source):
+    source.section = "SCI listing only. Catalog comparison unavailable."
+    result = generate(
+        monkeypatch,
+        source,
+        [
+            {"text": "You do not meet the prerequisites for CS 0445.", "source_ids": ["dates"]},
+        ],
+    )
+    assert result.mode == "sources"
+    assert not result.claims
+
+
+def test_conflict_requires_multiple_passages(monkeypatch, source):
+    result = generate(
+        monkeypatch, source, [{"text": "Dates differ.", "source_ids": ["dates"]}], mode="conflict"
+    )
+    assert result.mode == "sources"
+    assert result.reason == "invalid"

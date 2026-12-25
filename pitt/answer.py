@@ -19,8 +19,12 @@ total, direct answer first. Each claim must cite the IDs supporting that exact c
 Use the evidence's own dates, credits, grades and course codes. Include deadlines, times,
 conditions and form names when relevant. No URLs, markdown or inline citations.
 Never infer approval, seat availability, transfer equivalency, or missing policies.
-For prerequisites state the published rule, clarify if only SCI is available and avoid a
-personal enrollment decision. Use partial for missing details and explain what is unknown
+If asked about individual eligibility, use partial. ONLY list the target course's
+published requirements. Say 'SCI lists ...' and 'Catalog comparison unavailable'
+if only SCI is available. NEVER say the student lacks a course, qualifies, meets
+requirements, or can/cannot enroll. Their record and substitutions are unknown.
+When a question asks about tutoring, address only published booking details.
+Do not repeat course codes or dates that are missing from cited evidence. Use partial for missing details and explain what is unknown
 or needs clarification. If sources disagree, use conflict and attribute each rule.
 For an unsupported request use insufficient with no claims."""
 
@@ -67,6 +71,10 @@ def checked_result(generated: Generated, passages: list[Passage]) -> Result:
             evidence.append(f"{p.title} {p.section} {p.period or ''} {p.text}")
         if not facts(claim.text) <= facts(" ".join(evidence)):
             raise ValueError("Unsupported detail")
+    if any("Catalog comparison unavailable" in p.section for p in cited.values()):
+        verdict = r"\byou (?:do not |don't |can(?:not|'t)? |are |meet |qualify |lack |satisfy )"
+        if any(re.search(verdict, c.text, re.I) for c in generated.claims):
+            raise ValueError("Personal enrollment advice cannot be verified")
     if generated.mode == "conflict" and len(cited) < 2:
         raise ValueError("Unattributed conflict")
     return Result(mode=generated.mode, claims=generated.claims, sources=list(cited.values()))
