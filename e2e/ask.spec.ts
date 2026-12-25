@@ -153,11 +153,83 @@ test("empty and overlong questions are explained before sending", async ({ page 
   await expect(questionBox(page)).not.toHaveAttribute("aria-invalid", "true")
 })
 
-test("reduced motion removes every transition and animation", async ({ page }) => {
+test("reduced motion keeps fades but nothing travels, grows or loops", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
-  await askQuestion(page, answers.answer, { hold: new Promise(() => {}) })
-  await expect(page.locator(".placeholder")).toBeVisible()
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+  await page.addInitScript(() => {
+    const seen = new Set<string>()
+    Object.assign(window, { seenMotion: seen })
+    document.addEventListener("transitionrun", (event) => seen.add(event.propertyName), true)
+    document.addEventListener("animationstart", (event) => seen.add(event.animationName), true)
+  })
+  await askQuestion(page, answers.answer)
+  await page.locator(".citation button").first().click()
+  await expect(page.getByText("Students must complete a capstone course.")).toBeVisible()
+  await sourceToggle(page, /Capstone Course/).click()
+  await expect(page.getByText("Students must complete a capstone course.")).toBeHidden()
+
+  const seen = await page.evaluate(() => [...(window as unknown as { seenMotion: Set<string> }).seenMotion])
+  expect(seen).toContain("opacity")
+  expect(seen.filter((name) => !["opacity", "visibility", "background-color", "color"].includes(name))).toEqual([])
+})
+
+test("citations and controls are at least 44px to touch", async ({ page }) => {
+  await askQuestion(page, answers.answer)
+  const citation = page.locator(".citation button").first()
+  await citation.scrollIntoViewIfNeeded()
+  const reach = await citation.evaluate((button) => {
+    const { left, top, width, height } = button.getBoundingClientRect()
+    const [x, y] = [left + width / 2, top + height / 2]
+    const corners = [-21, 21].flatMap((dx) => [-21, 21].map((dy) => document.elementFromPoint(x + dx, y + dy)))
+    return corners.every((element) => element === button)
+  })
+  expect(reach).toBe(true)
+
+  await citation.click()
+  const controls = page.locator(".ask-button, .source-trigger, .source-panel:visible a, .examples button")
+  for (const control of await controls.all()) {
+    expect((await control.boundingBox())?.height, await control.innerText()).toBeGreaterThanOrEqual(44)
+  }
+})
+
+test("enlarged text reflows without scrolling sideways or meeting the tower", async ({ page }) => {
+  await page.goto("/")
+  for (const width of [320, 390, 640, 768, 1024, 1366]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const scale of [100, 125, 150, 200]) {
+      const problems = await page.evaluate((percent) => {
+        document.documentElement.style.fontSize = `${percent}%`
+        const headline = document.createRange()
+        headline.selectNodeContents(document.querySelector(".pitch p")!)
+        const lines = [...headline.getClientRects()]
+        const tower = document.querySelector(".cathedral")!.getBoundingClientRect()
+        return {
+          sideways: document.documentElement.scrollWidth > innerWidth,
+          covered: tower.width > 0 && lines.some((line) => line.right > tower.left && line.bottom > tower.top),
+        }
+      }, scale)
+      expect(problems, `${width}px at ${scale}%`).toEqual({ sideways: false, covered: false })
+    }
+  }
+})
+
+test("enlarged evidence reflows without scrolling sideways", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 })
+  const [first, ...rest] = answers.sources.sources
+  const wordy = { ...first, section: "Undergraduate Internships › Participation (page updated December 2025)" }
+  await askQuestion(page, { ...answers.sources, sources: [wordy, ...rest] })
+  await expect(sourceToggle(page, /Participation/)).toBeVisible()
+  const sideways = await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%"
+    return document.documentElement.scrollWidth - innerWidth
+  })
+  expect(sideways).toBeLessThanOrEqual(0)
+})
+
+test("the question already on screen is left out of the examples", async ({ page }) => {
+  await askQuestion(page, answers.answer)
+  await expect(page.getByRole("heading", { name: "Ask something else" })).toBeVisible()
+  await expect(page.locator(".examples button")).toHaveCount(EXAMPLES.length - 1)
+  await expect(page.locator(".examples").getByText(QUESTION)).toHaveCount(0)
 })
 
 for (const colorScheme of ["light", "dark"] as const) {
@@ -182,6 +254,8 @@ for (const colorScheme of ["light", "dark"] as const) {
 }
 
 async function expectAccessible(page: Page, state: string) {
+  // Contrast is only meaningful once a fade has finished.
+  await page.waitForFunction(() => document.getAnimations().length === 0)
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations, state).toEqual([])
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)

@@ -50,9 +50,16 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending }: Q
             submitShortcut="enter"
             enterKeyHint="go"
           />
-          <Button type="submit" className="ask-button" disabled={pending} focusableWhenDisabled>
-            Ask
-          </Button>
+          <div className="ask-footer">
+            <p className="privacy">
+              Ask Pitt CS doesn't save your questions. To generate an answer, we send your question and relevant
+              public Pitt excerpts to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>. Leave out names,
+              student IDs and private records.
+            </p>
+            <Button type="submit" className="ask-button" disabled={pending} focusableWhenDisabled>
+              Ask
+            </Button>
+          </div>
         </div>
         {length >= SHOW_COUNT_FROM && (
           <p className="ask-count">
@@ -65,11 +72,6 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending }: Q
           </FieldError>
         )}
       </Field>
-      <p className="privacy">
-        Ask Pitt CS doesn't save your questions. To generate an answer, we send your question and relevant public
-        Pitt excerpts to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>. Leave out names, student IDs and
-        private records.
-      </p>
     </form>
   )
 }

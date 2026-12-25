@@ -1,22 +1,25 @@
 import { EXAMPLES } from "../content"
+import { FillIcon } from "./Icons"
 
 type ExamplesProps = {
-  asked: boolean
+  /** The question already on screen, which is left out of the list. */
+  askedQuestion: string | null
   onPick: (question: string) => void
 }
 
-export function Examples({ asked, onPick }: ExamplesProps) {
+export function Examples({ askedQuestion, onPick }: ExamplesProps) {
+  const examples = EXAMPLES.filter(({ question }) => question !== askedQuestion)
+
   return (
     <section className="examples" aria-labelledby="examples-title">
-      <h2 id="examples-title">{asked ? "Ask something else" : "Start with an example"}</h2>
+      <h2 id="examples-title">{askedQuestion === null ? "Start with an example" : "Ask something else"}</h2>
       <ul>
-        {EXAMPLES.map(({ topic, question }) => (
+        {examples.map(({ topic, question }) => (
           <li key={topic}>
             <button type="button" onClick={() => onPick(question)}>
               <span className="example-topic">{topic}</span>
-              <span className="example-question">
-                <span className="mark">{question}</span>
-              </span>
+              <span className="example-question">{question}</span>
+              <FillIcon />
             </button>
           </li>
         ))}

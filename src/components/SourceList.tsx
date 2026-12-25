@@ -9,6 +9,7 @@ import {
 import type { Source } from "../api"
 import { keepCourseCodes, originalLabel, passageText, placeInDocument, provenance } from "../format"
 import { ExternalLink } from "./ExternalLink"
+import { ChevronIcon, NewTabIcon } from "./Icons"
 
 type SourceListProps = {
   sources: Source[]
@@ -86,9 +87,7 @@ function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
             </span>
             <span className="source-title">{location}</span>
           </span>
-          <svg className="chevron" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M3.5 6 8 10.5 12.5 6" />
-          </svg>
+          <ChevronIcon />
           {showPreview && (
             <span className="source-preview" aria-hidden="true">
               <span>{source.text}</span>
@@ -100,16 +99,21 @@ function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
         <div className="source-body">
           <p className="passage">{passageText(source.text)}</p>
           <p className="provenance">{provenance(source)}</p>
-          <ul className="source-links">
-            <li>
-              <ExternalLink href={source.url}>{originalLabel(source.url)}</ExternalLink>
-            </li>
-            {source.links.map((link) => (
-              <li key={link.url + link.label}>
-                <ExternalLink href={link.url}>{link.label}</ExternalLink>
-              </li>
-            ))}
-          </ul>
+          <p className="original">
+            <ExternalLink href={source.url}>
+              {originalLabel(source.url)}
+              <NewTabIcon />
+            </ExternalLink>
+          </p>
+          {source.links.length > 0 && (
+            <ul className="related-links">
+              {source.links.map((link) => (
+                <li key={link.url + link.label}>
+                  <ExternalLink href={link.url}>{link.label}</ExternalLink>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </AccordionPanel>
     </AccordionItem>

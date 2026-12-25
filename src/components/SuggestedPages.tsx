@@ -15,7 +15,7 @@ export function SuggestedPages({ sources }: SuggestedPagesProps) {
   return (
     <>
       <p className="note">These Pitt pages may help.</p>
-      <ul className="source-links">
+      <ul className="related-links">
         {links.map((link) => (
           <li key={link.url + link.label}>
             <ExternalLink href={link.url}>{link.label}</ExternalLink>

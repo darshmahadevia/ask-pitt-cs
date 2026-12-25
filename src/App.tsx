@@ -30,10 +30,8 @@ export function App() {
             <p>Unofficial student project</p>
           </div>
           <div className="pitch">
-            <div>
-              <p>Pitt CS answers you can check.</p>
-              <Cathedral />
-            </div>
+            <p>Pitt CS answers you can check.</p>
+            <Cathedral />
           </div>
           <QuestionForm
             ref={questionRef}
@@ -46,7 +44,7 @@ export function App() {
       </header>
       <main className="page">
         <Result state={state} draft={draft} onRetry={submitDraft} />
-        <Examples asked={state.status !== "idle"} onPick={fillExample} />
+        <Examples askedQuestion={state.status === "idle" ? null : state.question} onPick={fillExample} />
       </main>
       <footer className="page">
         <p>
