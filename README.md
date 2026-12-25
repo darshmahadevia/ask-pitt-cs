@@ -29,10 +29,12 @@ The app uses retrieval-augmented generation over a small, reviewed collection of
 | --- | --- |
 | Ask | [React, TypeScript and UI SDK](src/App.tsx) send one question to [FastAPI](api/ask.py) at `POST /api/ask`. Each request stands alone. |
 | Retrieve | [BM25 search](pitt/search.py) recognizes `cs445` and `CS 0445` as the same course, filters calendar events by term and returns up to five passages. |
-| Answer | [The answer service](pitt/answer.py) uses Groq’s `openai/gpt-oss-20b` for structured claims with source IDs. For prerequisite checks it can quote the full SCI rule directly, preserving alternatives and grade thresholds. |
+| Answer | [The answer service](pitt/answer.py) uses Groq’s `openai/gpt-oss-20b` for structured claims with source IDs. `openai/gpt-oss-120b` steps in when the first model is out of quota, unreachable or fails the check below. For prerequisite checks it can quote the full SCI rule directly, preserving alternatives and grade thresholds. |
 | Check | The server rejects unknown citation IDs and checks details such as dates, grades and credit counts against cited text. [The source viewer](src/components/SourceList.tsx) gets excerpts and links from the collection. |
 
-**When the evidence runs out**, the app can give a partial answer, flag conflicting sources or say it found no match. If the model times out, hits a quota or returns an invalid answer, students can still read the retrieved passages in **Sources only** mode.
+**The five example questions never wait on a model.** Four have [saved answers](data/examples.json), drafted by the model, then edited and checked against the passages they cite. The CS 1501 one quotes SCI’s published rule. Each saved answer stores a fingerprint of its passages. If Pitt’s text changes, the app stops using that answer and a test asks for a new review.
+
+**When the evidence runs out**, the app can give a partial answer, flag conflicting sources or say it found no match. If both models time out, hit a quota or return an invalid answer, students can still read the retrieved passages in **Sources only** mode.
 
 ## Does search find the right passages?
 

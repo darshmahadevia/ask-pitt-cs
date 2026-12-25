@@ -12,7 +12,7 @@ Each question stands alone. When a missing detail would change the answer, name 
 
 ## Five demo questions
 
-Run all five through the same API as typed questions, including when the model is unavailable.
+Run all five through the same API as typed questions. They must be answered even when the model is unavailable.
 
 | Student question | Evidence the answer needs |
 | --- | --- |
@@ -56,9 +56,9 @@ One repository, one React page, one Python FastAPI endpoint and a small search i
 
 ## Free deployment and privacy
 
-Serve the React build alongside [FastAPI](https://vercel.com/docs/frameworks/backend/fastapi) on [Vercel Hobby](https://vercel.com/docs/plans/hobby). Keep the model key server-side. Recheck [Groq free limits](https://console.groq.com/docs/rate-limits) at launch. At review, the selected model allowed 10 requests and 8,000 tokens per minute, with 100 requests and 200,000 tokens per day shared across the organization.
+Serve the React build alongside [FastAPI](https://vercel.com/docs/frameworks/backend/fastapi) on [Vercel Hobby](https://vercel.com/docs/plans/hobby). Keep the model key server-side. Recheck [Groq free limits](https://console.groq.com/docs/rate-limits) at launch. At review, each model allowed 10 requests and 8,000 tokens per minute, with 100 requests and 200,000 tokens per day shared across the organization. Falling back from `openai/gpt-oss-20b` to `openai/gpt-oss-120b` doubles the daily allowance at no cost. OpenRouter’s free models allow 50 requests per day, so switching would halve it.
 
-Start with one generation attempt per question, a 2,000-token input budget including evidence and instructions, a 500-token completion cap and a short timeout. Preserve complete passages. If essential evidence cannot fit, show excerpts. Apply one [Vercel per-IP rate limit](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) to the question endpoint and pace evaluations away from demos. A provider timeout, quota error or invalid answer triggers **Sources only**. If hosting itself is unavailable, the repository walkthrough remains accessible.
+Answer the example questions from reviewed, saved text so the demo never depends on quota. For the rest, make one attempt per model, a 2,000-token input budget including evidence and instructions, a 500-token completion cap and a short timeout. Preserve complete passages. If essential evidence cannot fit, show excerpts. Apply one [Vercel per-IP rate limit](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) to the question endpoint and pace evaluations away from demos. A provider timeout, quota error or invalid answer triggers **Sources only**. If hosting itself is unavailable, the repository walkthrough remains accessible.
 
 Use POST. Exclude question text from app logs and analytics. Enable and verify [Groq Zero Data Retention](https://console.groq.com/docs/your-data) before public launch. Display the following notice beside the input.
 

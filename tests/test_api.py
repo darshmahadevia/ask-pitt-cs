@@ -35,7 +35,7 @@ def test_invalid_input_not_reflected(body):
 
 def test_no_key_returns_sources_without_search_metadata(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
-    r = post({"question": "What are the prerequisites for cs445?"})
+    r = post({"question": "What does cs445 cover?"})
     assert r.status_code == 200
     assert r.headers["cache-control"] == "no-store"
     result = r.json()
