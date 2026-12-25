@@ -1,0 +1,1679 @@
+[
+  {
+    "id": "cs-0004",
+    "title": "CS 0004 INTRODUCTION TO COMPUTER PROGRAMMING-BASIC",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This is a first course in computer science. It is designed to be of special interest to students majoring in one of the social sciences or humanities. Objectives of this course include use of the computer in an interactive environment; problem analysis and the development of algorithms; learning the basic language; designing; coding; and documenting programs using techniques of good programming style.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Attributes: DSAS Algebra General Ed. Requirement, DSAS Algebra General Ed. Requirement, DSAS Quant.-Formal Reason General Ed. Requirement, DSAS Quant.-Formal Reason General Ed. Requirement\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0004",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0004 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0004"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0004",
+      "cs0004",
+      "cs 4",
+      "cs4",
+      "introduction",
+      "computer",
+      "programming",
+      "basic"
+    ]
+  },
+  {
+    "id": "cs-0007",
+    "title": "CS 0007 INTRODUCTION TO COMPUTER PROGRAMMING",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This is a first course in computer science programming. It is recommended for those students intending to major in computer science who do not have the required background for the School of Computing and Information's intermediate programming class. It may also be of interest to students majoring in one of the social sciences or humanities. The focus of the course is on problem analysis and the development of algorithms and computer programs in a modern high-level language.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: Enrollment blocked if currently or previously enrolled in CS 0401 or CMPINF 0401 or CS 0422 or CS 0417 or CS 0457 or CS 0445 or CS 0455\nCourse Attributes: DSAS Algebra General Ed. Requirement, DSAS Quant.-Formal Reason General Ed. Requirement\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0007",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0007 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0007"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0007",
+      "cs0007",
+      "cs 7",
+      "cs7",
+      "introduction",
+      "computer",
+      "programming"
+    ]
+  },
+  {
+    "id": "cs-0008",
+    "title": "CS 0008 INTRODUCTION TO COMPUTER PROGRAMMING WITH PYTHON",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This is course is designed as a first course in computer science programming. It is recommended for those students majoring in one of the natural sciences, social sciences, or humanities who wish to learn the fundamentals of programming. It is also useful to students intending to major in computer science who do not have the required background for CS 0401. The focus of this course is on problem analysis, the development of algorithms and computer programs in python. Instruction will be provided to students interested in taking CS 401 in converting python programs to Java.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Attributes: DSAS Quant.-Formal Reason General Ed. Requirement, DSAS Quant.-Formal Reason General Ed. Requirement\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0008",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0008 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0008"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0008",
+      "cs0008",
+      "cs 8",
+      "cs8",
+      "introduction",
+      "computer",
+      "programming",
+      "python"
+    ]
+  },
+  {
+    "id": "cs-0010",
+    "title": "CS 0010 INTRODUCTION TO COMPUTING FOR SYSTEMS ENGINEERS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "All of the CS 001X courses will introduce students to the concepts of computing and computer programming. Students in these courses will learn how a computer works and how to write programs in order to use the computer as a problem solving tool. A major focus of the class will be on developing problem-solving skills (e.g., how to decompose a problem into more manageable parts and how to combine those parts into an overall solution). CS 0010 in particular will focus on problems related to IoT and engineering. Students will be required to purchase a Raspberry Pi and sensors in order to complete the projects and labs assigned throughout the course.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nMinimum Credits: 4\nMaximum Credits: 4",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0010",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0010 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0010"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0010",
+      "cs0010",
+      "cs 10",
+      "cs10",
+      "introduction",
+      "computing",
+      "systems",
+      "engineers"
+    ]
+  },
+  {
+    "id": "cs-0011",
+    "title": "CS 0011 INTRODUCTION TO COMPUTING FOR SCIENTISTS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "All of the CS 001X courses will introduce students to the concepts of computing and computer programming. Students in these courses will learn how a computer works and how to write programs in order to use the computer as a problem solving tool. A major focus of the class will be on developing problem-solving skills (e.g., how to decompose a problem into more manageable parts and how to combine those parts into an overall solution). CS 0011 in particular will focus on problems related to the natural sciences with an emphasis on computational biology. Domain-specific projects and labs will be assigned throughout the course to encourage students in the natural sciences to apply computing to their field of study.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Attributes: DSAS Quant.-Formal Reason General Ed. Requirement\nMinimum Credits: 4\nMaximum Credits: 4",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0011",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0011 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0011"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0011",
+      "cs0011",
+      "cs 11",
+      "cs11",
+      "introduction",
+      "computing",
+      "scientists"
+    ]
+  },
+  {
+    "id": "cs-0012",
+    "title": "CS 0012 INTRODUCTION TO COMPUTING FOR THE HUMANITIES",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "All of the CS 001X courses will introduce students to the concepts of computing and computer programming. Students in these courses will learn how a computer works and how to write programs in order to use the computer as a problem solving tool. A major focus of the class will be on developing problem-solving skills (e.g., how to decompose a problem into more manageable parts and how to combine those parts into an overall solution). CS 0012 in particular will focus on problems related to the humanities and allied social sciences. Domain-specific projects and labs will be assigned throughout the course to encourage students in these fields to apply computing to their studies.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Attributes: DSAS Quant.-Formal Reason General Ed. Requirement\nMinimum Credits: 4\nMaximum Credits: 4",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0012",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0012 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0012"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0012",
+      "cs0012",
+      "cs 12",
+      "cs12",
+      "introduction",
+      "computing",
+      "humanities"
+    ]
+  },
+  {
+    "id": "cs-0090",
+    "title": "CS 0090 SUSTAINABILITY AND COMPUTING",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "What is the environmental impact of websites such as Facebook or Amazon? How is society affected by throwing away old computers? The purpose of this course is to introduce the intersection of computers and society. Sustainability will be used as a concept to bridge the tradeoffs between technological and ecological forces. Topics include but are not limited to: energy production, e-books, telecommuting and e-waste. No computer programming or math background required.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: Letter Grade\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0090",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0090 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0090"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0090",
+      "cs0090",
+      "cs 90",
+      "cs90",
+      "sustainability",
+      "computing"
+    ]
+  },
+  {
+    "id": "cs-0134",
+    "title": "CS 0134 WEB SITE DESIGN AND DEVELOPMENT",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course will provide a basic understanding of the methods and techniques of developing a simple to moderately complex web site. Using the current standard web page language, students will be instructed on creating and maintaining a simple web site. After the foundation language has been established, the aid of an internet editor will be introduced. A second web-based language will be included to further enhance the web sites.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0134",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0134 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0134"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0134",
+      "cs0134",
+      "cs 134",
+      "cs134",
+      "web",
+      "site",
+      "design",
+      "development"
+    ]
+  },
+  {
+    "id": "cs-0155",
+    "title": "CS 0155 DATA WITCHCRAFT",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course is an Introduction to Data Science for Beginners, designed as a second course in computer science for students who already have some programming background. The course aims to introduce students to basic data management technologies and data analytics skills while building their programming expertise with specific data-related skills and hands-on experience. We will use real-life examples/data to the extent possible and utilize the Python programming language for all projects\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0007 or 0010 or 0011 or 0012 or CMPINF 0401 or CS 0401 or CS 0417 or CS 0457 or CS 0422; Enrollment blocked if currently or previously enrolled in CS 0445 or 0455 or INFSCI 0510\nCourse Attributes: DSAS Quant.-Formal Reason General Ed. Requirement\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0155",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0155 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0155"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0155",
+      "cs0155",
+      "cs 155",
+      "cs155",
+      "data",
+      "witchcraft"
+    ]
+  },
+  {
+    "id": "cs-0207",
+    "title": "CS 0207 JAVA FOR INTERMEDIATE PROGRAMMERS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course is designed to transition students who can program at an intermediate level into the Java programming language. It focuses on the Java object model and object-oriented programming with Java.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: INFSCI 0201 or ECE 0301; Enrollment blocked if currently or previously enrolled in CS 0401 or CMPINF 0401 or CS 0422 or CS 0417 or CS 0457 or CS 0445 or CS 0455\nMinimum Credits: 1\nMaximum Credits: 1",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0207",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0207 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0207"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0207",
+      "cs0207",
+      "cs 207",
+      "cs207",
+      "java",
+      "intermediate",
+      "programmers"
+    ]
+  },
+  {
+    "id": "cs-0334",
+    "title": "CS 0334 INTERMEDIATE WEB SITE DESIGN AND DEVELOPMENT",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The course will consist of advanced implementations of both markup as well as scripting languages. In addition, students will be introduced to a graphical interface application that will allow them to explore concepts of server side web development. A reflective programming language and database application will be used to introduce the server side web development concepts.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: Letter Grade\nCourse Requirements: PREQ: CS 0007 or 0134 or 0401 or INFSCI 0017 (Min Grade 'C' or Transfer)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0334",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0334 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0334"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0334",
+      "cs0334",
+      "cs 334",
+      "cs334",
+      "intermediate",
+      "web",
+      "site",
+      "design",
+      "development"
+    ]
+  },
+  {
+    "id": "cs-0441",
+    "title": "CS 0441 DISCRETE STRUCTURES FOR CS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The purpose of this course is to understand and use (abstract) discrete structures that are backbones of computer science. In particular, this class is meant to introduce logic, proofs, sets, relations, functions, counting, and probability, with an emphasis on applications in computer science.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: CREQ: MATH 0220 or 0230 or 0235 or 0140 or 0221 or 0231 (Min Grade 'C' or Transfer) or (Plan: CSCI-MN and MATH 0120)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0441",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0441 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0441"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0441",
+      "cs0441",
+      "cs 441",
+      "cs441",
+      "discrete",
+      "structures",
+      "cs"
+    ]
+  },
+  {
+    "id": "cs-0445",
+    "title": "CS 0445 ALGORITHMS AND DATA STRUCTURES 1",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course emphasizes the study of the basic data structures of computer science (stacks, queues, trees, lists) and their implementations using the java language. Included in this study are programming techniques that use recursion, reference variables, and dynamic memory allocation. Students in this course are also introduced to various searching and sorting methods and also expected to develop an intuitive understanding of the complexity of these algorithms.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CMPINF 0401 or CS 0401 or COE 0401 or 0422 or CIST 0150 or CS 0207 (MIN GRADE 'C' or Transfer); Enrollment blocked if enrolled or previously enrolled in CS 0245\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0445",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0445 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0445"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0445",
+      "cs0445",
+      "cs 445",
+      "cs445",
+      "algorithms",
+      "data",
+      "structures",
+      "1"
+    ]
+  },
+  {
+    "id": "cs-0447",
+    "title": "CS 0447 COMPUTER ORGANIZATION AND ASSEMBLY LANGUAGE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The purpose of this course is to study the components of computing systems common to most computer architectures. In particular, this class is meant to introduce data representation, types of processors, memory types and hierarchy, and device drivers. The students will learn MIPS assembly language, the design of arithmetic and logic units, and basic designs for RISC processors.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: CREQ: CS 0445 or COE 0445 or 0458 (Min Grade 'C' or Transfer)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0447",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0447 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0447"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0447",
+      "cs0447",
+      "cs 447",
+      "cs447",
+      "computer",
+      "organization",
+      "assembly",
+      "language"
+    ]
+  },
+  {
+    "id": "cs-0449",
+    "title": "CS 0449 INTRODUCTION TO SYSTEMS SOFTWARE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course covers topics related to the interface of hardware and software. It covers device interfaces and hardware synchronization at the lowest level of the operating system, the linkage of operating system services to application software, and the fundamental mechanisms for computer communications.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0445 or CS 0455 (Min Grade 'C' or Transfer); CREQ: CS 0447 or CS 0456 or COE 0447 or COE 0147\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0449",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0449 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0449"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0449",
+      "cs0449",
+      "cs 449",
+      "cs449",
+      "introduction",
+      "systems",
+      "software"
+    ]
+  },
+  {
+    "id": "cs-0590",
+    "title": "CS 0590 SOCIAL IMPLICATIONS OF COMPUTING TECHNOLOGY",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Academic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0004 or 0007 or 0008 or 0010 or 0011 or 0012 or 0015 or 0101 or 0401 or CMPINF 0401 (Min Grade 'C' or Transfer for All Listed Courses)\nCourse Attributes: SCI Polymathic Contexts: Ethical/Policy GE. Req., Writing Intensive Course (WRIT)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0590",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0590 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0590"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0590",
+      "cs0590",
+      "cs 590",
+      "cs590",
+      "social",
+      "implications",
+      "computing",
+      "technology"
+    ]
+  },
+  {
+    "id": "cs-0699",
+    "title": "CS 0699 SPECIAL TOPICS IN COMPUTER SCIENCE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Various topics in Computer Science will be introduced and discussed. This course in not part of the Computer Science major.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-0699",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 0699 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-0699"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 0699",
+      "cs0699",
+      "cs 699",
+      "cs699",
+      "special",
+      "topics",
+      "computer",
+      "science"
+    ]
+  },
+  {
+    "id": "cs-1501",
+    "title": "CS 1501 ALGORITHMS AND DATA STRUCTURES 2",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "As the second in a two-course sequence on algorithms and data structures, this course covers a broad range of the most commonly used algorithms. Some examples include algorithms for searching, encryption, compression, graphs, and dynamic programming. The students will implement and test several algorithms. The course is programming intensive.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 0441 or CS 0406) and ((CS 0445 or CS 0455 or COE 0445) or (CS 0245 and CS 0207)); (MIN GRADE 'C' or Transfer FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1501",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1501 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1501"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      },
+      {
+        "label": "Pitt 2026-27 catalog entry (not verified; comparison unavailable)",
+        "url": "https://catalog.upp.pitt.edu/preview_course_nopop.php?catoid=241&coid=1382246"
+      }
+    ],
+    "keywords": [
+      "cs 1501",
+      "cs1501",
+      "algorithms",
+      "data",
+      "structures",
+      "2"
+    ]
+  },
+  {
+    "id": "cs-1502",
+    "title": "CS 1502 FORMAL METHODS IN COMPUTER SCIENCE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The course is an introduction to the theory of information and computation as a physical phenomenon. The course covers standard formalizations of computational concepts and proofs of noteworthy implications of these formalizations. Typical topics include: finite automata, computability, reducibility, and complexity.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 0441 or CS 0406) and (CS 0445 or CS 0455 or COE 0445) ; (MIN GRADE C' or Transfer FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1502",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1502 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1502"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1502",
+      "cs1502",
+      "formal",
+      "methods",
+      "computer",
+      "science"
+    ]
+  },
+  {
+    "id": "cs-1503",
+    "title": "CS 1503 MATHEMATICAL FOUNDATIONS OF MACHINE LEARNING",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This introductory course will cover the essential foundational ideas in probability and statistics. We will then discuss the standard applications of these foundational ideas to understand and analyze data, using computational methods, that all computer scientists should know.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 0441 or CS 0406) and (MATH 0280 or MATH 1180 or MATH 1185); (MIN GRADE 'C' or Transfer FOR ALL COURSES LISTED)\nMinimum Credits: 4\nMaximum Credits: 4",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1503",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1503 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1503"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1503",
+      "cs1503",
+      "mathematical",
+      "foundations",
+      "machine",
+      "learning"
+    ]
+  },
+  {
+    "id": "cs-1510",
+    "title": "CS 1510 ALGORITHM DESIGN",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course will cover methods and strategies that are useful for the design of nonnumeric algorithms. Students are expected to design their own algorithms.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: [(CS 1501 or COE 1501) and CS 1502] or (CS 0458 and CS 1710); MIN GRADE 'C' or Transfer FOR ALL COURSES LISTED\nCourse Attributes: Writing Intensive Course (WRIT)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1510",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1510 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1510"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1510",
+      "cs1510",
+      "algorithm",
+      "design"
+    ]
+  },
+  {
+    "id": "cs-1511",
+    "title": "CS 1511 THEORY OF COMPUTATION",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Understanding the theory of computation provides deeper insights into various topics in computer science. This is an introductory level theory course. The aim of this course is to study the power (or lack of it) of various models of computation. Topics to be covered include automata, formal languages, computability, and computational complexity.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 1502; (MIN GRADE 'C' or Transfer FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1511",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1511 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1511"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1511",
+      "cs1511",
+      "theory",
+      "computation"
+    ]
+  },
+  {
+    "id": "cs-1520",
+    "title": "CS 1520 PROGRAMMING LANGUAGE FOR WEB APPLICATIONS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Various programming paradigms will be studied using java and scripting languages. The use of java in programming web based applications, network applications, and the use of the extensive java libraries will be studied. The programming paradigm of building software by gluing components will be explored through the use of scripting languages such as perl and JavaScript. Applications include developing guis and internet programming.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0445 or COE 0445; (MIN GRADE 'C' or Transfer)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1520",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1520 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1520"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1520",
+      "cs1520",
+      "programming",
+      "language",
+      "web",
+      "applications"
+    ]
+  },
+  {
+    "id": "cs-1521",
+    "title": "CS 1521 FUNCTIONAL PROGRAMMING: THEORY AND PRACTICE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course introduces a programming paradigm called functional programming. Students will learn basic principles of functional programming using the Haskell language. Verification in functional programming is possible due to functions are written as specifications. Students will also learn how to use structural and mathematical inductions to prove (verify) properties of functions. The Lambda calculus, which is a precursor of functional programming languages will be introduced as well. An introduction to Category theory will be covered to help understand properties related to Monad. Various applications of functional programming will be discussed such as parsing, data processing, and components of web application. Students will also learn how to turn a Haskell program into a standalone application as well as a library that can be used by other programming language such as C.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: Letter Grade\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1521",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1521 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1521"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1521",
+      "cs1521",
+      "functional",
+      "programming",
+      "theory",
+      "practice"
+    ]
+  },
+  {
+    "id": "cs-1530",
+    "title": "CS 1530 SOFTWARE ENGINEERING",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The purpose of this course is to provide a general survey of software engineering. Some of the topics covered include: project planning and management, design techniques, verification and validation, and software maintenance. Particular emphasis is on a group project in which a group of students implement a system from its specification.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0445 or COE 0445; (MIN GRADE 'C' or Transfer)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1530",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1530 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1530"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1530",
+      "cs1530",
+      "software",
+      "engineering"
+    ]
+  },
+  {
+    "id": "cs-1538",
+    "title": "CS 1538 INTRODUCTION TO SIMULATION",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The course introduces students to the concepts, definitions, techniques applicable to the simulation of systems. Both continuous and discrete modeling are covered, with emphasis on the latter. The objective of this course is to familiarize the students with several modern discrete simulation languages, and their use in modeling. Topics include: systems characterization, classification, and modeling; pertinence of probability and statistics theory for stochastic processes and model measurement; discrete systems simulation viewpoints; software modeling techniques.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0447 and (STAT 1000 or 1100 or 1151 or MATH 1153) (Min Grade 'C' or Transfer for All Listed Courses)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1538",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1538 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1538"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1538",
+      "cs1538",
+      "introduction",
+      "simulation"
+    ]
+  },
+  {
+    "id": "cs-1541",
+    "title": "CS 1541 INTRODUCTION TO COMPUTER ARCHITECTURE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Examination of computer architecture and hardware system organization. Topics include: CPU organization, sequential and microprogrammed control, instruction set implementation, memory organizations, input/output structure, peripherals and computer communications.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 0447 or COE 0447) and (CS 0449 or COE 0449) ; (MIN GRADE 'C' or Transfer)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1541",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1541 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1541"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1541",
+      "cs1541",
+      "introduction",
+      "computer",
+      "architecture"
+    ]
+  },
+  {
+    "id": "cs-1550",
+    "title": "CS 1550 INTRODUCTION TO OPERATING SYSTEMS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "An introduction to basic concepts of operating systems, common to most computer systems, which interfaces the machine with upper-level programs. This course will introduce processes as processing unit, process management, concurrency, communication, memory management and protection, and file systems.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 0447 or COE 0447 or COE 0147) and (CS 0449 or COE 0449) or (0456 and 1750); MIN GRADE 'C' or TRANSFER FOR ALL COURSES LISTED\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1550",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1550 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1550"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1550",
+      "cs1550",
+      "introduction",
+      "operating",
+      "systems"
+    ]
+  },
+  {
+    "id": "cs-1555",
+    "title": "CS 1555 DATABASE MANAGEMENT SYSTEMS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The objective of this course is to provide an in-depth knowledge of database systems design. Thus, the emphasis is on how to model ones own data and how to use available database management systems effectively. Towards this end, the relational and the object-relational models are discussed in great detail and object-oriented and other data models are also presented. Commercial database management systems are examined and students get practical experience through the use of such systems.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 1501 (Min Grade 'C')\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1555",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1555 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1555"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1555",
+      "cs1555",
+      "database",
+      "management",
+      "systems"
+    ]
+  },
+  {
+    "id": "cs-1566",
+    "title": "CS 1566 INTRODUCTION COMPUTER GRAPHICS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course offers an in-depth exploration of fundamental concepts in 2d and 3d computer graphics. The bulk of the course is devoted to 3d modeling, geometric transformations, and 3d viewing and rendering.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 0449); (MIN GRADE 'C' or TRANSFER FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1566",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1566 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1566"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1566",
+      "cs1566",
+      "introduction",
+      "computer",
+      "graphics"
+    ]
+  },
+  {
+    "id": "cs-1567",
+    "title": "CS 1567 PROGRAMMING SYSTEM DESIGN ON A MOBILE ROBOT PLATFORM",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Students will be introduced to a variety of programming techniques and paradigms, for implementing medium- to large scale software systems. System integration is done on a mobile robot platform rather than a traditional desktop system. However, this is not a course in robotics. It is a course about building systems in a real-world environment.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS (0441 and (0445 or COE 0445)) or (0406 and 0455) (MIN GRADE 'C' or Transfer), MIN GPA: 3.25\nCourse Attributes: University Honors Course\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1567",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1567 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1567"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1567",
+      "cs1567",
+      "programming",
+      "system",
+      "design",
+      "mobile",
+      "robot",
+      "platform"
+    ]
+  },
+  {
+    "id": "cs-1571",
+    "title": "CS 1571 INTRODUCTION TO ARTIFICIAL INTELLIGENCE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course will provide an introduction to the fundamental concepts and techniques underlying the construction of intelligent computer systems. Topics covered in the course include: problem solving and search, logic and knowledge representation, planning, reasoning and decision-making in the presence of uncertainty, and machine learning.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 1501 or COE 1501) and CS 1502 (Min Grade 'C' or Transfer for All Listed Courses)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1571",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1571 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1571"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1571",
+      "cs1571",
+      "introduction",
+      "artificial",
+      "intelligence"
+    ]
+  },
+  {
+    "id": "cs-1613",
+    "title": "CS 1613 QUANTUM COMPUTATION",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This is a one-semester (gentle) introductory course on quantum computation. The course will explore the implications of using quantum mechanics, instead of classical mechanics, to model information and computing. Quantum computing is not about changing the physical substrate on which computation is done from classical to quantum, but rather changing the notion of computation itself. The change starts at the most basic level: the fundamental unit of computation is no longer the bit, but rather the quantum bit, or qubit. Placing computation on a quantum mechanical foundation led to the discovery of faster algorithms, novel cryptographic mechanisms, and improved communication protocols. The course will start with the basic building blocks of quantum information processing: quantum bits and quantum gates. The course will cover common elements of quantum computation and include discussion of concepts of computational complexity. We will also discuss known bounds on the power of classical, randomized, and quantum computation. Finally, the course will explore entanglement and robust quantum computation. We will extensively cover the elegant and important topic of quantum error correction, and techniques to achieve fault tolerance.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: Letter Grade\nCourse Requirements: PREQ: CS 1501 and CS 1502\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1613",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1613 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1613"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1613",
+      "cs1613",
+      "quantum",
+      "computation"
+    ]
+  },
+  {
+    "id": "cs-1621",
+    "title": "CS 1621 STRUCTURE PROGRAMMING LANGUAGES",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "An analytical examination of modern high-level programming language structures; including design specification and implementation. Advanced forms of data types, expressions, and control primitives. Relationship of storage management techniques and language design.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS (0441 and 0445) or (0406 and 0455); (MIN GRADE 'C' or TRANSFER FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1621",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1621 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1621"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1621",
+      "cs1621",
+      "structure",
+      "programming",
+      "languages"
+    ]
+  },
+  {
+    "id": "cs-1622",
+    "title": "CS 1622 INTRODUCTION TO COMPILER DESIGN",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course will introduce the basic concepts of compiler design and implementation. Topics include lexical analysis, various types of parsers, intermediate and object code generation and code optimization. The material will be presented from an implementation point of view rather than a formal approach. The impact of language design on compilers will also be examined.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0441 and ((CS or COE 0447 or COE 0147) or (CS 0406 and 0456)); (MIN GRADE 'C' OR TRANSFER FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1622",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1622 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1622"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1622",
+      "cs1622",
+      "introduction",
+      "compiler",
+      "design"
+    ]
+  },
+  {
+    "id": "cs-1631",
+    "title": "CS 1631 SOFTWARE DESIGN METHODOLOGY",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Construction of large computerized systems proceeds through the stages of requirements analysis, specification, and implementation. This course deals with requirements analysis and specification, in particular, methodologies for improving the reliability of specifications (executable specifications and system phototypes).\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 0441 and (CS or COE 0445)) or (CS 0406 and 0455); (MIN GRADE 'C' OR TRANSFER FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1631",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1631 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1631"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1631",
+      "cs1631",
+      "software",
+      "design",
+      "methodology"
+    ]
+  },
+  {
+    "id": "cs-1632",
+    "title": "CS 1632 SOFTWARE QUALITY ASSURANCE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course provides students with a broad understanding of modern software testing and quality assurance. Although it will cover testing theory, the emphasis is on providing practical skills in software testing currently used in industry. To that end, it will cover: manual and automated tests, test-driven and behavior-driven development, performance testing, and understanding and developing a testing process.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: Pre-requisites: (CS 0445 or COE 0445 or CS 0455) and (CS 0449 or COE 0449) (Min Grade 'C' or Transfer for All Listed Courses)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1632",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1632 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1632"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1632",
+      "cs1632",
+      "software",
+      "quality",
+      "assurance"
+    ]
+  },
+  {
+    "id": "cs-1635",
+    "title": "CS 1635 INTERFACE DESIGN METHODOLOGY",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course will introduce concepts and common practices for building software for user interfaces. Concepts will connect across input, visual layout techniques, and software patterns for responsive user interaction with a focus on mobile platforms (web and native). Emergent interface concepts, such as voice, AR/VR, and IoT will also be explored while building upon the course's software foundation. This course is targeted for students who desire skills in front-end development, interface design and prototyping, and user experience engineering.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0445 (MIN GRADE 'C' or Transfer)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1635",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1635 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1635"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1635",
+      "cs1635",
+      "interface",
+      "design",
+      "methodology"
+    ]
+  },
+  {
+    "id": "cs-1637",
+    "title": "CS 1637 INTRODUCTION TO HUMAN-COMPUTER INTERACTION",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The focus of the course is on the design of human-centered systems that people find usable, desirable, and useful. The course will introduce students to user-centered practices in Human Computer Interaction. The course will cover the theory and practical application of Human-Computer Interaction concepts and ideas. Students will gain knowledge on diverse methods and tools to understand, improve, and create technology that harmonizes with and improves human capabilities, goals, and social environments.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: CS 1501: Algorithm Implementation; MIN GRADE: C or Transfer\nCourse Attributes: Learning Sciences\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1637",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1637 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1637"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1637",
+      "cs1637",
+      "introduction",
+      "human",
+      "computer",
+      "interaction"
+    ]
+  },
+  {
+    "id": "cs-1640",
+    "title": "CS 1640 BIOINFORMATICS SOFTWARE DESIGN",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course will develop software for bioinformatic applications.\nAcademic Career: Undergraduate\nCourse Component: Practicum\nGrade Component: LG/SU3 Elective Basis\nCourse Requirements: PREQ: CS 1501 and BIOSC 1540 (Min Grade 'C' or Transfer); PLAN: Bioinformatics or Computational Biology\nCourse Attributes: Capstone Course\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1640",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1640 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1640"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1640",
+      "cs1640",
+      "bioinformatics",
+      "software",
+      "design"
+    ]
+  },
+  {
+    "id": "cs-1645",
+    "title": "CS 1645 INTRODUCTION TO HIGH PERFORMANCE COMPUTING SYSTEMS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course is an introduction to the architecture of and software techniques for parallel and high performance computing systems. The content includes fundamental aspects of vector processing, shared-memory, and distributed-memory systems. Specific applications in parallel processing paradigms will be covered.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0447 and 0449 and 1501; (MIN GRADE 'C' OR TRANSFER FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1645",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1645 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1645"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1645",
+      "cs1645",
+      "introduction",
+      "high",
+      "performance",
+      "computing",
+      "systems"
+    ]
+  },
+  {
+    "id": "cs-1651",
+    "title": "CS 1651 ADVANCED SYSTEMS SOFTWARE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "To discuss in depth some advanced features of fundamental importance in the design of operating systems. The subjects discussed include interprocess communication, real-time scheduling, advanced file systems, security and protection mechanisms. The objective of the course is to provide an understanding of these advanced issues, as well as to bring awareness of the known solutions to these problems and to the limitations of these solutions.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 1550 or 1312 or 1792; (MIN GRADE 'C' OR TRANSFER FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1651",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1651 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1651"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1651",
+      "cs1651",
+      "advanced",
+      "systems",
+      "software"
+    ]
+  },
+  {
+    "id": "cs-1652",
+    "title": "CS 1652 DATA COMMUNICATION AND COMPUTER NETWORKS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course will include basic principles and topics of computer communications. An overview of interfaces that interconnect hardware and software components, describing the procedures and rules involved in the communication process and the software which controls computers communication. Discussion on network architectures, design principles, basic protocol suites, and the concept of internetworking. Proficiency in this course requires a foundation in intermediate Java programming, basic C programming, elementary data structures, as well as knowledge in multithreading and mutexes.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 0447 or COE 0447 or COE 0147) and (CS 0449 or COE 0449); (MIN GRADE 'C' OR TRANSFER FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1652",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1652 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1652"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1652",
+      "cs1652",
+      "data",
+      "communication",
+      "computer",
+      "networks"
+    ]
+  },
+  {
+    "id": "cs-1653",
+    "title": "CS 1653 APPLIED CRYPTOGRAPHY AND NETWORK SECURITY",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course will provide the necessary conceptual background and hands-on experience to understand the most common cryptographic algorithms and protocols and how to use them to secure computers networks and distributed applications. Topics include: cryptographic algorithms for data confidentiality, authentication, and integrity, user authentication methods (secure tokens and biometrics), internet security protocols, security in local area networks, firewalls, and intrusion detection systems.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: (CS 0449 or COE 0449) and (CS 1501 or COE 1501) or (CS 0458 or CS 1750); (MIN GRADE 'C' OR TRANSFER FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1653",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1653 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1653"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1653",
+      "cs1653",
+      "applied",
+      "cryptography",
+      "network",
+      "security"
+    ]
+  },
+  {
+    "id": "cs-1655",
+    "title": "CS 1655 SECURE DATA MANAGEMENT AND WEB APPLICATIONS",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The main objectives for this course are: (1) to study in more depth query optimization and security, (2) to study advanced topics; data mining, information retrieval, and web data management, and (3) to expose students to advanced data and information management technologies, while gaining hands-on experience. These include mobile data management, continuous queries and their applications in areas such as biomedical informatics and e-commerce.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0441 and (CS 0445 or COE 0445); (MIN GRADE 'C' OR TRANSFER FOR ALL COURSES LISTED)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1655",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1655 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1655"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1655",
+      "cs1655",
+      "secure",
+      "data",
+      "management",
+      "web",
+      "applications"
+    ]
+  },
+  {
+    "id": "cs-1656",
+    "title": "CS 1656 INTRODUCTION TO DATA SCIENCE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course aims to expose students to different data management, data manipulation, and data analysis techniques. The class will cover all the major data management paradigms (relational/SQL, XML/Xquery, RDF/SPARQL) including NOSQL and data stream processing approaches. Going beyond traditional data management techniques, the class will expose students to information retrieval, data mining, data warehousing, network analysis, and other data analysis topics. Time permitting, the class will include big data processing techniques, such as the map/reduce framework.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 1501 or COE 1501 (MIN GRADE 'C' or Transfer For All Listed Coures)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1656",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1656 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1656"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1656",
+      "cs1656",
+      "introduction",
+      "data",
+      "science"
+    ]
+  },
+  {
+    "id": "cs-1657",
+    "title": "CS 1657 PRIVACY IN THE ELECTRONIC SOCIETY",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Privacy is an increasingly significant concern in our modern, connected society. We all share personal information on a daily basis with a wide range of organizations. Although at times such sharing can be intentional and beneficial for the user, other times information is shared against the user's will, used for purposes that the user did not expect, revealed to entities other than those approved by the user, or used to infer additional information that the user did not intend to reveal. In this course, students will learn to reason about what information is revealed through the use of computer systems. They will study several different scenarios in which information sharing is either unavoidable or to some extent desirable, and discuss the balance between the benefits and costs of sharing. Finally, students will learn about several privacy-enhancing technologies (PETs), and how these can be put to use by software developers to defend the privacy of their users.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0441 and CS 1501 with a minimum grade of C or TRANSFER\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1657",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1657 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1657"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1657",
+      "cs1657",
+      "privacy",
+      "electronic",
+      "society"
+    ]
+  },
+  {
+    "id": "cs-1660",
+    "title": "CS 1660 INTRODUCTION TO CLOUD COMPUTING",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Cloud computing has emerged as a new paradigm for efficient and highly elastic delivery of computing services over the Internet to achieve economies of scale. The course will explore the concept of Cloud Computing, considering both its benefits and challenges. The course will also cover the basic design principles and architectures of Cloud Computing, including its usability and utility to deliver efficiently and flexibly infrastructure, platform, and software as a service. Topics include types of public, private and hybrid cloud computing services, data centers architecture and deployment, cloud computing programming models, virtualization and virtual networking and storage, and large-scale distributed processing framework to manage, process and store big data applications running in clustered systems. The course will also include hands-on projects focused on developing applications on a MapReduce and Hadoop cluster. Upon successfully completing the course of the course, students will gain an understanding of the goals, benefits, and models of cloud computing, and how storage, processing, and services are designed and managed in a virtualized environment. Through hands-on projects, students will demonstrate proficiency in deploying and evaluating cloud computing applications and services. They will be able to design and deploy data-centered applications and services, and efficiently use frameworks and tools for data analytics.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 0449; MIN GRADE: C or Transfer\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1660",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1660 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1660"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1660",
+      "cs1660",
+      "introduction",
+      "cloud",
+      "computing"
+    ]
+  },
+  {
+    "id": "cs-1666",
+    "title": "CS 1666 PRINCIPLES OF COMPUTER GAME DESIGN AND IMPLEMENTATION",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "The purpose of this course is to give an introduction and insight into designing and implementing video games. This course questions the nature, intent, and motivation of games and how to construct a compelling experience for users. It is a project-based course, with a final project being to make a game with a small team.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: Letter Grade\nCourse Requirements: PREQ: CS 1501 or COE 1501; (MIN GRADE 'C' or Transfer)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1666",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1666 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1666"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1666",
+      "cs1666",
+      "principles",
+      "computer",
+      "game",
+      "design",
+      "implementation"
+    ]
+  },
+  {
+    "id": "cs-1671",
+    "title": "CS 1671 HUMAN LANGUAGE TECHNOLOGIES",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course provides an introduction to the field of natural language processing (NLP) - the creation of computer programs that can understand, generate, and learn languages used by humans. It will expose students to real-world applications such as speech recognition, information retrieval, dialogue agents, question answering systems, and machine translations by means of computational techniques including search algorithms, dynamic programming, hidden Markov models, probabilistic context free grammars, and related machine learning algorithms.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 1501; (MIN GRADE 'C' OR TRANSFER)\nCourse Attributes: Learning Sciences\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1671",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1671 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1671"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1671",
+      "cs1671",
+      "human",
+      "language",
+      "technologies"
+    ]
+  },
+  {
+    "id": "cs-1674",
+    "title": "CS 1674 INTRODUCTION TO COMPUTER VISION",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "In this class, students will learn the basics of modern computer vision. The course will cover topics such as image filtering, edge detection, feature extraction, description and matching, grouping and clustering, object detection, activity recognition, and recognition with a human in the loop.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 1501 (MIN GRADE 'C' OR TRANSFER)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1674",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1674 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1674"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1674",
+      "cs1674",
+      "introduction",
+      "computer",
+      "vision"
+    ]
+  },
+  {
+    "id": "cs-1675",
+    "title": "CS 1675 INTRODUCTION TO MACHINE LEARNING",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This introductory machine learning course will give an overview of many models and algorithms used in modern machine learning, including linear models, multi-layer neural networks, support vector machines, density estimation methods, bayesian belief networks, clustering, ensemble methods, and reinforcement learning. The course will give the student the basic ideas and intuition behind these methods, as well as, a more formal understanding of how and why they work. Through homework assignments students will have an opportunity to experiment with many machine learning techniques and apply them to various real-world datasets.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PREQ: CS 1501 or COE 1501 and (STAT 1000 or 1100 or 1151 or ENGR 0020) (Min Grade 'C' or Transfer for All Listed Courses)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1675",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1675 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1675"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1675",
+      "cs1675",
+      "introduction",
+      "machine",
+      "learning"
+    ]
+  },
+  {
+    "id": "cs-1678",
+    "title": "CS 1678 INTRODUCTION TO DEEP LEARNING",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This undergraduate course will cover the basics of modern deep neural networks. The first part of the course will introduce neural network architectures, activation functions, and operations. It will present different loss functions and describe how training is performed via backpropagation. In the second part, the course will describe specific types of neural networks, e.g. convolutional, recurrent, and graph networks, as well as their applications in computer vision and natural language processing. The course will also briefly discuss reinforcement learning and unsupervised learning, in the context of neural networks. In addition to attending lectures and completing bi-weekly homework assignments, students will also carry out and present a project.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: Pre-requisites: MATH 0220 and (MATH 0280 or MATH 1180) and CS 1501 with a minimum grade of C or TRANSFER.\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1678",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1678 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1678"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1678",
+      "cs1678",
+      "introduction",
+      "deep",
+      "learning"
+    ]
+  },
+  {
+    "id": "cs-1679",
+    "title": "CS 1679 INTRODUCTION TO REINFORCEMENT LEARNING",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This undergraduate and graduate combined course will introduce the fundamentals of solving sequential decision-making problems using reinforcement learning. The first part of the course will build intuition for how agents learn through interaction, then formalize this using mathematical models of bandit and Markov decision problems. The second part will cover solution techniques for these problems, spanning both tabular methods and function approximation, including the use of neural networks. In addition to attending lectures, students will complete homework assignments involving both mathematical derivations and programming, and will be evaluated through exams. This course will make use of the Python programming language for coding-based assignments.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1679",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1679 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1679"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1679",
+      "cs1679",
+      "introduction",
+      "reinforcement",
+      "learning"
+    ]
+  },
+  {
+    "id": "cs-1684",
+    "title": "CS 1684 BIAS AND ETHICAL IMPLICATIONS IN ARTIFICIAL INTELLIGENCE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Artificial intelligence holds tremendous promise to benefit nearly all aspects of society, including healthcare, food production, economy, education, security, the law, and even our personal activities. The development of AI is creating new opportunities to improve the lives of people around the world. At the same time, these intelligent models may incorporate existing biases or create new biases that can seriously harm society. At its worst, AI can exacerbate misguided old practices and aggravate past social harms with its unprecedented processing powers and the veneer of seemingly objectivity, as humans in various social factions are disparately impacted by the AI-aided decisions. Facing the ethical implications of AI, students need to be prepared with the critical intellectual capacities that allow them to understand and deal with these ethical challenges. These capacities comprise multi-disciplinary concepts ranging from statistical learning theories, model design, and ethical foundation, to psychological and cultural frameworks that are necessary for successfully navigating and evaluating responsible AI practices. Further, \"ethical competence\" will involve understanding various challenges surrounding AI, such as ethical regulation, fairness assessment, and interpretability of models. Note that this is a technical class. Our focus will be on designing, evaluating, and mitigating bias in machine learning models. You will have three programming assignments in Python.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nCourse Requirements: PRE: CS1501 and (MATH 1180 OR MATH 0206 OR MATH 0280 OR MATH 1080 OR MATH 1181 OR MATH 1185)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1684",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1684 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1684"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1684",
+      "cs1684",
+      "bias",
+      "ethical",
+      "implications",
+      "artificial",
+      "intelligence"
+    ]
+  },
+  {
+    "id": "cs-1699",
+    "title": "CS 1699 SPECIAL TOPICS IN COMPUTER SCIENCE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This is a special topics course that allows the computer science department to test run a course before deciding whether to permanently add it to our curriculum.\nAcademic Career: Undergraduate\nCourse Component: Lecture\nGrade Component: LG/SNC Elective Basis\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1699",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1699 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1699"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1699",
+      "cs1699",
+      "special",
+      "topics",
+      "computer",
+      "science"
+    ]
+  },
+  {
+    "id": "cs-1900",
+    "title": "CS 1900 INTERNSHIP",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course places the student in an \"on-the-job\" setting in which he/she receives practical experience in a supervised training environment.\nAcademic Career: Undergraduate\nCourse Component: Internship\nGrade Component: Satisfactory/No Credit\nCourse Attributes: Capstone Course\nMinimum Credits: 1\nMaximum Credits: 6",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1900",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1900 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1900"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1900",
+      "cs1900",
+      "internship"
+    ]
+  },
+  {
+    "id": "cs-1901",
+    "title": "CS 1901 INTERNSHIP",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course places the student in an \"on-the-job\" setting in which they receive practical experience in a supervised training environment. This course does not satisfy the Computer Science capstone requirement.\nAcademic Career: Undergraduate\nCourse Component: Internship\nGrade Component: Satisfactory/No Credit\nMinimum Credits: 1\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1901",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1901 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1901"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1901",
+      "cs1901",
+      "internship"
+    ]
+  },
+  {
+    "id": "cs-1906",
+    "title": "CS 1906 COMPUTER SCIENCE COOPERATIVE PROGRAM (replacing ENGR 1093, effective January 1, 2020)",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Academic Career: Undergraduate\nCourse Component: Independent Study\nGrade Component: H/S/U Basis\nCourse Attributes: Capstone Course\nMinimum Credits: 1\nMaximum Credits: 1",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1906",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1906 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1906"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1906",
+      "cs1906",
+      "computer",
+      "science",
+      "cooperative",
+      "program",
+      "replacing",
+      "engr",
+      "1093",
+      "effective",
+      "january",
+      "1",
+      "2020"
+    ]
+  },
+  {
+    "id": "cs-1950",
+    "title": "CS 1950 DIRECTED RESEARCH: CAPSTONE",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course is designed to give students the opportunity to design a plan of study to be agreed upon by the student and a supervising faculty member. Before seeking consent to enroll in this course, Computer Science majors must have completed an introduction to systems software and advanced algorithm data structures. This course satisfies the Computer Science capstone requirement.\nAcademic Career: Undergraduate\nCourse Component: Directed Studies\nGrade Component: LG/SNC Elective Basis\nCourse Attributes: Capstone Course\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1950",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1950 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1950"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1950",
+      "cs1950",
+      "directed",
+      "research",
+      "capstone"
+    ]
+  },
+  {
+    "id": "cs-1951",
+    "title": "CS 1951 DIRECTED RESEARCH",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "This course is designed to give students the opportunity to design a plan of study to be agreed upon by the student and a supervising faculty member. This course does not satisfy the computer science capstone requirement.\nAcademic Career: Undergraduate\nCourse Component: Directed Studies\nGrade Component: LG/SNC Elective Basis\nMinimum Credits: 1\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1951",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1951 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1951"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1951",
+      "cs1951",
+      "directed",
+      "research"
+    ]
+  },
+  {
+    "id": "cs-1980",
+    "title": "CS 1980 TEAM PROJECT DESIGN AND IMPLEMENTATION",
+    "section": "SCI course listing. SCI listing only. Catalog comparison unavailable.",
+    "text": "Students will choose a project from proposals provided by our faculty and industry partners. Teams will consist of 3 or 4 students and they will be supervised by a project mentor. This course satisfies the capstone requirement.\nAcademic Career: Undergraduate\nCourse Component: Practicum\nGrade Component: Satisfactory/No Credit\nCourse Requirements: PLAN = CSCI-BS; PREQ: CS 0449 and CS 1501 (min grade 'C' or transfer for all courses listed)\nMinimum Credits: 3\nMaximum Credits: 3",
+    "url": "https://courses.sci.pitt.edu/courses/view/CS-1980",
+    "checked": "2026-12-25",
+    "period": "Undated, checked on 2026-12-25",
+    "links": [
+      {
+        "label": "CS 1980 on SCI courses (description and current sections)",
+        "url": "https://courses.sci.pitt.edu/courses/view/CS-1980"
+      },
+      {
+        "label": "SCI class schedule (all current sections)",
+        "url": "https://courses.sci.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "cs 1980",
+      "cs1980",
+      "team",
+      "project",
+      "design",
+      "implementation"
+    ]
+  }
+]
