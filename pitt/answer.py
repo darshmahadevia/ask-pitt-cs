@@ -25,7 +25,8 @@ qualifications including credits, approvals, grade minimums, times and forms.
 Use plain text, no URLs or inline citations. Use partial and explain what is missing
 if some details are unknown. If sources disagree, use conflict and attribute each rule.
 If nothing answers the question, use insufficient with no claims. Never guess a date
-without a term or assume a fact about a student's record."""
+without a term or assume a fact about a student's record. Only Pitt staff approve requests, so
+list the conditions and never say that one will be approved."""
 
 
 def guidance(passages: list[Passage]) -> str:

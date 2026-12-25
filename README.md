@@ -1,7 +1,7 @@
 # Ask Pitt CS
 
 [![Checks](https://github.com/darshmahadevia/ask-pitt-cs/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/darshmahadevia/ask-pitt-cs/actions/workflows/check.yml)
-[**Try the live app**](https://ask-pitt-cs.vercel.app) · [21-second walkthrough](docs/walkthrough.mp4) · [Retrieval evaluation](evaluation/README.md)
+[**Try the live app**](https://ask-pitt-cs.vercel.app) · [19-second walkthrough](docs/walkthrough.mp4) · [Retrieval evaluation](evaluation/README.md)
 
 Ask a question about studying computer science at the University of Pittsburgh. Get a short answer, then open any citation to read the exact passage on which it relies. No sign-in or saved chat history.
 
