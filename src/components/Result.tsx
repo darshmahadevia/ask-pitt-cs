@@ -16,13 +16,15 @@ export function Result({ state, draft, onRetry }: ResultProps) {
       <p role="status" className="visually-hidden">
         {announcement(state)}
       </p>
-      {state.status !== "idle" && <Placeholder />}
+      {state.status === "loading" && <Placeholder />}
       {(state.status === "answered" || state.status === "failed") && (
         <div className="result-content">
           {draft.trim() !== state.question && (
-            <p className="asked-question">
-              <span>You asked</span> {state.question}
-            </p>
+            <div className="asked-question">
+              <p>
+                <span>You asked</span> {state.question}
+              </p>
+            </div>
           )}
           {state.status === "answered" ? (
             <AnswerView answer={state.answer} />
@@ -40,15 +42,15 @@ export function Result({ state, draft, onRetry }: ResultProps) {
   )
 }
 
-/** Holds the answer's place while it loads, then fades out over the content that replaces it. */
+/** The shape of an answer, whose citations light up in turn while its pages are searched. */
 function Placeholder() {
   return (
     <div className="placeholder" aria-hidden="true">
       <ResultSection title="Checking pages" headingLevel="p">
         <div className="placeholder-lines">
-          <i />
-          <i />
-          <i />
+          <i className="marker" />
+          <i className="marker" />
+          <i className="marker" />
         </div>
       </ResultSection>
     </div>

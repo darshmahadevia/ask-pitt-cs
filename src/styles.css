@@ -31,21 +31,24 @@
 
   --text-small: 1rem;
   --text-body: 1.125rem;
-  --text-question: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);
-  --text-lead: clamp(1.4375rem, 1.25rem + 0.85vw, 1.875rem);
-  --text-title: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
+  --text-question: clamp(1.1875rem, 1.12rem + 0.3vw, 1.3125rem);
+  --text-lead: clamp(1.3125rem, 1.2rem + 0.55vw, 1.5625rem);
+  --text-title: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
 
-  --radius: 0.375rem;
+  --radius: 0.625rem;
+  --radius-surface: 1rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --label-column: 14rem;
-  --ask-label-height: 2.25rem;
   --touch-target: 2.75rem;
 
-  /* Curves and budgets from the AI for UI animation standards. Leaving is quicker than arriving. */
+  /* Small things answer fast and leave faster than they arrive. Anything that crosses the page takes
+     longer, on a curve that starts promptly and settles without a stop. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --duration-press: 140ms;
-  --duration-exit: 160ms;
-  --duration-enter: 250ms;
+  --ease-travel: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 160ms;
+  --duration-exit: 200ms;
+  --duration-enter: 320ms;
+  --duration-travel: 520ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -156,12 +159,14 @@ a {
 .ask-button,
 .retry,
 .original a,
+.examples .icon,
 .citation .marker {
   user-select: none;
   -webkit-user-select: none;
   transition:
     transform var(--duration-press) var(--ease-out),
-    background-color var(--duration-press) ease;
+    background-color var(--duration-press) ease,
+    color var(--duration-press) ease;
 }
 
 .ask-button:active:not([data-disabled]),
@@ -171,7 +176,7 @@ a {
 }
 
 .citation .marker:active {
-  transform: scale(0.95);
+  transform: scale(0.92);
 }
 
 /* Question */
@@ -207,6 +212,21 @@ a {
   font: 650 1.5rem / 1.3 var(--display);
 }
 
+/* The name leads back to the first screen, with a full touch target that takes no extra room. */
+.home {
+  position: relative;
+}
+
+.home::after {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+
+.hero :focus-visible {
+  outline-color: var(--gold);
+}
+
 .masthead p {
   font-size: 0.9375rem;
   color: var(--on-blue-quiet);
@@ -215,21 +235,21 @@ a {
 .pitch {
   grid-area: pitch;
   align-self: end;
-  padding-block: 1.75rem 1.5rem;
+  padding-block: 2.5rem 2rem;
   font: 600 clamp(1.75rem, 11.25cqi, 4rem) / 1 var(--display);
   letter-spacing: -0.025em;
 }
 
-/* Stands on the top edge of the question sheet until there is room to stand beside it. */
+/* Stands just behind the question box, filling its rounded corner, until there is room beside it. */
 .cathedral {
   display: none;
   grid-area: tower;
   position: absolute;
-  inset-block-end: calc(-1 * var(--ask-label-height));
+  inset-block-end: calc(-1 * var(--radius-surface));
   width: 100%;
 }
 
-.hero[data-asked] :is(.pitch, .cathedral) {
+.hero[data-asked] .pitch {
   display: none;
 }
 
@@ -270,48 +290,42 @@ a {
 
 .ask {
   grid-area: ask;
+  position: relative;
   min-width: 0;
-}
-
-.ask-label {
-  display: block;
-  height: var(--ask-label-height);
-  font-weight: 600;
 }
 
 .hero[data-asked] .ask {
   margin-top: 1rem;
 }
 
-.hero[data-asked] textarea {
-  min-height: 0;
-}
-
 .ask-box {
-  overflow: hidden;
-  border-radius: var(--radius);
+  --box-gap: 0.625rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--radius-surface);
   background: var(--paper);
   color: var(--ink);
+  box-shadow: 0 0 0 0 transparent;
+  transition: box-shadow var(--duration-press) ease;
 }
 
 .ask-box:has(textarea:focus-visible) {
-  outline: 4px solid var(--gold);
-  outline-offset: 0;
+  box-shadow: 0 0 0 3px var(--gold);
 }
 
 .ask-box textarea {
   display: block;
   width: 100%;
-  min-height: calc(2lh + 2rem);
+  min-height: calc(1lh + 2.125rem);
   max-height: 40svh;
-  padding: 1.125rem clamp(1rem, 2vw, 1.375rem) 0.875rem;
+  padding: 1.0625rem clamp(1rem, 2vw, 1.375rem);
   border: 0;
   outline: 0;
   resize: none;
   background: none;
   caret-color: var(--link);
-  font: 500 clamp(1.375rem, 1.15rem + 1vw, 1.875rem) / 1.3 var(--sans);
-  letter-spacing: -0.015em;
+  font: 500 clamp(1.25rem, 1.12rem + 0.6vw, 1.5rem) / 1.35 var(--sans);
+  letter-spacing: -0.012em;
 }
 
 .ask-box textarea::placeholder {
@@ -320,35 +334,36 @@ a {
   opacity: 1;
 }
 
-.ask-footer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.875rem;
-  padding: 0.75rem clamp(1rem, 2vw, 1.375rem) 0.875rem;
-  border-top: 1px solid var(--line);
-}
-
-.privacy {
-  max-width: 76ch;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  color: var(--ink-quiet);
-}
-
 .ask-button {
-  min-height: 3.25rem;
-  padding-inline: 2.25rem;
+  justify-self: end;
+  align-self: end;
+  min-height: 2.875rem;
+  margin: 0 var(--box-gap) var(--box-gap);
+  padding-inline: 1.75rem;
   border-radius: var(--radius);
   background: var(--gold);
   color: var(--on-gold);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 700;
 }
 
 .ask-button[data-disabled] {
-  background: var(--paper-shade);
+  background: var(--paper-press);
   color: var(--ink-quiet);
   cursor: progress;
+}
+
+.privacy {
+  max-width: 41rem;
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--on-blue-quiet);
+  text-wrap: pretty;
+}
+
+.privacy a {
+  color: var(--on-blue);
 }
 
 .ask-count {
@@ -360,16 +375,21 @@ a {
 }
 
 .ask-problem {
-  margin-top: 0.625rem;
+  margin-top: 0.75rem;
   color: var(--gold-bright);
   font-weight: 650;
+  transition: opacity var(--duration-enter) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 /* Shared page structure: a label column beside the reading column */
 
 main.page {
   container: main / inline-size;
-  padding-block: clamp(1.75rem, 3.5vw, 2.5rem) 2.5rem;
+  padding-block: clamp(2rem, 4vw, 3.25rem) 2.5rem;
 }
 
 .section-title {
@@ -378,7 +398,7 @@ main.page {
 }
 
 .result-section + .result-section {
-  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 .section-body {
@@ -394,11 +414,11 @@ main.page {
   isolation: isolate;
   display: inline-grid;
   place-items: end center;
-  min-width: 1.75rem;
-  height: 2.125rem;
-  padding: 0 0.375rem 0.3125rem;
+  min-width: 1.5rem;
+  height: 1.8125rem;
+  padding: 0 0.25rem 0.25rem;
   color: var(--on-gold);
-  font: 700 1.0625rem / 1 var(--sans);
+  font: 700 0.9375rem / 1 var(--sans);
   letter-spacing: 0;
 }
 
@@ -425,7 +445,7 @@ main.page {
 .citation .marker::after {
   content: "";
   position: absolute;
-  inset: calc((2.125rem - var(--touch-target)) / 2) -0.5rem;
+  inset: calc((1.8125rem - var(--touch-target)) / 2) -0.625rem;
 }
 
 .citation .marker[data-current] {
@@ -436,20 +456,43 @@ main.page {
   }
 }
 
-/* Highlights the cited heading. Ink and gold change together so the text is never unreadable. */
+/* Draws a highlighter across the cited heading. */
+.mark {
+  padding-inline: 0.1875em;
+  margin-inline: -0.1875em;
+  border-radius: 0.1875em;
+  background: linear-gradient(var(--gold) 0 0) no-repeat 0 0 / 0% 100%;
+}
+
 .source[data-cited] .mark {
-  padding-inline: 0.125em;
-  margin-inline: -0.125em;
-  background: var(--gold);
+  background-size: 100% 100%;
   color: var(--on-gold);
 }
 
 /* Answers */
 
+/* Opens its own space, because it arrives while the student is typing. */
 .asked-question {
+  display: grid;
+  grid-template-rows: 1fr;
   max-width: 60rem;
-  margin-bottom: 1.75rem;
   color: var(--ink-quiet);
+  transition: opacity var(--duration-enter) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.asked-question p {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.asked-question p::after {
+  content: "";
+  display: block;
+  height: 1.75rem;
 }
 
 .asked-question span {
@@ -462,14 +505,14 @@ main.page {
   max-width: 34em;
   font-size: var(--text-lead);
   font-weight: 500;
-  line-height: 1.38;
-  letter-spacing: -0.012em;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 
 .claims {
   display: grid;
-  gap: 1.125rem;
+  gap: 1rem;
 }
 
 .claim-source {
@@ -502,11 +545,15 @@ main.page {
   font-weight: 700;
 }
 
+.retry:focus-visible {
+  outline-offset: 3px;
+}
+
 /* Sources sit on their own surface, so evidence never reads as part of the answer. */
 
 .sources {
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: var(--radius-surface);
   background: var(--paper-shade);
 }
 
@@ -515,7 +562,9 @@ main.page {
 }
 
 .source {
-  --inset: clamp(0.875rem, 2vw, 1.25rem);
+  --inset: clamp(1rem, 2vw, 1.375rem);
+  --number: 1.5rem;
+  --number-gap: 0.875rem;
   scroll-margin-block: 1rem;
 }
 
@@ -526,10 +575,10 @@ main.page {
 .source-trigger {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  column-gap: 0.875rem;
+  column-gap: var(--number-gap);
   align-items: start;
   width: 100%;
-  padding: 1rem var(--inset);
+  padding: 1.125rem var(--inset);
   text-align: start;
   transition: background-color var(--duration-press) ease;
 }
@@ -540,7 +589,7 @@ main.page {
 
 .source-trigger:focus-visible {
   outline-offset: -3px;
-  border-radius: var(--radius);
+  border-radius: var(--radius-surface);
 }
 
 .source-heading {
@@ -549,7 +598,7 @@ main.page {
 }
 
 .source-section {
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: 650;
   line-height: 1.4;
 }
@@ -575,13 +624,21 @@ main.page {
   transition-duration: var(--duration-enter);
 }
 
+/* Closes as the full passage opens below it, so the row never jumps. */
 .source-preview {
+  display: grid;
   grid-column: 2;
+  grid-template-rows: 1fr;
   font: 400 1.0625rem / 1.5 var(--serif);
   color: var(--ink-quiet);
 }
 
-.source-preview span {
+.source-preview > span {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.source-preview span span {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -590,7 +647,9 @@ main.page {
 }
 
 .source[data-open] .source-preview {
-  display: none;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* The SDK measures each panel, which makes height the one layout property animated here. */
@@ -606,7 +665,7 @@ main.page {
   height: var(--panel-height);
   overflow: hidden;
   transition:
-    height var(--duration-enter) var(--ease-out),
+    height var(--duration-enter) var(--ease-travel),
     opacity var(--duration-enter) var(--ease-out);
 }
 
@@ -620,37 +679,38 @@ main.page {
 }
 
 .source-body {
-  padding: 0 var(--inset) var(--inset);
+  padding: 0.125rem var(--inset) 0.75rem;
 }
 
 .passage {
-  max-width: 47rem;
-  padding: clamp(1rem, 2.5vw, 1.5rem);
-  border-radius: 0.375rem;
-  background: var(--paper);
-  font: 400 1.25rem / 1.6 var(--serif);
+  max-width: 42rem;
+  font: 400 1.1875rem / 1.6 var(--serif);
   white-space: pre-line;
 }
 
-.provenance {
-  margin-top: 0.875rem;
-  font-size: var(--text-small);
-  color: var(--ink-quiet);
+.origin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 1rem;
+  margin-top: 1rem;
+  padding-bottom: 0.5rem;
 }
 
-.original {
-  margin-top: 0.625rem;
+.provenance {
+  font-size: 0.9375rem;
+  color: var(--ink-quiet);
 }
 
 .original a {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.375rem;
   min-height: var(--touch-target);
-  padding: 0.5rem 0.875rem 0.5rem 1.125rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
   border-radius: var(--radius);
-  background: var(--link);
-  color: var(--paper);
+  background: var(--paper);
+  font-size: var(--text-small);
   font-weight: 650;
   line-height: 1.3;
   text-decoration: none;
@@ -660,7 +720,6 @@ main.page {
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.5rem;
-  margin-top: 0.375rem;
 }
 
 .related-links a {
@@ -674,7 +733,7 @@ main.page {
 /* Examples */
 
 .starters h2 {
-  font: 600 clamp(1.75rem, 1.5rem + 1.8vw, 3rem) / 1.05 var(--display);
+  font: 600 clamp(1.625rem, 1.45rem + 1.1vw, 2.375rem) / 1.1 var(--display);
   letter-spacing: -0.02em;
 }
 
@@ -704,8 +763,15 @@ main.page {
   transition: background-color var(--duration-press) ease;
 }
 
+/* Room around the words matching the question box, so they line up when they travel there. */
+.examples span {
+  padding: 1.0625rem 1.375rem;
+  margin: -1.0625rem -1.375rem;
+}
+
 .examples li + li {
   border-top: 1px solid var(--line);
+  transition: border-color var(--duration-press) ease;
 }
 
 .examples button:focus-visible {
@@ -748,89 +814,339 @@ footer.page {
   color: var(--ink-quiet);
 }
 
-/* Loading reveal, adapted from the transitions.dev skeleton. The answer stays in normal flow and
-   only the outgoing placeholder overlays it. */
+/* While pages are searched, the citations an answer will carry light up in turn. */
 
 .result {
   position: relative;
   overflow-wrap: anywhere;
 }
 
+.placeholder {
+  padding-bottom: 5rem;
+}
+
 .placeholder-lines {
   display: grid;
-  gap: 0.875rem;
-  padding-block: 0.375rem 4rem;
+  gap: 1.125rem;
+  max-width: 46rem;
 }
 
 .placeholder-lines i {
-  height: 1.375rem;
-  border-radius: 0.25rem;
-  background: var(--paper-press);
-  animation: placeholder-pulse 1s ease-in-out infinite;
+  justify-self: start;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
 }
 
 .placeholder-lines i:nth-child(2) {
-  width: 92%;
+  width: 84%;
 }
 
 .placeholder-lines i:nth-child(3) {
-  width: 58%;
+  width: 56%;
 }
 
-@keyframes placeholder-pulse {
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.result:not([data-status="loading"]) .placeholder {
+/* The line of text. */
+.placeholder-lines i::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  overflow: clip;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity var(--duration-exit) var(--ease-out),
-    visibility var(--duration-exit);
+  inset: 0.5rem 2.375rem 0.25rem 0;
+  border-radius: 0.375rem;
+  background: var(--paper-shade);
 }
 
-.result:not([data-status="loading"]) .placeholder i {
-  animation: none;
+/* The citation at the end of it. */
+.placeholder-lines i::before {
+  inset-inline-start: auto;
+  width: 1.5rem;
+  background: var(--paper-press);
 }
 
-.result-content .result-section {
-  transition:
-    opacity var(--duration-enter) var(--ease-out),
-    transform var(--duration-enter) var(--ease-out);
+.placeholder,
+.result-content :is(.section-title, .claim, .lead, .note, .retry, .sources, .related-links) {
+  transition: opacity var(--duration-enter) var(--ease-out) var(--reveal-after, 0ms);
 
   @starting-style {
     opacity: 0;
-    transform: translateY(8px);
   }
 }
 
-/* The answer lands first, then the evidence for it. */
-.result-content .result-section + .result-section {
-  transition-delay: 60ms;
+/* Each claim lands just behind the one before, then the evidence for it. */
+.claim:nth-child(2) {
+  transition-delay: calc(var(--reveal-after, 0ms) + 60ms);
 }
 
-/* Asking replaces the pitch at once. The question and its answer rise into the space it leaves,
-   using only transform so the first request never competes with layout. */
+.claim:nth-child(n + 3) {
+  transition-delay: calc(var(--reveal-after, 0ms) + 120ms);
+}
+
+.result-content .result-section + .result-section > * > * {
+  transition-delay: calc(var(--reveal-after, 0ms) + 150ms);
+}
+
+/* Motion. Each named piece travels from its old place to its new one when the page changes. App.tsx
+   lends the question's name to an example while its words move into the box. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
+  .hero {
+    view-transition-name: hero;
   }
 
-  .hero[data-asked] .ask,
-  .hero[data-asked] + main {
-    animation: rise var(--duration-enter) var(--ease-out);
+  .pitch {
+    view-transition-name: pitch;
+  }
+
+  .cathedral {
+    view-transition-name: tower;
+  }
+
+  .ask-box {
+    view-transition-name: ask-box;
+  }
+
+  .ask-box textarea {
+    view-transition-name: question;
+  }
+
+  .ask-button {
+    view-transition-name: ask-button;
+  }
+
+  .privacy {
+    view-transition-name: privacy;
+  }
+
+  .result {
+    view-transition-name: result;
+  }
+
+  .starters {
+    view-transition-name: starters;
+  }
+
+  .more {
+    view-transition-name: more;
+  }
+
+  footer.page {
+    view-transition-name: footer;
+  }
+
+  /* The page underneath stays clickable while things move. */
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--duration-travel);
+    animation-timing-function: var(--ease-travel);
+  }
+
+  /* Both halves of a cross-fade keep the same time, so whatever stays put never dims. */
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--duration-enter);
+  }
+
+  /* The blue band and the question box resize for real, and the words move over them. */
+  ::view-transition-group(hero) {
+    overflow: clip;
+    background: var(--blue);
+  }
+
+  ::view-transition-group(ask-box) {
+    z-index: 2;
+    border-radius: var(--radius-surface);
+    background: var(--paper);
+  }
+
+  :root:has(textarea:focus-visible)::view-transition-group(ask-box) {
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+
+  ::view-transition-old(ask-box),
+  ::view-transition-new(ask-box) {
+    display: none;
+  }
+
+  ::view-transition-group(question),
+  ::view-transition-group(ask-button),
+  ::view-transition-group(privacy) {
+    z-index: 3;
+  }
+
+  ::view-transition-old(question),
+  ::view-transition-new(question) {
+    width: 100%;
+    height: 100%;
+    object-fit: none;
+    object-position: 0 0;
+  }
+
+  /* On phones the tower drops behind the box when a question is asked. */
+  ::view-transition-group(tower) {
+    z-index: 1;
+  }
+
+  ::view-transition-old(tower):only-child {
+    animation: leave-down var(--duration-exit) ease-out both;
+  }
+
+  ::view-transition-new(tower):only-child {
+    animation: arrive-up var(--duration-travel) var(--ease-out) both;
+  }
+
+  ::view-transition-old(pitch):only-child {
+    animation: leave-up 130ms ease-out both;
+  }
+
+  ::view-transition-new(pitch):only-child {
+    animation: arrive-down var(--duration-enter) var(--ease-out) 160ms both;
+  }
+
+  /* What replaces the page below waits for the old page to clear. */
+  ::view-transition-old(result),
+  ::view-transition-old(starters):only-child,
+  ::view-transition-old(more):only-child {
+    animation-duration: 110ms;
+    animation-timing-function: ease-out;
+  }
+
+  ::view-transition-new(starters):only-child,
+  ::view-transition-new(more):only-child {
+    animation-delay: 140ms;
+  }
+
+  /* The new result reveals itself, piece by piece. */
+  ::view-transition-new(result) {
+    animation: none;
+  }
+
+  .result {
+    --reveal-after: 90ms;
+  }
+
+  .result-content :is(.claim, .lead, .note, .retry, .sources, .related-links) {
+    transition-property: opacity, transform;
+    transition-duration: 420ms;
+
+    @starting-style {
+      transform: translateY(0.625rem);
+    }
+  }
+
+  .result-content .citation .marker::before {
+    animation: light 500ms ease-out 340ms backwards;
+  }
+
+  .asked-question {
+    transition-property: opacity, grid-template-rows;
+
+    @starting-style {
+      grid-template-rows: 0fr;
+    }
+  }
+
+  .source-preview {
+    transition:
+      grid-template-rows var(--duration-enter) var(--ease-travel),
+      opacity var(--duration-exit) ease-out,
+      visibility var(--duration-exit);
+  }
+
+  .source[data-cited] .mark {
+    transition: background-size 420ms var(--ease-travel) 80ms;
+  }
+
+  .placeholder-lines i::before {
+    animation: search 1.8s ease-in-out infinite;
+  }
+
+  .placeholder-lines i:nth-child(2)::before {
+    animation-delay: 0.3s;
+  }
+
+  .placeholder-lines i:nth-child(3)::before {
+    animation-delay: 0.6s;
+  }
+
+  /* The tower's windows come on once, a floor at a time. */
+  .lit-windows path {
+    animation: window-on 400ms ease-out backwards;
+  }
+
+  .lit-windows path:nth-child(1) {
+    animation-delay: 900ms;
+  }
+
+  .lit-windows path:nth-child(2) {
+    animation-delay: 420ms;
+  }
+
+  .lit-windows path:nth-child(3) {
+    animation-delay: 660ms;
+  }
+
+  .lit-windows path:nth-child(4) {
+    animation-delay: 300ms;
+  }
+
+  .lit-windows path:nth-child(5) {
+    animation-delay: 780ms;
+  }
+
+  .lit-windows path:nth-child(6) {
+    animation-delay: 540ms;
   }
 }
 
-@keyframes rise {
+@keyframes leave-up {
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes arrive-down {
   from {
-    transform: translateY(2.5rem);
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes leave-down {
+  to {
+    opacity: 0;
+    transform: translateY(20%);
+  }
+}
+
+@keyframes arrive-up {
+  from {
+    opacity: 0;
+    transform: translateY(20%);
+  }
+}
+
+@keyframes light {
+  from {
+    background: var(--paper-press);
+  }
+}
+
+@keyframes window-on {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes search {
+  30% {
+    background: var(--gold);
+  }
+
+  60% {
+    background: var(--paper-press);
   }
 }
 
@@ -838,14 +1154,16 @@ footer.page {
    to narrow screens. The tower goes first. */
 @container hero (width >= 18rem) {
   .hero:not([data-asked]) .page {
-    --tower-width: 23cqi;
-    column-gap: 0.5rem;
+    --tower-width: 26cqi;
+    column-gap: 0.25rem;
   }
 
-  /* Uses the page's margin too, which phones have no other room for. */
   .cathedral {
     display: block;
-    width: calc(100% + var(--gutter));
+  }
+
+  .hero[data-asked] .cathedral {
+    display: none;
   }
 }
 
@@ -855,12 +1173,7 @@ footer.page {
   }
 
   .pitch {
-    padding-block-start: 2.5rem;
     font-size: clamp(3rem, 9.5cqi, 5.5rem);
-  }
-
-  .cathedral {
-    width: 100%;
   }
 }
 
@@ -877,7 +1190,7 @@ footer.page {
 
   .pitch {
     max-width: 7em;
-    padding-block-end: 2.25rem;
+    padding-block-end: 3rem;
     font-size: clamp(5rem, 8.8cqi, 7.25rem);
   }
 
@@ -887,11 +1200,31 @@ footer.page {
 }
 
 @container hero (width >= 40rem) {
-  .ask-footer {
+  .ask-box {
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 2rem;
-    padding-inline-end: 0.875rem;
+  }
+
+  .ask-button {
+    margin-inline-start: 0;
+  }
+
+  .hero:not([data-asked]) textarea {
+    min-height: calc(2lh + 2.125rem);
+  }
+
+  /* After a question the tower steps back and stands beside the box. */
+  .hero[data-asked] .page {
+    --tower-width: 6.75rem;
+    grid-template-areas:
+      "masthead tower"
+      "ask tower";
+    grid-template-rows: auto;
+    column-gap: clamp(1.5rem, 4cqi, 3.5rem);
+  }
+
+  .hero[data-asked] .cathedral {
+    display: block;
+    inset-block-end: calc(-1 * var(--hero-end));
   }
 }
 
@@ -910,7 +1243,11 @@ footer.page {
   }
 
   .result-section + .result-section .section-title {
-    padding-top: 0.75rem;
+    padding-top: 1rem;
+  }
+
+  .source-body {
+    padding-inline-start: calc(var(--inset) + var(--number) + var(--number-gap));
   }
 
   .more {
@@ -945,6 +1282,19 @@ footer.page {
     background: var(--paper-shade);
   }
 
+  .examples li:hover,
+  .examples li:hover + li {
+    border-color: transparent;
+  }
+
+  .examples button:hover .icon {
+    transform: translateY(-0.1875rem);
+  }
+
+  .original a:hover {
+    background: var(--paper-press);
+  }
+
   .source-trigger:hover:not(:active) {
     background: color-mix(in srgb, var(--paper-press) 50%, var(--paper-shade));
   }
@@ -952,11 +1302,9 @@ footer.page {
 
 /* Fades and color changes still explain what happened. Nothing travels, grows or pulses. */
 @media (prefers-reduced-motion: reduce) {
-  .placeholder-lines i {
-    animation: none;
-  }
-
-  .chevron {
+  .chevron,
+  .ask-box,
+  .examples li + li {
     transition: none;
   }
 
@@ -967,16 +1315,13 @@ footer.page {
   .ask-button,
   .retry,
   .original a,
+  .examples .icon,
   .citation .marker {
     transition-property: background-color;
 
     &:active {
       transform: none !important;
     }
-  }
-
-  .result-content .result-section {
-    transition-property: opacity;
   }
 }
 
@@ -985,8 +1330,11 @@ footer.page {
   .ask-box,
   .ask-button,
   .retry,
-  .original a,
-  .passage {
+  .original a {
     border: 1px solid;
+  }
+
+  .ask-box:has(textarea:focus-visible) {
+    outline: 3px solid;
   }
 }

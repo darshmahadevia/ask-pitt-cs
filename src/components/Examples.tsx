@@ -6,7 +6,8 @@ import { ChevronIcon, FillIcon } from "./Icons"
 type ExampleListProps = {
   /** The question already on screen, which is left out of the list. */
   askedQuestion?: string
-  onPick: (question: string) => void
+  /** Receives the question and the element showing its words. */
+  onPick: (question: string, row: HTMLElement) => void
 }
 
 /** The first visit, where the examples show what the site is for. */
@@ -48,8 +49,8 @@ function ExampleList({ askedQuestion, onPick }: ExampleListProps) {
     <ul className="examples">
       {EXAMPLES.filter((question) => question !== askedQuestion).map((question) => (
         <li key={question}>
-          <button type="button" onClick={() => onPick(question)}>
-            {keepCourseCodes(question)}
+          <button type="button" onClick={(event) => onPick(question, event.currentTarget.firstElementChild as HTMLElement)}>
+            <span>{keepCourseCodes(question)}</span>
             <FillIcon />
           </button>
         </li>

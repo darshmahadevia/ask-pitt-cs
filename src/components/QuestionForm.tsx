@@ -38,7 +38,7 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending }: Q
   return (
     <form className="ask" onSubmit={handleSubmit} noValidate>
       <Field name="question" invalid={problem ? true : undefined}>
-        <FieldLabel className="ask-label">Your question</FieldLabel>
+        <FieldLabel className="visually-hidden">Your question</FieldLabel>
         <div className="ask-box">
           <Textarea
             ref={ref}
@@ -50,16 +50,9 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending }: Q
             submitShortcut="enter"
             enterKeyHint="go"
           />
-          <div className="ask-footer">
-            <p className="privacy">
-              Ask Pitt CS doesn't save your questions. To generate an answer, we send your question and relevant
-              public Pitt excerpts to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>. Leave out names,
-              student IDs and private records.
-            </p>
-            <Button type="submit" className="ask-button" disabled={pending} focusableWhenDisabled>
-              Ask
-            </Button>
-          </div>
+          <Button type="submit" className="ask-button" disabled={pending} focusableWhenDisabled>
+            Ask
+          </Button>
         </div>
         {length >= SHOW_COUNT_FROM && (
           <p className="ask-count">
@@ -71,6 +64,11 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending }: Q
             {problem}
           </FieldError>
         )}
+        <p className="privacy">
+          Ask Pitt CS doesn't save your questions. To generate an answer, we send your question and relevant
+          public Pitt excerpts to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>. Leave out names, student
+          IDs and private records.
+        </p>
       </Field>
     </form>
   )

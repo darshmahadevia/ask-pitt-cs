@@ -1,7 +1,7 @@
-import { createAccordionController } from "@ui-sdk/core/accordion"
 import { useState } from "react"
 import type { Answer } from "../api"
 import { ADVISING_URL, MODE_TITLES, sourcesOnlyNote } from "../content"
+import { followIntoView } from "../motion"
 import { Claims } from "./Claims"
 import { ExternalLink } from "./ExternalLink"
 import { ResultSection } from "./ResultSection"
@@ -14,14 +14,16 @@ type AnswerViewProps = {
 
 export function AnswerView({ answer }: AnswerViewProps) {
   const { mode, claims, sources, reason } = answer
-  const [accordion] = useState(() => createAccordionController())
   const [openIds, setOpenIds] = useState(() => initiallyOpen(answer))
   const [citedId, setCitedId] = useState<string | null>(null)
 
   function openCitation(id: string) {
     setOpenIds((ids) => (ids.includes(id) ? ids : [...ids, id]))
     setCitedId(id)
-    accordion.focus(id)
+    const source = document.getElementById(`source-${sources.findIndex((candidate) => candidate.id === id) + 1}`)
+    if (!source) return
+    source.querySelector("button")?.focus({ preventScroll: true })
+    followIntoView(source)
   }
 
   if (mode === "no_match") {
@@ -37,7 +39,6 @@ export function AnswerView({ answer }: AnswerViewProps) {
   const sourceList = (
     <SourceList
       sources={sources}
-      controller={accordion}
       openIds={openIds}
       onOpenIdsChange={setOpenIds}
       citedId={citedId}

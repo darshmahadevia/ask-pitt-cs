@@ -32,9 +32,9 @@ Citation [1] opens **Capstone Course** and [2] opens **Upper-Level Elective Cour
 
 Use React 19 and TypeScript with [UI SDK](https://ui-sdk.dev/docs/react/components/accordion). Pin matching versions of `@ui-sdk/react` and `@ui-sdk/core` at setup. Both were `0.1.0-beta.26` at review. Use [AI for UI](https://aiforui.dev/) (`aiforui`) to review hierarchy, spacing and touch targets once the skill files are available.
 
-- **Asking.** Examples fill the input. Students submit after seeing the privacy notice. Keep the question visible, announce loading and completion to screen readers, and preserve the draft on errors. Keep the answer in normal document flow and overlay only the temporary loading placeholder.
+- **Asking.** Examples fill the input. Students submit after seeing the privacy notice. Keep the question visible, announce loading and completion to screen readers, and preserve the draft on errors. Keep the answer in normal document flow.
 - **Checking a claim.** Each citation opens its source below the answer and focuses the heading button. Label it descriptively, for example “Source 2, Upper-Level Elective Courses”. Use a controlled UI SDK accordion with `multiple` enabled. Clicking a citation again keeps its source open. Students can compare two excerpts at once.
-- **Motion.** Use `transitions-dev` for the loading reveal and for disclosure timing, easing and reduced motion. UI SDK owns keyboard controls and panel state. Animate its measured panel height using the SDK’s starting and ending styles. Avoid a second toggle handler or animation library.
+- **Motion.** Every change of state is one continuous move, made with the browser’s own view transitions: the question box, tower and page travel to their new places, and old content clears before new content lands. Citations scroll to their source while it opens. UI SDK owns keyboard controls and panel state. Animate its measured panel height using the SDK’s starting and ending styles. With reduced motion, only fades remain. Avoid a second toggle handler or animation library.
 
 ## Build plan
 

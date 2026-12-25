@@ -1,4 +1,3 @@
-import type { AccordionController } from "@ui-sdk/core/accordion"
 import {
   Accordion,
   AccordionHeader,
@@ -13,7 +12,6 @@ import { ChevronIcon, NewTabIcon } from "./Icons"
 
 type SourceListProps = {
   sources: Source[]
-  controller: AccordionController<string>
   openIds: string[]
   onOpenIdsChange: (ids: string[]) => void
   /** The source most recently opened from a citation. */
@@ -24,7 +22,6 @@ type SourceListProps = {
 
 export function SourceList({
   sources,
-  controller,
   openIds,
   onOpenIdsChange,
   citedId,
@@ -35,7 +32,6 @@ export function SourceList({
       className="sources"
       multiple
       hiddenUntilFound
-      controller={controller}
       value={openIds}
       onValueChange={onOpenIdsChange}
     >
@@ -60,21 +56,10 @@ type SourceItemProps = {
 }
 
 function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
-  const elementId = `source-${number}`
   const { heading, location } = placeInDocument(source)
 
-  function revealWhenCited(open: boolean) {
-    if (open && cited) document.getElementById(elementId)?.scrollIntoView({ block: "nearest" })
-  }
-
   return (
-    <AccordionItem
-      id={elementId}
-      className="source"
-      value={source.id}
-      data-cited={cited || undefined}
-      onOpenChangeComplete={revealWhenCited}
-    >
+    <AccordionItem id={`source-${number}`} className="source" value={source.id} data-cited={cited || undefined}>
       <AccordionHeader className="source-header">
         <AccordionTrigger className="source-trigger">
           <span className="marker">
@@ -90,7 +75,9 @@ function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
           <ChevronIcon />
           {showPreview && (
             <span className="source-preview" aria-hidden="true">
-              <span>{source.text}</span>
+              <span>
+                <span>{source.text}</span>
+              </span>
             </span>
           )}
         </AccordionTrigger>
@@ -98,13 +85,15 @@ function SourceItem({ source, number, cited, showPreview }: SourceItemProps) {
       <AccordionPanel className="source-panel">
         <div className="source-body">
           <p className="passage">{passageText(source.text)}</p>
-          <p className="provenance">{provenance(source)}</p>
-          <p className="original">
-            <ExternalLink href={source.url}>
-              {originalLabel(source.url)}
-              <NewTabIcon />
-            </ExternalLink>
-          </p>
+          <div className="origin">
+            <p className="original">
+              <ExternalLink href={source.url}>
+                {originalLabel(source.url)}
+                <NewTabIcon />
+              </ExternalLink>
+            </p>
+            <p className="provenance">{provenance(source)}</p>
+          </div>
           {source.links.length > 0 && (
             <ul className="related-links">
               {source.links.map((link) => (

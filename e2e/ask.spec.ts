@@ -294,6 +294,35 @@ test("picking another example by keyboard fills the box, folds the list and keep
   expect(requests).toBe(0)
 })
 
+test("the site name starts over, even while an answer is on its way", async ({ page }) => {
+  let release = () => {}
+  const hold = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await askQuestion(page, answers.answer, { hold })
+  await expect(page.getByText("Checking pages")).toBeVisible()
+  await page.getByRole("button", { name: "Ask Pitt CS, start over" }).click()
+  await expect(page.getByRole("heading", { name: "Start with an example" })).toBeVisible()
+  await expect(questionBox(page)).toHaveValue("")
+
+  const answered = page.waitForResponse("**/api/ask")
+  release()
+  await answered
+  await questionBox(page).fill("Another question")
+  await expect(page.getByRole("heading", { name: "Answer" })).toHaveCount(0)
+
+  await askButton(page).click()
+  await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
+})
+
+test("a cited source scrolls fully into view as it opens", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 640 })
+  await askQuestion(page, answers.answer)
+  await page.getByRole("button", { name: "Source 2, Upper-Level Elective Courses", exact: true }).click()
+  await expect(page.locator("#source-2 .source-panel")).toHaveCSS("opacity", "1")
+  await expect(page.locator("#source-2")).toBeInViewport({ ratio: 1 })
+})
+
 test("asking the same question again folds the reopened list", async ({ page }) => {
   await askQuestion(page, answers.answer)
   await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible()
@@ -353,7 +382,9 @@ async function expectAccessible(page: Page, state: string) {
   // Contrast is only meaningful once every fade has finished. A panel that is about to fade in has no
   // animation yet, so its opacity and the SDK's transition markers have to be settled as well.
   await page.waitForFunction(() => {
-    const fading = [...document.querySelectorAll(".result-content .result-section, .source-panel, .more-panel")]
+    const fading = [
+      ...document.querySelectorAll(".section-title, .claim, .lead, .note, .sources, .source-panel, .more-panel"),
+    ]
     return (
       document.getAnimations().length === 0 &&
       !document.querySelector("[data-starting-style], [data-ending-style]") &&
