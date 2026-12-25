@@ -1011,6 +1011,8 @@ footer {
 }
 
 .source-section {
+  /* Room for the end of the highlighter when a line fills the column. */
+  padding-inline-end: 0.1875em;
   font-size: 1.0625rem;
   font-weight: 650;
   line-height: 1.4;
