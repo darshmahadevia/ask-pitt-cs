@@ -3,15 +3,14 @@ import { flushSync } from "react-dom"
 const reducesMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /**
- * Applies a state change as one continuous move: whatever is on both screens travels to its new place
- * and the rest fades. The pieces are named in styles.css. Without support, or with reduced motion, the
- * change is immediate. `place` runs once the new page exists, to scroll it before it is shown.
+ * Swaps the first screen and the thread. The question box glides to its new place while everything else
+ * fades, as set out in styles.css. Without support, or with reduced motion, the change is immediate.
  * Resolves once everything has settled.
  */
-export function morph(update: () => void, place?: () => void): Promise<void> {
+export function glide(update: () => void): Promise<void> {
   function change() {
     flushSync(update)
-    place?.()
+    window.scrollTo({ top: 0, behavior: "instant" })
   }
   if (!document.startViewTransition || reducesMotion()) {
     change()
@@ -23,7 +22,20 @@ export function morph(update: () => void, place?: () => void): Promise<void> {
   return transition.finished
 }
 
-const GLIDE_MS = 80
+/** About how long browsers take over a smooth scroll. Not all of them say when it ends. */
+const SCROLL_MS = 500
+
+/** Adds a turn to the thread and scrolls it to the top of the page. Resolves once it is there. */
+export async function scrollToTurn(id: number, update: () => void) {
+  flushSync(update)
+  const still = reducesMotion()
+  document
+    .getElementById(`turn-${id}`)
+    ?.scrollIntoView({ block: "start", behavior: still ? "instant" : "smooth" })
+  if (!still) await new Promise((resolve) => setTimeout(resolve, SCROLL_MS))
+}
+
+const FOLLOW_MS = 80
 const OPENING_MS = 400
 const LIMIT_MS = 1500
 
@@ -59,7 +71,7 @@ export function followIntoView(element: Element) {
     const settled = Math.abs(gap) < 1
 
     if (!settled) {
-      const share = gap * (1 - Math.exp(-(now - previous) / GLIDE_MS))
+      const share = gap * (1 - Math.exp(-(now - previous) / FOLLOW_MS))
       // Browsers can round away anything under a pixel, which would stall the last stretch.
       scrollBy({ top: Math.sign(gap) * Math.max(1, Math.abs(share)), behavior: "instant" })
     }

@@ -205,11 +205,13 @@ test("each new question joins the thread and rises to the top of it", async ({ p
   await expect(asked(page)).toHaveText([QUESTION, "What about directed study?"])
   await expect(answerHeadings(page)).toBeAttached()
 
-  const bar = await page.locator(".masthead").boundingBox()
-  const bubble = await asked(page).last().boundingBox()
-  const below = bubble!.y - (bar!.y + bar!.height)
-  expect(below).toBeGreaterThan(0)
-  expect(below).toBeLessThan(60)
+  const below = async () => {
+    const bar = await page.locator(".masthead").boundingBox()
+    const bubble = await asked(page).last().boundingBox()
+    return bubble!.y - (bar!.y + bar!.height)
+  }
+  await expect.poll(below).toBeLessThan(60)
+  expect(await below()).toBeGreaterThan(0)
 
   // Both answers cite the same pages, and each citation still opens the source under its own answer.
   await page.getByRole("button", { name: "Source 1, Capstone Course", exact: true }).click()
@@ -281,7 +283,7 @@ test("citations and controls are at least 44px to touch", async ({ page }) => {
 })
 
 for (const fonts of ["site", "fallback"] as const) {
-  test(`enlarged text in ${fonts} fonts reflows without overflowing or meeting the tower`, async ({ page }) => {
+  test(`enlarged text in ${fonts} fonts reflows without overflowing`, async ({ page }) => {
     if (fonts === "fallback") await page.route("**/*.woff2", (route) => route.abort())
     await page.goto("/")
     for (const width of [320, 360, 390, 512, 640, 768, 960, 1024, 1280, 1920]) {
@@ -289,16 +291,13 @@ for (const fonts of ["site", "fallback"] as const) {
       for (const scale of [100, 125, 150, 200]) {
         const problems = await page.evaluate((percent) => {
           document.documentElement.style.fontSize = `${percent}%`
-          const tower = document.querySelector(".cathedral")!.getBoundingClientRect()
-          const words = [...document.querySelectorAll(".pitch, .lede, .ask-tray, .examples button")]
           const text = [...document.querySelectorAll("h1, h2, .pitch, .lede, .examples button, .scope li, .privacy")]
           return {
             sideways: document.documentElement.scrollWidth > innerWidth,
             clipped: text.filter((element) => element.scrollWidth > element.clientWidth + 1).map((e) => e.textContent),
-            covered: words.some((element) => element.getBoundingClientRect().bottom > tower.top),
           }
         }, scale)
-        expect(problems, `${width}px at ${scale}%`).toEqual({ sideways: false, clipped: [], covered: false })
+        expect(problems, `${width}px at ${scale}%`).toEqual({ sideways: false, clipped: [] })
       }
     }
   })
@@ -366,16 +365,6 @@ test("nothing covers the answer on a phone held sideways", async ({ page }) => {
   await expect(source.locator(".source-panel")).toHaveCSS("opacity", "1")
   await expect(source).toBeInViewport({ ratio: 0.95 })
   expect(await page.locator(".ask").evaluate((box) => getComputedStyle(box).position)).toBe("relative")
-})
-
-test("writing a question lights the Cathedral", async ({ page }) => {
-  await page.goto("/")
-  const lit = page.locator(".lit-windows [data-on]")
-  const before = await lit.count()
-  await questionBox(page).fill("When is the last day to withdraw?")
-  expect(await lit.count()).toBeGreaterThan(before)
-  await questionBox(page).fill("")
-  await expect(lit).toHaveCount(before)
 })
 
 test("fonts and every other asset come from the site itself", async ({ page, baseURL }) => {

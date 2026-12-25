@@ -1,16 +1,16 @@
 import { Button } from "@ui-sdk/react/button"
-import { type CSSProperties, type ReactNode, useId } from "react"
+import { type ReactNode, useId } from "react"
 import { FAILURE_MESSAGES } from "../content"
 import { keepTogether } from "../format"
 import type { Turn } from "../useThread"
 import { AnswerView } from "./AnswerView"
-import { type AskExample, Examples } from "./Examples"
+import { Examples } from "./Examples"
 import { ResultSection } from "./ResultSection"
 
 type ThreadProps = {
   turns: Turn[]
   onRetry: (turn: Turn) => void
-  onAsk: AskExample
+  onAsk: (question: string) => void
 }
 
 export function Thread({ turns, onRetry, onAsk }: ThreadProps) {
@@ -40,10 +40,10 @@ function TurnView({ turn, onRetry, children }: TurnViewProps) {
   const questionId = useId()
   return (
     <article className="turn" id={`turn-${turn.id}`} aria-labelledby={questionId}>
-      <h2 className="bubble" id={questionId} style={named(`bubble-${turn.id}`)}>
+      <h2 className="bubble" id={questionId}>
         {keepTogether(turn.question)}
       </h2>
-      <div className="response" style={named(`response-${turn.id}`)} aria-busy={turn.status === "loading"}>
+      <div className="response" aria-busy={turn.status === "loading"}>
         <Searching done={turn.status !== "loading"} />
         {turn.status === "answered" && (
           <div className="result-content">
@@ -77,5 +77,3 @@ function Searching({ done }: { done: boolean }) {
     </p>
   )
 }
-
-const named = (name: string) => ({ viewTransitionName: name }) as CSSProperties

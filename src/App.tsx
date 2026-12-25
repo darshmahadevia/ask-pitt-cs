@@ -1,18 +1,12 @@
 import { useRef, useState } from "react"
-import { questionLength } from "./api"
-import { Cathedral } from "./components/Cathedral"
 import { Coverage } from "./components/Coverage"
 import { Examples } from "./components/Examples"
 import { NewChatIcon } from "./components/Icons"
 import { QuestionForm } from "./components/QuestionForm"
-import { Skyline } from "./components/Skyline"
 import { Thread } from "./components/Thread"
 import { FAILURE_MESSAGES, MODE_TITLES } from "./content"
-import { morph } from "./motion"
+import { glide, scrollToTurn } from "./motion"
 import { type Turn, useThread } from "./useThread"
-
-/** The Cathedral is fully lit by a question of about this many characters. */
-const FULL_GLOW_LENGTH = 90
 
 export function App() {
   const [draft, setDraft] = useState("")
@@ -22,22 +16,18 @@ export function App() {
   const chatting = turns.length > 0
   const pending = turns.some((turn) => turn.status === "loading")
 
-  /** The question's words leave the box, or the example, and become its bubble in the thread. */
-  function ask(question: string, origin: HTMLElement | null) {
+  /** The first question turns the page into a thread. Later ones join it, and the page scrolls to them. */
+  function ask(question: string) {
     if (pending) return
-    if (origin) origin.style.viewTransitionName = `bubble-${nextId}`
     focusUnlessTouch()
-    void answer({ id: nextId, question }, (commit) =>
-      morph(
-        () => {
-          if (origin) origin.style.viewTransitionName = ""
-          setDraft("")
-          setIntroduced(true)
-          commit()
-        },
-        () => document.getElementById(`turn-${nextId}`)?.scrollIntoView({ block: "start", behavior: "instant" }),
-      ),
-    )
+    void answer({ id: nextId, question }, (commit) => {
+      const update = () => {
+        setDraft("")
+        setIntroduced(true)
+        commit()
+      }
+      return chatting ? scrollToTurn(nextId, update) : glide(update)
+    })
   }
 
   function retry(turn: Turn) {
@@ -46,13 +36,10 @@ export function App() {
 
   function startOver() {
     reset((commit) =>
-      morph(
-        () => {
-          setDraft("")
-          commit()
-        },
-        () => window.scrollTo({ top: 0, behavior: "instant" }),
-      ),
+      glide(() => {
+        setDraft("")
+        commit()
+      }),
     )
     focusUnlessTouch()
   }
@@ -65,9 +52,7 @@ export function App() {
   return (
     <div className="app" data-chatting={chatting || undefined} data-intro={!introduced || undefined}>
       <header className="masthead">
-        {chatting && <div className="bar" />}
         <div className="page">
-          {chatting && <Cathedral glow={0} />}
           <h1>
             {chatting ? (
               <button type="button" className="home" aria-label="Ask Pitt CS, start over" onClick={startOver}>
@@ -88,7 +73,6 @@ export function App() {
       </header>
       <main>
         <div className="stage">
-          {!chatting && <Skyline glow={Math.min(1, questionLength(draft) / FULL_GLOW_LENGTH)} />}
           {chatting ? (
             <Thread turns={turns} onRetry={retry} onAsk={ask} />
           ) : (
@@ -106,7 +90,7 @@ export function App() {
             ref={questionRef}
             draft={draft}
             onDraftChange={setDraft}
-            onSubmit={(question) => ask(question, questionRef.current)}
+            onSubmit={ask}
             pending={pending}
             chatting={chatting}
           />

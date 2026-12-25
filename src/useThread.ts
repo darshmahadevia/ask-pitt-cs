@@ -10,6 +10,9 @@ export type Turn = { id: number; question: string } & (
 /** Applies a change to the screen, and resolves once it has settled. */
 type Show = (commit: () => void) => Promise<void>
 
+/** Long enough to see that pages were checked, so a quick answer arrives instead of flashing up. */
+const SHORTEST_SEARCH_MS = 300
+
 /** The questions asked on this visit. Each one is answered on its own, and nothing is stored. */
 export function useThread() {
   const [turns, setTurns] = useState<Turn[]>([])
@@ -29,7 +32,7 @@ export function useThread() {
       replace({ id, question, status: "loading" })
     })
     // A quick answer waits for the page to finish moving instead of cutting it off.
-    const [result] = await Promise.all([ask(question), shown])
+    const [result] = await Promise.all([ask(question), shown.then(() => wait(SHORTEST_SEARCH_MS))])
     if (current.current !== request) return
     current.current = null
     replace(
@@ -47,3 +50,5 @@ export function useThread() {
 
   return { turns, nextId, answer, reset }
 }
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
