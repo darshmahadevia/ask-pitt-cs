@@ -8,7 +8,7 @@ from calendar import month_name
 import httpx
 from pydantic import ValidationError
 
-from .models import Generated, Passage, Result, Source
+from .models import Claim, Generated, Passage, Result, Source
 from .search import COURSE, LIVE, normalize_codes
 
 MODEL = "openai/gpt-oss-20b"
@@ -25,6 +25,11 @@ without a term or assume a fact about a student's record."""
 def guidance(passages: list[Passage]) -> str:
     """Identify limitations of the retrieved documents, independent of user wording."""
     first = passages[0]
+    if first.id.startswith("cs-major-"):
+        return (
+            "Different degree requirements are compatible, not conflicting. Use separate "
+            "claims for each requirement. Include approval conditions and exact credits."
+        )
     if first.id == "success-cs-peer-tutoring":
         return (
             "Report only how to book CS peer tutoring. If asked about fees or availability, "
@@ -100,9 +105,14 @@ def checked_result(generated: Generated, passages: list[Passage]) -> Result:
         verdict = r"\byou (?:do not |don't |can(?:not|'t)? |are |meet |qualify |lack |satisfy )"
         if any(re.search(verdict, c.text, re.I) for c in generated.claims):
             raise ValueError("Personal enrollment advice cannot be verified")
-    if generated.mode == "conflict" and len(cited) < 2:
-        raise ValueError("Unattributed conflict")
-    return Result(mode=generated.mode, claims=generated.claims, sources=list(cited.values()))
+    mode = generated.mode
+    if mode == "conflict":
+        if len(cited) < 2:
+            raise ValueError("Unattributed conflict")
+        # Separate requirements on one page do not establish a disagreement between pages.
+        if len({p.url for p in cited.values()}) == 1:
+            mode = "answer"
+    return Result(mode=mode, claims=generated.claims, sources=list(cited.values()))
 
 
 def request_body(question: str, passages: list[Passage]) -> dict:
@@ -115,10 +125,6 @@ def request_body(question: str, passages: list[Passage]) -> dict:
             "How can I arrange CS tutoring? Does the page confirm the cost, which "
             "classes are covered or whether walk-ins are allowed?"
         )
-    if "Catalog comparison unavailable" in first.section and re.search(
-        r"\b(?:meet|qualify|eligible|allowed|can i (?:take|enroll))\b", question, re.I
-    ):
-        question = f"What prerequisites does SCI list for {first.title}? What can't be confirmed?"
     evidence = [
         p.model_dump(include={"id", "title", "section", "period", "text"}) for p in passages
     ]
@@ -163,6 +169,29 @@ async def answer(question: str, passages: list[Passage]) -> Result:
     if not key:
         return fallback
 
+    # Keep disjunctions, transfer rules and grade cutoffs intact. The official listing
+    # can state the requirement but cannot decide individual eligibility.
+    target = passages[0]
+    if "Catalog comparison unavailable" in target.section and re.search(
+        r"\b(?:meet|qualify|eligible|allowed|can i (?:take|enroll)|prereq\w*)\b", question, re.I
+    ):
+        clause = re.search(r"^Course Requirements:\s*(.+)$", target.text, re.M)
+        if not clause:
+            fallback.reason = "insufficient"
+            return fallback
+        code = COURSE.match(target.title)
+        name = code[0] if code else target.title
+        return Result(
+            mode="partial",
+            claims=[
+                Claim(
+                    text=f"SCI lists this rule for {name}: {clause[1].removeprefix('PREQ: ')}. "
+                    "The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
+                    source_ids=[target.id],
+                )
+            ],
+            sources=[target],
+        )
     body = request_body(question, passages)
     # Conservative text budget, including the prompt and response schema. Never cut a clause.
     if len(json.dumps(body, ensure_ascii=False).encode()) > 6000:

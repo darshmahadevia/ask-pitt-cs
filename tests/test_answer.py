@@ -111,3 +111,22 @@ def test_conflict_requires_multiple_passages(monkeypatch, source):
     )
     assert result.mode == "sources"
     assert result.reason == "invalid"
+
+
+def test_two_requirements_from_one_page_do_not_imply_pages_disagree(source):
+    from pitt.answer import checked_result
+    from pitt.models import Claim, Generated
+
+    second = source.model_copy(update={"id": "other", "section": "Other conditions"})
+    result = checked_result(
+        Generated(
+            mode="conflict",
+            claims=[
+                Claim(text="The deadline is March 19.", source_ids=["dates"]),
+                Claim(text="The cutoff is 5pm.", source_ids=["other"]),
+            ],
+        ),
+        [source, second],
+    )
+    assert result.mode == "answer"
+    assert len(result.sources) == 2

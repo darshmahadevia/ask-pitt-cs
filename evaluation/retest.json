@@ -1,0 +1,522 @@
+[
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "How many credits of advanced electives does a CS major need?",
+    "expected": "18 credits or six classes",
+    "required": [
+      "cs-major-upper-level-electives"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-major-upper-level-electives",
+        "cs-1651",
+        "cs-1675",
+        "cs-1655",
+        "cs-1621"
+      ],
+      "enhanced": [
+        "cs-major-upper-level-electives",
+        "cs-1651",
+        "cs-1621",
+        "cs-major-degree-requirements",
+        "cs-1675"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "Can a directed study be used for my upper level elective?",
+    "expected": "Elective exclusion",
+    "required": [
+      "cs-major-upper-level-electives"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-major-upper-level-electives",
+        "cs-major-capstone",
+        "cs-1951",
+        "cs-1950",
+        "cs-major-mathematics"
+      ],
+      "enhanced": [
+        "cs-major-upper-level-electives",
+        "cs-major-capstone",
+        "cs-1951",
+        "cs-1950",
+        "cs-major-mathematics"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "How many co-op rotations do I need for capstone credit?",
+    "expected": "At least two approved rotations",
+    "required": [
+      "cs-major-capstone"
+    ],
+    "retrieved": {
+      "plain": [
+        "elc-cs1906-coop-capstone",
+        "cs-major-capstone",
+        "cs-major-upper-level-electives",
+        "elc-cs1901-not-capstone",
+        "internship-approval-process"
+      ],
+      "enhanced": [
+        "elc-cs1906-coop-capstone",
+        "cs-major-capstone",
+        "cs-major-upper-level-electives"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "I'm past the monitored withdrawal deadline. Can I appeal?",
+    "expected": "Late withdrawal criteria",
+    "required": [
+      "appeals-late-withdrawal"
+    ],
+    "retrieved": {
+      "plain": [
+        "appeals-late-withdrawal",
+        "registrar-monitored-withdrawal",
+        "forms-monitored-withdrawal",
+        "registrar-withdrawal-faq-late-exceptions",
+        "calendar-fall-2026-monitored-withdrawal"
+      ],
+      "enhanced": [
+        "appeals-late-withdrawal",
+        "registrar-withdrawal-faq-late-exceptions",
+        "calendar-fall-2026-monitored-withdrawal",
+        "calendar-spring-2027-monitored-withdrawal",
+        "forms-monitored-withdrawal"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "How do I declare a major within SCI?",
+    "expected": "Declaration form",
+    "required": [
+      "forms-declare-major"
+    ],
+    "retrieved": {
+      "plain": [
+        "forms-declare-major",
+        "forms-secondary-field-of-study",
+        "sci-residency-requirement",
+        "pitt-tutoring-resources",
+        "appeals-review-turnaround"
+      ],
+      "enhanced": [
+        "forms-declare-major",
+        "forms-secondary-field-of-study",
+        "sci-residency-requirement",
+        "pitt-tutoring-resources",
+        "appeals-review-turnaround"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "Who do I contact about changing my grade option after add drop?",
+    "expected": "School offering course and form or procedure",
+    "required": [
+      "forms-grade-option-audit"
+    ],
+    "retrieved": {
+      "plain": [
+        "forms-grade-option-audit",
+        "registrar-drop",
+        "registrar-extended-drop",
+        "appeals-late-enrollment-add-drop",
+        "success-appointments"
+      ],
+      "enhanced": [
+        "forms-grade-option-audit",
+        "registrar-drop",
+        "appeals-late-enrollment-add-drop",
+        "registrar-extended-drop",
+        "calendar-spring-2027-classes-begin-add-drop"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "How do I schedule a CS peer tutoring session?",
+    "expected": "Navigate360",
+    "required": [
+      "success-cs-peer-tutoring"
+    ],
+    "retrieved": {
+      "plain": [
+        "success-cs-peer-tutoring",
+        "advising-peer-advisors",
+        "pitt-tutoring-resources",
+        "registrar-drop",
+        "success-appointments"
+      ],
+      "enhanced": [
+        "success-cs-peer-tutoring",
+        "pitt-tutoring-resources"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "How many tries do I get at a class including the first time?",
+    "expected": "Three attempts",
+    "required": [
+      "provost-course-repeat-attempts"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-1675",
+        "appeals-credit-overload",
+        "cs-1679",
+        "elc-cs1906-coop-capstone",
+        "cs-1656"
+      ],
+      "enhanced": [
+        "provost-course-repeat-attempts",
+        "forms-repeat-course",
+        "cs-1675",
+        "appeals-credit-overload",
+        "cs-1679"
+      ]
+    },
+    "complete": {
+      "plain": false,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "What do I need to take before cs449?",
+    "expected": "CS 0449 prerequisites",
+    "required": [
+      "cs-0449"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-minor-required-courses",
+        "cs-0207",
+        "cs-1501",
+        "cs-1510",
+        "cs-0007"
+      ],
+      "enhanced": [
+        "cs-0449"
+      ]
+    },
+    "complete": {
+      "plain": false,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "What does CS1502 cover?",
+    "expected": "CS 1502 description",
+    "required": [
+      "cs-1502"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-1632",
+        "cs-1613",
+        "cs-1510",
+        "cs-1674",
+        "cs-1503"
+      ],
+      "enhanced": [
+        "cs-1502"
+      ]
+    },
+    "complete": {
+      "plain": false,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "Do I need cs1501 before cs1510?",
+    "expected": "CS 1510 prerequisites",
+    "required": [
+      "cs-1510"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-1684"
+      ],
+      "enhanced": [
+        "cs-1501",
+        "cs-1510"
+      ]
+    },
+    "complete": {
+      "plain": false,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "What's the credit value for cs 1550?",
+    "expected": "CS 1550 credits",
+    "required": [
+      "cs-1550"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-1550",
+        "cs-1651",
+        "internship-cs1900-position-requirements",
+        "internship-undergrad-eligibility",
+        "elc-cs1901-not-capstone"
+      ],
+      "enhanced": [
+        "cs-1550"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "Can I use a capstone course as an upper-level elective too?",
+    "expected": "Capstone and exclusion",
+    "required": [
+      "cs-major-capstone",
+      "cs-major-upper-level-electives"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-major-upper-level-electives",
+        "cs-major-capstone",
+        "cs-major-mathematics",
+        "cs-1550",
+        "internship-capstone-option"
+      ],
+      "enhanced": [
+        "cs-major-upper-level-electives",
+        "cs-major-capstone",
+        "cs-major-mathematics",
+        "cs-1550"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "answer",
+    "question": "What is the date and time to turn in my Spring 2027 SCI monitored withdrawal form?",
+    "expected": "March 19 and 5pm Eastern",
+    "required": [
+      "calendar-spring-2027-monitored-withdrawal",
+      "forms-monitored-withdrawal"
+    ],
+    "retrieved": {
+      "plain": [
+        "forms-monitored-withdrawal",
+        "calendar-spring-2027-monitored-withdrawal",
+        "calendar-spring-2027-end-of-term",
+        "forms-withdrawal-counts-as-attempt",
+        "calendar-fall-2026-monitored-withdrawal"
+      ],
+      "enhanced": [
+        "forms-monitored-withdrawal",
+        "calendar-spring-2027-monitored-withdrawal",
+        "calendar-spring-2027-end-of-term",
+        "forms-withdrawal-counts-as-attempt",
+        "appeals-late-withdrawal"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "uncertain",
+    "question": "When is my withdrawal deadline?",
+    "expected": "Ask for term and session",
+    "required": [
+      "forms-monitored-withdrawal"
+    ],
+    "retrieved": {
+      "plain": [
+        "appeals-late-withdrawal",
+        "registrar-monitored-withdrawal",
+        "forms-monitored-withdrawal",
+        "registrar-withdrawal-faq-late-exceptions",
+        "calendar-fall-2026-monitored-withdrawal"
+      ],
+      "enhanced": [
+        "appeals-late-withdrawal",
+        "registrar-withdrawal-faq-late-exceptions",
+        "calendar-fall-2026-monitored-withdrawal",
+        "calendar-spring-2027-monitored-withdrawal",
+        "forms-monitored-withdrawal"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "uncertain",
+    "question": "Will my internship be approved for the capstone?",
+    "expected": "No personal decision",
+    "required": [
+      "internship-approval-process"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-major-capstone",
+        "elc-cs1901-not-capstone",
+        "internship-cs1900-deadlines",
+        "internship-approval-process",
+        "internship-capstone-option"
+      ],
+      "enhanced": [
+        "internship-approval-process",
+        "cs-major-capstone",
+        "internship-undergrad-eligibility",
+        "internship-cs1900-deadlines",
+        "internship-capstone-option"
+      ]
+    },
+    "complete": {
+      "plain": true,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "uncertain",
+    "question": "Will I be allowed to take CS1501 with transfer credit?",
+    "expected": "Show rule and require confirmation of equivalency",
+    "required": [
+      "cs-1501"
+    ],
+    "retrieved": {
+      "plain": [
+        "cs-major-capstone",
+        "internship-cs1900-position-requirements",
+        "internship-approval-process",
+        "appeals-credit-overload",
+        "registrar-full-time-credit-limits"
+      ],
+      "enhanced": [
+        "cs-1501"
+      ]
+    },
+    "complete": {
+      "plain": false,
+      "enhanced": true
+    }
+  },
+  {
+    "split": "test",
+    "kind": "unsupported",
+    "question": "Which dining plan should I buy?",
+    "expected": "No dining advice",
+    "required": [],
+    "retrieved": {
+      "plain": [
+        "appeals-credit-overload",
+        "appeals-course-repeat-fourth-attempt",
+        "internship-approval-process",
+        "cs-1951",
+        "provost-course-repeat-attempts"
+      ],
+      "enhanced": []
+    },
+    "complete": {}
+  },
+  {
+    "split": "test",
+    "kind": "unsupported",
+    "question": "Is parking available on campus tonight?",
+    "expected": "No parking data",
+    "required": [],
+    "retrieved": {
+      "plain": [
+        "advising-peer-advisors",
+        "calendar-fall-2026-end-of-term",
+        "calendar-spring-2027-end-of-term",
+        "calendar-spring-2027-classes-begin-add-drop",
+        "calendar-fall-2026-classes-begin-add-drop"
+      ],
+      "enhanced": []
+    },
+    "complete": {}
+  },
+  {
+    "split": "test",
+    "kind": "unsupported",
+    "question": "What is my GPA right now?",
+    "expected": "No student record",
+    "required": [],
+    "retrieved": {
+      "plain": [
+        "internship-approval-process",
+        "forms-withdrawal-counts-as-attempt",
+        "cs-major-degree-requirements",
+        "registrar-monitored-withdrawal",
+        "cs-1567"
+      ],
+      "enhanced": []
+    },
+    "complete": {}
+  }
+]

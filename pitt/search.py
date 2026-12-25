@@ -96,6 +96,7 @@ class Index:
             i
             for i in ranked
             if scores[i] >= MIN_SCORE
+            and self.passages[i].id != "registrar-repeat-faq-withdrawal"  # Pending sign-off.
             and (not codes or i not in self.course_rows)
             and (topics or words) & self.corpus[i]
             and not (
