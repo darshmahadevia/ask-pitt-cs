@@ -1,56 +1,92 @@
 # Ask Pitt CS
 
-[Try the live demo](https://ask-pitt-cs.vercel.app) · [Watch the walkthrough](docs/walkthrough.mp4) · [Read the evaluation](evaluation/README.md)
+[![Checks](https://github.com/darshmahadevia/ask-pitt-cs/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/darshmahadevia/ask-pitt-cs/actions/workflows/check.yml)
+[**Try the live app**](https://ask-pitt-cs.vercel.app) · [18-second walkthrough](docs/walkthrough.mp4) · [Retrieval evaluation](evaluation/README.md)
 
-An unofficial question box for University of Pittsburgh CS undergraduates. Ask about prerequisites, major requirements, deadlines, forms, advising or tutoring. Select a citation to read the passage and open the official source.
+Ask a question about studying computer science at the University of Pittsburgh. Get a short answer, then open any citation to read the exact passage on which it relies. No sign-in or saved chat history.
 
-For example, an approved three-credit academic internship can satisfy the capstone, but cannot count toward the upper-level electives. Those conditions live under [two different headings on the same Pitt page](https://www.sci.pitt.edu/academics/undergraduate-degrees/computer-science). The app retrieves and cites each one separately.
+[![Ask Pitt CS homepage with the Cathedral of Learning and a question about withdrawal deadlines](docs/ask-pitt-cs.png)](https://ask-pitt-cs.vercel.app)
 
-The December 25, 2026 snapshot includes **62 undergraduate CS listings** and **55 passages from 17 policy and support documents**. On the first held-out run, enhanced retrieval found every required passage in the top five for 13 of 14 answerable questions. Plain BM25 found them for 10 of 14. These are retrieval results, separate from answer quality.
+## One question, two rules
+
+> Can my internship count as both my capstone and an upper-level CS elective?
+
+**No.** An approved three-credit academic internship can satisfy the capstone. Pitt excludes internships from the 18 credits of upper-level CS electives.
+
+Both rules appear on the [CS major page](https://www.sci.pitt.edu/academics/undergraduate-degrees/computer-science), under different headings. A link to the top of that page leaves the student to find both. Ask Pitt CS opens **Capstone Course** and **Upper-Level Elective Courses** separately, so the student can keep both passages open while checking the answer.
+
+### Try another question
+
+- When and how do I withdraw from a full-term CS class in Spring 2027?
+- I got a C in both CS 0445 and MATH 0480. Do I meet the CS 1501 prerequisites?
+- Where can I get free help with CS 0445? Do I need an appointment?
+
+## How it works
+
+The app uses retrieval-augmented generation over a small, reviewed collection of public Pitt documents. The search index runs in memory, so local search needs no database or model key.
+
+| Stage | Implementation |
+| --- | --- |
+| Ask | [React, TypeScript and UI SDK](src/App.tsx) send one question to [FastAPI](api/ask.py) at `POST /api/ask`. Each request stands alone. |
+| Retrieve | [BM25 search](pitt/search.py) recognizes `cs445` and `CS 0445` as the same course, filters calendar events by term and returns up to five passages. |
+| Answer | [The answer service](pitt/answer.py) uses Groq’s `openai/gpt-oss-20b` for structured claims with source IDs. For prerequisite checks it can quote the full SCI rule directly, preserving alternatives and grade thresholds. |
+| Check | The server rejects unknown citation IDs and checks details such as dates, grades and credit counts against cited text. [The source viewer](src/components/SourceList.tsx) gets excerpts and links from the collection. |
+
+**When the evidence runs out**, the app can give a partial answer, flag conflicting sources or say it found no match. If the model times out, hits a quota or returns an invalid answer, students can still read the retrieved passages in **Sources only** mode.
+
+## Does search find the right passages?
+
+The [benchmark](evaluation/questions.csv) has 10 development questions and 20 held-out questions. Of the held-out questions, 14 have answers in the collection. A question counts as a success only when **every required passage** appears in the top five results. For a withdrawal question, finding the deadline alone misses the required form.
+
+| Search method | Complete retrieval on the first held-out run |
+| --- | ---: |
+| Plain BM25 | 10 / 14 |
+| BM25 with course normalization, curated terms and filtering | **13 / 14** |
+
+The missed question asked for the “credit value” of CS 1550. The lookup recognized “credits” but missed the singular. After that fix, the same set scored 14/14 in a regression run. The original 13/14 is the fair comparison. This small benchmark measures retrieval only. A model can still misinterpret a passage.
+
+[Read the methodology](evaluation/README.md) · [First run](evaluation/first-run.json) · [Regression run](evaluation/retest.json)
 
 ## Run locally
 
-Use Python 3.12 and Node 24. In the repository root, start the API.
+Use **Python 3.12** and **Node.js 24**. The checked-in snapshot works without API credentials.
 
 ```sh
+git clone https://github.com/darshmahadevia/ask-pitt-cs.git
+cd ask-pitt-cs
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m uvicorn api.ask:app --reload
 ```
 
-Start the web app in a second terminal.
+In a second terminal, run these commands from the repository root.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The checked-in snapshot works offline once dependencies are installed. With no model key, a question returns original passages and links. For AI responses, set `GROQ_API_KEY` in the API process environment before starting Uvicorn. Keep it out of the client and Git. For public use, enable [Zero Data Retention](https://console.groq.com/docs/your-data) in the Groq organization.
+Open the URL printed by Vite. It proxies `/api` to FastAPI on port 8000. To enable generated answers, set `GROQ_API_KEY` in the server environment before starting Uvicorn. Keep the key out of the client and Git.
 
-## How an answer is built
-
-1. The React page sends one question of up to 500 characters to `POST /api/ask`. The app stores no chat history. A question may contain personal information, so leave out student IDs, names and private records.
-2. FastAPI searches a packaged set of public Pitt passages with BM25. It recognizes equivalent course codes such as `cs445` and `CS 0445`. It retrieves up to five passages. Live seat requests go directly to the official schedule link.
-3. For eligibility questions with a published prerequisite clause, the configured service quotes the clause directly and leaves personal decisions to advising. For general tutoring guidance, it removes personal course details. Otherwise, when configured, the server sends the question and matching passages to Groq's `openai/gpt-oss-20b` for a structured response. It validates citation IDs and checks factual details such as dates against the cited text. Links always come from the collection.
-4. A timeout, quota limit or failed claim check returns passages. Weak matches can return no answer. A citation establishes where to check a claim. A model can still misinterpret it, so confirm consequential decisions with [SCI advising](https://www.sci.pitt.edu/student-resources/academic-advising).
-
-## Update the snapshot
-
-Read the [policy notes](data/policies.md) and [course notes](data/courses.md). Review changes before committing. Course pages are SCI listings. Pitt's catalog did not reliably return content to the importer, so the app cannot confirm catalog equivalencies. Sections, seat counts and personal approvals are outside coverage.
+<details>
+<summary><strong>Try the API directly</strong></summary>
 
 ```sh
-python scripts/check_policies.py
-python scripts/refresh_courses.py --dry-run
-python scripts/refresh_courses.py
-git diff -- data
+curl -sS http://127.0.0.1:8000/api/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"Can my internship count as both my capstone and an upper-level CS elective?"}' \
+  | python -m json.tool
 ```
 
-The catalog comparison is unavailable. The calendar covers selected Fall 2026 and Spring 2027 dates. The search excludes one Registrar FAQ passage pending sign-off.
+Without a key, look for `"mode": "sources"` and the two CS major passages. The [response models](pitt/models.py) define claims, source metadata and fallback reasons.
 
-The policy check flags changed wording and documents requiring manual review. It never replaces a reviewed excerpt. Check PDF calendar rows visually across page boundaries. Refresh source dates only after verification.
+</details>
 
-## Verify
+<details>
+<summary><strong>Run tests and reproduce the evaluation</strong></summary>
+
+Run from the repository root with the Python environment activated.
 
 ```sh
 ruff check .
@@ -63,8 +99,36 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-## Deployment
+[GitHub Actions](.github/workflows/check.yml) runs these checks on pushes and pull requests. [Playwright tests](e2e/ask.spec.ts) cover the desktop and mobile interfaces, keyboard navigation, citation focus, reduced motion, enlarged text and axe accessibility checks in light and dark modes.
 
-Use a personal Vercel Hobby project with the Vite preset. The static client and Python function share an origin. Add the Groq key as a sensitive production variable and apply a per-IP firewall rule to the question endpoint. The demo uses six requests per minute per IP. Hosting and model quotas are shared, so availability varies.
+</details>
 
-Inspired by [Northbridge Guide](https://github.com/Het-Jethva/genai-proj). This project uses its own implementation and public Pitt materials. The University of Pittsburgh does not operate or endorse it.
+<details>
+<summary><strong>Refresh Pitt documents</strong></summary>
+
+Read the [policy notes](data/policies.md) and [course notes](data/courses.md) first.
+
+```sh
+python scripts/check_policies.py
+python scripts/refresh_courses.py --dry-run
+python scripts/refresh_courses.py
+git diff -- data
+```
+
+The policy checker flags changed wording for manual review. It never overwrites reviewed passages. Check PDF calendar entries across page boundaries and update verification dates only after checking the originals.
+
+</details>
+
+## Coverage and privacy
+
+The December 25, 2026 snapshot covers **62 undergraduate CS course listings** and **55 passages from 17 policy and support documents** for the Pittsburgh campus. Calendar coverage includes selected Fall 2026 and Spring 2027 dates. One Registrar FAQ passage is excluded from search pending review.
+
+Course rules come from SCI listings. The importer could not reliably access the catalog, so the app cannot confirm catalog equivalencies or individual eligibility. Check the [live schedule](https://courses.sci.pitt.edu/) for seats and [SCI advising](https://www.sci.pitt.edu/student-resources/academic-advising) for approvals and exceptions.
+
+The app stores no question history. When generating an answer, the server sends the current question and relevant public passages to Groq. **Leave out names, student IDs and private records.**
+
+The public demo serves Vite and FastAPI on one Vercel project with a limit of six questions per minute per IP. For a public deployment, store the model key as a sensitive server variable, enable [Groq Zero Data Retention](https://console.groq.com/docs/your-data) and apply a rate limit to the API route.
+
+---
+
+An independent student project inspired by [Northbridge Guide](https://github.com/Het-Jethva/genai-proj). The University of Pittsburgh does not operate or endorse Ask Pitt CS.
