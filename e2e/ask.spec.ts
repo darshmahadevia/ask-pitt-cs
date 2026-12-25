@@ -335,17 +335,31 @@ for (const colorScheme of ["light", "dark"] as const) {
       await askQuestion(page, body)
       await expect(page.locator(".result-content")).toBeVisible()
       const citation = page.locator(".citation button").first()
-      if (await citation.count()) await citation.click()
+      if (await citation.count()) {
+        await citation.click()
+        await expect(page.locator("[data-cited] .source-panel")).toHaveCSS("opacity", "1")
+      }
       await expectAccessible(page, name)
       await moreToggle(page).click()
+      await expect(moreToggle(page)).toHaveAttribute("aria-expanded", "true")
+      await expect(page.locator(".more-panel")).toHaveCSS("opacity", "1")
+      await expect(page.locator(".coverage")).toBeVisible()
       await expectAccessible(page, `${name} with examples open`)
     }
   })
 }
 
 async function expectAccessible(page: Page, state: string) {
-  // Contrast is only meaningful once a fade has finished.
-  await page.waitForFunction(() => document.getAnimations().length === 0)
+  // Contrast is only meaningful once every fade has finished. A panel that is about to fade in has no
+  // animation yet, so its opacity and the SDK's transition markers have to be settled as well.
+  await page.waitForFunction(() => {
+    const fading = [...document.querySelectorAll(".result-content .result-section, .source-panel, .more-panel")]
+    return (
+      document.getAnimations().length === 0 &&
+      !document.querySelector("[data-starting-style], [data-ending-style]") &&
+      fading.every((element) => !element.checkVisibility() || getComputedStyle(element).opacity === "1")
+    )
+  })
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations, state).toEqual([])
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
