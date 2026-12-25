@@ -19,7 +19,7 @@ total, direct answer first. Each claim must cite the IDs supporting that exact c
 Use the evidence's own dates, credits, grades and course codes. Include deadlines, times,
 conditions and form names when relevant. No URLs, markdown or inline citations.
 Never infer approval, seat availability, transfer equivalency, or missing policies.
-If asked about individual eligibility, use partial. ONLY list the target course's
+If no term is specified for a date, ask for the term, never assume one.\nIf asked about individual eligibility, use partial. ONLY list the target course's
 published requirements. Say 'SCI lists ...' and 'Catalog comparison unavailable'
 if only SCI is available. NEVER say the student lacks a course, qualifies, meets
 requirements, or can/cannot enroll. Their record and substitutions are unknown.
@@ -32,6 +32,11 @@ For an unsupported request use insufficient with no claims."""
 def facts(text: str) -> set[str]:
     """Extract high-impact literals. Presence alone does not imply entailment."""
     text = normalize_codes(text)
+    text = re.sub(
+        r"\b(1[0-2]|0?[1-9])/(\d{1,2})/(\d{4})\b",
+        lambda m: f"{month_name[int(m[1])]} {int(m[2])}, {m[3]}",
+        text,
+    )
     text = re.sub(r"\b(\d+)(?:[:.]00)?\s*([ap])\.?m\.?", r"\1\2m", text, flags=re.I)
     text = re.sub(r"\b(\d+)(st|nd|rd|th)\b", r"\1", text)
     for i, word in enumerate("zero one two three four five six seven eight nine ten".split()):

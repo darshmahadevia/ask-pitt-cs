@@ -1,0 +1,36 @@
+{
+  "tune": [
+    ["cs-major-capstone", "cs-major-upper-level-electives"],
+    ["calendar-spring-2027-monitored-withdrawal", "forms-monitored-withdrawal"],
+    ["cs-1501"],
+    ["success-cs-peer-tutoring"],
+    ["forms-withdrawal-counts-as-attempt", "provost-course-repeat-attempts"],
+    [],
+    [],
+    ["cs-0445"],
+    ["advising-assigned-advisor"],
+    []
+  ],
+  "test": [
+    ["cs-major-upper-level-electives"],
+    ["cs-major-upper-level-electives"],
+    ["cs-major-capstone"],
+    ["appeals-late-withdrawal"],
+    ["forms-declare-major"],
+    ["forms-grade-option-audit"],
+    ["success-cs-peer-tutoring"],
+    ["provost-course-repeat-attempts"],
+    ["cs-0449"],
+    ["cs-1502"],
+    ["cs-1510"],
+    ["cs-1550"],
+    ["cs-major-capstone", "cs-major-upper-level-electives"],
+    ["calendar-spring-2027-monitored-withdrawal", "forms-monitored-withdrawal"],
+    ["forms-monitored-withdrawal"],
+    ["internship-approval-process"],
+    ["cs-1501"],
+    [],
+    [],
+    []
+  ]
+}

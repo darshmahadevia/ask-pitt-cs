@@ -77,21 +77,32 @@ class Index:
             "eligible",
             "transfer",
         }
+        if not codes and len(words) >= 3 and all(len(words & doc) < 2 for doc in self.corpus):
+            return []
         if codes and (not words or lookup):
             return [self.passages[i] for i in direct[:5]]
 
+        # A term match should select the right event, not crowd out the form or policy.
+        term = re.search(r"\b(fall|spring|summer)\s+20\d\d\b", question, re.I)
+        topics = words - {"cs", "sci", "term", "full", "spring", "fall", "summer"}
+        topics = {t for t in topics if not t.isdecimal()}
         candidates = [
             i
             for i in ranked
             if scores[i] >= MIN_SCORE
             and (not codes or i not in self.course_rows)
-            and words & self.corpus[i]
+            and (topics or words) & self.corpus[i]
+            and not (
+                term
+                and self.passages[i].id.startswith("calendar-")
+                and term[0].lower() != (self.passages[i].period or "").lower()
+            )
         ]
         if not candidates:
             return [self.passages[i] for i in direct[:5]]
         floor = scores[candidates[0]] * RELATIVE_FLOOR
         chosen = [i for i in candidates if scores[i] >= floor]
-        return [self.passages[i] for i in (chosen + direct)[:5]]
+        return [self.passages[i] for i in (chosen if len(chosen) >= 2 else chosen + direct)[:5]]
 
 
 def load_passages() -> list[Passage]:
