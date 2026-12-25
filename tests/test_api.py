@@ -1,0 +1,49 @@
+import asyncio
+
+import httpx
+import pytest
+
+from api.ask import app
+
+
+def post(body):
+    async def request():
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=app), base_url="http://test"
+        ) as client:
+            return await client.post("/api/ask", json=body)
+
+    return asyncio.run(request())
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {},
+        {"question": "   "},
+        {"question": "x" * 501},
+        {"question": "hello", "history": ["sensitive"]},
+        {"question": 12},
+    ],
+)
+def test_invalid_input_not_reflected(body):
+    r = post(body)
+    assert r.status_code == 422
+    assert "sensitive" not in r.text
+    assert r.headers["cache-control"] == "no-store"
+
+
+def test_no_key_returns_sources_without_search_metadata(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    r = post({"question": "What are the prerequisites for cs445?"})
+    assert r.status_code == 200
+    assert r.headers["cache-control"] == "no-store"
+    result = r.json()
+    assert result["mode"] == "sources"
+    assert result["sources"][0]["id"] == "cs-0445"
+    assert "keywords" not in result["sources"][0]
+    assert not result["claims"]
+
+
+def test_live_seats_are_out_of_scope():
+    assert post({"question": "Are there seats in CS 1501 right now?"}).json()["mode"] == "no_match"
