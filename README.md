@@ -1,6 +1,6 @@
 # Ask Pitt CS
 
-[Try the live demo](https://ask-pitt-cs.vercel.app) · [Watch the 13-second walkthrough](docs/walkthrough.mp4) · [Read the evaluation](evaluation/README.md)
+[Try the live demo](https://ask-pitt-cs.vercel.app) · [Watch the walkthrough](docs/walkthrough.mp4) · [Read the evaluation](evaluation/README.md)
 
 An unofficial question box for University of Pittsburgh CS undergraduates. Ask about prerequisites, major requirements, deadlines, forms, advising or tutoring. Select a citation to read the passage and open the official source.
 
