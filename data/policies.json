@@ -1,0 +1,1557 @@
+[
+  {
+    "id": "cs-major-degree-requirements",
+    "title": "B.S. in Computer Science",
+    "section": "Degree Requirements",
+    "text": "Graduation requirements differ among degrees. However, all degrees require a minimum of 120 passing credits with a minimum 2.00 overall GPA, completion of the School’s Foundation Courses, General Education Requirements, Major Requirements, Secondary Field of Study, and a Capstone Experience. Students must also satisfy the School of Computing and Information residency requirements.",
+    "url": "https://www.sci.pitt.edu/academics/undergraduate-degrees/computer-science",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Bachelor's degree and general education requirements (Pitt Catalog)",
+        "url": "https://catalog.upp.pitt.edu/content.php?catoid=241&navoid=27419#bachelors_degree_requirements"
+      },
+      {
+        "label": "SCI residency requirements (Pitt Catalog)",
+        "url": "https://catalog.upp.pitt.edu/content.php?catoid=241&navoid=27419#academic_regulations_and_standards"
+      },
+      {
+        "label": "Full computer science degree requirements (Pitt Catalog)",
+        "url": "https://catalog.upp.pitt.edu/preview_program.php?catoid=241&poid=79354&returnto=27419"
+      }
+    ],
+    "keywords": [
+      "cs major",
+      "computer science major",
+      "bs computer science",
+      "degree requirements",
+      "graduation requirements",
+      "120 credits",
+      "minimum gpa",
+      "2.00 gpa",
+      "foundation courses",
+      "general education",
+      "gen ed",
+      "secondary field of study",
+      "capstone",
+      "residency"
+    ]
+  },
+  {
+    "id": "cs-major-upper-level-electives",
+    "title": "B.S. in Computer Science",
+    "section": "Required Courses for the Major › Upper-Level Elective Courses",
+    "text": "Students must complete 18 credits or six courses of upper-level electives (numbered 1500 or higher). Internships, directed studies, capstone courses and co-op courses may not be used to satisfy this requirement (see Capstone Course section for details).",
+    "url": "https://www.sci.pitt.edu/academics/undergraduate-degrees/computer-science",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Full computer science degree requirements (Pitt Catalog)",
+        "url": "https://catalog.upp.pitt.edu/preview_program.php?catoid=241&poid=79354&returnto=27419"
+      }
+    ],
+    "keywords": [
+      "upper-level elective",
+      "upper level elective",
+      "cs elective",
+      "electives",
+      "18 credits",
+      "six courses",
+      "1500 or higher",
+      "internship",
+      "directed study",
+      "co-op",
+      "coop",
+      "capstone",
+      "count toward elective",
+      "double count",
+      "both"
+    ]
+  },
+  {
+    "id": "cs-major-mathematics",
+    "title": "B.S. in Computer Science",
+    "section": "Required Courses for the Major › Upper-Level Elective Courses (mathematics requirement)",
+    "text": "A minimum of seven credits in mathematics must be completed as follows: … Note: Students should complete their required mathematics courses early since there are pre- or co-requisites for other courses in the curriculum. Typically, MATH 0220 would be completed in the first year. Students may elect to take MATH 1180 - Linear Algebra 1 as an alternative to MATH 0280.",
+    "url": "https://www.sci.pitt.edu/academics/undergraduate-degrees/computer-science",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Full computer science degree requirements (Pitt Catalog)",
+        "url": "https://catalog.upp.pitt.edu/preview_program.php?catoid=241&poid=79354&returnto=27419"
+      }
+    ],
+    "keywords": [
+      "math requirement",
+      "mathematics",
+      "seven credits",
+      "calculus",
+      "math 0220",
+      "math220",
+      "math 220",
+      "linear algebra",
+      "math 0280",
+      "math280",
+      "math 1180",
+      "math1180",
+      "math courses"
+    ]
+  },
+  {
+    "id": "cs-major-capstone",
+    "title": "B.S. in Computer Science",
+    "section": "Required Courses for the Major › Capstone Course",
+    "text": "All computer science majors must complete a capstone experience prior to graduation. The capstone experience may be satisfied through:\nCompletion of an approved three-credit academic internship\nCompletion of an approved three-credit directed research project\nCompletion of a capstone designated course\nCompletion of at least two rotations of an approved co-op\nStudents are allowed to complete more than one capstone experience but a capstone course may NOT be used in place of a CS Upper-Level Elective course.",
+    "url": "https://www.sci.pitt.edu/academics/undergraduate-degrees/computer-science",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Experiential Learning Courses (capstone-eligible courses)",
+        "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses"
+      },
+      {
+        "label": "Internship Policies & Procedures",
+        "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/internship-policies-procedures"
+      },
+      {
+        "label": "Full computer science degree requirements (Pitt Catalog)",
+        "url": "https://catalog.upp.pitt.edu/preview_program.php?catoid=241&poid=79354&returnto=27419"
+      }
+    ],
+    "keywords": [
+      "capstone",
+      "capstone experience",
+      "internship",
+      "three-credit internship",
+      "directed research",
+      "co-op",
+      "coop",
+      "rotations",
+      "capstone course",
+      "upper-level elective",
+      "cs 1900",
+      "cs1900",
+      "cs 1980",
+      "cs1980",
+      "cs 1906",
+      "cs1906",
+      "count as both",
+      "double count"
+    ]
+  },
+  {
+    "id": "cs-minor-required-courses",
+    "title": "Minor in Computer Science",
+    "section": "Required Courses",
+    "text": "CMPINF 0401 - Intermediate Programming*\nCS 0445 - Algorithms and Data Structures 1\nCS 0447 - Computer Organization and Assembly Language\nCS 1501 - Algorithms & Data Structures 2\nand one of the two courses: CS 0441 - Discrete Structures for CS or CS 0449 - Introduction to Systems Software**.\n*CMPINF 0401 requires programming experience as a prerequisite. A student without any programming background would be advised to take the 3 credit course CS 0007 as preparation for CMPINF 0401.",
+    "url": "https://www.sci.pitt.edu/academics/undergraduate-degrees/minors/minor-computer-science",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Full minor in computer science requirements (Pitt Catalog)",
+        "url": "https://catalog.upp.pitt.edu/preview_program.php?catoid=241&poid=79356&returnto=27419"
+      }
+    ],
+    "keywords": [
+      "cs minor",
+      "computer science minor",
+      "minor requirements",
+      "cmpinf 0401",
+      "cmpinf401",
+      "cs 0445",
+      "cs445",
+      "cs0445",
+      "cs 0447",
+      "cs447",
+      "cs 1501",
+      "cs1501",
+      "cs 0441",
+      "cs441",
+      "cs 0449",
+      "cs449",
+      "cs 0007",
+      "cs7"
+    ]
+  },
+  {
+    "id": "internship-undergrad-eligibility",
+    "title": "Internship Policies & Procedures",
+    "section": "Undergraduate Internships › Participation (page updated December 2025)",
+    "text": "Undergraduate students are eligible to earn credit for internships if they:\nAre a declared computer science or information science major (CS 1900, INFSCI 1720) or in a related major looking to gain technical experience (CS 1901); joint majors require special approval\nAre in good academic standing (GPA 2.0 or above)\nHave successfully completed 60+ credits prior to the internship, as well as all 400 level CS courses with a C or better, CS 1501 with a C or better (CS 1900) or successfully completed five Information Science courses with a C or better (INFSCI 1720) … Have submitted an internship for credit application via Handshake prior to working\nHave an application approved before the internship begins and be enrolled in the internship course before add/drop ends",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/internship-policies-procedures",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Handshake",
+        "url": "https://pitt.joinhandshake.com/"
+      },
+      {
+        "label": "Experiential Learning Courses",
+        "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses"
+      },
+      {
+        "label": "SCI Academic Advising",
+        "url": "https://www.sci.pitt.edu/student-resources/academic-advising"
+      }
+    ],
+    "keywords": [
+      "internship credit",
+      "internship eligibility",
+      "cs 1900",
+      "cs1900",
+      "cs 1901",
+      "cs1901",
+      "60 credits",
+      "good standing",
+      "handshake",
+      "approval",
+      "add/drop",
+      "capstone internship",
+      "eligible"
+    ]
+  },
+  {
+    "id": "internship-cs1900-position-requirements",
+    "title": "Internship Policies & Procedures",
+    "section": "Undergraduate Internships › Position Requirements › CS 1900",
+    "text": "May be full-time or part-time (minimum 120 hours, typically 12 weeks or more) with or without pay\nThe work should directly involve skills/abilities learned in CS coursework or that otherwise relate to the CS degree and be supervised by a technical employee\nNo contract work is allowed. Suitable examples include roles in software development, software testing, database administration, network administration, etc.\nAny concerns about an internship not being credit-bearing should be directed to the student’s faculty sponsor\nInternship employers from CS 1901 cannot be used for CS 1900 credit unless it's a drastically different role and departmental approval has been granted",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/internship-policies-procedures",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Experiential Learning Courses",
+        "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses"
+      }
+    ],
+    "keywords": [
+      "cs 1900",
+      "cs1900",
+      "internship requirements",
+      "120 hours",
+      "paid",
+      "unpaid",
+      "part-time",
+      "full-time",
+      "contract work",
+      "technical supervisor",
+      "faculty sponsor",
+      "credit-bearing"
+    ]
+  },
+  {
+    "id": "internship-approval-process",
+    "title": "Internship Policies & Procedures",
+    "section": "Undergraduate Internships › Applying for Credit",
+    "text": "The application now goes through a series of approvals: academic advising (to confirm the student is eligible to enroll in capstone when applicable), the internship site (to confirm work details), the faculty sponsor or the course instructor (to confirm the internship is credit worthy), and then the Manager of Experiential Learning. … The internship application approval process can take up to a month, so please plan accordingly.",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/internship-policies-procedures",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Handshake",
+        "url": "https://pitt.joinhandshake.com/"
+      },
+      {
+        "label": "Experiential Learning Courses",
+        "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses"
+      }
+    ],
+    "keywords": [
+      "internship application",
+      "approval",
+      "handshake",
+      "permission code",
+      "faculty sponsor",
+      "how long",
+      "month",
+      "apply for internship credit",
+      "capstone"
+    ]
+  },
+  {
+    "id": "internship-cs1900-deadlines",
+    "title": "Internship Policies & Procedures",
+    "section": "Undergraduate Internships › Deadlines",
+    "text": "Specific deadlines vary by course, but the internship application approval process can take up to a month, so students should plan accordingly. They should make every effort to apply and be approved by established deadlines. No retroactive credit will be given.\nCS 1900:\nStudents pursuing fall/spring internships must be approved and enrolled before add/drop ends for that term. For summer internships, the entire approval process must be completed by 5/1 for offers accepted before that date. For offers obtained after 5/1, the deadline is 6/1. Offers received after 6/1 will be reviewed on a case-by-case basis to determine if there’s enough time to earn credit.",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/internship-policies-procedures",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Handshake",
+        "url": "https://pitt.joinhandshake.com/"
+      }
+    ],
+    "keywords": [
+      "internship deadline",
+      "cs 1900",
+      "cs1900",
+      "retroactive credit",
+      "summer internship",
+      "5/1",
+      "6/1",
+      "add/drop",
+      "approved",
+      "enrolled"
+    ]
+  },
+  {
+    "id": "internship-cs1900-enrollment",
+    "title": "Internship Policies & Procedures",
+    "section": "Undergraduate Internships › Enrollment › CS 1900",
+    "text": "Fall/Fall option: student interns in the fall and enrolls in CS 1900 in the fall\nSpring/Spring option: student interns in the spring and enrolls in CS 1900 in the spring\nSummer/Fall option: student interns in the summer and enrolls in CS 1900 in the fall\nSummer/Summer option: student interns in the summer and enrolls in CS 1900 in the summer (requires departmental permission, even if CPT/work authorization is needed)\nStudents must enroll in 3 credits to fulfill the capstone requirement",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/internship-policies-procedures",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Experiential Learning Courses",
+        "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses"
+      }
+    ],
+    "keywords": [
+      "cs 1900",
+      "cs1900",
+      "enroll",
+      "summer internship",
+      "fall enrollment",
+      "3 credits",
+      "three credits",
+      "capstone requirement",
+      "cpt",
+      "work authorization"
+    ]
+  },
+  {
+    "id": "internship-capstone-option",
+    "title": "Internship Policies & Procedures",
+    "section": "Undergraduate Internships › Capstone Option",
+    "text": "Successful completion of CS 1900 or INFSCI 1720 and a summary paper can be used to satisfy the capstone graduation requirement.\nCapstone papers must be submitted before the end of finals week during the term the student is enrolled in the course.",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/internship-policies-procedures",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Experiential Learning Courses (learning agreements)",
+        "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses"
+      }
+    ],
+    "keywords": [
+      "capstone",
+      "internship capstone",
+      "cs 1900",
+      "cs1900",
+      "summary paper",
+      "capstone paper",
+      "finals week",
+      "graduation requirement"
+    ]
+  },
+  {
+    "id": "elc-cs1901-not-capstone",
+    "title": "Experiential Learning Courses",
+    "section": "Undergraduate Courses › CS 1901 - Internship",
+    "text": "Eligible for Capstone: No … The number of internship hours per week will determine the credit amount a student should be enrolled in the course (between 1-3 credits).",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Internship Policies & Procedures",
+        "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/internship-policies-procedures"
+      }
+    ],
+    "keywords": [
+      "cs 1901",
+      "cs1901",
+      "internship",
+      "not capstone",
+      "1-3 credits",
+      "variable credit"
+    ]
+  },
+  {
+    "id": "elc-cs1906-coop-capstone",
+    "title": "Experiential Learning Courses",
+    "section": "Undergraduate Courses › CS 1906 - Co-Op Program (Eligible for Capstone)",
+    "text": "Prerequisites: Must be a declared or intended CS major and have successfully completed at least the first semester of sophomore year prior to the first rotation. Must be in good academic standing. Must not have completed two rotations or be in the final semester of the degree. Must have submitted a co-op for credit via Handshake at least a semester prior to working. Must have an application approved and be enrolled before add/drop ends.\nEligible for Capstone: Yes, must complete two co-op rotations to fulfill capstone requirements",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Co-op policies and procedures",
+        "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/cooperative-education-programs-co-ops-policies-and"
+      },
+      {
+        "label": "Handshake",
+        "url": "https://pitt.joinhandshake.com/"
+      }
+    ],
+    "keywords": [
+      "co-op",
+      "coop",
+      "cs 1906",
+      "cs1906",
+      "rotations",
+      "two rotations",
+      "capstone",
+      "sophomore"
+    ]
+  },
+  {
+    "id": "elc-cs1980-team-project-capstone",
+    "title": "Experiential Learning Courses",
+    "section": "Undergraduate Courses › CS 1980 - Team Project Design & Implementation (Eligible for Capstone)",
+    "text": "Eligible for Capstone: Yes … Position Requirements: Students will choose a project from proposals provided by faculty and industry partners for that term. Teams will consist of 3-4 students who will be supervised by a project mentor. Attendance at capstone meetings is also required.\nProcess to Enroll: Student discusses the option with their academic advisor and enrolls.",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI Academic Advising",
+        "url": "https://www.sci.pitt.edu/student-resources/academic-advising"
+      }
+    ],
+    "keywords": [
+      "cs 1980",
+      "cs1980",
+      "team project",
+      "capstone course",
+      "capstone designated course",
+      "project mentor"
+    ]
+  },
+  {
+    "id": "elc-cs1950-directed-research-capstone",
+    "title": "Experiential Learning Courses",
+    "section": "Undergraduate Courses › CS 1950 - Directed Research (Capstone)",
+    "text": "Eligible for Capstone: Yes … Position Requirements: May be full-time or part-time (minimum 120 hours, typically 12 weeks or more), but cannot be paid. The work should directly involve skills/abilities learned in CS coursework or that otherwise relate to the CS degree. The work should be directed and supervised by a full-time faculty member in the CS department.",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/experiential-learning-courses",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Handshake",
+        "url": "https://pitt.joinhandshake.com/"
+      }
+    ],
+    "keywords": [
+      "cs 1950",
+      "cs1950",
+      "directed research",
+      "research capstone",
+      "unpaid",
+      "faculty supervisor",
+      "capstone"
+    ]
+  },
+  {
+    "id": "forms-monitored-withdrawal",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Withdraw from a Course (Monitored Withdrawal)",
+    "text": "After the add/drop period has ended, you may withdraw from a course by completing a Monitored Withdrawal Request form. Submit this form for all SCI courses no later than the monitored withdrawal deadline published in the University’s Academic Calendar for the term. All forms must be received by 5:00 PM Eastern Time.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Withdraw from SCI courses (CMPINF, CS, INFSCI) form",
+        "url": "https://powerforms.docusign.net/3c322a67-199a-448b-86f8-c55a4878e551?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb&accountId=5f235d73-8911-4785-9715-399671fb99eb&recipientLang=en"
+      },
+      {
+        "label": "University Monitored Withdrawal Request Form (all other Pitt courses)",
+        "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/University_Monitored_Withdrawal_Request_Form.pdf"
+      },
+      {
+        "label": "University Academic Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      }
+    ],
+    "keywords": [
+      "withdraw",
+      "withdrawal",
+      "monitored withdrawal",
+      "drop a class after add/drop",
+      "w grade",
+      "5:00 pm",
+      "5 pm",
+      "eastern time",
+      "deadline",
+      "form",
+      "docusign",
+      "how to withdraw",
+      "withdraw from a cs class",
+      "cs class",
+      "cs course",
+      "cmpinf",
+      "infsci",
+      "sci courses",
+      "full-term class",
+      "submit withdrawal form",
+      "time"
+    ]
+  },
+  {
+    "id": "forms-withdrawal-counts-as-attempt",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Withdraw from a Course (Monitored Withdrawal) › Notice",
+    "text": "NOTICE: Starting in the Fall 2025 term, withdrawals from a course now count as an official attempt. This means that they count towards the number of repeats you have when taking a course. Students can only repeat a course twice, for a total of three attempts. You can see the policy update here: https://www.provost.pitt.edu/course-repeat. For questions about the impact of a Withdrawal on your record, please reach out to your advisor.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": "Fall 2025 onward",
+    "links": [
+      {
+        "label": "Course Repeat regulation (Office of the Provost)",
+        "url": "https://www.provost.pitt.edu/course-repeat"
+      },
+      {
+        "label": "SCI Academic Advising",
+        "url": "https://www.sci.pitt.edu/student-resources/academic-advising"
+      }
+    ],
+    "keywords": [
+      "withdrawal attempt",
+      "does a w count",
+      "course attempt",
+      "repeat",
+      "three attempts",
+      "fall 2025",
+      "fall 2026",
+      "w counts",
+      "attempt limit"
+    ]
+  },
+  {
+    "id": "forms-grade-option-audit",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Change a Grade Option or Audit a Course",
+    "text": "Once the Add/Drop period has ended, you have until the grade option change deadline to either change your grade option or audit the course. You would submit the Grade Option/Audit Request form to the school offering the course. … If you are auditing the course, please be advised that you must be registered for the course you are auditing, and tuition is charged as normal for audited courses.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI Audit Request Form",
+        "url": "https://powerforms.docusign.net/70b808aa-c3bb-45d3-97c1-39511707fa73?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb&accountId=5f235d73-8911-4785-9715-399671fb99eb&recipientLang=en"
+      },
+      {
+        "label": "SCI Grade Option Form (S/NC)",
+        "url": "https://powerforms.docusign.net/f63219ba-3904-48f2-a1f1-e957b4b2d516?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb&accountId=5f235d73-8911-4785-9715-399671fb99eb&recipientLang=en"
+      },
+      {
+        "label": "Registrar Grade Option/Audit Request (non-SCI courses)",
+        "url": "https://www.registrar.pitt.edu/sites/default/files/assets/Grade_Option_Audit_Request_Form.pdf"
+      },
+      {
+        "label": "Registrar calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      }
+    ],
+    "keywords": [
+      "grade option",
+      "s/nc",
+      "satisfactory no credit",
+      "pass fail",
+      "audit",
+      "auditing",
+      "grade option deadline",
+      "tuition"
+    ]
+  },
+  {
+    "id": "forms-declare-major",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Declare a Major in SCI",
+    "text": "If you are student in the School of Computing and Information (SCI) and would like to add or change your major in SCI, please complete the SCI Undergraduate Major Declaration Form. Any declaration forms received before or during the Add/Drop period of term will be processed effective for that term. … Declarations received after Add/Drop will be processed for the following semester.\nIf you are not currently a student in SCI and want to declare an SCI major, you must first apply and be accepted as an SCI internal transfer or double degree student.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI Undergraduate Major Declaration Form",
+        "url": "https://powerforms.docusign.net/5d485144-3079-4efd-944b-6880d46cb5e0?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb&accountId=5f235d73-8911-4785-9715-399671fb99eb"
+      },
+      {
+        "label": "SCI Undergraduate Admissions",
+        "url": "https://www.sci.pitt.edu/admissions/undergraduate-admissions"
+      }
+    ],
+    "keywords": [
+      "declare major",
+      "declaration",
+      "change major",
+      "add major",
+      "cs major",
+      "internal transfer",
+      "double degree",
+      "add/drop",
+      "major declaration form"
+    ]
+  },
+  {
+    "id": "forms-secondary-field-of-study",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Declare a Secondary Field of Study (SFoS)",
+    "text": "To emphasize a multidisciplinary approach, SCI undergraduate students are required to have a minimum of two areas of focus. This requirement can be satisfied by:\nCompletion of a jointly offered major with another school on campus\nCompletion of a minor or second major\nan approved certificate program\nIf none of the options fit your situation, you will need to work with your advisor to build an area of focus and submit this Secondary Field of Study (SFoS) Declaration.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Secondary Field of Study (SFoS) Declaration",
+        "url": "https://powerforms.docusign.net/89c032dd-20e6-472d-8bca-cd936f4760ea?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb&accountId=5f235d73-8911-4785-9715-399671fb99eb"
+      },
+      {
+        "label": "SCI Academic Advising",
+        "url": "https://www.sci.pitt.edu/student-resources/academic-advising"
+      }
+    ],
+    "keywords": [
+      "secondary field of study",
+      "sfos",
+      "minor",
+      "second major",
+      "certificate",
+      "two areas of focus",
+      "multidisciplinary"
+    ]
+  },
+  {
+    "id": "forms-permission-number",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Request a Permission Number",
+    "text": "A Permission Number is a code used to override an enrollment restriction on a course. This code is issued by the school or department offering the course. Use the following site to submit your request. This is for SCI courses only.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI permission number request site",
+        "url": "https://courses.sci.pitt.edu/permission"
+      },
+      {
+        "label": "SCI Permission Numbers Instructions (PDF)",
+        "url": "https://courses.sci.pitt.edu/files/PermissionNumberLinkedInstructions.pdf"
+      }
+    ],
+    "keywords": [
+      "permission number",
+      "override",
+      "enrollment restriction",
+      "closed class",
+      "requisite override",
+      "sci courses"
+    ]
+  },
+  {
+    "id": "forms-repeat-course",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Repeat a Course",
+    "text": "Academic Records automatically submits the Registrar’s Course Repeat Form for students who have repeated the exact same course (i.e., repeating INFSCI 0017). However, any student who is replacing a course with an established comparable one (i.e., replacing INFSCI 0017 with CMPINF 0401), must submit a Course Repeat Form to their Advisor PRIOR to enrollment. … Fourth Attempts: If you are repeating a course and have already completed three attempts and want to attempt the course for a fourth time, you cannot do so without approval from your home school.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Course Repeat Form (PDF)",
+        "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/course_repeat_form.pdf"
+      },
+      {
+        "label": "SCI Course Enrollment Limit Exception Form",
+        "url": "https://powerforms.docusign.net/e4629ce9-43a5-4765-be35-ed4c7d0a58d2?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb&accountId=5f235d73-8911-4785-9715-399671fb99eb&recipientLang=en"
+      },
+      {
+        "label": "Student Success Plan",
+        "url": "https://powerforms.docusign.net/f4132ac3-8ea0-444f-b255-067f326e4dbc?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb&accountId=5f235d73-8911-4785-9715-399671fb99eb&recipientLang=en"
+      },
+      {
+        "label": "Course Repeat regulation (Office of the Provost)",
+        "url": "https://www.provost.pitt.edu/course-repeat"
+      }
+    ],
+    "keywords": [
+      "repeat",
+      "retake",
+      "course repeat form",
+      "fourth attempt",
+      "4th attempt",
+      "three attempts",
+      "enrollment limit exception",
+      "tries",
+      "how many times"
+    ]
+  },
+  {
+    "id": "appeals-preparing",
+    "title": "Student Appeals",
+    "section": "Process Overview › Preparing an Appeal",
+    "text": "All requests require a written explanation of extenuating circumstances. Some require supplemental materials. … When preparing the required explanation of extenuating circumstances, students should minimally address the following questions:\nWhat non-academic factors or circumstances led to any missed deadlines?\nWhat distinguishes my situation from the standard procedures and expectations of the University, School, or Department?\nWhat evidence can I provide to support my claim? … Students are encouraged to consult with their advisor during the preparation and submission of their appeal.",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI Undergraduate Forms",
+        "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms"
+      },
+      {
+        "label": "SCI Academic Advising",
+        "url": "https://www.sci.pitt.edu/student-resources/academic-advising"
+      }
+    ],
+    "keywords": [
+      "appeal",
+      "petition",
+      "extenuating circumstances",
+      "exception",
+      "documentation",
+      "missed deadline",
+      "how to appeal"
+    ]
+  },
+  {
+    "id": "appeals-review-turnaround",
+    "title": "Student Appeals",
+    "section": "Process Overview › Expectations, Appeal Review, and Turnaround",
+    "text": "Appeals to School of Computing and Information policies are reviewed by representatives of the Dean’s Office on a weekly basis. … For this reason and because each appeal is unique, the review process may take several weeks to complete. … Students can reasonably expect an initial communication regarding an appeal within five–seven business days. In return, students are expected to actively engage and respond to requests with a maximum turnaround window of five business days.",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "appeal review",
+      "how long",
+      "turnaround",
+      "business days",
+      "dean's office",
+      "decision"
+    ]
+  },
+  {
+    "id": "appeals-undergrad-start-with-advisor",
+    "title": "Student Appeals",
+    "section": "Undergraduate Students",
+    "text": "Undergraduate students are responsible for contacting their academic advisor to discuss their concerns and potential appeals of both School of Computing and Information and Department policies. Students should schedule advising appointments through the Navigate app. If you do not have an assigned SCI Undergraduate Advisor, please email sciadvising@pitt.edu or attend office hours for assistance.",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI Academic Advising",
+        "url": "https://www.sci.pitt.edu/student-resources/academic-advising"
+      },
+      {
+        "label": "Navigate",
+        "url": "https://pitt.guide.eab.com/"
+      }
+    ],
+    "keywords": [
+      "appeal",
+      "advisor",
+      "sciadvising",
+      "navigate",
+      "who do i contact",
+      "start an appeal"
+    ]
+  },
+  {
+    "id": "appeals-late-withdrawal",
+    "title": "Student Appeals",
+    "section": "Undergraduate Students › Course Enrollment-related Appeals › Appeal for a Late Withdrawal",
+    "text": "Students may appeal to withdraw from one or more classes after the monitored withdrawal deadline only with specific, dated documentation of non-academic extenuating circumstances that directly impacted the student’s ability to participate in courses. A full-term withdrawal (i.e., withdrawal from all classes) is expected in such cases and should be submitted to the student’s home school Dean’s Office. … Required supplemental materials:\nDocumentation of a non-academic extenuating circumstance that led directly to missing the monitored withdrawal deadline and/or directly impacted ability to participate in the course\nAppeal for Late Withdrawal Form: Initiated by academic advisor and completed on Docusign",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI Academic Advising",
+        "url": "https://www.sci.pitt.edu/student-resources/academic-advising"
+      }
+    ],
+    "keywords": [
+      "late withdrawal",
+      "missed withdrawal deadline",
+      "after deadline",
+      "appeal",
+      "extenuating circumstances",
+      "full-term withdrawal",
+      "documentation"
+    ]
+  },
+  {
+    "id": "appeals-late-withdrawal-single-course",
+    "title": "Student Appeals",
+    "section": "Undergraduate Students › Course Enrollment-related Appeals › Appeal for a Late Withdrawal",
+    "text": "Late withdrawals from individual courses should be submitted to the school offering the course; they are approved only in exceptional circumstances and require additional documentation that justifies the impact being limited to the requested course. This documentation should show how the non-academic extenuating circumstances impacted the requested course specifically; difficulty level of the course, its role in your degree requirements, and your performance in the course are not valid justifications for withdrawal.",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "late withdrawal",
+      "single course",
+      "one class",
+      "individual course",
+      "exceptional circumstances",
+      "bad grade",
+      "valid justification"
+    ]
+  },
+  {
+    "id": "appeals-late-enrollment-add-drop",
+    "title": "Student Appeals",
+    "section": "Undergraduate Students › Course Enrollment-related Appeals › Late Enrollment (Add or Drop)",
+    "text": "Students may appeal to change course enrollment after the add/drop period concludes. This may include adding and/or dropping courses.\nRequired supplemental materials:\nDocumentation of a non-academic extenuating circumstance that led directly to missing the add/drop deadline\nEnrollment worksheet documenting proposed enrollment plan\nApproval from the instructor of each class requested to be added (if any)\nAny additional documentation typically required for enrollment in the course(s) requested to be added (e.g., learning agreements and internship offer letters, if adding a capstone course)",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Enrollment worksheet (PDF)",
+        "url": "https://www.registrar.pitt.edu/sites/default/files/pdf/EnrollmentForm.pdf"
+      }
+    ],
+    "keywords": [
+      "late add",
+      "late drop",
+      "late enrollment",
+      "missed add/drop",
+      "after add/drop",
+      "enrollment worksheet",
+      "appeal"
+    ]
+  },
+  {
+    "id": "appeals-credit-overload",
+    "title": "Student Appeals",
+    "section": "Undergraduate Students › Course Enrollment-related Appeals › Full-time Credit Limit Overload",
+    "text": "Students may appeal to enroll in more than 18 credits in a single term.\nRequired supplemental materials:\nEnrollment worksheet documenting proposed enrollment plan, including the entire proposed schedule\nA success plan that addresses why the overload is necessary and how the student will overcome the challenges associated with the credit overload",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Enrollment worksheet (PDF)",
+        "url": "https://www.registrar.pitt.edu/sites/default/files/pdf/EnrollmentForm.pdf"
+      }
+    ],
+    "keywords": [
+      "overload",
+      "more than 18 credits",
+      "credit limit",
+      "19 credits",
+      "21 credits",
+      "success plan"
+    ]
+  },
+  {
+    "id": "appeals-course-repeat-fourth-attempt",
+    "title": "Student Appeals",
+    "section": "Undergraduate Students › Course Enrollment-related Appeals › Course Repeat Policy",
+    "text": "Students may appeal for one additional attempt to complete a single course after reaching the maximum allowable attempts (3 attempts).\nRequired supplemental materials:\nA success plan that addresses how the student will overcome the challenges faced in the past\nApproval from the department offering the course in question",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Student Success Plan",
+        "url": "https://powerforms.docusign.net/f4132ac3-8ea0-444f-b255-067f326e4dbc?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb&accountId=5f235d73-8911-4785-9715-399671fb99eb&recipientLang=en"
+      },
+      {
+        "label": "SCI Course Enrollment Limit Exception Form",
+        "url": "https://powerforms.docusign.net/e4629ce9-43a5-4765-be35-ed4c7d0a58d2?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb&accountId=5f235d73-8911-4785-9715-399671fb99eb&recipientLang=en"
+      }
+    ],
+    "keywords": [
+      "fourth attempt",
+      "4th attempt",
+      "repeat appeal",
+      "maximum attempts",
+      "three attempts",
+      "retake"
+    ]
+  },
+  {
+    "id": "appeals-major-requirement-substitution",
+    "title": "Student Appeals",
+    "section": "Undergraduate Students › Degree Requirement-related Appeals › Major Requirement Exemption or Substitution",
+    "text": "Students may appeal to fulfill a degree requirement with a course that is not currently approved for the requirement, or to waive a degree requirement.\nRequired supplemental materials:\nSyllabus for the course that is being requested\nJustification for the substitution in lieu of an approved course",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI Academic Advising",
+        "url": "https://www.sci.pitt.edu/student-resources/academic-advising"
+      }
+    ],
+    "keywords": [
+      "substitution",
+      "waive requirement",
+      "exemption",
+      "course substitution",
+      "degree requirement",
+      "syllabus"
+    ]
+  },
+  {
+    "id": "sci-residency-requirement",
+    "title": "Undergraduate Admissions",
+    "section": "Deadlines › Residency Requirement",
+    "text": "All students must earn a minimum of 30 new credits in residency at the School of Computing and Information, including at least 15 credits within the major program. At least half of the major program credits must be earned at the University of Pittsburgh.",
+    "url": "https://www.sci.pitt.edu/admissions/undergraduate-admissions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI residency requirements (Pitt Catalog)",
+        "url": "https://catalog.upp.pitt.edu/content.php?catoid=241&navoid=27419#academic_regulations_and_standards"
+      }
+    ],
+    "keywords": [
+      "residency requirement",
+      "30 credits",
+      "15 credits",
+      "transfer students",
+      "credits at pitt",
+      "internal transfer"
+    ]
+  },
+  {
+    "id": "registrar-drop",
+    "title": "Enrollment",
+    "section": "Enrollment Resources & Information › Class Drop and Withdrawal Options › Drop",
+    "text": "Students may drop classes from the time they enroll through the end of the add/drop period for each session. The add/drop deadline is published on the Enrollment Calendar. Dropping removes the student from the class and removes the class from the student’s academic record.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      },
+      {
+        "label": "University Academic Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      }
+    ],
+    "keywords": [
+      "drop",
+      "dropping",
+      "add/drop",
+      "add drop",
+      "drop vs withdraw",
+      "academic record",
+      "transcript",
+      "difference"
+    ]
+  },
+  {
+    "id": "registrar-extended-drop",
+    "title": "Enrollment",
+    "section": "Enrollment Resources & Information › Class Drop and Withdrawal Options › Extended Drop Period",
+    "text": "Full-time undergraduate students have an extended drop period of one week immediately following the add/drop period during the fall and spring terms. During this period, eligible students may work with their academic advisor to drop a class without penalty. To be eligible, students must be enrolled as a full-time undergraduate student and remain at full-time enrollment status after dropping the class.\nPlease note: Drops are disabled in student self-service after the add/drop deadline for the term has passed.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Extended Drop Period Guidelines (PDF)",
+        "url": "https://www.registrar.pitt.edu/sites/default/files/assets/ExtendedDropPeriodGuidlines.pdf"
+      }
+    ],
+    "keywords": [
+      "extended drop",
+      "third week",
+      "drop after add/drop",
+      "full-time",
+      "advisor",
+      "without penalty"
+    ]
+  },
+  {
+    "id": "registrar-monitored-withdrawal",
+    "title": "Enrollment",
+    "section": "Enrollment Resources & Information › Class Drop and Withdrawal Options › Monitored Withdrawal",
+    "text": "After the add/drop period and through the end of the monitored withdrawal period, students may withdraw from one or more classes. A monitored withdrawal results in a “W” notation on the academic record. A “W” does not earn credits or quality points and does not affect the GPA; however, it counts as an attempt toward the course repeat maximum. The monitored withdrawal deadline for each term is on the Academic Calendar and Enrollment Calendar.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "University Academic Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      },
+      {
+        "label": "University Monitored Withdrawal Request Form (PDF)",
+        "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/University_Monitored_Withdrawal_Request_Form.pdf"
+      }
+    ],
+    "keywords": [
+      "withdraw",
+      "withdrawal",
+      "monitored withdrawal",
+      "w grade",
+      "w notation",
+      "gpa",
+      "attempt",
+      "course repeat",
+      "drop vs withdraw",
+      "difference"
+    ]
+  },
+  {
+    "id": "registrar-term-withdrawal-responsibility",
+    "title": "Enrollment",
+    "section": "Enrollment Resources & Information › Class Drop and Withdrawal Options › Resigning or Withdrawal from a term",
+    "text": "Information pertaining to resigning or withdrawing from completely from a term can be found on the Student Payment Center website resignation information page. … Before requesting any of these actions, students are responsible for understanding how the above academic action may impact them academically and financially. Students should consult with their academic advisor and the Office of Financial Aid before submitting a request as the decision is irrevocable.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Student Payment Center resignation information",
+        "url": "https://www.payments.pitt.edu/tuition-fees/tuition-adjustments"
+      },
+      {
+        "label": "University Late Term Withdrawal Request Form (PDF)",
+        "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/University_Late_Term_Withdrawal_Request.pdf"
+      }
+    ],
+    "keywords": [
+      "resign",
+      "resignation",
+      "withdraw from all classes",
+      "term withdrawal",
+      "financial aid",
+      "irrevocable",
+      "international students",
+      "student athletes"
+    ]
+  },
+  {
+    "id": "registrar-full-time-credit-limits",
+    "title": "Enrollment",
+    "section": "Enrollment Resources & Information › Student Classification & Registration Status",
+    "text": "Undergraduate students are considered to be full time when enrolled in 12 or more credits in a term. The maximum number of credits in which full time students can enroll without additional tuition cost is 18 credits. … Exceptions to exceed these credit limits can be made by a student's Dean's Office, but exceptions are not guaranteed. Exceeding credit limits for a specific career will incur additional tuition charges for the student.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI Student Appeals (credit overload)",
+        "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad"
+      }
+    ],
+    "keywords": [
+      "full time",
+      "full-time status",
+      "12 credits",
+      "18 credits",
+      "credit limit",
+      "overload",
+      "part time",
+      "tuition"
+    ]
+  },
+  {
+    "id": "extended-drop-guidelines",
+    "title": "Guidelines for the Undergraduate Extended Drop Period",
+    "section": "Eligibility and Implementation (approved by the Provost June 2, 2017; effective Spring 2018 term)",
+    "text": "Students must meet all of the following criteria to drop a course during the extended drop period:\nUndergraduate students at all campuses\nUndergraduate courses\nFall and spring semesters\nStudents must remain in full-time status after dropping the course(s).\nThe student’s advisor must provide permission to drop. … There will be no record of the drop course(s) on the transcript.",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/ExtendedDropPeriodGuidlines.pdf",
+    "checked": "2026-12-25",
+    "period": "Effective Spring 2018 term",
+    "links": [
+      {
+        "label": "Registrar Enrollment page",
+        "url": "https://www.registrar.pitt.edu/enrollment"
+      }
+    ],
+    "keywords": [
+      "extended drop",
+      "eligibility",
+      "full-time",
+      "advisor permission",
+      "transcript",
+      "no record"
+    ]
+  },
+  {
+    "id": "provost-course-repeat-attempts",
+    "title": "Course Repeat (Office of the Provost Academic Regulation)",
+    "section": "II. Regulation (Effective Fall 2025)",
+    "text": "Students may repeat a course no more than two times (three total attempts). All grades other than R or N will count as an attempt. At the discretion of the Dean's or Campus President's office, repeat attempts may require an academic improvement plan to be signed by the student.",
+    "url": "https://www.provost.pitt.edu/course-repeat",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025",
+    "links": [
+      {
+        "label": "Course Repeat Regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Course-Repeat-2025.pdf"
+      },
+      {
+        "label": "Registrar course repeat FAQ",
+        "url": "https://www.registrar.pitt.edu/course-repeat-policy-frequently-asked-questions"
+      }
+    ],
+    "keywords": [
+      "course repeat",
+      "attempts",
+      "three attempts",
+      "two repeats",
+      "withdrawal counts",
+      "w counts",
+      "r grade",
+      "n grade",
+      "fall 2025",
+      "fall 2026",
+      "retake",
+      "tries",
+      "how many tries",
+      "how many times",
+      "times can i take",
+      "first time",
+      "maximum attempts"
+    ]
+  },
+  {
+    "id": "registrar-repeat-faq-withdrawal",
+    "title": "Course Repeat Policy — Frequently Asked Questions",
+    "section": "What Counts as an Attempt",
+    "text": "I withdrew from a course. Does that count?\nYes. A withdrawal (W grade) counts as an attempt under the policy. If you enrolled and then withdrew, that counts toward your three-attempt maximum.\nI audited the course. Does that count?\nNo. An audit (N grade) does not count as an attempt.",
+    "url": "https://www.registrar.pitt.edu/course-repeat-policy-frequently-asked-questions",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025",
+    "links": [
+      {
+        "label": "Course Repeat regulation (Office of the Provost)",
+        "url": "https://www.provost.pitt.edu/course-repeat"
+      }
+    ],
+    "keywords": [
+      "withdrawal attempt",
+      "w counts",
+      "audit",
+      "n grade",
+      "attempt",
+      "three-attempt maximum",
+      "fall 2026"
+    ]
+  },
+  {
+    "id": "registrar-withdrawal-faq-late-exceptions",
+    "title": "University Monitored Withdrawal and Late Term Withdrawal Request Forms FAQ’s",
+    "section": "Question 4 (Fall 2026 edition)",
+    "text": "To promote consistency and equity across requests, students are expected to submit their Monitored Withdrawal request to their School Dean’s Office and/or Regional Campus official by the published Monitored Withdrawal deadline.\nExceptions may be considered when there are documented extraordinary circumstances, such as a documented medical reason or when an administrative error occurred.",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/FAQs%20for%20University%20Monitored%20Withdrawal%20and%20Late%20Term%20Withdrawal%20Request.pdf",
+    "checked": "2026-12-25",
+    "period": "Fall 2026",
+    "links": [
+      {
+        "label": "SCI Student Appeals (late withdrawal)",
+        "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad"
+      }
+    ],
+    "keywords": [
+      "late withdrawal",
+      "after deadline",
+      "exception",
+      "medical",
+      "administrative error",
+      "monitored withdrawal"
+    ]
+  },
+  {
+    "id": "advising-assigned-advisor",
+    "title": "Academic Advising",
+    "section": "Empowering your academic journey. / Our Advisors",
+    "text": "At SCI, each student is assigned to an academic advisor with whom you will connect with during your entire time as an undergraduate in our school. … You can see your advisor’s open availability in Navigate. If you do not see availability, please send your advisor an email or visit their office hours as listed below.",
+    "url": "https://www.sci.pitt.edu/student-resources/academic-advising",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Navigate",
+        "url": "https://pitt.guide.eab.com/"
+      }
+    ],
+    "keywords": [
+      "advisor",
+      "academic advising",
+      "appointment",
+      "navigate",
+      "office hours",
+      "who is my advisor",
+      "confirm"
+    ]
+  },
+  {
+    "id": "advising-peer-advisors",
+    "title": "Academic Advising",
+    "section": "SCI Peer Advisors › Meet with an SCI Peer Advisor",
+    "text": "Peer Advisors are current SCI students that can help you with any questions you might have about enrollment tools, building a class schedule, majors, student organizations, and more!\nEmail questions to SCIPeerAdvisors@pitt.edu. … Where: Information Sciences Building, 5th floor suite\nWhen: Time slots are available Monday through Thursday.\nHow: To meet with a SCI Peer Advisor, you need to schedule a meeting using Navigate 360.",
+    "url": "https://www.sci.pitt.edu/student-resources/academic-advising",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Peer advisor appointment-scheduling guide (PDF)",
+        "url": "https://www.sci.pitt.edu/sites/default/files/inline-images/PDFs/peer_advisor_scheduling_guide.pdf"
+      }
+    ],
+    "keywords": [
+      "peer advisor",
+      "peer advising",
+      "schedule help",
+      "navigate 360",
+      "information sciences building"
+    ]
+  },
+  {
+    "id": "success-cs-peer-tutoring",
+    "title": "Student Success",
+    "section": "CS Peer Tutoring",
+    "text": "Students can build on their existing skills by working with peer tutors to confidently tackle course materials. Appointments can be easily scheduled through Navigate360.",
+    "url": "https://www.sci.pitt.edu/student-resources/student-success",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Schedule a tutoring session (Navigate360)",
+        "url": "https://pitt.guide.eab.com/app/#!/authentication/remote/"
+      },
+      {
+        "label": "Pitt Tutoring Resources",
+        "url": "https://www.undergradstudies.pitt.edu/academics/tutoring-resources"
+      },
+      {
+        "label": "Office of the Provost Tutoring",
+        "url": "https://www.tutor.pitt.edu/tutoring"
+      }
+    ],
+    "keywords": [
+      "tutoring",
+      "peer tutoring",
+      "cs tutoring",
+      "tutor",
+      "help with cs",
+      "cs 0445",
+      "cs445",
+      "navigate360",
+      "appointment",
+      "free help"
+    ]
+  },
+  {
+    "id": "success-appointments",
+    "title": "Student Success",
+    "section": "Contact Our Team › Schedule an Appointment with SCI Student Success",
+    "text": "Please contact askscisuccess@pitt.edu.\nSchedule an Appointment with SCI Student Success\nMake an appointment with Student Success by downloading the Navigate360 mobile application. … Using the filters, choose \"SCI Student Success\" as the location and \"SCI Student Success Appointment\" as the service",
+    "url": "https://www.sci.pitt.edu/student-resources/student-success",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Navigate360 student FAQs",
+        "url": "https://www.provost.pitt.edu/pathways/students/student-user-faqs"
+      },
+      {
+        "label": "Pitt Student Success Hub",
+        "url": "https://www.undergradstudies.pitt.edu/student-success-hub"
+      }
+    ],
+    "keywords": [
+      "student success",
+      "study skills",
+      "academic coaching",
+      "appointment",
+      "navigate360",
+      "askscisuccess",
+      "support"
+    ]
+  },
+  {
+    "id": "pitt-tutoring-resources",
+    "title": "Tutoring Resources",
+    "section": "Tutoring Resources / Tutoring Contacts",
+    "text": "Students who are involved in one of the programs, schools, or course types listed below can use Pathways Navigate to schedule a tutoring appointment. … If you need academic or tutoring support and none of the resources on this page are applicable, please email studentsuccess@pitt.edu. … Please contact studentsuccess@pitt.edu with your specific tutoring needs (course number or subject) and you will receive a response within 24-48 hours.",
+    "url": "https://www.undergradstudies.pitt.edu/academics/tutoring-resources",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "SCI Student Success",
+        "url": "https://www.sci.pitt.edu/student-resources/student-success"
+      },
+      {
+        "label": "Math Assistance Center",
+        "url": "https://www.mathematics.pitt.edu/undergraduate/math-assistance-center"
+      },
+      {
+        "label": "Dietrich School Study Lab",
+        "url": "https://www.asundergrad.pitt.edu/study-lab"
+      }
+    ],
+    "keywords": [
+      "tutoring",
+      "pathways navigate",
+      "tutoring appointment",
+      "studentsuccess@pitt.edu",
+      "math tutoring",
+      "help"
+    ]
+  },
+  {
+    "id": "graduation-apply",
+    "title": "Graduation",
+    "section": "Graduation FAQs › How do I apply to graduate?",
+    "text": "Students are encouraged to apply for graduation in the term prior to their anticipated graduation. … Graduation is not an automatic process – all students who are eligible for graduation must submit an application to graduate.",
+    "url": "https://www.sci.pitt.edu/student-resources/graduation",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Registrar graduation instructions",
+        "url": "https://www.registrar.pitt.edu/students/graduationdiplomas"
+      },
+      {
+        "label": "Academic and Graduation Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      }
+    ],
+    "keywords": [
+      "graduation",
+      "apply to graduate",
+      "graduation application",
+      "commencement",
+      "degree conferral"
+    ]
+  },
+  {
+    "id": "calendar-fall-2026-classes-begin-add-drop",
+    "title": "Academic Calendar 2026-2027",
+    "section": "August–September 2026 · PDF page 2",
+    "text": "Event: Fall Term Enrollment Period Ends for All Students | Begins: 8/24/2026 Monday | Ends: 8/24/2026 Monday | Campus: All Campuses\nEvent: Fall Term Classes Begin | Begins: 8/24/2026 Monday | Ends: 8/24/2026 Monday | Campus: All Campuses\nEvent: Fall Term Add/Drop Period Ends | Begins: 9/4/2026 Friday | Ends: 9/4/2026 Friday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=2",
+    "checked": "2026-12-25",
+    "period": "Fall 2026",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "fall 2026",
+      "classes begin",
+      "first day",
+      "add/drop",
+      "add drop deadline",
+      "drop deadline",
+      "enrollment period"
+    ]
+  },
+  {
+    "id": "calendar-fall-2026-extended-drop",
+    "title": "Academic Calendar 2026-2027",
+    "section": "September 2026 · PDF page 2",
+    "text": "Event: Fall Term Extended Drop Period begins (Undergraduate Students Only) | Begins: 9/5/2026 Saturday | Ends: 9/5/2026 Saturday | Campus: All Campuses\nEvent: Fall Term Extended Drop Period Ends (Undergraduate Students Only) | Begins: 9/11/2026 Friday | Ends: 9/11/2026 Friday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=2",
+    "checked": "2026-12-25",
+    "period": "Fall 2026",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "fall 2026",
+      "extended drop",
+      "third week",
+      "drop deadline"
+    ]
+  },
+  {
+    "id": "calendar-fall-2026-monitored-withdrawal",
+    "title": "Academic Calendar 2026-2027",
+    "section": "October 2026 · PDF page 3",
+    "text": "Event: Fall Term Deadline for Students to Submit Monitored Withdrawal Forms to Dean’s Office | Begins: 10/23/2026 Friday | Ends: 10/23/2026 Friday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=3",
+    "checked": "2026-12-25",
+    "period": "Fall 2026",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "fall 2026",
+      "withdrawal deadline",
+      "monitored withdrawal",
+      "withdraw",
+      "last day to withdraw",
+      "october 23"
+    ]
+  },
+  {
+    "id": "calendar-fall-2026-end-of-term",
+    "title": "Academic Calendar 2026-2027",
+    "section": "December 2026 · PDF page 4",
+    "text": "Event: Fall Term: Last Day for Undergraduate Day Classes | Begins: 12/4/2026 Friday | Ends: 12/4/2026 Friday | Campus: All Campuses\nEvent: Final Examination Period for Undergraduate Day Classes | Begins: 12/7/2026 Monday | Ends: 12/11/2026 Friday | Campus: Pittsburgh Campus\nEvent: Fall Term Ends: Official Date for Degrees Awarded in Fall Term | Begins: 12/12/2026 Saturday | Ends: 12/12/2026 Saturday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=4",
+    "checked": "2026-12-25",
+    "period": "Fall 2026",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "fall 2026",
+      "last day of classes",
+      "finals",
+      "final exams",
+      "term ends",
+      "degrees awarded"
+    ]
+  },
+  {
+    "id": "calendar-spring-2027-classes-begin-add-drop",
+    "title": "Academic Calendar 2026-2027",
+    "section": "January 2027 · PDF page 5",
+    "text": "Event: Spring Term Enrollment Period Ends for All Students | Begins: 1/11/2027 Monday | Ends: 1/11/2027 Monday | Campus: All Campuses\nEvent: Spring Term Classes Begin | Begins: 1/11/2027 Monday | Ends: 1/11/2027 Monday | Campus: All Campuses\nEvent: Spring Term Add/Drop Period Ends | Begins: 1/22/2027 Friday | Ends: 1/22/2027 Friday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
+    "checked": "2026-12-25",
+    "period": "Spring 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "spring 2027",
+      "classes begin",
+      "first day",
+      "add/drop",
+      "add drop deadline",
+      "drop deadline",
+      "enrollment period"
+    ]
+  },
+  {
+    "id": "calendar-spring-2027-extended-drop",
+    "title": "Academic Calendar 2026-2027",
+    "section": "January 2027 · PDF page 5",
+    "text": "Event: Spring Term Extended Drop Period Begins (Undergraduate Students Only) | Begins: 1/23/2027 Saturday | Ends: 1/23/2027 Saturday | Campus: All Campuses\nEvent: Spring Term Extended Drop Period Ends (Undergraduate Students Only) | Begins: 1/29/2027 Friday | Ends: 1/29/2027 Friday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
+    "checked": "2026-12-25",
+    "period": "Spring 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "spring 2027",
+      "extended drop",
+      "third week",
+      "drop deadline"
+    ]
+  },
+  {
+    "id": "calendar-spring-2027-monitored-withdrawal",
+    "title": "Academic Calendar 2026-2027",
+    "section": "March 2027 · PDF pages 5–6",
+    "text": "Event: Spring Term Deadline for Students to Submit Monitored Withdrawal Forms to Dean’s Office | Begins: 3/19/2027 Friday | Ends: 3/19/2027 Friday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
+    "checked": "2026-12-25",
+    "period": "Spring 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "spring 2027",
+      "withdrawal deadline",
+      "monitored withdrawal",
+      "withdraw",
+      "last day to withdraw",
+      "march 19"
+    ]
+  },
+  {
+    "id": "calendar-spring-2027-end-of-term",
+    "title": "Academic Calendar 2026-2027",
+    "section": "April–May 2027 · PDF page 6",
+    "text": "Event: Spring Term: Last Day for Undergraduate Day Classes | Begins: 4/23/2027 Friday | Ends: 4/23/2027 Friday | Campus: All Campuses\nEvent: Final Examination Period for Undergraduate Day Classes | Begins: 4/26/2027 Monday | Ends: 4/30/2027 Friday | Campus: Pittsburgh Campus\nEvent: Spring Term Ends: Official Date for Degrees Awarded in Spring Term | Begins: 5/1/2027 Saturday | Ends: 5/1/2027 Saturday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=6",
+    "checked": "2026-12-25",
+    "period": "Spring 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "spring 2027",
+      "last day of classes",
+      "finals",
+      "final exams",
+      "term ends",
+      "degrees awarded"
+    ]
+  }
+]
