@@ -1349,7 +1349,7 @@
   {
     "id": "calendar-fall-2026-classes-begin-add-drop",
     "title": "Academic Calendar 2026-2027",
-    "section": "August–September 2026 · PDF page 2",
+    "section": "August–September 2026 · PDF page 2 › Start of classes and add/drop",
     "text": "Event: Fall Term Enrollment Period Ends for All Students | Begins: 8/24/2026 Monday | Ends: 8/24/2026 Monday | Campus: All Campuses\nEvent: Fall Term Classes Begin | Begins: 8/24/2026 Monday | Ends: 8/24/2026 Monday | Campus: All Campuses\nEvent: Fall Term Add/Drop Period Ends | Begins: 9/4/2026 Friday | Ends: 9/4/2026 Friday | Campus: All Campuses",
     "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=2",
     "checked": "2026-12-25",
@@ -1377,7 +1377,7 @@
   {
     "id": "calendar-fall-2026-extended-drop",
     "title": "Academic Calendar 2026-2027",
-    "section": "September 2026 · PDF page 2",
+    "section": "September 2026 · PDF page 2 › Extended drop",
     "text": "Event: Fall Term Extended Drop Period begins (Undergraduate Students Only) | Begins: 9/5/2026 Saturday | Ends: 9/5/2026 Saturday | Campus: All Campuses\nEvent: Fall Term Extended Drop Period Ends (Undergraduate Students Only) | Begins: 9/11/2026 Friday | Ends: 9/11/2026 Friday | Campus: All Campuses",
     "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=2",
     "checked": "2026-12-25",
@@ -1402,7 +1402,7 @@
   {
     "id": "calendar-fall-2026-monitored-withdrawal",
     "title": "Academic Calendar 2026-2027",
-    "section": "October 2026 · PDF page 3",
+    "section": "October 2026 · PDF page 3 › Monitored withdrawal",
     "text": "Event: Fall Term Deadline for Students to Submit Monitored Withdrawal Forms to Dean’s Office | Begins: 10/23/2026 Friday | Ends: 10/23/2026 Friday | Campus: All Campuses",
     "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=3",
     "checked": "2026-12-25",
@@ -1429,7 +1429,7 @@
   {
     "id": "calendar-fall-2026-end-of-term",
     "title": "Academic Calendar 2026-2027",
-    "section": "December 2026 · PDF page 4",
+    "section": "December 2026 · PDF page 4 › End of term",
     "text": "Event: Fall Term: Last Day for Undergraduate Day Classes | Begins: 12/4/2026 Friday | Ends: 12/4/2026 Friday | Campus: All Campuses\nEvent: Final Examination Period for Undergraduate Day Classes | Begins: 12/7/2026 Monday | Ends: 12/11/2026 Friday | Campus: Pittsburgh Campus\nEvent: Fall Term Ends: Official Date for Degrees Awarded in Fall Term | Begins: 12/12/2026 Saturday | Ends: 12/12/2026 Saturday | Campus: All Campuses",
     "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=4",
     "checked": "2026-12-25",
@@ -1456,7 +1456,7 @@
   {
     "id": "calendar-spring-2027-classes-begin-add-drop",
     "title": "Academic Calendar 2026-2027",
-    "section": "January 2027 · PDF page 5",
+    "section": "January 2027 · PDF page 5 › Start of classes and add/drop",
     "text": "Event: Spring Term Enrollment Period Ends for All Students | Begins: 1/11/2027 Monday | Ends: 1/11/2027 Monday | Campus: All Campuses\nEvent: Spring Term Classes Begin | Begins: 1/11/2027 Monday | Ends: 1/11/2027 Monday | Campus: All Campuses\nEvent: Spring Term Add/Drop Period Ends | Begins: 1/22/2027 Friday | Ends: 1/22/2027 Friday | Campus: All Campuses",
     "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
     "checked": "2026-12-25",
@@ -1484,7 +1484,7 @@
   {
     "id": "calendar-spring-2027-extended-drop",
     "title": "Academic Calendar 2026-2027",
-    "section": "January 2027 · PDF page 5",
+    "section": "January 2027 · PDF page 5 › Extended drop",
     "text": "Event: Spring Term Extended Drop Period Begins (Undergraduate Students Only) | Begins: 1/23/2027 Saturday | Ends: 1/23/2027 Saturday | Campus: All Campuses\nEvent: Spring Term Extended Drop Period Ends (Undergraduate Students Only) | Begins: 1/29/2027 Friday | Ends: 1/29/2027 Friday | Campus: All Campuses",
     "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
     "checked": "2026-12-25",
@@ -1509,7 +1509,7 @@
   {
     "id": "calendar-spring-2027-monitored-withdrawal",
     "title": "Academic Calendar 2026-2027",
-    "section": "March 2027 · PDF pages 5–6",
+    "section": "March 2027 · PDF pages 5–6 › Monitored withdrawal",
     "text": "Event: Spring Term Deadline for Students to Submit Monitored Withdrawal Forms to Dean’s Office | Begins: 3/19/2027 Friday | Ends: 3/19/2027 Friday | Campus: All Campuses",
     "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
     "checked": "2026-12-25",
@@ -1536,7 +1536,7 @@
   {
     "id": "calendar-spring-2027-end-of-term",
     "title": "Academic Calendar 2026-2027",
-    "section": "April–May 2027 · PDF page 6",
+    "section": "April–May 2027 · PDF page 6 › End of term",
     "text": "Event: Spring Term: Last Day for Undergraduate Day Classes | Begins: 4/23/2027 Friday | Ends: 4/23/2027 Friday | Campus: All Campuses\nEvent: Final Examination Period for Undergraduate Day Classes | Begins: 4/26/2027 Monday | Ends: 4/30/2027 Friday | Campus: Pittsburgh Campus\nEvent: Spring Term Ends: Official Date for Degrees Awarded in Spring Term | Begins: 5/1/2027 Saturday | Ends: 5/1/2027 Saturday | Campus: All Campuses",
     "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=6",
     "checked": "2026-12-25",

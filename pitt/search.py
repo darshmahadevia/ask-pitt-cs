@@ -60,10 +60,15 @@ class Index:
         if not self.enhanced:
             return [self.passages[i] for i in ranked[:5] if scores[i] > 0]
 
-        if LIVE.search(question):
+        if LIVE.search(question) or re.search(
+            r"\bwhat(?: is|’s|'s) my (?:current )?gpa\b", question, re.I
+        ):
             return []
-        # Prefer the requested listing over courses that merely reference its code.
         codes = [token for token in tokens if re.fullmatch(r"[a-z]+\d{4}", token)]
+        # Prefer the course whose prerequisites are being checked.
+        target = re.search(r"\b([a-z]+\d{4})\s+prereq", normalize_codes(question), re.I)
+        if target:
+            codes.sort(key=lambda code: code != target[1])
         direct = [i for code in codes for i in self.by_course.get(code, [])]
         words = set(tokens).difference(codes)
         lookup = words & {
@@ -72,6 +77,7 @@ class Index:
             "prereqs",
             "prereq",
             "credits",
+            "credit",
             "cover",
             "covers",
             "eligible",
@@ -102,7 +108,10 @@ class Index:
             return [self.passages[i] for i in direct[:5]]
         floor = scores[candidates[0]] * RELATIVE_FLOOR
         chosen = [i for i in candidates if scores[i] >= floor]
-        return [self.passages[i] for i in (chosen if len(chosen) >= 2 else chosen + direct)[:5]]
+        # Student Success appointments and tutoring use different booking workflows.
+        if self.passages[chosen[0]].id == "success-cs-peer-tutoring":
+            chosen = [i for i in chosen if "tutoring" in self.corpus[i]]
+        return [self.passages[i] for i in chosen[:5]]
 
 
 def load_passages() -> list[Passage]:

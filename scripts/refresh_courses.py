@@ -150,7 +150,7 @@ def parse_course(html: str, url: str, checked: str) -> dict:
     return {
         "id": record_id,
         "title": f"{subject} {number} {name}",
-        "section": NO_CATALOG,
+        "section": f"{NO_CATALOG} › {subject} {number}",
         "text": text,
         "url": url,
         "checked": checked,
