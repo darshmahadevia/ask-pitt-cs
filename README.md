@@ -131,4 +131,4 @@ The public demo serves Vite and FastAPI on one Vercel project with a limit of si
 
 ---
 
-An independent student project inspired by [Northbridge Guide](https://github.com/Het-Jethva/genai-proj). The University of Pittsburgh does not operate or endorse Ask Pitt CS.
+Ask Pitt CS is an independent student project. The University of Pittsburgh does not operate or endorse it.

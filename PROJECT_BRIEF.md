@@ -38,7 +38,7 @@ Use React 19 and TypeScript with [UI SDK](https://ui-sdk.dev/docs/react/componen
 
 ## Build plan
 
-One repository, one React page, one Python FastAPI endpoint and a small search index packaged with the API. Build from scratch and credit [Northbridge Guide](https://github.com/Het-Jethva/genai-proj) as inspiration.
+One repository, one React page, one Python FastAPI endpoint and a small search index packaged with the API.
 
 1. **Prove one answer end to end.** Retrieve both internship passages, generate the answer and open each citation. Repeat without a model key. Freeze the evaluation questions before tuning search.
 2. **Collect public documents offline.** A Python command refreshes a reviewed list of SCI undergraduate policies, deadlines, forms, advising, support pages and [course listings](https://courses.sci.pitt.edu/courses). Keep headings and complete prerequisite clauses. Exclude changing section times, rooms and instructors. Review changes and flag empty or failed downloads before publishing.
