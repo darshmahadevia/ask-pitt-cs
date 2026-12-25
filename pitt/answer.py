@@ -8,8 +8,8 @@ from calendar import month_name
 import httpx
 from pydantic import ValidationError
 
-from .models import Generated, Passage, Result
-from .search import normalize_codes
+from .models import Generated, Passage, Result, Source
+from .search import LIVE, normalize_codes
 
 MODEL = "openai/gpt-oss-20b"
 URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -95,6 +95,18 @@ def request_body(question: str, passages: list[Passage]) -> dict:
 
 
 async def answer(question: str, passages: list[Passage]) -> Result:
+    if LIVE.search(question):
+        schedule = Source(
+            id="schedule",
+            title="School of Computing and Information",
+            section="Current sections",
+            url="https://courses.sci.pitt.edu/",
+            checked="2026-12-25",
+            period=None,
+            text="SCI class schedule",
+            links=[],
+        )
+        return Result(mode="no_match", reason="insufficient", sources=[schedule])
     if not passages:
         return Result(mode="no_match", reason="insufficient")
     fallback = Result(mode="sources", sources=passages, reason="unavailable")

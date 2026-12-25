@@ -9,7 +9,10 @@ from rank_bm25 import BM25Okapi
 from .models import Passage
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-COURSE = re.compile(r"\b(cs|cmpinf|math|inf[s]?ci|stat|coe)[ -]?(\d{3,4})\b", re.I)
+COURSE = re.compile(r"\b(cs|cmpinf|math|infsci|stat|coe)[ -]?(\d{3,4})\b", re.I)
+LIVE = re.compile(r"\b(seats?|waitlist|open spots?|enrollment counts?)\b", re.I)
+MIN_SCORE = 2.0
+RELATIVE_FLOOR = 0.28
 STOP = set(
     """
 a about after all am an and any are as at be before both by can class classes could course courses
@@ -44,6 +47,7 @@ class Index:
             match = COURSE.match(passage.title)
             if match:
                 self.by_course.setdefault(normalize_codes(match[0]), []).append(i)
+        self.course_rows = {i for rows in self.by_course.values() for i in rows}
         self.corpus = list(map(set, corpus))
         self.bm25 = BM25Okapi(corpus)
 
@@ -56,43 +60,38 @@ class Index:
         if not self.enhanced:
             return [self.passages[i] for i in ranked[:5] if scores[i] > 0]
 
-        # A course mentioned as a prerequisite in another listing isn't evidence about it.
+        if LIVE.search(question):
+            return []
+        # Prefer the requested listing over courses that merely reference its code.
         codes = [token for token in tokens if re.fullmatch(r"[a-z]+\d{4}", token)]
         direct = [i for code in codes for i in self.by_course.get(code, [])]
         words = set(tokens).difference(codes)
-        if direct and (
-            not words
-            or words
-            & {"prerequisite", "prerequisites", "prereqs", "prereq", "credits", "cover", "covers"}
-        ):
+        lookup = words & {
+            "prerequisite",
+            "prerequisites",
+            "prereqs",
+            "prereq",
+            "credits",
+            "cover",
+            "covers",
+            "eligible",
+            "transfer",
+        }
+        if codes and (not words or lookup):
             return [self.passages[i] for i in direct[:5]]
 
-        # A request for live information can match a real course, but never its availability.
-        if re.search(r"\b(seats?|waitlist|open spots?|enrollment counts?)\b", question, re.I):
-            return []
-        candidates = []
-        for i in ranked:
-            if scores[i] <= 0:
-                break
-            if codes and i in direct:
-                continue
-            if codes and i in self.course_rows:
-                continue
-            if words & self.corpus[i] and scores[i] >= 2.0:
-                candidates.append(i)
-        if direct and not candidates:
-            return [self.passages[i] for i in direct[:5]]
+        candidates = [
+            i
+            for i in ranked
+            if scores[i] >= MIN_SCORE
+            and (not codes or i not in self.course_rows)
+            and words & self.corpus[i]
+        ]
         if not candidates:
-            return []
-        best = scores[candidates[0]]
-        chosen = [i for i in candidates if scores[i] >= best * 0.28][:5]
-        if direct and words & {"grade", "required", "eligible", "qualify", "c", "transfer"}:
-            chosen = direct + chosen
-        return [self.passages[i] for i in chosen[:5]]
-
-    @property
-    def course_rows(self) -> set[int]:
-        return {i for rows in self.by_course.values() for i in rows}
+            return [self.passages[i] for i in direct[:5]]
+        floor = scores[candidates[0]] * RELATIVE_FLOOR
+        chosen = [i for i in candidates if scores[i] >= floor]
+        return [self.passages[i] for i in (chosen + direct)[:5]]
 
 
 def load_passages() -> list[Passage]:
