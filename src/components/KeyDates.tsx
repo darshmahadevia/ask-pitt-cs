@@ -19,7 +19,7 @@ export function KeyDates({ events }: { events: CalendarEvent[] }) {
           <div>
             <p className="date-when">{fullDate.formatRange(begins, ends)}</p>
             <p className="date-name">
-              {name}. {campus}.
+              {name.replace(/[.]+$/, "")}. {campus.replace(/[.]+$/, "")}.
             </p>
           </div>
         </li>

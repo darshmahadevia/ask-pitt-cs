@@ -144,7 +144,7 @@ def test_bad_heading_raises():
 
 
 def test_summarize_changes_ignores_date_only_changes():
-    old = [rc.public(rc.parse_course(PAGE_1501, URL_1501, "2026-01-01"))]
+    old = [rc.public(rc.parse_course(PAGE_1501, URL_1501, "2026-09-01"))]
     new = [rc.public(rc.parse_course(PAGE_1501, URL_1501, "2026-12-25"))]
     assert rc.summarize_changes(old, new) == []
     new[0]["text"] += "\nchanged"
@@ -211,3 +211,55 @@ def test_markdown_matches_json(records):
     md = MARKDOWN.read_text()
     assert md == rc.render_markdown(records, records[0]["checked"])
     assert "SCI listing only. Catalog comparison unavailable." in md
+
+
+def test_nested_field_values_do_not_swallow_the_rule():
+    page = PAGE_1501.replace(
+        "PREQ: (CS 0441 or CS 0406)", "<span>PREQ:</span> <span>(CS 0441 <b>or</b> CS 0406)</span>"
+    )
+    record = rc.parse_course(page, URL_1501, "2026-12-25")
+    assert record["text"] == rc.parse_course(PAGE_1501, URL_1501, "2026-12-25")["text"]
+    assert not rc.validate(record)
+
+
+def test_unverified_catalog_is_not_carried_into_next_year():
+    assert len(rc.parse_course(PAGE_1501, URL_1501, "2027-09-01")["links"]) == 1
+
+
+@pytest.mark.parametrize(
+    ("page", "message"),
+    [
+        (PAGE_1501.replace("Academic Career:", "Career:"), "Academic Career"),
+        (PAGE_1501.replace("Undergraduate", "Unknown"), "Academic Career"),
+        (PAGE_1501.replace("CS 1501", "CS 1502"), "heading"),
+        (PAGE_1501.replace("Maximum Credits:", "Minimum Credits:"), "duplicate field"),
+        (PAGE_1501.replace("Maximum Credits:", "Units:"), "credits missing"),
+        (PAGE_1501.replace("Grade Component:", "Grading:"), "lost Grade Component"),
+        (PAGE_1501.replace("Credits:</span> 3", "Credits:</span> several"), "invalid credit"),
+        (re.sub(r"PREQ: .*?<br>", "PREQ:<br>", PAGE_1501), "incomplete Course Requirements"),
+        (PAGE_1501.replace(" or COE 0445", ""), "review changed requirements"),
+    ],
+)
+def test_invalid_refresh_preserves_both_outputs(monkeypatch, tmp_path, capsys, page, message):
+    original = rc.public(rc.parse_course(PAGE_1501, URL_1501, "2026-12-25"))
+    outputs = {"courses.json": json.dumps([original]), "courses.md": "unchanged"}
+    for file, text in outputs.items():
+        (tmp_path / file).write_text(text)
+    index = '<a href="/courses/view/CS-1501">course</a>'
+    monkeypatch.setattr(rc, "fetch", lambda client, url: index if url == rc.INDEX_URL else page)
+    assert rc.main(["--out-dir", str(tmp_path), "--delay", "0"]) == 1
+    assert message in capsys.readouterr().err
+    for file, text in outputs.items():
+        assert (tmp_path / file).read_text() == text
+
+
+def test_smaller_index_and_duplicate_records_fail(monkeypatch, tmp_path, capsys):
+    old = tmp_path / "courses.json"
+    before = json.dumps([{"id": "cs-0445"}])
+    old.write_text(before)
+    monkeypatch.setattr(rc, "fetch", lambda client, url: PAGE_1501)
+    monkeypatch.setattr(rc, "parse_index", lambda html: [URL_1501, URL_1501])
+    assert rc.main(["--out-dir", str(tmp_path), "--delay", "0"]) == 1
+    errors = capsys.readouterr().err
+    assert "cs-0445: missing" in errors and "duplicate course IDs" in errors
+    assert old.read_text() == before and not (tmp_path / "courses.md").exists()

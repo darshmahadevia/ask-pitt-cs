@@ -1,4 +1,5 @@
-import type { Claim, Source, SourceLink } from "./api"
+import type { Answer, Claim, Source, SourceLink } from "./api"
+import { ADVISING_URL, MODE_TITLES } from "./content"
 import { placeInDocument } from "./format"
 
 /** Shorter openings, such as "Yes.", stay with the sentence they introduce. */
@@ -101,12 +102,16 @@ function parseRequirement(text: string): Requirement | null {
   return position === tokens.length ? requirement : null
 }
 
-/** The published rule for one course, as the API quotes it, apart from what it says around it. */
-export function findQuotedRule(claim: Claim): { course: string; rule: string; rest: string } | null {
-  const match = /^SCI lists this rule for ([A-Z]{2,8} \d{4}): (.+?)\. (The catalog comparison .+)$/s.exec(claim.text)
-  if (!match) return null
-  const [, course = "", rule = "", rest = ""] = match
-  return { course, rule, rest }
+/** Show the listing's own rule beside an explanation, regardless of how the model phrases it. */
+export function citedCourseRule(claim: Claim, sources: Source[]): { course: string; rule: string } | null {
+  if (claim.source_ids.length !== 1 || !/\b(?:prereq|coreq|eligib|requirement|requires|enrollment)/i.test(claim.text)) {
+    return null
+  }
+  const listing = sources.find(({ id }) => id === claim.source_ids[0])
+  if (!listing) return null
+  const course = /^[A-Z]{2,8} \d{4}\b/.exec(listing.title)?.[0]
+  const rule = /^Course Requirements:[ \t]*(.+)$/m.exec(listing.text)?.[1]
+  return course && rule ? { course, rule } : null
 }
 
 export type CalendarEvent = { name: string; begins: Date; ends: Date; campus: string; sourceId: string }
@@ -133,8 +138,16 @@ export function mentionedEvents(claims: Claim[], sources: Source[]): CalendarEve
       .filter((claim) => claim.source_ids.includes(source.id))
       .map((claim) => claim.text.replace(/\s+/g, " "))
       .join(" ")
-    return calendarEvents(source).filter(({ begins, ends }) =>
-      [begins, ends].some((date) => new RegExp(`${monthAndDay.format(date)}\\b`).test(said)),
+    const events = calendarEvents(source)
+    return events.filter(({ begins, ends }) =>
+      [begins, ends].some((date) => {
+        const pattern = new RegExp(`\\b${monthAndDay.format(date)}\\b(?:,? (\\d{4})\\b)?`, "gi")
+        if (![...said.matchAll(pattern)].some(([, year]) => !year || Number(year) === date.getUTCFullYear())) {
+          return false
+        }
+        // Multiple calendar rows may share a date. Don't pick an unrelated one.
+        return events.filter((row) => +row.begins === +date || +row.ends === +date).length === 1
+      }),
     )
   })
 }
@@ -151,11 +164,14 @@ export function usefulLinks(sources: Source[]): SourceLink[] {
 }
 
 /** The answer as plain text, with a link for each source, for an email or a note to an advisor. */
-export function plainText(question: string, claims: Claim[], sources: Source[]): string {
+export function plainText(question: string, { mode, claims, sources }: Answer): string {
   const cite = ({ source_ids }: Claim) =>
     sources.flatMap(({ id }, index) => (source_ids.includes(id) ? `[${index + 1}]` : [])).join("")
   return [
     question,
+    ...(mode === "partial" || mode === "conflict"
+      ? [`${MODE_TITLES[mode]}. Confirm with SCI advising before relying on this answer. ${ADVISING_URL}`]
+      : []),
     splitClaims(claims)
       .map((claim) => `${claim.text} ${cite(claim)}`.trim())
       .join("\n"),

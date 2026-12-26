@@ -786,10 +786,6 @@ footer {
   margin-top: 0;
 }
 
-.section-body {
-  min-width: 0;
-}
-
 .next {
   margin-top: 1.75rem;
 }
@@ -1346,7 +1342,7 @@ footer {
     transition: background-size 420ms var(--ease-travel) 80ms;
   }
 
-  .searching .marker::before {
+  .searching:not([data-done]) .marker::before {
     animation: search 1.5s ease-in-out infinite;
   }
 
@@ -1356,10 +1352,6 @@ footer {
 
   .searching .marker:nth-child(3)::before {
     animation-delay: 0.4s;
-  }
-
-  .searching[data-done] .marker::before {
-    animation-play-state: paused;
   }
 
   .hint {

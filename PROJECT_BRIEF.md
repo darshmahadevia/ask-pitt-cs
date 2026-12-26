@@ -12,7 +12,7 @@ Each question stands alone. When a missing detail would change the answer, name 
 
 ## Five demo questions
 
-Run all five through the same API as typed questions. They must be answered even when the model is unavailable.
+Run all five through the same API as typed questions. Show the matching public excerpts when the model is unavailable.
 
 | Student question | Evidence the answer needs |
 | --- | --- |
@@ -44,7 +44,7 @@ One repository, one React page, one Python FastAPI endpoint and a small search i
 1. **Prove one answer end to end.** Retrieve both internship passages, generate the answer and open each citation. Repeat without a model key. Freeze the evaluation questions before tuning search.
 2. **Collect public documents offline.** A Python command refreshes a reviewed list of SCI undergraduate policies, deadlines, forms, advising, support pages and [course listings](https://courses.sci.pitt.edu/courses). Keep headings and complete prerequisite clauses. Exclude changing section times, rooms and instructors. Review changes and flag empty or failed downloads before publishing.
 3. **Search the collection.** Start with BM25 keyword ranking. Normalize course codes such as “cs445” and “CS 0445”. Respect the requested term and school. For prerequisite questions, retrieve the relevant SCI and catalog passages together whenever both exist. Include related sections for multipart questions. Tune a minimum relevance threshold on answerable and unsupported examples. Below it, skip generation and show a no-match message. Try semantic search only if paraphrases still fail and the improvement justifies the cost.
-4. **Generate a short answer.** Send only the question and retrieved passages to Groq. Use [strict structured output](https://console.groq.com/docs/structured-outputs) with `openai/gpt-oss-20b` for claims and their source IDs. Answer supported parts only. For conflicting rules, show both passages with separate attributions and say what to confirm with advising.
+4. **Generate a short answer.** Send the question, current Pittsburgh date and retrieved passages to Groq. Use [strict structured output](https://console.groq.com/docs/structured-outputs) with `openai/gpt-oss-20b` for claims and their source IDs. Answer supported parts only. For conflicting rules, show both passages with separate attributions and say what to confirm with advising.
 5. **Check citations before display.** Reject missing or unfamiliar IDs. Attach excerpts and links from the index. Check that dates, times, course codes, grades and credit counts appear in the cited evidence after normalizing equivalent formats. On failure, show sources only. These checks catch invented details but can miss a real date applied to the wrong event. Review claim accuracy separately in evaluation.
 6. **Test and publish.** Check the five examples on mobile, desktop and keyboard, including reduced motion and provider failure. Publish the no-login demo, source list, refresh instructions, measured results, known failures and a short recorded walkthrough.
 
@@ -56,11 +56,11 @@ One repository, one React page, one Python FastAPI endpoint and a small search i
 
 ## Free deployment and privacy
 
-Serve the React build alongside [FastAPI](https://vercel.com/docs/frameworks/backend/fastapi) on [Vercel Hobby](https://vercel.com/docs/plans/hobby). Keep the model key server-side. Recheck [Groq free limits](https://console.groq.com/docs/rate-limits) at launch. At review, each model allowed 10 requests and 8,000 tokens per minute, with 100 requests and 200,000 tokens per day shared across the organization. Falling back from `openai/gpt-oss-20b` to `openai/gpt-oss-120b` doubles the daily allowance at no cost. OpenRouter’s free models allow 50 requests per day, so switching would halve it.
+Serve the React build alongside [FastAPI](https://vercel.com/docs/frameworks/backend/fastapi) on [Vercel Hobby](https://vercel.com/docs/plans/hobby). Keep the model key server-side. Recheck [Groq free limits](https://console.groq.com/docs/rate-limits) at launch.
 
-Answer the example questions from reviewed, saved text so the demo never depends on quota. For the rest, make one attempt per model, a 2,000-token input budget including evidence and instructions, a 500-token completion cap and a short timeout. Preserve complete passages. If essential evidence cannot fit, show excerpts. Apply one [Vercel per-IP rate limit](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) to the question endpoint and pace evaluations away from demos. A provider timeout, quota error or invalid answer triggers **Sources only**. If hosting itself is unavailable, the repository walkthrough remains accessible.
+Use the same generation path and quota for examples and typed questions. Allow one attempt per model, a 6,000-byte request budget including evidence, instructions and schema, a 500-token completion cap and a 10-second deadline per attempt. Preserve complete passages. If essential evidence cannot fit, show excerpts. Apply one [Vercel per-IP rate limit](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) to the question endpoint and pace evaluations away from demos. A provider timeout, quota error or invalid answer triggers **Sources only**. If hosting itself is unavailable, the repository walkthrough remains accessible.
 
-Use POST. Exclude question text from app logs and analytics. Enable and verify [Groq Zero Data Retention](https://console.groq.com/docs/your-data) before public launch. Display the short notice near the input, and the full one in the question mark panel.
+Verify the firewall and retention settings using the deployment checklist in [README.md](README.md). These settings are external to this repository. Use POST. Exclude question text from app logs and analytics. Enable and verify [Groq Zero Data Retention](https://console.groq.com/docs/your-data) before public launch. Display the short notice near the input, and the full one in the question mark panel.
 
 > Questions go to [Groq](https://console.groq.com/docs/your-data) and aren't saved here. Leave out personal details.
 

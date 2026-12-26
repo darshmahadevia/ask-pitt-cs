@@ -18,6 +18,7 @@ export function PittName({ opening }: { opening: boolean }) {
     if (!opening || !name || matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const { left, top, width, height } = name.getBoundingClientRect()
+    if (width <= 0 || height <= 0) return
     const x = innerWidth / 2 - (left + width / 2)
     const y = innerHeight * 0.44 - (top + height / 2)
     const scale = Math.min(OPENING_MAX, innerWidth * OPENING_SHARE) / width

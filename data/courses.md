@@ -14,7 +14,7 @@ python scripts/refresh_courses.py             # same, then rewrite data/courses.
 python -m pytest tests/test_courses.py        # offline checks of the parser and committed data
 ```
 
-The command makes one request for the index plus one per CS course numbered below 2000, sequentially with a 1.5 s delay (`--delay`). It keeps only pages whose Academic Career is Undergraduate. Any failed or empty download, or a page without credits, exits with status 1 and writes nothing. Courses without a description are kept with a warning. Review the printed changes and `git diff data/` before committing. `--checked YYYY-MM-DD` sets the date stamp (default today).
+The command makes one request for the index plus one per CS course numbered below 2000, sequentially with a 1.5 s delay (`--delay`). It keeps only pages whose Academic Career is Undergraduate. Failed downloads, bad headings, missing careers, invalid credits and incomplete rules block output. Review removed courses, lost fields and changed requirements in a dry run before accepting intentional changes with `--reviewed-changes`. Review the printed changes and `git diff data/` before committing. `--checked YYYY-MM-DD` sets the date stamp (default today).
 
 ## Courses
 

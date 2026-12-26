@@ -9,7 +9,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from pitt.answer import answer
+from pitt.answer import answer, within_budget
 from pitt.search import Index, load_passages
 
 ROOT = Path(__file__).parent
@@ -22,9 +22,10 @@ def cases(split: str):
 
 def score(rows, expected, indexes):
     for row, needed in zip(rows, expected, strict=True):
-        ids = {
-            label: [p.id for p in index.search(row["question"])] for label, index in indexes.items()
-        }
+        question = row["question"]
+        hits = {label: index.search(question) for label, index in indexes.items()}
+        hits["budgeted"] = within_budget(question, hits["enhanced"])
+        ids = {label: [p.id for p in group] for label, group in hits.items()}
         yield {
             **row,
             "required": needed,
@@ -47,6 +48,16 @@ async def audit(results, index):
         print(n + 1, result.mode, row["seconds"], flush=True)
 
 
+def require_complete(results):
+    missing = [
+        row["question"]
+        for row in results
+        if row["kind"] == "answer" and (not row["required"] or not row["complete"]["budgeted"])
+    ]
+    if missing:
+        raise SystemExit(f"Missing required evidence: {missing}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=["tune", "test"], default="test")
@@ -67,11 +78,12 @@ def main():
         print(row["question"], marks, row["retrieved"]["enhanced"])
     answerable = [r for r in results if r["kind"] == "answer"]
     print("Complete top-five retrieval on", len(answerable), "answerable cases")
-    for label in indexes:
+    for label in (*indexes, "budgeted"):
         print(label, sum(row["complete"][label] for row in answerable))
     print("Case mix", dict(Counter(r["kind"] for r in results)))
     if args.output:
         args.output.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
+    require_complete(results)
 
 
 if __name__ == "__main__":

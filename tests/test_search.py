@@ -4,7 +4,7 @@ import json
 import pytest
 
 from evaluation.run import ROOT, cases
-from pitt.answer import answer, request_body
+from pitt.answer import answer, request_body, within_budget
 from pitt.search import get_index, tidy
 
 
@@ -52,8 +52,10 @@ COVERAGE = json.loads((ROOT / "coverage.json").read_text())
 def test_student_questions_reach_the_right_page(monkeypatch, case):
     """Names starting with @ are pages the app points to, outside the searched passages."""
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    from evaluation.coverage import SNAPSHOT
+
     question = case["question"]
-    result = asyncio.run(answer(question, get_index().search(question)))
+    result = asyncio.run(answer(question, get_index().search(question, as_of=SNAPSHOT)))
     shown = [source.id for source in result.sources]
     assert {key.removeprefix("@") for key in case["required"]} <= set(shown)
     if not case["required"]:
@@ -100,3 +102,141 @@ def test_reinstatement_is_not_offered_after_dismissal():
     assert found[0] == "standing-dismissal"
     assert "sci-reinstatement" not in found
     assert "sci-reinstatement" in ids("how do i come back to pitt after a year off")
+
+
+@pytest.mark.parametrize(
+    ("question", "needed"),
+    [
+        ("Do I need to take CS 1501 before CS 1555?", {"cs-1501", "cs-1555"}),
+        ("Can I take CS 0207 and CS 0445 together?", {"cs-0207", "cs-0445"}),
+        ("Can I take CS 0445 and CS 0207 together?", {"cs-0207", "cs-0445"}),
+        (
+            "What are the prerequisites for CS 1900?",
+            {"cs-1900", "internship-undergrad-eligibility"},
+        ),
+        ("What are the prereqs for CS 1906?", {"cs-1906", "elc-cs1906-coop-capstone"}),
+        ("Am I allowed to withdraw from CS 1501?", {"cs-1501", "forms-monitored-withdrawal"}),
+        ("How do I transfer credits for CS 0445?", {"registrar-transfer-current-students"}),
+        ("Can I take CS 1501 S/NC?", {"grading-s-nc"}),
+        ("Can I take CS 1501 a fourth time?", {"appeals-course-repeat-fourth-attempt"}),
+        ("I have a 3.0 GPA, can I take CS 1567?", {"cs-1567"}),
+        ("How many credits can I waitlist for?", {"waitlist-join"}),
+        ("What happens when seats open on the waitlist?", {"waitlist-how-it-works"}),
+        ("When can I enroll in Fall 2027 classes?", {"calendar-fall-2027-registration"}),
+        (
+            "Can I use a summer internship I already completed for capstone credit?",
+            {
+                "internship-undergrad-eligibility",
+                "internship-cs1900-deadlines",
+                "cs-major-capstone",
+            },
+        ),
+    ],
+)
+def test_model_receives_relevant_evidence(question, needed):
+    sent = within_budget(question, get_index().search(question))
+    assert needed <= {p.id for p in sent}
+
+
+@pytest.mark.parametrize("term", ["Spring 2027", "Spring  2027", "Spring-2027", "Spring '27"])
+def test_resignation_deadline_excludes_other_terms(term):
+    found = ids(f"When is the {term} resignation date?")
+    assert "resign-how" in found
+    assert "resign-deadline-fall-2026" not in found
+
+
+def test_all_answerable_benchmark_questions_keep_required_evidence_in_the_prompt():
+    expected = json.loads((ROOT / "required.json").read_text())
+    for split in ("tune", "test"):
+        for case, required in zip(cases(split), expected[split], strict=True):
+            if not required:
+                continue
+            question = case["question"]
+            sent = within_budget(question, get_index().search(question))
+            assert set(required) <= {p.id for p in sent}, question
+
+
+@pytest.mark.parametrize(
+    ("question", "needed"),
+    [
+        ("Can I enroll in CS 1900?", "internship-undergrad-eligibility"),
+        ("Can I take CS 1906 if I am a freshman?", "elc-cs1906-coop-capstone"),
+        ("What grade do I need for an S in CS 1501?", "grading-s-nc"),
+        ("Who can take CS 1900?", "internship-undergrad-eligibility"),
+        ("Who can take CS 1906?", "elc-cs1906-coop-capstone"),
+        ("Can I use CS 1900 for an elective?", "cs-major-upper-level-electives"),
+        ("Can I get credit for an internship I already finished?", "internship-cs1900-deadlines"),
+        ("Can I start my internship before it is approved?", "internship-undergrad-eligibility"),
+        ("I failed CS 0445 twice. What do I do?", "provost-course-repeat-attempts"),
+        (
+            "How does the waitlist work when a seat becomes available in CS 1501?",
+            "waitlist-how-it-works",
+        ),
+        ("How do I contact the CS department?", "sci-office-contact"),
+        ("What are the requirements for CS 1645?", "cs-1645"),
+    ],
+)
+def test_policy_evidence_in_model_request(question, needed):
+    hits = get_index().search(question)
+    assert needed in [p.id for p in within_budget(question, hits)]
+
+
+@pytest.mark.parametrize(
+    "term", ["Spring '27", "SP27", "spring ’27", "spring-27", "Spring term 2027"]
+)
+def test_scope_of_dated_events(term):
+    assert "calendar-spring-2027-monitored-withdrawal" in ids(f"When can I withdraw in {term}?")
+    assert not any(
+        key.startswith("calendar-") for key in ids(f"When is the {term} resignation deadline?")
+    )
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "When is my withdrawal deadline?",
+        "When can I withdraw next semester?",
+        "When is the deadline to withdraw from all my classes Spring 2027?",
+        "What's the withdrawal deadline Spring 28?",
+    ],
+)
+def test_no_unrelated_deadline(question):
+    assert not any(key.startswith(("calendar-", "resign-deadline")) for key in ids(question))
+
+
+def test_bare_season_does_not_reuse_past_deadline():
+    from datetime import date
+
+    hits = get_index().search("When is spring break?", as_of=date(2028, 1, 1))
+    assert not any(p.id.startswith("calendar-") for p in hits)
+
+
+def test_prerequisite_in_a_policy_does_not_make_it_a_course_listing():
+    assert ids("Can I take CS 1501 and CS 1645 together?") == ["cs-1501", "cs-1645"]
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Are there any seats left?",
+        "What time does CS 1501 start?",
+        "Is a seat available on the CS 1501 waitlist?",
+    ],
+)
+def test_live_requests_point_to_the_schedule(question):
+    from pitt.pointers import pointer
+
+    assert not ids(question)
+    assert [s.id for s in pointer(question)] == ["schedule"]
+
+
+def test_search_expansion_preserves_target_and_policy_priority():
+    assert ids("Can I take CS 1645 after CS 1501?")[:2] == ["cs-1645", "cs-1501"]
+    assert ids("Can I take CS 1501 S/NC?")[:2] == ["grading-s-nc", "cs-1501"]
+    assert (
+        ids("Where can I get free help with CS 0445? Do I need an appointment?")[0]
+        == "success-cs-peer-tutoring"
+    )
+    assert {"calendar-spring-2027-monitored-withdrawal", "forms-monitored-withdrawal"} <= set(
+        ids("What's the withdrawal deadline for CS 1501 in Spring 2027?")
+    )

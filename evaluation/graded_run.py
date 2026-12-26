@@ -78,6 +78,7 @@ async def run(model: str, source: str = "graded-questions.json", name: str = "gr
     pitt.answer.httpx.AsyncClient = LocalRecorder if local else Recorder
     if local:
         pitt.answer.URL = LOCAL
+        pitt.answer.ATTEMPT_SECONDS = 300
     path = HERE / f"{name}-{model.rsplit('/', 1)[-1]}.json"
     rows = json.loads(path.read_text()) if path.exists() else []
     done = {row["id"] for row in rows}

@@ -9,17 +9,17 @@ import { ResultSection } from "./ResultSection"
 
 type ThreadProps = {
   turns: Turn[]
+  pending: boolean
   onRetry: (turn: Turn) => void
   onAsk: (question: string) => void
 }
 
-export function Thread({ turns, onRetry, onAsk }: ThreadProps) {
-  const settled = turns.at(-1)?.status !== "loading"
+export function Thread({ turns, pending, onRetry, onAsk }: ThreadProps) {
   return (
     <div className="thread">
       {turns.map((turn) => (
-        <TurnView key={turn.id} turn={turn} onRetry={onRetry}>
-          {settled && turn === turns.at(-1) && (
+        <TurnView key={turn.id} turn={turn} pending={pending} onRetry={onRetry}>
+          {!pending && turn === turns.at(-1) && (
             <div className="next">
               <Examples asked={turns.map(({ question }) => question)} limit={3} onAsk={onAsk} />
             </div>
@@ -32,14 +32,15 @@ export function Thread({ turns, onRetry, onAsk }: ThreadProps) {
 
 type TurnViewProps = {
   turn: Turn
+  pending: boolean
   onRetry: (turn: Turn) => void
   children: ReactNode
 }
 
-function TurnView({ turn, onRetry, children }: TurnViewProps) {
+function TurnView({ turn, pending, onRetry, children }: TurnViewProps) {
   const questionId = useId()
   return (
-    <article className="turn" id={`turn-${turn.id}`} aria-labelledby={questionId}>
+    <article tabIndex={-1} className="turn" id={`turn-${turn.id}`} aria-labelledby={questionId}>
       <h2 className="bubble" id={questionId}>
         {keepTogether(turn.question)}
       </h2>
@@ -54,7 +55,7 @@ function TurnView({ turn, onRetry, children }: TurnViewProps) {
           <div className="result-content">
             <ResultSection title="Couldn't answer">
               <p className="lead">{FAILURE_MESSAGES[turn.failure]}</p>
-              <Button className="retry" onClick={() => onRetry(turn)}>
+              <Button disabled={pending} className="retry" onClick={() => onRetry(turn)}>
                 Try again
               </Button>
             </ResultSection>

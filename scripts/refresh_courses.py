@@ -29,10 +29,14 @@ from pathlib import Path
 import httpx
 from bs4 import BeautifulSoup, Tag
 
+if __name__ == "__main__" and not __package__:
+    from common import USER_AGENT
+else:
+    from scripts.common import USER_AGENT
+
 BASE_URL = "https://courses.sci.pitt.edu"
 INDEX_URL = f"{BASE_URL}/courses"
 SCHEDULE_URL = f"{BASE_URL}/"
-USER_AGENT = "ask-pitt-cs-course-refresh/0.1 (unofficial student project)"
 SUBJECT = "CS"
 UNDERGRAD_MAX = 2000  # SCI numbers undergraduate CS courses below 2000.
 
@@ -98,6 +102,12 @@ def keywords_for(subject: str, number: str, name: str) -> list[str]:
     return out
 
 
+FIELD = re.compile(
+    r"\b(Academic Career|Course Component|Grade Component|Course Requirements|"
+    r"Course Attributes|Minimum Credits|Maximum Credits)\s*:"
+)
+
+
 def parse_course(html: str, url: str, checked: str) -> dict:
     """Parse one SCI course page into a record. Everything from 'Current Sections' on is ignored."""
     soup = BeautifulSoup(html, "html.parser")
@@ -107,7 +117,10 @@ def parse_course(html: str, url: str, checked: str) -> dict:
     h1 = main.find("h1")
     if not isinstance(h1, Tag):
         raise ValueError(f"{url}: no course heading")
-    subject, number, name = course_code(h1.get_text())
+    subject, number, name = course_code(clean(h1.get_text(" ")))
+    expected = url.removeprefix(f"{INDEX_URL}/view/")
+    if url.startswith(f"{INDEX_URL}/view/") and expected != f"{subject}-{number}":
+        raise ValueError(f"heading {subject} {number} does not match {expected}")
 
     # Collect top-level content between the heading and the "Current Sections" heading.
     blocks: list[Tag] = []
@@ -119,23 +132,20 @@ def parse_course(html: str, url: str, checked: str) -> dict:
     fields: dict[str, str] = {}
     description: list[str] = []
     for block in blocks:
-        labels = block.find_all("span", string=re.compile(r":\s*$"))
-        if labels:
-            for span in labels:
-                label = clean(span.get_text()).rstrip(":")
-                parts: list[str] = []
-                for node in span.next_siblings:
-                    if isinstance(node, Tag) and (node.name == "br" or node.name == "span"):
-                        break
-                    parts.append(node.get_text() if isinstance(node, Tag) else str(node))
-                fields[label] = clean("".join(parts))
-        else:
-            text = clean(block.get_text(" "))
-            # Drop term-specific topic lists (e.g. CS 1699 "Spring 2026 topics:"), which
-            # carry class numbers and instructors like the excluded section tables.
-            text = TERM_TOPICS.split(text, maxsplit=1)[0].strip()
-            if text and text not in description:
-                description.append(text)
+        # Parse the rendered text between known labels. A value may span
+        # links, nested spans and line breaks, including a nested "PREQ:".
+        parts = FIELD.split(clean(block.get_text(" ")))
+        prefix = TERM_TOPICS.split(parts[0], maxsplit=1)[0].strip()
+        if prefix:
+            if fields and len(parts) == 1:
+                last = next(reversed(fields))
+                fields[last] = clean(f"{fields[last]} {prefix}")
+            elif prefix not in description:
+                description.append(prefix)
+        for label, value in zip(parts[1::2], parts[2::2], strict=True):
+            if label in fields:
+                raise ValueError(f"duplicate field {label}")
+            fields[label] = clean(value)
 
     # Fields keep the page's order and wording; only whitespace is normalized.
     text = "\n".join([*description, *(f"{k}: {v}" for k, v in fields.items() if v)])
@@ -144,7 +154,7 @@ def parse_course(html: str, url: str, checked: str) -> dict:
     links = [
         {"label": "SCI class schedule (all current sections)", "url": SCHEDULE_URL},
     ]
-    if record_id in CATALOG_LINKS:
+    if record_id in CATALOG_LINKS and "2026-08-01" <= checked < "2027-08-01":
         links.append(dict(CATALOG_LINKS[record_id]))
 
     return {
@@ -157,6 +167,7 @@ def parse_course(html: str, url: str, checked: str) -> dict:
         "period": None,
         "links": links,
         "keywords": keywords_for(subject, number, name),
+        "_fields": fields,
         "_career": fields.get("Academic Career", ""),
         "_has_description": bool(description),
     }
@@ -167,8 +178,26 @@ def validate(record: dict) -> list[str]:
     problems = []
     if not record["text"].strip():
         problems.append("empty text")
-    if "Minimum Credits:" not in record["text"]:
+    fields = record["_fields"]
+    if record["_career"] != "Undergraduate":
+        problems.append(f"missing or unexpected Academic Career {record['_career']!r}")
+    if not fields.get("Minimum Credits") or not fields.get("Maximum Credits"):
         problems.append("credits missing")
+    elif not all(fields[name].isdecimal() for name in ("Minimum Credits", "Maximum Credits")):
+        problems.append("invalid credit values")
+    elif int(fields["Minimum Credits"]) > int(fields["Maximum Credits"]):
+        problems.append("minimum credits exceed maximum")
+    for name, value in fields.items():
+        if not value:
+            problems.append(f"empty {name}")
+    rule = fields.get("Course Requirements", "")
+    if rule and (
+        re.search(r"(?i)(?:[:;,]|\b(?:and|or))\s*$", rule)
+        or re.search(r"(?i)\b(?:PREQ|CREQ|PRE):\s*(?:;|,|\(?MIN GRADE)", rule)
+        or rule.count("(") != rule.count(")")
+        or rule.count("[") != rule.count("]")
+    ):
+        problems.append("incomplete Course Requirements")
     return problems
 
 
@@ -196,8 +225,9 @@ def render_markdown(records: list[dict], checked: str) -> str:
         "",
         "The command makes one request for the index plus one per CS course numbered below 2000, "
         "sequentially with a 1.5 s delay (`--delay`). It keeps only pages whose Academic Career is "
-        "Undergraduate. Any failed or empty download, or a page without credits, exits with status 1 "
-        "and writes nothing. Courses without a description are kept with a warning. Review the "
+        "Undergraduate. Failed downloads, bad headings, missing careers, invalid credits and incomplete "
+        "rules block output. Review removed courses, lost fields and changed requirements in a dry run "
+        "before accepting intentional changes with `--reviewed-changes`. Review the "
         "printed changes and `git diff data/` before committing. `--checked YYYY-MM-DD` sets the "
         "date stamp (default today).",
         "",
@@ -231,6 +261,32 @@ def summarize_changes(old: list[dict], new: list[dict]) -> list[str]:
     return notes
 
 
+def losses(old: list[dict], new: list[dict]) -> list[str]:
+    """Flag lost data even when an otherwise valid download still has credits."""
+    problems = []
+    after = {r["id"]: r for r in new}
+    for before in old:
+        key = before["id"]
+        if key not in after:
+            problems.append(f"{key}: missing from refreshed index")
+            continue
+        text = after[key]["text"]
+        for line in before["text"].splitlines():
+            if not FIELD.match(line):
+                continue
+            label, value = line.split(":", 1)
+            match = re.search(rf"^{label}: (.+)$", text, re.M)
+            if not match:
+                problems.append(f"{key}: lost {label}")
+            elif label == "Course Requirements" and clean(value) not in match[1]:
+                problems.append(
+                    f"{key}: review changed requirements {value.strip()!r} -> {match[1]!r}"
+                )
+        if not FIELD.match(before["text"]) and FIELD.match(text):
+            problems.append(f"{key}: lost description")
+    return problems
+
+
 def fetch(client: httpx.Client, url: str) -> str:
     response = client.get(url)
     response.raise_for_status()
@@ -245,6 +301,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--delay", type=float, default=1.5, help="seconds between requests")
     parser.add_argument("--checked", default=dt.date.today().isoformat(), help="YYYY-MM-DD")
     parser.add_argument("--dry-run", action="store_true", help="fetch and report without writing")
+    parser.add_argument(
+        "--reviewed-changes",
+        action="store_true",
+        help="accept reported removals and changed clauses after reviewing a dry run",
+    )
     args = parser.parse_args(argv)
     dt.date.fromisoformat(args.checked)
 
@@ -253,7 +314,13 @@ def main(argv: list[str] | None = None) -> int:
     with httpx.Client(
         headers={"User-Agent": USER_AGENT}, timeout=30, follow_redirects=True
     ) as client:
-        urls = parse_index(fetch(client, INDEX_URL))
+        try:
+            urls = parse_index(fetch(client, INDEX_URL))
+            if not urls:
+                raise ValueError("no course links")
+        except (httpx.HTTPError, ValueError) as exc:
+            print(f"FAILED {INDEX_URL}: {exc}", file=sys.stderr)
+            return 1
         print(f"index: {len(urls)} {SUBJECT} course pages below {UNDERGRAD_MAX}")
         for url in urls:
             time.sleep(args.delay)
@@ -262,7 +329,7 @@ def main(argv: list[str] | None = None) -> int:
             except (httpx.HTTPError, ValueError) as exc:
                 failures.append(f"{url}: {exc}")
                 continue
-            if record["_career"] != "Undergraduate":
+            if record["_career"] == "Graduate":
                 print(f"skip {record['id']}: Academic Career {record['_career']!r}")
                 continue
             if not record["_has_description"]:
@@ -276,6 +343,15 @@ def main(argv: list[str] | None = None) -> int:
     out_json = args.out_dir / "courses.json"
     old = json.loads(out_json.read_text()) if out_json.exists() else []
     new = [public(r) for r in records]
+    for group in (old, new):
+        if len({r["id"] for r in group}) != len(group):
+            failures.append("duplicate course IDs")
+    changes = losses(old, new)
+    if args.reviewed_changes:
+        for change in changes:
+            print("Reviewed:", change)
+    else:
+        failures.extend(changes)
     for note in summarize_changes(old, new) or ["no content changes"]:
         print(note)
     print(f"records: {len(new)}, failures: {len(failures)}")
@@ -287,8 +363,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         return 0
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    markdown = render_markdown(new, args.checked)
     out_json.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n")
-    (args.out_dir / "courses.md").write_text(render_markdown(new, args.checked))
+    (args.out_dir / "courses.md").write_text(markdown)
     print(f"wrote {out_json} and {args.out_dir / 'courses.md'}")
     return 0
 

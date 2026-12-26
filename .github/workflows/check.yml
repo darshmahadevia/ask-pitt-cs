@@ -17,6 +17,7 @@ jobs:
       - run: ruff format --check .
       - run: python -m pytest -q
       - run: python -m evaluation.run
+      - run: python -m evaluation.coverage
       - uses: actions/setup-node@v6
         with:
           node-version: '24'

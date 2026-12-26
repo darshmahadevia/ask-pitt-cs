@@ -12,7 +12,7 @@ Ask about a Pitt computer science deadline, prerequisite, form or degree rule. G
 
 **No.** An approved three-credit academic internship can satisfy your capstone. Internships cannot count toward the 18 credits of upper-level CS electives.
 
-Both rules are on the [CS major page](https://www.sci.pitt.edu/academics/undergraduate-degrees/computer-science). Choose **Internship as capstone** in the app and open both citations. You can keep **Capstone Course** and **Upper-Level Elective Courses** open together to compare the wording.
+Both rules are on the [CS major page](https://www.sci.pitt.edu/academics/undergraduate-degrees/computer-science). Try **Internship as capstone** in the app and check the supporting passages. You can keep **Capstone Course** and **Upper-Level Elective Courses** open together to compare the wording.
 
 ## What you can check
 
@@ -27,8 +27,8 @@ Prerequisites come from the School of Computing and Information (SCI). The app c
 The React 19 and TypeScript interface runs on Vite during development. Vercel hosts the built site and the [FastAPI endpoint](api/ask.py).
 
 1. **Find passages.** [Search](pitt/search.py) uses BM25, a keyword ranking method, to search the collection in memory. It treats `cs445` and `CS 0445` alike, filters calendar events by term and returns up to five passages.
-2. **Write the answer.** Four examples use [reviewed answers](data/examples.json) while their source text stays unchanged. The fifth quotes the CS 1501 prerequisite rule. For other questions, the server asks a language model on Groq to draft an answer with citations. A second model steps in if the first is unavailable or its answer fails the check below.
-3. **Check the citations.** The [server](pitt/answer.py) rejects unknown sources and checks details such as dates and credit counts against the cited text. If neither model returns a valid answer, you can still read the passages. If search finds nothing, the app says so.
+2. **Write the answer.** Every question with matching evidence, including the five examples, follows the same path. The [server](pitt/answer.py) sends the original question, the current Pittsburgh date and complete public passages to Groq. The request must fit a 6,000-byte budget, including instructions and schema. One shared prompt asks the model to cite each claim. A second model steps in if the first is unavailable or its answer fails validation. Each attempt has a 10-second deadline.
+3. **Check the citations.** The server rejects missing or unknown citations and checks details such as dates and grades against the cited text. These checks cannot prove that a claim follows from its sources. If generation is unavailable or the answer fails validation, the app shows excerpts. For unsupported questions it can point to resources such as the live schedule.
 
 ## How often did search find every passage?
 
@@ -38,11 +38,11 @@ Search missed “credit value” for CS 1550 because it recognized only “credi
 
 This small test measures search alone. A model once said a C was required to pass a class. The citation check passed because the grade appeared in the source.
 
-I then graded full answers. On 100 student-style questions, the live version got 56 fully right. Most misses came from search not finding a page or the citation check blocking a right answer. After fixing both, search found every needed page for **85%** of answerable held-back questions, up from **70%**. With one small local model answering for both versions, fully correct answers rose from **29 to 48** of 100, and from 11 to 16 of 30 held-back questions. AI models wrote the questions and graded the answers. [Read the evaluation and known failures](evaluation/README.md).
+The following full-answer measurements predate the removal of scripted answers. On 100 student-style questions, the live version got 56 fully right. Most misses came from search not finding a page or the citation check blocking a right answer. After fixing both, search found every needed page for **85%** of answerable held-back questions, up from **70%**. With one small local model answering for both versions, fully correct answers rose from **29 to 48** of 100, and from 11 to 16 of 30 held-back questions. AI models wrote the questions and graded the answers. [Read the evaluation and known failures](evaluation/README.md).
 
 ## Run locally
 
-Use Python 3.12 and Node.js 24. Search and all five examples work without an API key. For generated answers, set `GROQ_API_KEY` in the server environment before starting Uvicorn.
+Use Python 3.12 and Node.js 24. Without an API key, search still works and the five examples show source excerpts. For generated answers, set `GROQ_API_KEY` in the server environment before starting Uvicorn.
 
 ```sh
 git clone https://github.com/darshmahadevia/ask-pitt-cs.git
@@ -60,7 +60,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints and try **Internship as capstone**. You should see the answer above with both citations.
+Open the URL Vite prints and try **Internship as capstone**. Look for the capstone and upper-level elective passages. Generated wording can vary.
 
 <details>
 <summary>Run tests and repeat the search evaluation</summary>
@@ -72,6 +72,7 @@ ruff check .
 ruff format --check .
 python -m pytest -q
 python -m evaluation.run
+python -m evaluation.coverage
 npm test
 npm run build
 npx playwright install --with-deps chromium
@@ -92,7 +93,19 @@ python scripts/refresh_courses.py
 git diff -- data
 ```
 
-The policy checker flags changes for manual review. Compare each flagged passage and PDF calendar entry with the original before updating its text or review date. The course refresh rewrites the course files after the dry run. Review the changes and rerun the tests.
+The policy checker flags changes for manual review. Compare each flagged passage and PDF calendar entry with the original before updating its text or review date. The course refresh checks the index and individual pages before writing either output. A missing course, lost field or changed requirement blocks a normal refresh. If the change is intentional, check it against the original and rerun with `--reviewed-changes`. This flag does not waive structural errors. The unverified 2026–27 catalog link expires on refresh from August 2027. Review any replacement separately. Review the diff and rerun the tests.
+
+</details>
+
+<details>
+<summary>Verify a deployment</summary>
+
+The repository sets response headers in [vercel.json](vercel.json). Playwright exercises those headers on the local build, including the bundled fonts and UI components that use inline styles. Check the deployed homepage with `curl -I` and compare the headers with that file. Confirm that POST responses use `Cache-Control: no-store` and that question bodies stay out of application logs.
+
+The following controls live outside the repository. Local tests cannot confirm their status.
+
+1. In the deployed project’s [Vercel firewall](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting), check for an enabled per-IP rate limit on POST requests to `/api/ask`. Record the environment, request threshold, time window and enforcement action. In a staging environment with matching rules and no provider key, send synthetic questions from one IP up to the threshold and once more. Check for HTTP 429, the matching firewall event and recovery after the window. Confirm ordinary page requests still load.
+2. Identify the Groq organization and project used by the server without copying or logging its key. Check [Groq’s data controls](https://console.groq.com/docs/your-data) and verify that zero data retention covers the endpoint and both configured models. Record the scope and verification date. If the settings are unavailable, request confirmation from the account owner before making a retention claim.
 
 </details>
 

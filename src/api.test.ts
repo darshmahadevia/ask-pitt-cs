@@ -67,3 +67,17 @@ test.each([
 test("counts an emoji as one character", () => {
   expect(questionLength("Hi 👋")).toBe(4)
 })
+
+test.each([
+  ["an empty answer", { ...answer, claims: [] }],
+  ["a blank claim", { ...answer, claims: [{ text: " ", source_ids: ["a"] }] }],
+  ["a claim without citations", { ...answer, claims: [{ text: "Yes", source_ids: [] }] }],
+  ["a repeated citation", { ...answer, claims: [{ text: "Yes", source_ids: ["a", "a"] }] }],
+  ["duplicate sources", { ...answer, sources: [source, source] }],
+  ["empty evidence", { ...answer, mode: "sources", claims: [], sources: [] }],
+  ["a claim on a fallback", { ...answer, mode: "no_match" }],
+  ["an empty hostname", { ...answer, sources: [{ ...source, url: "https://" }] }],
+  ["an invalid related link", { ...answer, sources: [{ ...source, links: [{ url: "https://a b", label: "Page" }] }] }],
+])("rejects %s at the API boundary", (_, payload) => {
+  expect(() => parseAnswer(payload)).toThrow(TypeError)
+})

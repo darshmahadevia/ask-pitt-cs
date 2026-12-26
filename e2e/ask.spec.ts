@@ -119,7 +119,9 @@ test("sources only opens the best passage and previews the rest", async ({ page 
 })
 
 test("a deadline stands out even without a written answer", async ({ page }) => {
-  await askQuestion(page, { ...answers.sources, sources: [...answers.sources.sources].reverse() })
+  await mockAsk(page, { ...answers.sources, sources: [...answers.sources.sources].reverse() })
+  await page.goto("/")
+  await page.getByRole("button", { name: /^How to withdraw/ }).click()
   await expect(page.locator(".dates")).toContainText("Friday, March 19, 2027")
 })
 
@@ -162,7 +164,8 @@ test("an answer leads with its point, then the date, the steps and the forms", a
 
 test("a course rule becomes a checklist, with Pitt's wording in its source", async ({ page }) => {
   await askQuestion(page, answers.rule)
-  await expect(page.locator(".lead")).toContainText("SCI lists all of these as required for CS\u00a01501.")
+  await expect(page.locator(".lead")).toContainText("CS\u00a01501 has two prerequisite groups.")
+  await expect(page.getByText("SCI lists all of these as required for CS 1501.")).toBeVisible()
   await expect(page.locator(".requirements li")).toHaveText([
     "CS\u00a00441 or CS\u00a00406",
     "CS\u00a00445 or CS\u00a00455 or COE\u00a00445 or (CS\u00a00245 and CS\u00a00207)",
@@ -386,13 +389,13 @@ test("starting over works even while an answer is on its way", async ({ page }) 
   })
   await askQuestion(page, answers.answer, { hold })
   await expect(page.getByText("Checking pages")).toBeVisible()
+  const aborted = page.waitForEvent("requestfailed", (request) => request.url().endsWith("/api/ask"))
   await page.getByRole("button", { name: "Ask Pitt CS, start over" }).click()
   await expect(examples(page)).toHaveCount(EXAMPLES.length)
   await expect(questionBox(page)).toHaveValue("")
 
-  const answered = page.waitForResponse("**/api/ask")
   release()
-  await answered
+  await aborted
   await questionBox(page).fill("Another question")
   await expect(asked(page)).toHaveCount(0)
 
@@ -503,3 +506,64 @@ async function expectAccessible(page: Page, state: string) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
   expect(overflow, `${state} overflows sideways`).toBeLessThanOrEqual(0)
 }
+
+test("retrying an earlier turn locks competing actions, preserves focus and announces that turn", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await askQuestion(page, {}, { status: 503 })
+  const retry = page.getByRole("button", { name: "Try again" })
+  await expect(retry).toBeVisible()
+  await page.unroute("**/api/ask")
+  let release = () => {}
+  const hold = new Promise<void>((resolve) => { release = resolve })
+  await mockAsk(page, answers.answer, { hold })
+  await questionBox(page).fill("Second question")
+  await askButton(page).click()
+  await expect(retry).toBeDisabled()
+  release()
+  await expect(answerHeadings(page)).toBeAttached()
+  await page.unroute("**/api/ask")
+  const retryHold = new Promise<void>((resolve) => { release = resolve })
+  await mockAsk(page, answers.partial, { hold: retryHold })
+  await retry.press("Enter")
+  const status = page.locator(".app > [role=status]")
+  await expect(status).toHaveText("Checking Pitt pages")
+  await expect(page.getByRole("article").first()).toBeFocused()
+  await expect(examples(page)).toHaveCount(0)
+  await expect(askButton(page)).toHaveAttribute("aria-disabled", "true")
+  release()
+  await expect(status).toHaveText("Partial answer, 1 source")
+  await expect(page.getByRole("article").first()).toBeFocused()
+  await expect(examples(page)).toHaveCount(3)
+  await expect(asked(page)).toHaveText([QUESTION, "Second question"])
+})
+
+test("no-match navigation deduplicates pages, related links and advising", async ({ page }) => {
+  const first = answers.no_match_with_links.sources[0]!
+  await askQuestion(page, {
+    ...answers.no_match_with_links,
+    sources: [{ ...first, links: [{ label: "Schedule", url: first.url }] }, { ...first, id: "second" }],
+  })
+  await expect(page.getByRole("list", { name: "Useful links" }).getByRole("link")).toHaveCount(2)
+})
+
+test("zero-width opening text skips travel", async ({ page }) => {
+  await page.addInitScript(() => {
+    const measure = Element.prototype.getBoundingClientRect
+    Element.prototype.getBoundingClientRect = function () {
+      return this.classList.contains("pitt") ? new DOMRect() : measure.call(this)
+    }
+  })
+  await page.goto("/")
+  await expect(questionBox(page)).toBeVisible()
+  expect(await openingIsPlaying(page)).toBe(false)
+})
+
+test("ambiguous questions do not promote a calendar match to a deadline", async ({ page }) => {
+  await mockAsk(page, { ...answers.sources, sources: [...answers.sources.sources].reverse() })
+  await page.goto("/")
+  await questionBox(page).fill("When is my withdrawal deadline?")
+  await askButton(page).click()
+  await expect(page.getByRole("heading", { name: "Sources only" })).toBeVisible()
+  await expect(page.locator(".dates")).toHaveCount(0)
+  await expect(page.locator(".passage").first()).toContainText("3/19/2027")
+})

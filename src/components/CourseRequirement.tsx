@@ -16,7 +16,7 @@ export function CourseRequirement({ course, rule, children }: CourseRequirementP
   if (!parsed) {
     return (
       <>
-        <p className="lead">
+        <p>
           SCI lists this rule for {keepTogether(course)}.{children}
         </p>
         <blockquote className="facts quoted-rule">{keepTogether(rule)}</blockquote>
@@ -30,7 +30,7 @@ export function CourseRequirement({ course, rule, children }: CourseRequirementP
   const rows = single ? [requirement] : requirement.of
   return (
     <>
-      <p className="lead">
+      <p>
         SCI lists {single ? "this" : either ? "any one of these" : "all of these"} as required for{" "}
         {keepTogether(course)}.{children}
       </p>

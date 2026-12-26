@@ -71,7 +71,9 @@
       "capstone",
       "count toward elective",
       "double count",
-      "both"
+      "both",
+      "cs 1900 elective",
+      "cs 1906 elective"
     ]
   },
   {
@@ -131,6 +133,7 @@
     "keywords": [
       "capstone",
       "capstone experience",
+      "internship capstone",
       "internship",
       "three-credit internship",
       "directed research",
@@ -146,7 +149,8 @@
       "cs 1906",
       "cs1906",
       "count as both",
-      "double count"
+      "double count",
+      "capstone credit"
     ]
   },
   {
@@ -210,6 +214,8 @@
     "keywords": [
       "internship credit",
       "internship eligibility",
+      "internship prerequisites",
+      "summer internship credit",
       "cs 1900",
       "cs1900",
       "cs 1901",
@@ -220,7 +226,12 @@
       "approval",
       "add/drop",
       "capstone internship",
-      "eligible"
+      "eligible",
+      "before starting",
+      "already started",
+      "prior approval",
+      "who can take cs 1900",
+      "how many credits for an internship"
     ]
   },
   {
@@ -314,7 +325,13 @@
       "6/1",
       "add/drop",
       "approved",
-      "enrolled"
+      "enrolled",
+      "already started",
+      "already finished",
+      "already completed",
+      "before starting",
+      "prior approval",
+      "internship credit"
     ]
   },
   {
@@ -418,7 +435,9 @@
       "rotations",
       "two rotations",
       "capstone",
-      "sophomore"
+      "sophomore",
+      "eligibility",
+      "who can take cs 1906"
     ]
   },
   {
@@ -511,7 +530,9 @@
       "sci courses",
       "full-term class",
       "submit withdrawal form",
-      "time"
+      "time",
+      "withdrawal deadline",
+      "last day to withdraw"
     ]
   },
   {
@@ -701,7 +722,9 @@
       "three attempts",
       "enrollment limit exception",
       "tries",
-      "how many times"
+      "how many times",
+      "failed twice",
+      "third attempt"
     ]
   },
   {
@@ -1034,7 +1057,9 @@
       "attempt",
       "course repeat",
       "drop vs withdraw",
-      "difference"
+      "difference",
+      "after add/drop",
+      "get out of a class"
     ]
   },
   {
@@ -1119,7 +1144,9 @@
       "full-time",
       "advisor permission",
       "transcript",
-      "no record"
+      "no record",
+      "after add/drop",
+      "drop after add/drop"
     ]
   },
   {
@@ -1159,7 +1186,12 @@
       "first time",
       "maximum attempts",
       "fourth time",
-      "4th time"
+      "4th time",
+      "failed twice",
+      "fail twice",
+      "failing twice",
+      "third attempt",
+      "third time"
     ]
   },
   {
@@ -1381,7 +1413,8 @@
       "drop deadline",
       "enrollment period",
       "waitlist deadline",
-      "last day to join a waitlist"
+      "last day to join a waitlist",
+      "fall start"
     ]
   },
   {
@@ -1492,7 +1525,8 @@
       "drop deadline",
       "enrollment period",
       "waitlist deadline",
-      "last day to join a waitlist"
+      "last day to join a waitlist",
+      "spring start"
     ]
   },
   {
@@ -1635,7 +1669,8 @@
       "plagiarism",
       "violation",
       "hearing",
-      "process"
+      "process",
+      "caught cheating"
     ]
   },
   {
@@ -1912,7 +1947,10 @@
       "research",
       "undergraduate research",
       "co-op",
-      "who do i contact"
+      "who do i contact",
+      "internships",
+      "finding internships",
+      "internship resources"
     ]
   },
   {
@@ -2270,7 +2308,9 @@
       "suspension",
       "suspended",
       "academic suspension",
-      "kicked out"
+      "kicked out",
+      "on academic notice",
+      "term gpa on notice"
     ]
   },
   {
@@ -2547,7 +2587,9 @@
       "passing grade",
       "pass",
       "what grade do i need",
-      "failing grade"
+      "failing grade",
+      "passing",
+      "fail"
     ]
   },
   {
@@ -2725,7 +2767,11 @@
       "waiting list",
       "full class",
       "closed class",
-      "get off the waitlist"
+      "get off the waitlist",
+      "waitlist update",
+      "seat opens",
+      "how often",
+      "waitlist process"
     ]
   },
   {
@@ -2746,7 +2792,9 @@
       "full class",
       "waitlist deadline",
       "waitlist limit",
-      "8 credits"
+      "8 credits",
+      "waitlist credits",
+      "waitlist units"
     ]
   },
   {
@@ -2890,7 +2938,9 @@
       "three finals in one day",
       "two finals at the same time",
       "back to back finals",
-      "reschedule a final"
+      "reschedule a final",
+      "conflicting final",
+      "move a final"
     ]
   },
   {
@@ -2907,7 +2957,10 @@
       "exam conflict",
       "conflict form",
       "reschedule a final",
-      "move a final"
+      "move a final",
+      "three finals",
+      "3 finals",
+      "24 hours"
     ]
   },
   {
@@ -3301,7 +3354,8 @@
       "student support",
       "contact sci",
       "general question",
-      "student resources"
+      "student resources",
+      "cs department contact"
     ]
   },
   {
@@ -3342,7 +3396,10 @@
       "location",
       "phone number",
       "information sciences building",
-      "contact sci"
+      "contact sci",
+      "cs department contact",
+      "department office",
+      "cs department phone"
     ]
   },
   {
@@ -3640,7 +3697,8 @@
       "summer classes",
       "summer term",
       "add drop deadline",
-      "withdraw"
+      "withdraw",
+      "summer start"
     ]
   }
 ]

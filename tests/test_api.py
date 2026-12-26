@@ -50,11 +50,22 @@ def test_live_seats_are_out_of_scope():
 
 
 def test_eligibility_preserves_all_published_alternatives(monkeypatch):
-    monkeypatch.setenv("GROQ_API_KEY", "unused")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     result = post(
         {"question": "I received a C in CS 0445. Do I meet CS 1501 prerequisites?"}
     ).json()
-    assert result["mode"] == "partial"
-    assert result["claims"][0]["source_ids"] == ["cs-1501"]
-    assert "CS 0245 and CS 0207" in result["claims"][0]["text"]
-    assert "Transfer" in result["claims"][0]["text"]
+    assert result["mode"] == "sources" and not result["claims"]
+    listing = result["sources"][0]
+    assert listing["id"] == "cs-1501"
+    assert "CS 0245 and CS 0207" in listing["text"]
+    assert "Transfer" in listing["text"]
+
+
+@pytest.mark.parametrize(
+    "url", ["https://", "https://bad host", "https://x:bad/", "https://user@www.pitt.edu/"]
+)
+def test_invalid_links_are_rejected(url):
+    from pitt.models import Link
+
+    with pytest.raises(ValueError):
+        Link(label="site", url=url)

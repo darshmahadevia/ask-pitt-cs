@@ -131,7 +131,7 @@ export const answers = {
     mode: "partial",
     claims: [
       {
-        text: "SCI lists this rule for CS 1501: (CS 0441 or CS 0406) and ((CS 0445 or CS 0455 or COE 0445) or (CS 0245 and CS 0207)); (MIN GRADE 'C' or Transfer FOR ALL COURSES LISTED). The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
+        text: "CS 1501 has two prerequisite groups. The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
         source_ids: ["cs-1501"],
       },
     ],

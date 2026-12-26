@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { memo, useState } from "react"
 import type { Answer } from "../api"
 import { ADVISING_URL, MODE_TITLES, sourcesOnlyNote } from "../content"
 import { followIntoView } from "../motion"
@@ -19,7 +19,7 @@ type AnswerViewProps = {
 }
 
 /** Every answer keeps one order: what Pitt says, what to watch for, where to go next, then the evidence. */
-export function AnswerView({ turnId, question, answer }: AnswerViewProps) {
+export const AnswerView = memo(function AnswerView({ turnId, question, answer }: AnswerViewProps) {
   const { mode, claims, sources, reason } = answer
   const [openIds, setOpenIds] = useState(() => initiallyOpen(answer))
   const [citedId, setCitedId] = useState<string | null>(null)
@@ -38,6 +38,7 @@ export function AnswerView({ turnId, question, answer }: AnswerViewProps) {
   if (mode === "no_match") {
     const pages = sources.map(({ section, title, url }) => ({ label: `${section}, ${title}`, url }))
     const links = [...pages, ...usefulLinks(sources), { label: "SCI advising", url: ADVISING_URL }]
+      .filter(({ url }, index, all) => all.findIndex((link) => link.url === url) === index)
     return (
       <ResultSection title={MODE_TITLES[mode]}>
         <p className="lead">The Pitt pages collected here don't answer this.</p>
@@ -59,11 +60,13 @@ export function AnswerView({ turnId, question, answer }: AnswerViewProps) {
   )
 
   if (mode === "sources") {
+    const first = sources[0]
+    const namedTerm = first?.period && question.toLowerCase().includes(first.period.toLowerCase())
+    const events = first && namedTerm ? calendarEvents(first) : []
     return (
       <ResultSection title={MODE_TITLES[mode]}>
         <p className="note">{sourcesOnlyNote(reason)}</p>
-        {/* A date from the best match is Pitt's own, so it can stand out without a written answer. */}
-        <KeyDates events={sources.slice(0, 1).flatMap(calendarEvents)} />
+        {events.length === 1 && reason !== "insufficient" && <KeyDates events={events} />}
         {sourceList}
       </ResultSection>
     )
@@ -88,12 +91,12 @@ export function AnswerView({ turnId, question, answer }: AnswerViewProps) {
         )}
         <UsefulLinks links={usefulLinks(sources)} />
       </ResultSection>
-      <ResultSection title="Sources" action={<CopyButton text={plainText(question, claims, sources)} />}>
+      <ResultSection title="Sources" action={<CopyButton text={plainText(question, answer)} />}>
         {sourceList}
       </ResultSection>
     </>
   )
-}
+})
 
 /** Passages open by themselves only when reading them is the answer. */
 function initiallyOpen({ mode, claims, sources }: Answer): string[] {

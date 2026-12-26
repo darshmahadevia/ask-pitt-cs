@@ -10,6 +10,11 @@ from urllib.parse import urldefrag
 import httpx
 from bs4 import BeautifulSoup
 
+if __name__ == "__main__" and not __package__:
+    from common import USER_AGENT
+else:
+    from scripts.common import USER_AGENT
+
 POLICIES = Path(__file__).resolve().parents[1] / "data" / "policies.json"
 
 
@@ -22,7 +27,9 @@ def main() -> int:
     for source in json.loads(POLICIES.read_text()):
         pages[urldefrag(source["url"]).url].append(source)
     failures = 0
-    with httpx.Client(follow_redirects=True, timeout=15) as client:
+    with httpx.Client(
+        headers={"User-Agent": USER_AGENT}, follow_redirects=True, timeout=15
+    ) as client:
         for url, records in pages.items():
             if url.lower().endswith(".pdf") or "catalog.upp.pitt.edu" in url:
                 print("Manual review:", url, [r["id"] for r in records])

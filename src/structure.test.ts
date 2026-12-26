@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { expect, test } from "vitest"
 import type { Source } from "./api"
-import { findQuotedRule, mentionedEvents, parseCourseRule, type Requirement, splitClaims, usefulLinks } from "./structure"
+import { citedCourseRule, mentionedEvents, parseCourseRule, plainText, type Requirement, splitClaims, usefulLinks } from "./structure"
 
 const listings: Source[] = JSON.parse(readFileSync("data/courses.json", "utf8"))
 
@@ -81,14 +81,13 @@ test("every rule in the collection keeps all of its course numbers, or is left a
   expect(parsed.length).toBeGreaterThan(rules.length / 2)
 })
 
-test("the rule the API quotes is found, and nothing around it is lost", () => {
-  const text = "SCI lists this rule for CS 1502: CS 0441. The catalog comparison is unavailable, so I can’t confirm it."
-  expect(findQuotedRule(claim(text))).toEqual({
-    course: "CS 1502",
-    rule: "CS 0441",
-    rest: "The catalog comparison is unavailable, so I can’t confirm it.",
-  })
-  expect(findQuotedRule(claim("CS 1502 needs CS 0441."))).toBeNull()
+test("a checklist uses the cited listing, never a rule invented in the answer", () => {
+  const listing = source({ title: "CS 1502 FORMAL METHODS", text: "Course Requirements: PREQ: CS 0441" })
+  const answer = claim("CS 1502 requires CS 9999.", "one")
+  expect(citedCourseRule(answer, [listing])).toEqual({ course: "CS 1502", rule: "PREQ: CS 0441" })
+  expect(citedCourseRule(answer, [source({ id: "other" })])).toBeNull()
+  expect(citedCourseRule(claim("CS 1502 is three credits.", "one"), [listing])).toBeNull()
+  expect(citedCourseRule(claim("Both courses have prerequisites.", "one", "two"), [listing])).toBeNull()
 })
 
 test("only calendar dates the answer mentions stand out", () => {
@@ -115,4 +114,21 @@ test("useful links lead with something to do and never repeat", () => {
     "Withdrawal Request Form",
     "Calendars",
   ])
+})
+
+test("a different year and a date shared by two events do not highlight a row", () => {
+  const text = "Event: Classes Begin | Begins: 1/11/2027 Monday | Ends: 1/11/2027 Monday | Campus: All Campuses"
+  const calendar = source({ text })
+  expect(mentionedEvents([claim("January 11, 2026", "one")], [calendar])).toEqual([])
+  expect(mentionedEvents([claim("January 11 2026", "one")], [calendar])).toEqual([])
+  const shared = source({ text: text + "\n" + text.replace("Classes Begin", "Enrollment Ends") })
+  expect(mentionedEvents([claim("January 11, 2027", "one")], [shared])).toEqual([])
+})
+
+
+test.each(["partial", "conflict"] as const)("the copy preserves %s warnings", (mode) => {
+  const text = plainText("Question", { mode, claims: [claim("Statement", "one")], sources: [source({})], reason: null })
+  expect(text).toContain(mode === "partial" ? "Partial answer" : "Pages disagree")
+  expect(text).toContain("SCI advising")
+  expect(text).toContain("Statement [1]")
 })

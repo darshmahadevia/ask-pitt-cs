@@ -1,0 +1,25 @@
+{
+ "model": "qwen3.5:4b-q4_K_M",
+ "model_id": "d8b0f5e9760c",
+ "seed": 1,
+ "temperature": 0,
+ "reasoning_effort": "none",
+ "completion_cap": 500,
+ "timeout_seconds": 300,
+ "started": "2026-12-26T14:32:21-05:00",
+ "files": {
+  "pitt/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pitt/answer.py": "d5fed892757d4b6c6a26b0f5f98a161ed3fc4c62568bfb9a65b5ca8254d040d7",
+  "pitt/dates.py": "73ac4c599dad8880b9b095c65335f26239214718f2f38060c71f197a6add79b2",
+  "pitt/literals.py": "c01066f63979f11f2aabdc09c311512c21b90ff04325f522471e2a0f800ade22",
+  "pitt/models.py": "c320aa6679f745e621304a894bbed210738a3083fb157a683c6b31f5780e31fa",
+  "pitt/pointers.py": "4877db43efbcc7108161e21b38ebddb02da8e68137d82443b38ac3b23e58fcde",
+  "pitt/search.py": "cc856399d7b4c79ecd73454c273971aab8ff9c257c93bd2e1510896cc4e66d8a",
+  "data/courses.json": "9087860773009c926cc2f3c3bf53f665023a9f47d61de7c25157341d227028da",
+  "data/policies.json": "248afe5bf373a7b64cb70ad69b856b1fb8ce712e20f76e2d25f1045cdfd6b7ec",
+  "evaluation/graded-questions.json": "4081a2fd0c1679b502136cf4f32a6ffba9e29682093cafd07b08d15a92c7666c",
+  "evaluation/new-questions.json": "724234cdc27636afde4a548958cc1dead80ac23406b62dce7708f3fd369db880",
+  "evaluation/graded_run.py": "87ee9cd6fb43e4330db618a9b5078326e5bf34e2d4c681a7a16c4437bfcceb8b"
+ },
+ "finished": "2026-12-26T14:52:41-05:00"
+}

@@ -11,6 +11,21 @@ class Question(BaseModel):
     question: str = Field(min_length=1, max_length=500)
 
 
+def https_host(value: str) -> str:
+    url = urlparse(value)
+    if (
+        url.scheme != "https"
+        or not url.hostname
+        or url.username is not None
+        or url.password is not None
+        or url.port == 0
+        or "\\" in value
+        or any(c.isspace() for c in value)
+    ):
+        raise ValueError("Expected an absolute HTTPS link")
+    return url.hostname
+
+
 class Link(BaseModel):
     label: str
     url: str
@@ -18,9 +33,7 @@ class Link(BaseModel):
     @field_validator("url")
     @classmethod
     def https_only(cls, value: str) -> str:
-        url = urlparse(value)
-        if url.scheme != "https" or not url.hostname:
-            raise ValueError("Expected an absolute HTTPS link")
+        https_host(value)
         return value
 
 
@@ -37,9 +50,8 @@ class Source(BaseModel):
     @field_validator("url")
     @classmethod
     def known_site(cls, value: str) -> str:
-        url = urlparse(value)
-        host = url.hostname or ""
-        if url.scheme != "https" or not (host.endswith(".pitt.edu") or host == STUDENT_SITE):
+        host = https_host(value)
+        if not (host.endswith(".pitt.edu") or host == STUDENT_SITE):
             raise ValueError("Only official Pitt sources and the student wiki may be shown")
         return value
 
@@ -67,8 +79,11 @@ class Generated(BaseModel):
     claims: list[Claim]
 
 
+FallbackReason = Literal["unavailable", "limit", "invalid", "insufficient"]
+
+
 class Result(BaseModel):
     mode: Literal["answer", "partial", "conflict", "sources", "no_match"]
     claims: list[Claim] = Field(default_factory=list)
     sources: list[Source] = Field(default_factory=list)
-    reason: Literal["unavailable", "limit", "invalid", "insufficient"] | None = None
+    reason: FallbackReason | None = None

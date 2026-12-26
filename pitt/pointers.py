@@ -2,26 +2,26 @@
 
 import re
 
-from .models import Claim, Link, Result, Source
+from .models import Source
 
 MAP = r"(?:graph|flow ?chart|diagram|map|tree)"
 SUBJECT = r"(?:class(?:es)?|courses?|electives?|cs|[a-z]{2,6}[ -]?\d{3,4})"
 # "Spring 2027" has the shape of a course code.
 CODE = r"(?!fall|spring|summer)[a-z]{2,6}[ -]?\d{3,4}"
 
-# Class times are only on the live schedule too. Seats change by the minute. How a waitlist works doesn't, so only its length or one course's
-# list is live.
+# Keep waitlist policies searchable even when they mention seats or credit limits.
 LIVE = re.compile(
-    r"\b(?:seats?|open spots?|enrollment counts?)\b"
-    r"|\bhow (?:long|many|full)\b.*\bwaitlist"
-    rf"|^(?!.*\bhow (?:do|does|can|to)\b)(?=.*\bwaitlist\b).*\b(?:right now|today|{CODE})\b"
-    rf"|\b(?:what (?:time|days?)|when|where)\b.*\b{CODE}\b.*\bmeet(?:s|ing)?\b",
+    rf"\b(?:seats?|open spots?|enrollment counts?)\b.*\b(?:{CODE}|right now|today|available|left|remaining)\b"
+    rf"|\b(?:{CODE}|available|open)\b.*\b(?:seats?|open spots?|enrollment counts?)\b"
+    r"|\bhow (?:long|full|many (?:students|people))\b.*\bwaitlist"
+    rf"|\bwaitlist (?:for|in) {CODE}\b.*\b(?:like|today|right now|full|long)\b"
+    rf"|\b(?:what (?:time|days?)|when|where)\b.*\b{CODE}\b.*\b(?:meet(?:s|ing)?|start(?:s)?)\b",
     re.I,
 )
 PREREQ_MAP = re.compile(
-    rf"\bprereq\w*.{{0,40}}\b{MAP}\b"
+    rf"\bpre[ -]?req\w*.{{0,40}}\b{MAP}\b"
     rf"|\b(?:courses?|class|curriculum|major|cs) {MAP}\b"
-    rf"|\b{MAP} of\b.{{0,30}}\b(?:prereq\w*|courses|classes)\b",
+    rf"|\b{MAP} of\b.{{0,30}}\b(?:pre[ -]?req\w*|courses|classes)\b",
     re.I,
 )
 DIFFICULTY = re.compile(
@@ -62,7 +62,7 @@ LISTINGS = Source(
 WIKI = Source(
     id="pitt-cs-wiki",
     title="Pitt CS Wiki, run by students and not an official Pitt page",
-    section="Scheduling guide",
+    section="Prerequisite graph and difficulty rankings",
     url="https://pittcs.wiki/guides/academics/scheduling",
     checked="2026-12-25",
     period=None,
@@ -72,12 +72,7 @@ WIKI = Source(
         "prerequisites (must take before), and dashed yellow lines represent corequisites (must "
         "take together or before)."
     ),
-    links=[
-        Link(
-            label="Prerequisite graph and difficulty ranking",
-            url="https://pittcs.wiki/guides/academics/scheduling",
-        )
-    ],
+    links=[],
 )
 
 WIKI_TEACHING = Source(
@@ -88,61 +83,28 @@ WIKI_TEACHING = Source(
     checked="2026-12-25",
     period=None,
     text="Before you can even help any student out, you have to apply for the job!",
-    links=[
-        Link(label="Student guide to being a TA", url="https://pittcs.wiki/guides/academics/uta")
-    ],
+    links=[],
 )
 
 
-def pointer(question: str) -> Result | None:
-    if LIVE.search(question):
-        return Result(mode="no_match", reason="insufficient", sources=[SCHEDULE])
+def live_query(question: str) -> bool:
+    if re.search(r"\bwait(?:ing)?[ -]?list", question, re.I) and re.search(
+        r"\b(?:process|works?|when a seat|when seats|if a seat|if seats|credits?|units?|limits?|automatically)\b",
+        question,
+        re.I,
+    ):
+        return False
+    return bool(LIVE.search(question))
+
+
+def pointer(question: str) -> list[Source]:
+    """Navigation only. These links never supply claims or model evidence."""
+    if live_query(question):
+        return [SCHEDULE]
     if PREREQ_MAP.search(question):
-        return Result(
-            mode="answer",
-            claims=[
-                Claim(
-                    text="The student-run Pitt CS Wiki has a course prerequisite graph. Solid "
-                    "lines are prerequisites and dashed yellow lines are corequisites.",
-                    source_ids=[WIKI.id],
-                ),
-                Claim(
-                    text="It isn’t an official Pitt page, so check each rule in SCI’s course "
-                    "descriptions before you enroll.",
-                    source_ids=[LISTINGS.id],
-                ),
-            ],
-            sources=[WIKI, LISTINGS],
-        )
+        return [WIKI, LISTINGS]
     if TEACHING.search(question):
-        return Result(
-            mode="partial",
-            claims=[
-                Claim(
-                    text="The Pitt pages searched here don’t explain how to become a CS teaching "
-                    "assistant. The student-run Pitt CS Wiki has a guide that covers who to "
-                    "contact, how to apply, and the pay and time commitment.",
-                    source_ids=[WIKI_TEACHING.id],
-                )
-            ],
-            sources=[WIKI_TEACHING],
-        )
+        return [WIKI_TEACHING]
     if DIFFICULTY.search(question):
-        return Result(
-            mode="partial",
-            claims=[
-                Claim(
-                    text="The Pitt pages searched here don’t rate how hard a course is. The "
-                    "student-run Pitt CS Wiki says which core courses are demanding and ranks CS "
-                    "electives by difficulty.",
-                    source_ids=[WIKI.id],
-                ),
-                Claim(
-                    text="It calls that ranking incredibly subjective and says difficulty varies "
-                    "more by professor than by course.",
-                    source_ids=[WIKI.id],
-                ),
-            ],
-            sources=[WIKI],
-        )
-    return None
+        return [WIKI]
+    return []

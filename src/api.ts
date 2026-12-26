@@ -41,13 +41,14 @@ export type Failure = "offline" | "timeout" | "busy" | "rejected" | "server"
 
 export type AskResult = { ok: true; answer: Answer } | { ok: false; failure: Failure }
 
-export async function ask(question: string): Promise<AskResult> {
+export async function ask(question: string, signal?: AbortSignal): Promise<AskResult> {
   try {
+    const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS)
     const response = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     })
     if (!response.ok) return { ok: false, failure: failureForStatus(response.status) }
     return { ok: true, answer: parseAnswer(await response.json()) }
@@ -78,11 +79,16 @@ export function parseAnswer(payload: unknown): Answer {
   const sources = list(body.sources).map(parseSource)
   const knownIds = new Set(sources.map((source) => source.id))
   const claims = list(body.claims).map(parseClaim)
+  const mode = oneOf(MODES, body.mode)
+  if (knownIds.size !== sources.length) throw new TypeError("Duplicate source ID")
+  if (mode !== "no_match" && !sources.length) throw new TypeError("Missing evidence")
+  const written = mode !== "no_match" && mode !== "sources"
+  if (written !== (claims.length > 0)) throw new TypeError("Claims do not match the answer mode")
   if (claims.some((claim) => claim.source_ids.some((id) => !knownIds.has(id)))) {
     throw new TypeError("A claim cites a source that was not returned")
   }
   return {
-    mode: oneOf(MODES, body.mode),
+    mode,
     claims,
     sources,
     reason: body.reason == null ? null : oneOf(REASONS, body.reason),
@@ -91,7 +97,9 @@ export function parseAnswer(payload: unknown): Answer {
 
 function parseClaim(value: unknown): Claim {
   const claim = record(value)
-  return { text: text(claim.text), source_ids: list(claim.source_ids).map(text) }
+  const ids = list(claim.source_ids).map(text)
+  if (!ids.length || new Set(ids).size !== ids.length) throw new TypeError("Invalid citations")
+  return { text: text(claim.text), source_ids: ids }
 }
 
 function parseSource(value: unknown): Source {
@@ -124,13 +132,15 @@ function list(value: unknown): unknown[] {
 }
 
 function text(value: unknown): string {
-  if (typeof value !== "string") throw new TypeError("Expected text")
+  if (typeof value !== "string" || !value.trim()) throw new TypeError("Expected text")
   return value
 }
 
 function webUrl(value: unknown): string {
   const url = text(value)
-  if (!/^https?:\/\//.test(url)) throw new TypeError("Expected a web address")
+  if (!/^https:\/\/[^/\s\\]/i.test(url) || /[\s\\]/.test(url)) throw new TypeError("Expected an HTTPS address")
+  const parsed = new URL(url)
+  if (!parsed.hostname || parsed.username || parsed.password) throw new TypeError("Invalid web address")
   return url
 }
 

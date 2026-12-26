@@ -17,22 +17,26 @@ const SHORTEST_SEARCH_MS = 300
 export function useThread() {
   const [turns, setTurns] = useState<Turn[]>([])
   const [nextId, setNextId] = useState(1)
-  const current = useRef<symbol | null>(null)
+  const [activeId, setActiveId] = useState<number | null>(null)
+  const current = useRef<AbortController | null>(null)
+  const active = turns.find((turn) => turn.id === activeId)
 
   async function answer({ id, question }: Pick<Turn, "id" | "question">, show: Show) {
     if (current.current) return
-    const request = Symbol(question)
+    const request = new AbortController()
     current.current = request
 
     const replace = (turn: Turn) =>
       setTurns((all) => (all.some((t) => t.id === id) ? all.map((t) => (t.id === id ? turn : t)) : [...all, turn]))
 
     const shown = show(() => {
+      if (current.current !== request) return
+      setActiveId(id)
       setNextId((next) => Math.max(next, id + 1))
       replace({ id, question, status: "loading" })
     })
     // A quick answer waits for the page to finish moving instead of cutting it off.
-    const [result] = await Promise.all([ask(question), shown.then(() => wait(SHORTEST_SEARCH_MS))])
+    const [result] = await Promise.all([ask(question, request.signal), shown.then(() => wait(SHORTEST_SEARCH_MS))])
     if (current.current !== request) return
     current.current = null
     replace(
@@ -44,11 +48,15 @@ export function useThread() {
 
   /** Clears the thread and ignores any answer still on its way. */
   function reset(show: Show) {
+    current.current?.abort()
     current.current = null
-    void show(() => setTurns([]))
+    void show(() => {
+      setActiveId(null)
+      setTurns([])
+    })
   }
 
-  return { turns, nextId, answer, reset }
+  return { turns, active, nextId, answer, reset }
 }
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))

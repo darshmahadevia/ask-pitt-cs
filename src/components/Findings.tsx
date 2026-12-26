@@ -1,6 +1,6 @@
 import type { Claim } from "../api"
 import { keepTogether, widenSpaces } from "../format"
-import { findQuotedRule, mentionedEvents, splitClaims } from "../structure"
+import { citedCourseRule, mentionedEvents, splitClaims } from "../structure"
 import { Citations, type CitationsProps } from "./Citations"
 import { CourseRequirement } from "./CourseRequirement"
 import { KeyDates } from "./KeyDates"
@@ -11,28 +11,18 @@ type FindingsProps = Omit<CitationsProps, "claim"> & {
 
 /** The direct answer first, then what it depends on, one point to a line. */
 export function Findings({ claims, ...evidence }: FindingsProps) {
-  const [first, ...others] = claims
-  if (!first) return null
-
-  const quoted = findQuotedRule(first)
-  if (quoted) {
-    return (
-      <div className="findings">
-        <CourseRequirement {...quoted}>
-          <Citations claim={first} {...evidence} />
-        </CourseRequirement>
-        <Points claims={splitClaims([{ ...first, text: quoted.rest }, ...others])} {...evidence} />
-      </div>
-    )
-  }
-
   const [lead, ...points] = splitClaims(claims)
+  if (!lead) return null
+  const rule = citedCourseRule(lead, evidence.sources)
   return (
     <div className="findings">
-      {lead && (
-        <p className="lead">
-          <Statement claim={lead} {...evidence} />
-        </p>
+      <p className="lead">
+        <Statement claim={lead} {...evidence} />
+      </p>
+      {rule && (
+        <CourseRequirement {...rule}>
+          <Citations claim={lead} {...evidence} />
+        </CourseRequirement>
       )}
       <KeyDates events={mentionedEvents(claims, evidence.sources)} />
       <Points claims={points} {...evidence} />

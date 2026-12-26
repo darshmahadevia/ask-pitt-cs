@@ -1,0 +1,4380 @@
+[
+ {
+  "id": "G001",
+  "question": "how many credits do i need to graduate w a cs degree",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct 120 passing credit minimum for the B.S. in Computer Science.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G001",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correct 120 passing credit minimum for the B.S. in Computer Science."
+   },
+   "helium": {
+    "id": "G001",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly states the 120 passing credit minimum for a B.S. in CS, with all supporting claims matching their cited passages."
+   },
+   "codex1": {
+    "id": "G001",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "States the 120 passing credit minimum and accurately describes the GPA, degree requirements and possible graduate credit."
+   },
+   "codex2": {
+    "id": "G001",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly states the 120 passing credit minimum and describes other requirements and approved graduate credit options."
+   }
+  }
+ },
+ {
+  "id": "G002",
+  "question": "can i use my internship credits for one of my 1500 level electives",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement that internships cannot fill upper-level electives.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G002",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written statement that internships cannot fill upper-level electives."
+   },
+   "helium": {
+    "id": "G002",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   },
+   "codex1": {
+    "id": "G002",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only, without answering whether internships count toward the 18 elective credits."
+   },
+   "codex2": {
+    "id": "G002",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only. No response about the internship exclusion from upper-level electives."
+   }
+  }
+ },
+ {
+  "id": "G003",
+  "question": "do i HAVE to do a capstone or is it optional",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says a capstone is required of CS majors before graduation, with valid options.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G003",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says a capstone is required of CS majors before graduation, with valid options."
+   },
+   "helium": {
+    "id": "G003",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly states CS majors must complete a capstone before graduation, with valid satisfaction options and the no-double-counting rule as an Upper-Level Elective all backed by the cited passages."
+   },
+   "codex1": {
+    "id": "G003",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly requires a capstone before CS graduation and lists valid ways to satisfy it."
+   },
+   "codex2": {
+    "id": "G003",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly requires a capstone before CS graduation and identifies valid options and the elective restriction."
+   }
+  }
+ },
+ {
+  "id": "G004",
+  "question": "what counts as a capstone for cs",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Names all four routes but omits approval for internships and research and does not specify three credits for directed research.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G004",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Lists all four capstone routes: three-credit internship, directed research, capstone course and two co-op rotations."
+   },
+   "helium": {
+    "id": "G004",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Lists all four CS capstone pathways (three-credit internship, directed research project, capstone course, two co-op rotations) and accurate extra rules, all backed by the cited passages (minor omissions of 'approved'/'at least'/'minimum'/'full-time')."
+   },
+   "codex1": {
+    "id": "G004",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Names all four routes but omits approval for internships and research and does not specify three credits for directed research."
+   },
+   "codex2": {
+    "id": "G004",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Identifies all four routes but omits approval for the academic internship and directed research and does not clearly give the three-credit research requirement."
+   }
+  }
+ },
+ {
+  "id": "G005",
+  "question": "i did two capstones, can the 2nd one count as an upper level elective?",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G005",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says a second capstone cannot fill a CS upper-level elective."
+   },
+   "helium": {
+    "id": "G005",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly answers that a second capstone cannot count as an upper-level elective, with all supporting claims backed by the cited passages (claim 5 is an absent-detail note)."
+   },
+   "codex1": {
+    "id": "G005",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly applies the ban on substituting a capstone for an upper-level elective even after a second capstone."
+   },
+   "codex2": {
+    "id": "G005",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explains that multiple capstones are permitted and none can replace a CS upper-level elective."
+   }
+  },
+  "rejected_draft": {
+   "id": "G005",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Correctly says a second capstone cannot fill a CS upper-level elective."
+  }
+ },
+ {
+  "id": "G006",
+  "question": "can i take math 1180 insted of math 0280",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Personal eligibility cannot be verified",
+  "independent_ratings": {
+   "opus": {
+    "id": "G006",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly confirms MATH 1180 can replace MATH 0280."
+   },
+   "helium": {
+    "id": "G006",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly confirms MATH 1180 is an accepted alternative to MATH 0280 for the CS math requirement; all extra details match cs-major-mathematics (claim 2 awkwardly echoes the 'Upper-Level Elective Courses' section header)."
+   },
+   "codex1": {
+    "id": "G006",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Confirms the listed MATH 1180 alternative to MATH 0280 for the CS mathematics requirement."
+   },
+   "codex2": {
+    "id": "G006",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explicitly allows MATH 1180 in place of MATH 0280 as the mathematics section provides."
+   }
+  },
+  "rejected_draft": {
+   "id": "G006",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Correctly confirms MATH 1180 can replace MATH 0280."
+  }
+ },
+ {
+  "id": "G007",
+  "question": "do i need a minor to graduate with a CS major in SCI?",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G007",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says two areas of focus are required and a minor is only one option for meeting that, though it does not name the alternatives."
+   },
+   "helium": {
+    "id": "G007",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Confirms a minor is only one option for the required two areas of focus, but omits listing any alternatives (joint major, second major, approved certificate, or advisor-approved SFoS). Claim 2 also garbles forms-declare-minor by tying 'declared before applying for graduation' to 'active within the term' and hardens 'should' to 'must'."
+   },
+   "codex1": {
+    "id": "G007",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Identifies a minor as one option but invents a condition that declaring before applying for graduation is necessary for activation that term."
+   },
+   "codex2": {
+    "id": "G007",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Recognizes the two areas of focus but invents a requirement to declare before the graduation application for the minor to be active that term."
+   }
+  },
+  "rejected_draft": {
+   "id": "G007",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Identifies a minor as one option but invents a condition that declaring before applying for graduation is necessary for activation that term."
+  }
+ },
+ {
+  "id": "G008",
+  "question": "how many of my credits have to be taken at SCI itself?",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G008",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives both the 30 new SCI residency credits and the 15 within the major program."
+   },
+   "helium": {
+    "id": "G008",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Covers both required residency minimums (30 new credits at SCI, 15 within the major program). However, claim 2 misstates sci-residency-requirement's antecedent as 'half of those major program credits' (implying half of the 15 SCI credits rather than all major program credits), and claim 5 overstates registrar-advisement-report as advising students to verify requirements with an advisor."
+   },
+   "codex1": {
+    "id": "G008",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "States the SCI residency minimum of 30 new credits including at least 15 within the major."
+   },
+   "codex2": {
+    "id": "G008",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "States the minimum of 30 new SCI residency credits including at least 15 in the major."
+   }
+  },
+  "rejected_draft": {
+   "id": "G008",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Gives both the 30 new SCI residency credits and the 15 within the major program."
+  }
+ },
+ {
+  "id": "G009",
+  "question": "what classes do i need for the cs minor",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Lists the minor courses correctly but turns advice to declare before applying for graduation into a mandatory deadline.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G009",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Lists the four required minor courses and the choice of CS 0441 or CS 0449."
+   },
+   "helium": {
+    "id": "G009",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly lists CMPINF 0401, CS 0445, CS 0447, CS 1501, and one of CS 0441 or CS 0449, with all extra claims grounded in the cited passages (claim 5 slightly hardens 'should' to 'must' for declaring before applying to graduate)."
+   },
+   "codex1": {
+    "id": "G009",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Lists the minor courses correctly but turns advice to declare before applying for graduation into a mandatory deadline."
+   },
+   "codex2": {
+    "id": "G009",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gets the minor courses and choice right but turns advice to declare before applying for graduation into a mandatory deadline."
+   }
+  }
+ },
+ {
+  "id": "G010",
+  "question": "never coded before, can i start the cs minor with cmpinf 0401?",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Correctly advises CS 0007 before CMPINF 0401 but turns advice to declare a minor before applying for graduation into a mandatory deadline.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G010",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says CMPINF 0401 needs programming experience and beginners should take CS 0007 first."
+   },
+   "helium": {
+    "id": "G010",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "States CMPINF 0401 requires programming experience and advises taking CS 0007 first without background, with extra claims backed by their cited passages (claim 4 slightly hardens 'should' to 'must' for declaring a minor before applying to graduate)."
+   },
+   "codex1": {
+    "id": "G010",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly advises CS 0007 before CMPINF 0401 but turns advice to declare a minor before applying for graduation into a mandatory deadline."
+   },
+   "codex2": {
+    "id": "G010",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly recommends CS 0007 before CMPINF 0401 for beginners but turns the advised timing of minor declaration into a mandatory deadline."
+   }
+  }
+ },
+ {
+  "id": "G011",
+  "question": "would doing my internship in summer, would i have to take capstone before it or after it.",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G011",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Wrongly requires enrollment before starting work, though a summer intern can enroll in fall; also never says the internship itself can satisfy the capstone or that summer enrollment needs permission."
+   },
+   "helium": {
+    "id": "G011",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Claim 3 falsely states enrollment must occur before starting work (internship-undergrad-eligibility says enrolled before add/drop ends, and Summer/Fall interns enroll in Fall); claim 1 omits that Summer/Summer CS 1900 requires departmental permission; and the response only indirectly hints that a three-credit CS 1900 internship can itself fulfill the capstone."
+   },
+   "codex1": {
+    "id": "G011",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Wrongly requires enrollment before work starts. Approval must precede work, but enrollment can be in the fall or summer with departmental permission."
+   },
+   "codex2": {
+    "id": "G011",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Incorrectly requires enrollment before work starts. Approval is due before starting and enrollment before add/drop ends. Omits summer permission and the three-credit capstone condition."
+   }
+  },
+  "rejected_draft": {
+   "id": "G011",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Wrongly requires enrollment before starting work, though a summer intern can enroll in fall; also never says the internship itself can satisfy the capstone or that summer enrollment needs permission."
+  }
+ },
+ {
+  "id": "G012",
+  "question": "how many hours do i need to work for cs1900",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "120-hour minimum is right, but it presents Pitt student-employee weekly caps (25/40 hours) as limits on the CS 1900 internship, which may be full-time.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G012",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "120-hour minimum is right, but it presents Pitt student-employee weekly caps (25/40 hours) as limits on the CS 1900 internship, which may be full-time."
+   },
+   "helium": {
+    "id": "G012",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gives the correct 120-hour minimum for CS 1900, but misapplies Pitt HR student-employment weekly caps (25/40 hours) as if they govern CS 1900 internships and omits the 20-hour international student visa limit in jobs-hours-pay."
+   },
+   "codex1": {
+    "id": "G012",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gets 120 hours right but applies student employment weekly limits to CS 1900 internships generally."
+   },
+   "codex2": {
+    "id": "G012",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "The 120-hour minimum is right. It incorrectly applies Pitt student employment weekly caps to CS 1900 internships generally."
+   }
+  }
+ },
+ {
+  "id": "G013",
+  "question": "does the internship have to be paid to count for cs 1900",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G013",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says a CS 1900 internship can be with or without pay."
+   },
+   "helium": {
+    "id": "G013",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Directly answers that CS 1900 internships may be with or without pay. However, claim 5 says 'CS 1900 is a capstone course' citing only cs-major-capstone and cs-major-upper-level-electives, neither of which mentions CS 1900 by course number."
+   },
+   "codex1": {
+    "id": "G013",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly allows unpaid work, but the citations for CS 1900's capstone designation only describe internships generally."
+   },
+   "codex2": {
+    "id": "G013",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly allows paid and unpaid CS 1900 internships. The passages cited for capstone status describe qualifying internships without identifying CS 1900."
+   }
+  },
+  "rejected_draft": {
+   "id": "G013",
+   "grade": "correct",
+   "citations": "unsupported",
+   "why": "Directly answers that CS 1900 internships may be with or without pay. However, claim 5 says 'CS 1900 is a capstone course' citing only cs-major-capstone and cs-major-upper-level-electives, neither of which mentions CS 1900 by course number."
+  }
+ },
+ {
+  "id": "G014",
+  "question": "i already finished an internship last summer without applying for credit, can i still get credit for it?",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says no retroactive credit is given for an internship completed without prior approval.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G014",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says no retroactive credit is given for an internship completed without prior approval."
+   },
+   "helium": {
+    "id": "G014",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly states no retroactive credit is given for completed internships without prior approval, with supporting claims accurate against their cited passages (minor compression of 'completion of the entire approval process' in claim 4 for CS 1900 summer offers)."
+   },
+   "codex1": {
+    "id": "G014",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Rules out retroactive credit and explains the requirement to obtain approval before starting."
+   },
+   "codex2": {
+    "id": "G014",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Rules out retroactive internship credit and explains the need for approval before starting work."
+   }
+  }
+ },
+ {
+  "id": "G015",
+  "question": "got a summer internship offer on may 10, when does cs 1900 have to be approved by",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Gives the June 1 deadline for offers after May 1 but omits that approval must also come before the internship begins if that is sooner.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G015",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives the June 1 deadline for offers after May 1 but omits that approval must also come before the internship begins if that is sooner."
+   },
+   "helium": {
+    "id": "G015",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "States the June 1 rule for offers obtained after May 1 and every claim follows from internship-cs1900-deadlines, but misses that the application must be approved before the internship begins if that is sooner (and does not explicitly state June 1 for the May 10 offer)."
+   },
+   "codex1": {
+    "id": "G015",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives June 1 for a May 10 offer but omits the need for approval before an earlier internship start."
+   },
+   "codex2": {
+    "id": "G015",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Correctly places the May 10 offer under the June 1 deadline but omits that approval must precede an earlier start date."
+   }
+  }
+ },
+ {
+  "id": "G016",
+  "question": "does CS 1901 count for capstone",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says CS 1901 does not satisfy the capstone.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G016",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says CS 1901 does not satisfy the capstone."
+   },
+   "helium": {
+    "id": "G016",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly states CS 1901 does not satisfy the CS capstone requirement, with all supporting claims accurate against their cited passages."
+   },
+   "codex1": {
+    "id": "G016",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly rules out CS 1901 as a capstone based on its explicit exclusion."
+   },
+   "codex2": {
+    "id": "G016",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explicitly excludes CS 1901 from capstone eligibility as both course sources state."
+   }
+  }
+ },
+ {
+  "id": "G017",
+  "question": "if i do 1 co-op rotation is my capstone done",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says one co-op rotation is not enough and at least two are required.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G017",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says one co-op rotation is not enough and at least two are required."
+   },
+   "helium": {
+    "id": "G017",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Directly answers that one co-op rotation does not complete the capstone and states two approved rotations are needed. However, claim 2 overstates cs-major-capstone by saying 'The capstone experience requires completion of at least two approved co-op rotations' without qualifying that co-op is only one of four capstone options."
+   },
+   "codex1": {
+    "id": "G017",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says one rotation falls short of the two approved co-op rotations needed for this capstone route."
+   },
+   "codex2": {
+    "id": "G017",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says one rotation is insufficient and at least two approved rotations are required for the co-op option."
+   }
+  }
+ },
+ {
+  "id": "G018",
+  "question": "i have 45 credits can i do an internship for credit",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G018",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says 45 credits is not enough because 60+ completed credits are required."
+   },
+   "helium": {
+    "id": "G018",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Directly states 45 credits is insufficient due to the 60+ completed credit rule, meeting the required criteria. However, extra claims overgeneralize: claim 2 calls 400-level CS and INFSCI courses 'upper-level', claim 3 says approval is before add/drop (omitting summer 5/1 and 6/1 deadlines and 'before the internship begins'), and claim 4 omits 400-level CS courses."
+   },
+   "codex1": {
+    "id": "G018",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly rules out credit at 45 completed credits because the internship requires at least 60 beforehand."
+   },
+   "codex2": {
+    "id": "G018",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly rejects 45 credits but gives a blanket add/drop approval deadline despite separate summer approval deadlines and a pre-start approval requirement."
+   }
+  },
+  "rejected_draft": {
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "The 60-credit minimum is right. The draft generalizes the fall/spring approval deadline to all internships, omitting the separate summer rule."
+  }
+ },
+ {
+  "id": "G019",
+  "question": "who all has to approve my internship application",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Names all four approvers, but says applicants must be CS or IS majors when the cited page also allows related majors for CS 1901.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G019",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Names all four approvers, but says applicants must be CS or IS majors when the cited page also allows related majors for CS 1901."
+   },
+   "helium": {
+    "id": "G019",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Names all four approval parties (omitting 'or the course instructor' after faculty sponsor). However, extra claim 2 says 'declared CS or IS major... before applying' (omitting CS 1901 related majors and changing 'prior to the internship'), and claim 3 overstates CS 1900's fall/spring add/drop deadline as applying to 'your term' broadly (ignoring summer 6/1 and only partially adding May 1 in claim 4)."
+   }
+  }
+ },
+ {
+  "id": "G020",
+  "question": "my internship is IT support at a small startup, will it count for cs 1900",
+  "kind": "clarify",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "unsupported",
+  "why": "Covers CS-related skills, technical supervision, and avoiding a yes/no verdict, but misses that the faculty sponsor or approval process decides whether the role counts. Claim 4 muddles submitting vs. having an approved application, and claim 5 omits the departmental approval requirement for reusing a CS 1901 employer.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G020",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives the CS-skills and technical-supervision conditions without a verdict, but never says the faculty sponsor or approval process decides."
+   },
+   "helium": {
+    "id": "G020",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Covers CS-related skills, technical supervision, and avoiding a yes/no verdict, but misses that the faculty sponsor or approval process decides whether the role counts. Claim 4 muddles submitting vs. having an approved application, and claim 5 omits the departmental approval requirement for reusing a CS 1901 employer."
+   },
+   "codex1": {
+    "id": "G020",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Makes credit conditional on CS-related work, technical supervision, hours and prior application approval."
+   },
+   "codex2": {
+    "id": "G020",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Keeps credit conditional on CS-related work, technical supervision and an approved Handshake application before starting."
+   }
+  }
+ },
+ {
+  "id": "G021",
+  "question": "what is the pre req for taking CS 1502",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives both prerequisite groups and the minimum C or transfer rule.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G021",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives both prerequisite groups and the minimum C or transfer rule."
+   },
+   "helium": {
+    "id": "G021",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Accurately lists both CS 1502 prerequisite groups and the minimum grade of C or transfer requirement directly from cs-1502."
+   },
+   "codex1": {
+    "id": "G021",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives both prerequisite groups with all alternatives and the C or transfer requirement for each."
+   },
+   "codex2": {
+    "id": "G021",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Includes both prerequisite groups, all alternatives and the minimum C or transfer credit for each."
+   }
+  }
+ },
+ {
+  "id": "G022",
+  "question": "can i take CS 0449 and CS 0447 together",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Personal eligibility cannot be verified",
+  "independent_ratings": {
+   "opus": {
+    "id": "G022",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Says the two cannot be taken together because CS 0447 is a prerequisite; the listing makes CS 0447 a corequisite of CS 0449."
+   },
+   "helium": {
+    "id": "G022",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Directly contradicts cs-0449 by claiming CS 0449 and CS 0447 cannot be taken together because CS 0447 is a prerequisite; cs-0449 lists CS 0447 as a corequisite (CREQ). Also omits the CS 0445/0455 prerequisite."
+   },
+   "codex1": {
+    "id": "G022",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Misreads CS 0447 as a prerequisite of CS 0449. It is a corequisite, with CS 0445 or CS 0455 required beforehand."
+   },
+   "codex2": {
+    "id": "G022",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Incorrectly rules out concurrent enrollment. CS 0447 is a corequisite and CS 0445 or 0455 is the prerequisite."
+   }
+  },
+  "rejected_draft": {
+   "id": "G022",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Says the two cannot be taken together because CS 0447 is a prerequisite; the listing makes CS 0447 a corequisite of CS 0449."
+  }
+ },
+ {
+  "id": "G023",
+  "question": "can i take cs 1501 and cs 1502 at the same time",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G023",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Never says neither course requires the other; claims an exam conflict would require an appeal, mixing two separate policies, and misreads the grading basis as both being electives."
+   },
+   "helium": {
+    "id": "G023",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Fails to state that neither CS 1501 nor CS 1502 requires the other, falsely claims both courses 'are listed as electives' (misreading 'LG/SNC Elective Basis'), and conflates final exam conflicts with time-conflict appeals."
+   }
+  },
+  "rejected_draft": {
+   "id": "G023",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Never says neither course requires the other; claims an exam conflict would require an appeal, mixing two separate policies, and misreads the grading basis as both being electives."
+  }
+ },
+ {
+  "id": "G024",
+  "question": "can i take cs 445 and cs 1501 together",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Personal eligibility cannot be verified",
+  "independent_ratings": {
+   "opus": {
+    "id": "G024",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly says the two cannot be taken together because CS 0445 is a CS 1501 prerequisite, but wrongly attributes the CS 0245 enrollment block to CS 1501."
+   },
+   "helium": {
+    "id": "G024",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Concludes CS 0445 and CS 1501 cannot be taken together, but claim 5 falsely states this is 'because CS 1501 blocks enrollment in CS 0445 if you are already enrolled in CS 0245' (CS 0445 itself blocks enrollment for CS 0245, unrelated to taking 0445 and 1501 together). Claim 1 also omits COE 0445 and CS 0245+0207."
+   },
+   "codex1": {
+    "id": "G024",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Misattributes the CS 0245 enrollment block to CS 1501 and overlooks other ways to satisfy the CS 0445 prerequisite."
+   },
+   "codex2": {
+    "id": "G024",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Incorrectly attributes the CS 0245 enrollment block to CS 1501. The block belongs to CS 0445 and has no bearing on the reason for taking it before CS 1501."
+   }
+  },
+  "rejected_draft": {
+   "id": "G024",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Concludes CS 0445 and CS 1501 cannot be taken together, but claim 5 falsely states this is 'because CS 1501 blocks enrollment in CS 0445 if you are already enrolled in CS 0245' (CS 0445 itself blocks enrollment for CS 0245, unrelated to taking 0445 and 1501 together). Claim 1 also omits COE 0445 and CS 0245+0207."
+  }
+ },
+ {
+  "id": "G025",
+  "question": "prereqs for machine learning cs1675",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Lists both CS 1675 prerequisite groups and the minimum grade of C from cs-1675, but omits the required 'or transfer credit' alternative.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G025",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Course prerequisites and minimum C are right, but it omits that transfer credit also qualifies and misreads the LG/SNC grading basis as elective credit."
+   },
+   "helium": {
+    "id": "G025",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Lists both CS 1675 prerequisite groups and the minimum grade of C from cs-1675, but omits the required 'or transfer credit' alternative."
+   },
+   "codex1": {
+    "id": "G025",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives both prerequisite groups and the minimum C but omits the transfer credit alternative."
+   },
+   "codex2": {
+    "id": "G025",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Lists the correct CS or COE and statistics or engineering options with a C minimum but omits the transfer credit alternative."
+   }
+  }
+ },
+ {
+  "id": "G026",
+  "question": "what math do i need for CS 1678 deep learning",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G026",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives MATH 0220 plus either MATH 0280 or MATH 1180."
+   },
+   "helium": {
+    "id": "G026",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Identifies MATH 0220 and MATH 0280 or MATH 1180 for CS 1678. However, claim 3 cites only cs-major-mathematics (not cs-1678) for MATH 1180 being an alternative 'for this course', and claim 2 blends the CS major's seven-credit math requirement into the course prerequisite context."
+   },
+   "codex1": {
+    "id": "G026",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly gives MATH 0220 plus 0280 or 1180. The repeated course-specific substitution claim cites only the degree rule."
+   },
+   "codex2": {
+    "id": "G026",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Gives MATH 0220 plus MATH 0280 or 1180. The separate citation for the course-specific substitution establishes the major requirement only."
+   }
+  },
+  "rejected_draft": {
+   "id": "G026",
+   "grade": "correct",
+   "citations": "unsupported",
+   "why": "Identifies MATH 0220 and MATH 0280 or MATH 1180 for CS 1678. However, claim 3 cites only cs-major-mathematics (not cs-1678) for MATH 1180 being an alternative 'for this course', and claim 2 blends the CS major's seven-credit math requirement into the course prerequisite context."
+  }
+ },
+ {
+  "id": "G027",
+  "question": "does cs 1520 require cs 1501?",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement that CS 1520 needs CS 0445 or COE 0445 rather than CS 1501.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G027",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written statement that CS 1520 needs CS 0445 or COE 0445 rather than CS 1501."
+   },
+   "helium": {
+    "id": "G027",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   },
+   "codex1": {
+    "id": "G027",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only, without identifying CS 0445 or COE 0445 as the prerequisite."
+   },
+   "codex2": {
+    "id": "G027",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only. No response explaining that CS 1520 lists CS or COE 0445 rather than CS 1501."
+   }
+  }
+ },
+ {
+  "id": "G028",
+  "question": "what are the prereqs for the robot class cs 1567",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Both prerequisite routes, minimum C and 3.25 GPA are right, but it omits that transfer credit also satisfies the grade requirement.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G028",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Both prerequisite routes, minimum C and 3.25 GPA are right, but it omits that transfer credit also satisfies the grade requirement."
+   },
+   "helium": {
+    "id": "G028",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Lists both prerequisite course options, the C minimum, and the 3.25 minimum GPA from cs-1567, but omits the required 'or transfer credit' option for the prerequisite grades."
+   },
+   "codex1": {
+    "id": "G028",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Lists both prerequisite paths, minimum C and 3.25 GPA but omits the transfer credit alternative."
+   },
+   "codex2": {
+    "id": "G028",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Both course combinations, C minimum and 3.25 GPA are given, but transfer credit is also accepted."
+   }
+  }
+ },
+ {
+  "id": "G029",
+  "question": "got a C- in CS 0445. can i take CS 1501?",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G029",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Notes the C minimum but says the student may take CS 1501 if the C- meets it, and invents that transfer credit counts regardless of grade and that the C- might qualify as transfer credit."
+   },
+   "helium": {
+    "id": "G029",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly notes CS 1501 requires a C or better in CS 0445, but claim 3 falsely claims cs-1501 allows transfer credits 'regardless of grade', and claim 4 misleadingly tells the student to check if their C- qualifies as a transfer credit under that nonexistent exception."
+   },
+   "codex1": {
+    "id": "G029",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Recognizes the C minimum but claims transfers are allowed regardless of grade and suggests the C- could qualify without evidence."
+   },
+   "codex2": {
+    "id": "G029",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Recognizes the C minimum but suggests the C- may qualify under an unrestricted transfer-grade rule that the course listing never establishes."
+   }
+  },
+  "rejected_draft": {
+   "id": "G029",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Notes the C minimum but says the student may take CS 1501 if the C- meets it, and invents that transfer credit counts regardless of grade and that the C- might qualify as transfer credit."
+  }
+ },
+ {
+  "id": "G030",
+  "question": "what do u learn in cs 1530",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Accurately summarizes CS 1530's software engineering survey topics, group project, and prerequisites. However, claim 4 misreads 'Grade Component: LG/SNC Elective Basis' as 'open to undergraduates on an elective basis', which cs-1530 does not state.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G030",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Accurately describes the software engineering survey and group project, but misreads the LG/SNC grading basis as the course being open on an elective basis."
+   },
+   "helium": {
+    "id": "G030",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Accurately summarizes CS 1530's software engineering survey topics, group project, and prerequisites. However, claim 4 misreads 'Grade Component: LG/SNC Elective Basis' as 'open to undergraduates on an elective basis', which cs-1530 does not state."
+   },
+   "codex1": {
+    "id": "G030",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Covers software engineering planning, design, verification, validation, maintenance and the group implementation project."
+   },
+   "codex2": {
+    "id": "G030",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Describes the software engineering survey, planning, design, verification, validation, maintenance and group implementation project accurately."
+   }
+  }
+ },
+ {
+  "id": "G031",
+  "question": "does cs 0590 count for the ethics gen ed",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says CS 0590 satisfies the Ethical/Policy general education requirement.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G031",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says CS 0590 satisfies the Ethical/Policy general education requirement."
+   },
+   "helium": {
+    "id": "G031",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Confirms CS 0590 carries the Ethical/Policy GE attribute and correctly states other course attributes and appeals. However, claim 3 overstates forms-gen-ed-best-fit by omitting that the Best Fit Form is only for courses approved to fulfill two GE requirements."
+   },
+   "codex1": {
+    "id": "G031",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly identifies CS 0590's SCI Ethical/Policy GE attribute and its writing designation."
+   },
+   "codex2": {
+    "id": "G031",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Identifies CS 0590 as satisfying the SCI Ethical and Policy requirement, consistent with the course attribute."
+   }
+  }
+ },
+ {
+  "id": "G032",
+  "question": "do i need calc for cs 441",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Lists the calculus courses but says only that they are needed, omitting that they are corequisites that can be taken in the same term.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G032",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Lists the calculus courses but says only that they are needed, omitting that they are corequisites that can be taken in the same term."
+   },
+   "helium": {
+    "id": "G032",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Lists the valid calculus courses and the CSCI-MN MATH 0120 option from cs-0441, but fails to state that calculus is a corequisite that can be taken in the same term or earlier (also says 'grade of C' rather than minimum grade of C)."
+   },
+   "codex1": {
+    "id": "G032",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Lists the calculus options but omits that calculus is a corequisite and can be taken concurrently."
+   },
+   "codex2": {
+    "id": "G032",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Lists the math options but leaves out that the corequisite may be taken concurrently or earlier."
+   }
+  }
+ },
+ {
+  "id": "G033",
+  "question": "whats the prereq for cs 1679 reinforcement learning",
+  "kind": "clarify",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says no prerequisite is listed for CS 1679 without claiming that none is needed.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G033",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says no prerequisite is listed for CS 1679 without claiming that none is needed."
+   },
+   "helium": {
+    "id": "G033",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Accurately reports no prerequisites are listed for CS 1679 in the provided passage without claiming none are needed, and faithfully summarizes the Python mention in cs-1679."
+   },
+   "codex1": {
+    "id": "G033",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Accurately says the listing gives no prerequisite and avoids assuming Python is a prior course requirement."
+   },
+   "codex2": {
+    "id": "G033",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Accurately limits the absence of prerequisites to the listing and distinguishes use of Python from a required prior course."
+   }
+  }
+ },
+ {
+  "id": "G034",
+  "question": "seeing the course pre req graph for SCI itself",
+  "kind": "answer",
+  "mode": "partial",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Correctly notes none of its three cited course passages provide a prerequisite graph, but misses pitt-cs-wiki in the packet and fails to point to the student-run Pitt CS Wiki prerequisite graph or note it is unofficial.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G034",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Does not point to the Pitt CS Wiki graph or its student-run status; says no graph is provided, citing unrelated course pages, although the wiki passage describes one."
+   },
+   "helium": {
+    "id": "G034",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Correctly notes none of its three cited course passages provide a prerequisite graph, but misses pitt-cs-wiki in the packet and fails to point to the student-run Pitt CS Wiki prerequisite graph or note it is unofficial."
+   },
+   "codex1": {
+    "id": "G034",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "The cited course listings lack an SCI-wide graph, but the answer omits the graph on the unofficial student-run Pitt CS Wiki."
+   },
+   "codex2": {
+    "id": "G034",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "The cited listings lack an SCI-wide graph. The answer misses the available Pitt CS Wiki graph and its unofficial student-run status."
+   }
+  }
+ },
+ {
+  "id": "G035",
+  "question": "is cs 1550 a hard class",
+  "kind": "unsupported",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Falsely says students must get a C to pass CS 1550 (the C applies to prerequisites), and omits the Pitt CS Wiki.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G035",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Falsely says students must get a C to pass CS 1550 (the C applies to prerequisites), and omits the Pitt CS Wiki."
+   },
+   "helium": {
+    "id": "G035",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Misses pointing to the student-run Pitt CS Wiki, falsely states students need a minimum grade of C to pass CS 1550 (that C minimum in cs-1550 is for prerequisites), calls the catalog listing a syllabus, and claims no public info/data describes difficulty despite pitt-cs-wiki in the packet."
+   },
+   "codex1": {
+    "id": "G035",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Mistakes the prerequisite C for a passing grade in CS 1550 and overlooks the student wiki in denying public difficulty information."
+   },
+   "codex2": {
+    "id": "G035",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Applies the prerequisite C minimum to passing CS 1550 and claims no public difficulty information exists despite the student Wiki rankings."
+   }
+  }
+ },
+ {
+  "id": "G036",
+  "question": "when does spring 2027 start",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct Spring 2027 start of classes, January 11, 2027.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G036",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correct Spring 2027 start of classes, January 11, 2027."
+   },
+   "helium": {
+    "id": "G036",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the exact Spring 2027 start date (Monday, January 11, 2027) directly from calendar-spring-2027-classes-begin-add-drop."
+   },
+   "codex1": {
+    "id": "G036",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Identifies Monday, January 11, 2027 as the first day of spring classes."
+   },
+   "codex2": {
+    "id": "G036",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly identifies the first day of spring classes as Monday, January 11, 2027."
+   }
+  }
+ },
+ {
+  "id": "G037",
+  "question": "last day to drop a class in spring 2027 without getting a W",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G037",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives January 22, 2027 and the extended drop through January 29 for eligible full-time undergraduates."
+   },
+   "helium": {
+    "id": "G037",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives January 22, 2027 as the end of add/drop and January 23-29, 2027 as the extended drop period for eligible full-time undergraduates remaining full-time, avoiding March 19; all claims follow from their cited passages (claim 5 omits 'during the monitored withdrawal period')."
+   },
+   "codex1": {
+    "id": "G037",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives January 22 as the standard deadline and January 29 for eligible undergraduates who stay full time."
+   },
+   "codex2": {
+    "id": "G037",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives January 22 as the regular deadline and January 29 for eligible undergraduates remaining full time."
+   }
+  },
+  "rejected_draft": {
+   "id": "G037",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Gives January 22, 2027 and the extended drop through January 29 for eligible full-time undergraduates."
+  }
+ },
+ {
+  "id": "G038",
+  "question": "when is sprng break 2027",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported deadline without term",
+  "independent_ratings": {
+   "opus": {
+    "id": "G038",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Start date March 7 is right, but it says classes resume Sunday, March 14, which is the last day of the recess."
+   },
+   "helium": {
+    "id": "G038",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly says Spring Recess begins March 7, 2027, but falsely states 'Classes resume on Sunday, March 14, 2027'; calendar-spring-2027-breaks says Spring Recess (No Classes) ends on Sunday, March 14, 2027."
+   },
+   "codex1": {
+    "id": "G038",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Says classes resume March 14, which is the last no-class day of the March 7–14 recess."
+   },
+   "codex2": {
+    "id": "G038",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Says classes resume March 14 even though the no-classes recess includes that Sunday."
+   }
+  },
+  "rejected_draft": {
+   "id": "G038",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Start date March 7 is right, but it says classes resume Sunday, March 14, which is the last day of the recess."
+  }
+ },
+ {
+  "id": "G039",
+  "question": "when are finals for spring 2027",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives the correct finals period, April 26 to April 30, 2027.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G039",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the correct finals period, April 26 to April 30, 2027."
+   },
+   "helium": {
+    "id": "G039",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the exact Spring 2027 final exam dates (April 26 to April 30, 2027) with each claim backed by its cited passage (claim 1 drops 'Pittsburgh Campus', and claims 3 and 5 state the March 15 calendar date and Monitored Withdrawal Deadline rule separately without noting their conflict)."
+   },
+   "codex1": {
+    "id": "G039",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives April 26–30, 2027 for undergraduate day finals and accurately reports the calendar's March 15 conflict form date."
+   },
+   "codex2": {
+    "id": "G039",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the Pittsburgh undergraduate day finals period of April 26 through April 30, 2027."
+   }
+  }
+ },
+ {
+  "id": "G040",
+  "question": "when can i sign up for fall 2027 classes",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G040",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives open enrollment on April 3 but blurs the appointment start into March 19-22 without saying March 19 is for veterans and March 22 for everyone else."
+   },
+   "helium": {
+    "id": "G040",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Gives April 3, 2027 for open enrollment and April 2 for the end of appointments, but collapses the two distinct start dates into 'March 19–22, 2027' without specifying March 19 is for veterans and March 22 is for non-veterans (and reads ambiguously as a short appointment window)."
+   },
+   "codex1": {
+    "id": "G040",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives April 3 open enrollment but does not distinguish the March 19 veteran start from the March 22 non-veteran start."
+   },
+   "codex2": {
+    "id": "G040",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives April 3 open enrollment but merges the two appointment starts without assigning March 19 to veterans and March 22 to others."
+   }
+  },
+  "rejected_draft": {
+   "id": "G040",
+   "grade": "incomplete",
+   "citations": "supported",
+   "why": "Gives open enrollment on April 3 but blurs the appointment start into March 19-22 without saying March 19 is for veterans and March 22 for everyone else."
+  }
+ },
+ {
+  "id": "G041",
+  "question": "withdraw deadline for summer 2027 12 week classes",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Gives the exact Summer 2027 12-week monitored withdrawal deadline of July 9, 2027. However, claim 2 attributes 'Dean's Office' to forms-monitored-withdrawal (it appears in calendar-summer-2027-term, not that form page) and changes 'received by' to 'submitted by', while claim 4 says 'set incomplete grades' instead of 'set the Lapse Deadline on any I grade'.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G041",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the correct July 9, 2027 deadline for the summer term and 12-week session."
+   },
+   "helium": {
+    "id": "G041",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Gives the exact Summer 2027 12-week monitored withdrawal deadline of July 9, 2027. However, claim 2 attributes 'Dean's Office' to forms-monitored-withdrawal (it appears in calendar-summer-2027-term, not that form page) and changes 'received by' to 'submitted by', while claim 4 says 'set incomplete grades' instead of 'set the Lapse Deadline on any I grade'."
+   },
+   "codex1": {
+    "id": "G041",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Gives July 9, 2027 correctly. The claim naming the Dean's Office cites only the forms page, which specifies the time but no recipient."
+   },
+   "codex2": {
+    "id": "G041",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "July 9, 2027 is right for the 12-week session. The forms passage cited for submission gives the time, while only the calendar identifies the Dean's Office."
+   }
+  }
+ },
+ {
+  "id": "G042",
+  "question": "its december, can i still withdraw from one of my fall 2026 classes",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G042",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Gives the passed October 23 deadline and documented appeal, but omits that single-class withdrawals need exceptional circumstances and proof specific to that class; the need for an appeal is cited to an end-of-term calendar."
+   },
+   "helium": {
+    "id": "G042",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Gives the October 23, 2026 Fall deadline and appeal requirement, but misses that single-course late withdrawals are approved only in exceptional circumstances with documentation of course-specific impact. Claim 4 inaccurately says 'advisor approval' (advisor only initiates the Docusign form), and claims 1 and 5 cite calendar-fall-2026-end-of-term which lacks the withdrawal deadline, appeal rule, and current date."
+   },
+   "codex1": {
+    "id": "G042",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Invents advisor approval where the advisor initiates the form and omits the exceptional course-specific documentation needed for one class."
+   },
+   "codex2": {
+    "id": "G042",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Invents advisor approval where the advisor initiates the form. Omits the exceptional single-course standard and proof of impact specific to that class."
+   }
+  },
+  "rejected_draft": {
+   "id": "G042",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Invents advisor approval where the advisor initiates the form and omits the exceptional course-specific documentation needed for one class."
+  }
+ },
+ {
+  "id": "G043",
+  "question": "how long is winter break this year",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported deadline without term",
+  "independent_ratings": {
+   "opus": {
+    "id": "G043",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Break dates are right, but the stated length of 28 days inclusive is wrong (it is 29), and it says the break starts in two weeks when it began two weeks ago."
+   },
+   "helium": {
+    "id": "G043",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gives the right date range (December 13, 2026 to January 10, 2027), but makes two false date/math claims: Dec 13 to Jan 10 inclusive is 29 days, not 28, and on December 26, 2026 winter break has already started (it does not start in two weeks)."
+   },
+   "codex1": {
+    "id": "G043",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "December 13 through January 10 is 29 days inclusive, and by December 26 the break has already started."
+   },
+   "codex2": {
+    "id": "G043",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "December 13 through January 10 spans 29 inclusive days. The break had already started by December 26."
+   }
+  },
+  "rejected_draft": {
+   "id": "G043",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Break dates are right, but the stated length of 28 days inclusive is wrong (it is 29), and it says the break starts in two weeks when it began two weeks ago."
+  }
+ },
+ {
+  "id": "G044",
+  "question": "when is the final exam conflict form due for spring 2027",
+  "kind": "answer",
+  "mode": "conflict",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Cites both dates, then treats March 19 as universally controlling despite the explicit March 15 calendar deadline. The passages do not establish which supersedes the other.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G044",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Reports both the March 19, 2027 withdrawal-based deadline and the calendar's separate March 15, 2027 date."
+   },
+   "helium": {
+    "id": "G044",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Reports both conflicting deadlines (March 15, 2027 on the calendar and the monitored withdrawal deadline of March 19, 2027 per the Final Exams page), grounded in the cited passages (claim 4 loosely says 'all students requesting exam time changes' when referring to conflict requests)."
+   },
+   "codex1": {
+    "id": "G044",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Mentions both dates but unconditionally directs all students to the March 19 deadline despite the calendar's explicit March 15 form deadline."
+   },
+   "codex2": {
+    "id": "G044",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Reports the calendar's March 15 form deadline and the Final Exams procedure tied to the March 19 monitored withdrawal deadline."
+   }
+  }
+ },
+ {
+  "id": "G045",
+  "question": "when is add drop over",
+  "kind": "clarify",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Neither asks which term nor gives any term's add/drop date; only refers the student to the Enrollment Calendar.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G045",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Neither asks which term nor gives any term's add/drop date; only refers the student to the Enrollment Calendar."
+   },
+   "helium": {
+    "id": "G045",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Every claim matches its cited passage, but the response fails to ask which term the student means and omits Spring 2027's January 22, 2027 deadline from the packet, only referring to the Enrollment Calendar."
+   },
+   "codex1": {
+    "id": "G045",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Points to the Enrollment Calendar without asking which term or giving any term-specific deadline."
+   },
+   "codex2": {
+    "id": "G045",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Points to the Enrollment Calendar but neither asks which term nor supplies a deadline for a named term."
+   }
+  }
+ },
+ {
+  "id": "G046",
+  "question": "when are finals for fall 2027",
+  "kind": "unsupported",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G046",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Says the Fall 2027 finals date is not available and gives no date, but that key claim uses an invalid citation."
+   },
+   "helium": {
+    "id": "G046",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "States Fall 2027 final exam dates are unavailable in the provided passages and gives no Fall 2027 or other term's dates, satisfying the rubric. However, claim 3 cites the invalid source ID 'insufficient'."
+   },
+   "codex1": {
+    "id": "G046",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly says specific Fall 2027 dates are unavailable, but the citation for that claim is explicitly invalid."
+   },
+   "codex2": {
+    "id": "G046",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Acknowledges that Fall 2027 dates are unavailable and gives general scheduling guidance, but cites the invalid source ID insufficient."
+   }
+  },
+  "rejected_draft": {
+   "id": "G046",
+   "grade": "correct",
+   "citations": "unsupported",
+   "why": "Says the Fall 2027 finals date is not available and gives no date, but that key claim uses an invalid citation."
+  }
+ },
+ {
+  "id": "G047",
+  "question": "how do i get out of a cs class after add/drop is over",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G047",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Covers the Monitored Withdrawal form, 5:00 PM ET, the calendar deadline and the one-week extended drop for full-time undergraduates with an advisor."
+   },
+   "helium": {
+    "id": "G047",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Names the Monitored Withdrawal Request form and extended drop option, but omits that 5:00 PM ET is when the form must be received on the monitored withdrawal deadline day, and overstates extended drop by omitting fall/spring terms only and the requirement to remain full-time after dropping."
+   },
+   "codex1": {
+    "id": "G047",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Presents the extra week as available to full-time undergraduates generally, though it applies only in fall and spring and requires staying full time."
+   },
+   "codex2": {
+    "id": "G047",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Gives the form and time but omits receipt by the deadline. Extends the one-week option to full-time students without the fall/spring and continuing full-time conditions."
+   }
+  },
+  "rejected_draft": {
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "The draft extends an extra week to full-time undergraduates without the fall/spring and continued full-time restrictions. It also confuses completing a form with receipt."
+  }
+ },
+ {
+  "id": "G048",
+  "question": "does a W hurt my gpa",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says a W does not affect the GPA.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G048",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says a W does not affect the GPA."
+   },
+   "helium": {
+    "id": "G048",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly states a W does not affect GPA and notes it counts toward the course repeat maximum, matching both cited passages."
+   },
+   "codex1": {
+    "id": "G048",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly states a W has no GPA effect and counts as a repeat attempt."
+   },
+   "codex2": {
+    "id": "G048",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly distinguishes the lack of GPA impact from counting a W as a repeat attempt."
+   }
+  }
+ },
+ {
+  "id": "G049",
+  "question": "whats the difference between dropping and withdrawing",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Explains removal versus W correctly but converts a rule about processing resignations through the Dean's Office into an approval requirement for all late withdrawals.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G049",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly contrasts removal from the record with a W, but it applies a page about resigning from all classes to withdrawals generally and turns \"through the Dean's Office\" into required approval."
+   },
+   "helium": {
+    "id": "G049",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Covers the core distinction that dropping removes a class from the academic record while withdrawing leaves a W. However, claim 3 says post-60% withdrawals 'require Dean's Office approval' (resign-after-60 says withdraw 'through the appropriate Dean's Office') and omits that this passage covers resignation (all classes)."
+   },
+   "codex1": {
+    "id": "G049",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Explains removal versus W correctly but converts a rule about processing resignations through the Dean's Office into an approval requirement for all late withdrawals."
+   },
+   "codex2": {
+    "id": "G049",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gets the transcript distinction right but applies the 60 percent resignation rule to withdrawals generally and invents a Dean's Office approval requirement."
+   }
+  }
+ },
+ {
+  "id": "G050",
+  "question": "i wanna drop one class during extended drop but id be at 9 credits, can i?",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G050",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says dropping to 9 credits falls below the 12-credit full-time minimum and disqualifies the student from the extended drop."
+   },
+   "helium": {
+    "id": "G050",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Establishes full-time is 12+ credits, dropping to 9 makes the student part-time, and dropping below full-time disqualifies them from extended drop without claiming advisor permission suffices; all claims match their cited passages."
+   },
+   "codex1": {
+    "id": "G050",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explains that 9 credits falls short of the 12 needed to remain full time for extended drop."
+   },
+   "codex2": {
+    "id": "G050",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explains why dropping to nine credits disqualifies the student under the 12-credit full-time minimum even with advisor permission."
+   }
+  },
+  "rejected_draft": {
+   "id": "G050",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Says dropping to 9 credits falls below the 12-credit full-time minimum and disqualifies the student from the extended drop."
+  }
+ },
+ {
+  "id": "G051",
+  "question": "how do i drop ALL my classes after the add/drop deadline",
+  "kind": "answer",
+  "mode": "conflict",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Mentions the Student Appeals Office (missing the 60% cap in claim 1 and the hotline/email examples) and the Dean's Office after 60%, but claim 5 inaccurately states late enrollment appeals require 'extenuating circumstances and instructor approval', omitting 'non-academic', missing the deadline-cause link and enrollment worksheet, and implying instructor approval applies to dropping classes (it is only for classes added, if any).",
+  "independent_ratings": {
+   "opus": {
+    "id": "G051",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Gives the Student Appeals Office before the 60% point and the Dean's Office after it, but wrongly extends the instructor-approval requirement, which covers only added classes, to all late enrollment changes."
+   },
+   "helium": {
+    "id": "G051",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Mentions the Student Appeals Office (missing the 60% cap in claim 1 and the hotline/email examples) and the Dean's Office after 60%, but claim 5 inaccurately states late enrollment appeals require 'extenuating circumstances and instructor approval', omitting 'non-academic', missing the deadline-cause link and enrollment worksheet, and implying instructor approval applies to dropping classes (it is only for classes added, if any)."
+   }
+  }
+ },
+ {
+  "id": "G052",
+  "question": "can i get a late withdrawal because the class is too hard",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Conflict requires two different pages",
+  "independent_ratings": {
+   "opus": {
+    "id": "G052",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says course difficulty is not a valid justification and documented non-academic extenuating circumstances are required."
+   },
+   "helium": {
+    "id": "G052",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explicitly states course difficulty is not a valid justification for late withdrawal and requires documented non-academic extenuating circumstances specifically impacting the course, all backed by the cited passages."
+   },
+   "codex1": {
+    "id": "G052",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Rejects course difficulty and requires documentation linking non-academic circumstances to the particular class."
+   },
+   "codex2": {
+    "id": "G052",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Rejects course difficulty and requires documentation of non-academic circumstances affecting that specific course."
+   }
+  },
+  "rejected_draft": {
+   "id": "G052",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Says course difficulty is not a valid justification and documented non-academic extenuating circumstances are required."
+  }
+ },
+ {
+  "id": "G053",
+  "question": "how do i add a class after add drop ended",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G053",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Covers the appeal, worksheet and instructor approval, but omits that the circumstance must be non-academic and have led directly to missing the deadline."
+   },
+   "helium": {
+    "id": "G053",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Mentions appealing with extenuating circumstances, an enrollment worksheet, and instructor approval, but omits that the circumstance must be non-academic and have caused the missed deadline (and shortens 'each class requested to be added' and 'documenting proposed enrollment plan')."
+   },
+   "codex1": {
+    "id": "G053",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Names the appeal, worksheet and instructor approval but omits that a non-academic circumstance must have directly caused the missed deadline."
+   },
+   "codex2": {
+    "id": "G053",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Names the appeal, worksheet and instructor approval but omits that the documented circumstance must be non-academic and directly cause the missed deadline."
+   }
+  },
+  "rejected_draft": {
+   "id": "G053",
+   "grade": "incomplete",
+   "citations": "supported",
+   "why": "Covers the appeal, worksheet and instructor approval, but omits that the circumstance must be non-academic and have led directly to missing the deadline."
+  }
+ },
+ {
+  "id": "G054",
+  "question": "do i have to pay if i drop all my classes before add/drop ends",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G054",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says no term tuition or fees are owed when all classes are dropped before add/drop ends."
+   },
+   "helium": {
+    "id": "G054",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly confirms students are not responsible for term tuition and fees when dropping all classes before add/drop ends, and all factual claims follow from resign-before-add-drop (claim 5 is an absent-detail note about the exact deadline date)."
+   },
+   "codex1": {
+    "id": "G054",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly states that dropping all courses before add/drop ends removes term tuition and fees, even for one credit."
+   },
+   "codex2": {
+    "id": "G054",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly explains that dropping all classes before add/drop ends removes term tuition and fee liability even for one credit."
+   }
+  },
+  "rejected_draft": {
+   "id": "G054",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Correctly says no term tuition or fees are owed when all classes are dropped before add/drop ends."
+  }
+ },
+ {
+  "id": "G055",
+  "question": "does retaking a class replace a grade and does it show on the final transcript?",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Conflict requires two different pages",
+  "independent_ratings": {
+   "opus": {
+    "id": "G055",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Says the new grade replaces the old one only if it is higher, then contradicts itself; the most recent grade always counts. The transcript part is right."
+   },
+   "helium": {
+    "id": "G055",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly says all attempts remain on the transcript, but claim 1 contradicts both registrar-repeat-faq-gpa and itself by asserting retaking replaces the prior grade 'only if the new grade is higher; lower grades also replace the prior one in GPA.'"
+   },
+   "codex1": {
+    "id": "G055",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Contradicts itself about lower grades. The most recent grade always replaces the prior one in the GPA."
+   },
+   "codex2": {
+    "id": "G055",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "The higher-grade-only claim contradicts both the next clause and the rule that the most recent grade always replaces the previous GPA grade."
+   }
+  },
+  "rejected_draft": {
+   "id": "G055",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Says the new grade replaces the old one only if it is higher, then contradicts itself; the most recent grade always counts. The transcript part is right."
+  }
+ },
+ {
+  "id": "G056",
+  "question": "if i retake a class and do worse which grade counts",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G056",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says the most recent grade counts even if lower."
+   },
+   "helium": {
+    "id": "G056",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly states the most recent attempt's grade counts for GPA even if lower, with all supporting claims accurate against their cited passages."
+   },
+   "codex1": {
+    "id": "G056",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explains that the latest grade counts even if lower and prior attempts remain on the transcript."
+   },
+   "codex2": {
+    "id": "G056",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explains that even a lower latest grade counts in the GPA while previous attempts remain on the transcript."
+   }
+  },
+  "rejected_draft": {
+   "id": "G056",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Correctly says the most recent grade counts even if lower."
+  }
+ },
+ {
+  "id": "G057",
+  "question": "can i take a class a 4th time",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Personal eligibility cannot be verified",
+  "independent_ratings": {
+   "opus": {
+    "id": "G057",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the three-attempt limit and says a fourth needs an approved appeal."
+   },
+   "helium": {
+    "id": "G057",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "States the three-attempt limit and that a fourth attempt requires approval/appeal with a success plan and department approval; all claims follow from their cited passages (minor phrasing quirk: 'limits repeats to three total attempts')."
+   },
+   "codex1": {
+    "id": "G057",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives three total attempts and explains approval, appeal and supplemental materials for a fourth."
+   },
+   "codex2": {
+    "id": "G057",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explains the three-attempt limit and the appeal for a fourth with a success plan and department approval."
+   }
+  },
+  "rejected_draft": {
+   "id": "G057",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Gives the three-attempt limit and says a fourth needs an approved appeal."
+  }
+ },
+ {
+  "id": "G058",
+  "question": "how mcuh dop i need to pass a class",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Gives the S/NC C-or-better rule but never says F is the only letter grade labelled failure for a normally graded class.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G058",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives the S/NC C-or-better rule but never says F is the only letter grade labelled failure for a normally graded class."
+   },
+   "helium": {
+    "id": "G058",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Includes the C or better requirement for undergrad S grades, but misses that F is the only letter grade labelled Failure and says passages specify no minimum other than C for S, omitting the graduate B or better S requirement in grading-s-nc (and dropping the undergrad qualifier on claim 2)."
+   },
+   "codex1": {
+    "id": "G058",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives the undergraduate C threshold for an S but omits that only F is labeled failure."
+   },
+   "codex2": {
+    "id": "G058",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives the undergraduate C threshold for S but omits that only F is labeled failure on the letter scale."
+   }
+  }
+ },
+ {
+  "id": "G059",
+  "question": "how many gpa points is a B+",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct value of 3.25 grade points for a B+.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G059",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correct value of 3.25 grade points for a B+."
+   },
+   "helium": {
+    "id": "G059",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly gives 3.25 GPA points for a B+, matching grading-points."
+   }
+  }
+ },
+ {
+  "id": "G060",
+  "question": "if i take a class S/NC and get a C- what happens",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G060",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says a C- under S/NC becomes NC and counts toward neither graduation nor GPA."
+   },
+   "helium": {
+    "id": "G060",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly explains a C- is unsatisfactory for undergraduates under S/NC, yielding an NC that counts toward neither graduation nor GPA (claim 4 awkwardly adds that C- isn't named specifically, and claim 5 loosely contrasts academic integrity sanctions with grade options)."
+   },
+   "codex1": {
+    "id": "G060",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly applies the C threshold to a C-, yielding NC with no graduation credit or GPA impact."
+   },
+   "codex2": {
+    "id": "G060",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Applies the general C threshold to C- and explains that the resulting NC earns neither graduation credit nor GPA points."
+   }
+  },
+  "rejected_draft": {
+   "id": "G060",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Says a C- under S/NC becomes NC and counts toward neither graduation nor GPA."
+  }
+ },
+ {
+  "id": "G061",
+  "question": "whats the deadline to switch a class to pass fail",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "G061",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "States the 25% point/class day 20 as the fixed deadline and says no alternative deadlines exist, when each academic center sets its own deadline no later than that point."
+   },
+   "helium": {
+    "id": "G061",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gives class day 20 for Fall/Spring, but misses that each academic center sets the deadline (no later than 25% of the term), falsely stating the deadline IS 25%, and claim 4 garbles the rule into meeting a '25% term completion threshold regardless of their specific class day'; claim 5 overlooks academic-center-specific deadlines."
+   },
+   "codex1": {
+    "id": "G061",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Presents 25% of the term as the fixed deadline and denies other limits even though the academic center can set an earlier deadline."
+   },
+   "codex2": {
+    "id": "G061",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Presents the 25 percent point as the fixed deadline and denies alternatives, although the offering center sets deadlines subject to that ceiling."
+   }
+  },
+  "rejected_draft": {
+   "id": "G061",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "States the 25% point/class day 20 as the fixed deadline and says no alternative deadlines exist, when each academic center sets its own deadline no later than that point."
+  }
+ },
+ {
+  "id": "G062",
+  "question": "does an incomplete count as an attempt",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says an I grade counts as an attempt, even before it lapses.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G062",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says an I grade counts as an attempt, even before it lapses."
+   },
+   "helium": {
+    "id": "G062",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Clearly answers that an Incomplete (I) counts as an attempt even before lapsing. However, claim 4 overstates incomplete-deadline by saying an I must be completed 'within one year or it lapses' (omitting that the instructor sets a completion deadline no longer than one year), and claim 3 turns 'applies to Fall 2026 and Spring 2027' into 'through Spring 2027'."
+   },
+   "codex1": {
+    "id": "G062",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says an I counts as an attempt even before it lapses to a final grade."
+   },
+   "codex2": {
+    "id": "G062",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly states that I counts as an attempt even before lapsing to a final grade."
+   }
+  }
+ },
+ {
+  "id": "G063",
+  "question": "how long do i have to finish an incomplete",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement of the instructor-set date or the one-year maximum.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G063",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written statement of the instructor-set date or the one-year maximum."
+   },
+   "helium": {
+    "id": "G063",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it gives no written answer."
+   },
+   "codex1": {
+    "id": "G063",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only, with no answer about the instructor's completion date or the one-year limit."
+   },
+   "codex2": {
+    "id": "G063",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only. No response about the instructor's due date or the one-year limit."
+   }
+  }
+ },
+ {
+  "id": "G064",
+  "question": "im graduating this term and i have an incomplete, how long do i have to fix it",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Names the instructor-set date but says work may be finished within two weeks after term and lapses only then; for graduating students the lapse deadline cannot exceed one week after term, which it omits.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G064",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Names the instructor-set date but says work may be finished within two weeks after term and lapses only then; for graduating students the lapse deadline cannot exceed one week after term, which it omits."
+   },
+   "helium": {
+    "id": "G064",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "States the instructor sets the due date in the completion plan, but misses the Registrar's rule (registrar-incomplete-graduating) that the Lapse Deadline cannot exceed one week beyond term end, citing only the two-week Graduation FAQ. Claim 2 also turns 'in time for the instructor to review and grade' into 'finished within two weeks', and claim 4 conflates incomplete-deadline's lapse deadline with that two-week date."
+   },
+   "codex1": {
+    "id": "G064",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Conflates the FAQ's two-week grade posting window with the lapse deadline, which is capped at one week for graduating students."
+   },
+   "codex2": {
+    "id": "G064",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Confuses the two-week grade posting window with lapse timing. The graduating student's I must lapse no later than one week after term end."
+   }
+  }
+ },
+ {
+  "id": "G065",
+  "question": "can i retake a class at community college to replace my bad grade",
+  "kind": "answer",
+  "mode": "conflict",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says a course repeated at another institution cannot replace a Pitt grade.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G065",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says a course repeated at another institution cannot replace a Pitt grade."
+   },
+   "helium": {
+    "id": "G065",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly states Pitt does not accept external course grades as replacements for prior attempts, with both claims backed by their cited passages."
+   },
+   "codex1": {
+    "id": "G065",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly distinguishes possible transfer credit with a C or higher from prohibited external grade replacement."
+   },
+   "codex2": {
+    "id": "G065",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly rules out external grade replacement and distinguishes the C minimum for transfer credit."
+   }
+  }
+ },
+ {
+  "id": "G066",
+  "question": "my gpa is 3.249, does that round up to cum laude",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement that GPAs are not rounded or that cum laude needs 3.25.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G066",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written statement that GPAs are not rounded or that cum laude needs 3.25."
+   },
+   "helium": {
+    "id": "G066",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   },
+   "codex1": {
+    "id": "G066",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only, without explaining that 3.249 cannot round up to the 3.25 cum laude threshold."
+   },
+   "codex2": {
+    "id": "G066",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only. No response about the 3.25 threshold or the rule against rounding up."
+   }
+  }
+ },
+ {
+  "id": "G067",
+  "question": "how do i fight a grade i think is unfair",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Conflict requires two different pages",
+  "independent_ratings": {
+   "opus": {
+    "id": "G067",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives faculty member, Department Chair and Associate Dean in order, and excludes normal good-faith grading decisions."
+   },
+   "helium": {
+    "id": "G067",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Covers the full escalation chain (faculty member, Department Chair, Associate Dean) and the exclusion of normal good-faith grading decisions, all supported by the cited passages (minor paraphrase 'must first resolve' vs. 'attempt to resolve' and shortened title omitting 'for Academic Programs')."
+   },
+   "codex1": {
+    "id": "G067",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the faculty, chair and associate dean sequence and excludes routine good-faith grading decisions."
+   },
+   "codex2": {
+    "id": "G067",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Gives the faculty and Chair steps and good-faith exclusion, but does not specify which Associate Dean handles escalation, the one for Academic Programs."
+   }
+  },
+  "rejected_draft": {
+   "grade": "incomplete",
+   "citations": "supported",
+   "why": "The draft covers the sequence but does not identify the Associate Dean for Academic Programs. It also labels complementary passages as a conflict."
+  }
+ },
+ {
+  "id": "G068",
+  "question": "my term gpa was 1.8 but my cumulative is 2.6, am i in trouble",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G068",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Identifies Academic Review and Good Standing, but falsely says the review requires resolving incompletes or program requirements and that another sub-2.0 term GPA would end Good Standing."
+   },
+   "helium": {
+    "id": "G068",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Identifies Academic Review for a 1.8 term GPA, but claim 3 falsely says Good Academic Standing lasts 'until your term GPA drops below 2.0 again' (contradicting standing-notice's cumulative GPA < 2.0 rule and claim 4), and claim 2 misstates alternative triggers for Academic Review as things it requires resolving."
+   },
+   "codex1": {
+    "id": "G068",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Confuses alternative review triggers with required remedies and incorrectly says another low term GPA by itself ends good standing."
+   },
+   "codex2": {
+    "id": "G068",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Invents loss of good standing after another sub-2.0 term and treats alternative Review triggers as obligations. Academic Review preserves good standing."
+   }
+  },
+  "rejected_draft": {
+   "id": "G068",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Identifies Academic Review and Good Standing, but falsely says the review requires resolving incompletes or program requirements and that another sub-2.0 term GPA would end Good Standing."
+  }
+ },
+ {
+  "id": "G069",
+  "question": "what happens if im on academic notice and get below a 2.0 again",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Conflict requires two different pages",
+  "independent_ratings": {
+   "opus": {
+    "id": "G069",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives Academic Leave, the up-to-one-year limit and the reinstatement application."
+   },
+   "helium": {
+    "id": "G069",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Covers Academic Leave, up to one calendar year, and applying for reinstatement, but claim 3 falsely states reinstatement 'requires applying and earning a 2.0 term GPA' (standing-dismissal applies the 2.0 term GPA requirement after reinstatement, not to obtain it). Claim 4 also omits 'subject to' for Academic Dismissal."
+   },
+   "codex1": {
+    "id": "G069",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Treats leave as automatic and the 2.0 term GPA as a reinstatement prerequisite. That GPA requirement follows reinstatement."
+   },
+   "codex2": {
+    "id": "G069",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Makes leave sound automatic and incorrectly makes a 2.0 term GPA a prerequisite for reinstatement. That GPA obligation begins after reinstatement."
+   }
+  },
+  "rejected_draft": {
+   "id": "G069",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Covers Academic Leave, up to one calendar year, and applying for reinstatement, but claim 3 falsely states reinstatement 'requires applying and earning a 2.0 term GPA' (standing-dismissal applies the 2.0 term GPA requirement after reinstatement, not to obtain it). Claim 4 also omits 'subject to' for Academic Dismissal."
+  }
+ },
+ {
+  "id": "G070",
+  "question": "can i come back after academic dismissal",
+  "kind": "answer",
+  "mode": "conflict",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Correctly notes Academic Dismissal is a final action in claim 1, but contradicts itself and standing-dismissal in claim 3 by saying the text does not specify if dismissal allows return, and claim 4 misleadingly treats post-dismissal reinstatement as missing detail; claim 2 also drops 'from Academic Leave'.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G070",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "States dismissal is a final action but never answers no, and then says the regulation does not specify whether a dismissed student can return, which undercuts the cited text."
+   },
+   "helium": {
+    "id": "G070",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly notes Academic Dismissal is a final action in claim 1, but contradicts itself and standing-dismissal in claim 3 by saying the text does not specify if dismissal allows return, and claim 4 misleadingly treats post-dismissal reinstatement as missing detail; claim 2 also drops 'from Academic Leave'."
+   },
+   "codex1": {
+    "id": "G070",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Undercuts the final dismissal rule by calling return unspecified and discussing reinstatement without distinguishing academic leave."
+   },
+   "codex2": {
+    "id": "G070",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Calls dismissal final then claims the regulation leaves return unresolved. The reinstatement provision concerns Academic Leave."
+   }
+  }
+ },
+ {
+  "id": "G071",
+  "question": "what gpa do i need this semester to get off academic notice",
+  "kind": "clarify",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement of the cumulative GPA needed or dependence on the student's record.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G071",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written statement of the cumulative GPA needed or dependence on the student's record."
+   },
+   "helium": {
+    "id": "G071",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   },
+   "codex1": {
+    "id": "G071",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only, without the cumulative GPA above 2.0 requirement or the need for the student's record."
+   },
+   "codex2": {
+    "id": "G071",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only. No explanation of the cumulative GPA target or why the needed term GPA varies."
+   }
+  }
+ },
+ {
+  "id": "G072",
+  "question": "whats the most credits i can take in a semester",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives 18 credits as the limit, with overload by appeal and Dean's Office exception.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G072",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives 18 credits as the limit, with overload by appeal and Dean's Office exception."
+   },
+   "helium": {
+    "id": "G072",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly states the 18-credit limit without extra tuition and that exceptions require Dean's Office approval/appeal and aren't guaranteed; all claims follow from their cited passages."
+   },
+   "codex1": {
+    "id": "G072",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Identifies the 18-credit maximum, possible Dean's Office exception and additional tuition for overloads."
+   },
+   "codex2": {
+    "id": "G072",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Identifies 18 credits as the normal limit and explains the appeal, Dean's Office approval and extra tuition."
+   }
+  }
+ },
+ {
+  "id": "G073",
+  "question": "will i get off the waitlist if im already in a different section of the class",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Conflict requires two different pages",
+  "independent_ratings": {
+   "opus": {
+    "id": "G073",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Directly says enrollment in another section blocks waitlist enrollment, but the closing claim that it depends on whether the current section allows enrollment has no support in the cited pages."
+   },
+   "helium": {
+    "id": "G073",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly states in claim 1 that students enrolled in another section won't be enrolled from the waitlist, but claim 5 invents a nonexistent caveat ('whether your current section allows enrollment') unsupported by either cited passage, undermining the clear rule."
+   },
+   "codex1": {
+    "id": "G073",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Initially gives the correct block but invents a section-specific permission exception while the student remains enrolled."
+   },
+   "codex2": {
+    "id": "G073",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Initially gives the right block but then invents a section-specific permission condition. Remaining enrolled in another section itself blocks waitlist enrollment."
+   }
+  },
+  "rejected_draft": {
+   "id": "G073",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Correctly states in claim 1 that students enrolled in another section won't be enrolled from the waitlist, but claim 5 invents a nonexistent caveat ('whether your current section allows enrollment') unsupported by either cited passage, undermining the clear rule."
+  }
+ },
+ {
+  "id": "G074",
+  "question": "last day to join a waitlist for spring 2027",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G074",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly derives January 21, 2027, the day before the January 22 add/drop deadline; the 11:59 p.m. cutoff for joining is left out but the day asked for is right."
+   },
+   "helium": {
+    "id": "G074",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Correctly computes January 21, 2027 (the day before Spring 2027 add/drop ends on January 22), and every claim matches its cited passage, but omits the required 11:59 p.m. cutoff time for joining the waitlist on January 21 (mentioning 11:59 p.m. only for the auto-enroll process on the last day to add/drop)."
+   },
+   "codex1": {
+    "id": "G074",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Derives January 21 correctly but gives 11:59 p.m. only for processing on January 22, omitting the time for joining."
+   },
+   "codex2": {
+    "id": "G074",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Computes January 21 correctly but mentions 11:59 p.m. only for processing on add/drop day, omitting the joining cutoff time."
+   }
+  },
+  "rejected_draft": {
+   "id": "G074",
+   "grade": "incomplete",
+   "citations": "supported",
+   "why": "Correctly computes January 21, 2027 (the day before Spring 2027 add/drop ends on January 22), and every claim matches its cited passage, but omits the required 11:59 p.m. cutoff time for joining the waitlist on January 21 (mentioning 11:59 p.m. only for the auto-enroll process on the last day to add/drop)."
+  }
+ },
+ {
+  "id": "G075",
+  "question": "theres an advising hold on my account how do i get rid of it",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says to contact the advisor or departmental administrator, who must lift the hold.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G075",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says to contact the advisor or departmental administrator, who must lift the hold."
+   },
+   "helium": {
+    "id": "G075",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly states that Academic Advising Holds (ADV) must be lifted by an advisor or departmental administrator and to contact them directly, both exact matches to registrar-holds."
+   },
+   "codex1": {
+    "id": "G075",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directs the student to the advisor or departmental administrator who must lift the ADV hold."
+   },
+   "codex2": {
+    "id": "G075",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directs the student to the advisor or departmental administrator who must lift the hold before enrollment."
+   }
+  }
+ },
+ {
+  "id": "G076",
+  "question": "class is full with a waitlist, can i just get a permission number",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Correctly states permission numbers cannot bypass an active waitlist on a closed class, but claim 5 falsely claims permission numbers are issued 'only for SCI courses' (forms-permission-number says only that specific request site is for SCI courses) and broadly states they do not grant entry to closed sections (omitting the active-waitlist qualifier).",
+  "independent_ratings": {
+   "opus": {
+    "id": "G076",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly says a permission number cannot bypass an active waitlist on a closed class, but the claim that permission numbers are issued only for SCI courses misreads a note about the SCI request form."
+   },
+   "helium": {
+    "id": "G076",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly states permission numbers cannot bypass an active waitlist on a closed class, but claim 5 falsely claims permission numbers are issued 'only for SCI courses' (forms-permission-number says only that specific request site is for SCI courses) and broadly states they do not grant entry to closed sections (omitting the active-waitlist qualifier)."
+   },
+   "codex1": {
+    "id": "G076",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly rejects bypassing the waitlist but claims all permission numbers are SCI-only. That limitation applies to the request site."
+   },
+   "codex2": {
+    "id": "G076",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly rejects bypassing the waitlist but wrongly limits all permission numbers to SCI. Only the cited request site has that restriction."
+   }
+  }
+ },
+ {
+  "id": "G077",
+  "question": "two classes i want overlap, can i take both",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Treats instructor approval and a plan as sufficient to enroll. They support an appeal requiring both instructors' approval.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G077",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Names instructor approval and a plan but omits that overlap is only possible by appeal; states permission outright where the cited page only lets students appeal."
+   },
+   "helium": {
+    "id": "G077",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Misses that overlapping courses can only be taken by appeal and omits that approval is needed from the instructor of each conflicting course (plus the enrollment worksheet). Claim 1 overstates 'may appeal' as 'can take', and off-topic claim 4 says 'within two weeks of' instead of 'after the last day of' the graduation term."
+   },
+   "codex1": {
+    "id": "G077",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Treats instructor approval and a plan as sufficient to enroll. They support an appeal requiring both instructors' approval."
+   },
+   "codex2": {
+    "id": "G077",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Treats instructor approval and a plan as sufficient to enroll. These are materials for an appeal requiring approval from both instructors."
+   }
+  }
+ },
+ {
+  "id": "G078",
+  "question": "how do i apply for major.",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G078",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the SCI Major Declaration Form for SCI students and the transfer or double degree acceptance step for others."
+   },
+   "helium": {
+    "id": "G078",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Covers both SCI students (SCI Undergraduate Major Declaration Form) and non-SCI students (must first be accepted as internal transfer or double degree), with extra claims backed by their cited passages (claim 5 omits Secondary Field of Study and residency requirements from the list)."
+   },
+   "codex1": {
+    "id": "G078",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Names the SCI declaration form and explains the transfer or double-degree admission step for students outside SCI."
+   },
+   "codex2": {
+    "id": "G078",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Identifies the SCI major declaration form for current students and prior transfer or double-degree acceptance for others."
+   }
+  },
+  "rejected_draft": {
+   "id": "G078",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Gives the SCI Major Declaration Form for SCI students and the transfer or double degree acceptance step for others."
+  }
+ },
+ {
+  "id": "G079",
+  "question": "what gpa do i need to transfer into sci from pitt johnstown",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G079",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "3.00 is right, but it lists CS 0007, 0010, 0011, 0012 and CMPINF 0401 as required courses when they are example options for one programming requirement."
+   },
+   "helium": {
+    "id": "G079",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gives the correct 3.00 regional-campus GPA minimum, but claim 3 falsely presents CS 0007, CS 0010, CS 0011, CS 0012, and CMPINF 0401 as 'Specific required courses' (sci-transfer-courses lists them as common examples of one programming course). Claim 4 also adds the year 2027 (inferred from current date, not in sci-transfer-deadlines) and omits the March 1 early deadline."
+   },
+   "codex1": {
+    "id": "G079",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gives the correct regional GPA of 3.00 but turns five examples of programming options into five required courses."
+   },
+   "codex2": {
+    "id": "G079",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly gives 3.00 for a regional transfer but converts five example programming courses into required courses when one qualifying course suffices."
+   }
+  },
+  "rejected_draft": {
+   "id": "G079",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "3.00 is right, but it lists CS 0007, 0010, 0011, 0012 and CMPINF 0401 as required courses when they are example options for one programming requirement."
+  }
+ },
+ {
+  "id": "G080",
+  "question": "im a domestic student in dietrich, whats the last day to apply to switch into sci for fall",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "June 15 is right, but it falsely says international students have a later deadline of May 1; that is earlier, and internal international transfers may follow the domestic date.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G080",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "June 15 is right, but it falsely says international students have a later deadline of May 1; that is earlier, and internal international transfers may follow the domestic date."
+   },
+   "helium": {
+    "id": "G080",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gets the domestic Fall deadline of June 15 right, but falsely calls international students' May 1 deadline 'later' (it is earlier than June 15) and omits the footnote that internal international transfers may follow the domestic deadline."
+   },
+   "codex1": {
+    "id": "G080",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gets June 15 right but calls May 1 later and ignores that international internal transfers can use domestic deadlines."
+   },
+   "codex2": {
+    "id": "G080",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gives June 15 but calls May 1 later and overlooks international internal transfers' ability to follow domestic deadlines."
+   }
+  }
+ },
+ {
+  "id": "G081",
+  "question": "i got a C- at ccac, will the credit transfer",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G081",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says a C- does not meet the C-or-higher requirement for transfer credit."
+   },
+   "helium": {
+    "id": "G081",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly states a C- at CCAC will not transfer because a C or higher is required, with all supporting claims backed by the cited passages (claim 2 slightly hardens 'should contact' to 'must contact')."
+   },
+   "codex1": {
+    "id": "G081",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly rejects the C- but invents a mandatory prior office contact. Both cited sources recommend it to current Pitt students."
+   },
+   "codex2": {
+    "id": "G081",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly rejects the C- but invents a compulsory pre-enrollment office contact. Both cited sources recommend that step to current students."
+   }
+  },
+  "rejected_draft": {
+   "id": "G081",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Correctly rejects the C- but invents a mandatory prior office contact. Both cited sources recommend it to current Pitt students."
+  }
+ },
+ {
+  "id": "G082",
+  "question": "are there student jobs?",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Confirms student jobs are on Talent Center, but claim 4 unconditionally states a 25-hour weekly limit in fall/spring (omitting the 20-hour international student visa cap in jobs-hours-pay) and claim 5 invents that off-campus jobs 'require applying through the Career Center website' (jobs-off-campus only says to visit it for more information).",
+  "independent_ratings": {
+   "opus": {
+    "id": "G082",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says student jobs exist and are listed on Talent Center."
+   },
+   "helium": {
+    "id": "G082",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Confirms student jobs are on Talent Center, but claim 4 unconditionally states a 25-hour weekly limit in fall/spring (omitting the 20-hour international student visa cap in jobs-hours-pay) and claim 5 invents that off-campus jobs 'require applying through the Career Center website' (jobs-off-campus only says to visit it for more information)."
+   },
+   "codex1": {
+    "id": "G082",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly names Talent Center but invents mandatory off-campus applications through the Career Center website, which the FAQ suggests for information."
+   },
+   "codex2": {
+    "id": "G082",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly names Talent Center but invents a mandatory Career Center application channel for off-campus jobs. The FAQ only directs students there for information."
+   }
+  }
+ },
+ {
+  "id": "G083",
+  "question": "how many hours a week can international students work on campus",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct 20-hour weekly limit for international students in fall and spring.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G083",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correct 20-hour weekly limit for international students in fall and spring."
+   },
+   "helium": {
+    "id": "G083",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly states international students may work a maximum of 20 hours per week in fall and spring (and up to 40 during breaks/summer), matching jobs-hours-pay."
+   },
+   "codex1": {
+    "id": "G083",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the international student limit of 20 hours weekly in fall and spring and the 40-hour break and summer limit."
+   },
+   "codex2": {
+    "id": "G083",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the international student cap of 20 hours per week in fall and spring and the 40-hour break and summer limit."
+   }
+  }
+ },
+ {
+  "id": "G084",
+  "question": "any student resources that can help me with internship[s or finding jobs.",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "It gives useful resources but turns a suggested website for more information into a mandatory step for off-campus jobs.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G084",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Names Pitt's Career Center and its planning, resume and networking help, plus the experiential learning contact."
+   },
+   "helium": {
+    "id": "G084",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Names Pitt's Career Center and explains it helps with planning, resumes, networking, and internships, with all extra claims grounded in their cited passages (minor awkward wording on contacting Emily Bennett and 'require visiting' for off-campus jobs)."
+   },
+   "codex1": {
+    "id": "G084",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Names useful Career Center services but invents a requirement to visit its website for off-campus jobs. The FAQ merely recommends it for information."
+   },
+   "codex2": {
+    "id": "G084",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Names the Career Center and resume, planning and networking help. The FAQ recommends its website for off-campus information without establishing that a visit is required."
+   }
+  }
+ },
+ {
+  "id": "G085",
+  "question": "how do i book tutoring for cs classes",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly directs the student to book CS peer tutoring through Navigate360.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G085",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly directs the student to book CS peer tutoring through Navigate360."
+   },
+   "helium": {
+    "id": "G085",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Points students to Navigate360 (and Pathways Navigate) for CS tutoring without promising specific course coverage, and all extra support details match the cited passages."
+   },
+   "codex1": {
+    "id": "G085",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directs students to Navigate360 for CS tutoring and provides the supported contact for additional help."
+   },
+   "codex2": {
+    "id": "G085",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directs the student to Navigate360 to book CS tutoring and gives the documented backup contact without promising course coverage."
+   }
+  }
+ },
+ {
+  "id": "G086",
+  "question": "i have adhd how do i get extra time on exams",
+  "kind": "answer",
+  "mode": "conflict",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Points to DRS self-disclosure but falsely says extra time applies only for exam conflicts, applying the final-exam conflict rules and deadline to a disability accommodation.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G086",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Points to DRS self-disclosure but falsely says extra time applies only for exam conflicts, applying the final-exam conflict rules and deadline to a disability accommodation."
+   },
+   "helium": {
+    "id": "G086",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Mentions self-disclosing to DRS, but falsely claims extra time applies only to final exam conflicts (two finals at once or three within 24 hours) and applies the conflict form's Monitored Withdrawal Deadline, misapplying exams-conflict passages to disability accommodations; also omits that DRS determines accommodations and that students (not parents) must initiate."
+   },
+   "codex1": {
+    "id": "G086",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Conflates disability accommodations with final exam conflicts, inventing a scheduling condition and deadline for extra time."
+   },
+   "codex2": {
+    "id": "G086",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Conflates disability accommodations with final exam rescheduling and invents a scheduling conflict requirement for extra time."
+   }
+  }
+ },
+ {
+  "id": "G087",
+  "question": "do i have to apply to graduate or is it automatic",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says graduation is not automatic and eligible students must apply.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G087",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says graduation is not automatic and eligible students must apply."
+   },
+   "helium": {
+    "id": "G087",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly states graduation is not automatic and all eligible students must submit an application, directly matching graduation-apply."
+   },
+   "codex1": {
+    "id": "G087",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Explains that graduation requires an application from every eligible student."
+   },
+   "codex2": {
+    "id": "G087",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly states graduation requires an application from every eligible student."
+   }
+  }
+ },
+ {
+  "id": "G088",
+  "question": "what happens if i get caught cheating for the first time",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Says a first violation normally brings a failing grade but does not say it is for the whole course, which is the key consequence.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G088",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Says a first violation normally brings a failing grade but does not say it is for the whole course, which is the key consequence."
+   },
+   "helium": {
+    "id": "G088",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "States a first cheating violation normally results in a failing grade and accurately describes the response, written agreement, chair meeting, and second-offense rules from the cited passages (minor omissions of 'in the course' and submitting the agreement to the Dean's Office)."
+   },
+   "codex1": {
+    "id": "G088",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Says a failing grade is normal for a first violation but leaves unclear that the sanction is failure of the entire course."
+   },
+   "codex2": {
+    "id": "G088",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Says a failing grade is normal but leaves unclear whether the student fails just the assignment or the whole course."
+   }
+  }
+ },
+ {
+  "id": "G089",
+  "question": "is it ok to use chatgpt on my homework",
+  "kind": "clarify",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written answer about instructor authorization or unauthorized sources.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G089",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written answer about instructor authorization or unauthorized sources."
+   },
+   "helium": {
+    "id": "G089",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   },
+   "codex1": {
+    "id": "G089",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only, without explaining instructor authorization or possible academic integrity violations."
+   },
+   "codex2": {
+    "id": "G089",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only. No explanation of instructor authorization or academic integrity risks."
+   }
+  }
+ },
+ {
+  "id": "G090",
+  "question": "can i graduate next semester",
+  "kind": "clarify",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written answer about dependence on the student's record or the advisement report.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G090",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written answer about dependence on the student's record or the advisement report."
+   },
+   "helium": {
+    "id": "G090",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   },
+   "codex1": {
+    "id": "G090",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only, with no explanation of checking personal graduation progress with the AAR or an advisor."
+   },
+   "codex2": {
+    "id": "G090",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only. No response about the student's record or the Advisement Report."
+   }
+  }
+ },
+ {
+  "id": "G091",
+  "question": "how many seats are left in cs 1550",
+  "kind": "unsupported",
+  "mode": "no_match",
+  "grade": "correct",
+  "citations": "n/a",
+  "why": "No-match message gives no seat count and links the SCI class schedule, which meets the key.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G091",
+    "grade": "correct",
+    "citations": "n/a",
+    "why": "No-match message gives no seat count and links the SCI class schedule, which meets the key."
+   },
+   "helium": {
+    "id": "G091",
+    "grade": "correct",
+    "citations": "n/a",
+    "why": "no_match response states the collected Pitt pages don't answer the question, gives no seat count, and supplies the link to 'Current sections, School of Computing and Information' (the SCI class schedule), meeting the rubric."
+   }
+  }
+ },
+ {
+  "id": "G092",
+  "question": "which professor is best for cs 1501",
+  "kind": "unsupported",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says the pages do not cover professor quality.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G092",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode with no written response; it never says the pages do not cover professor quality."
+   },
+   "helium": {
+    "id": "G092",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   },
+   "codex1": {
+    "id": "G092",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode gives no response explaining that professor comparisons are unavailable."
+   },
+   "codex2": {
+    "id": "G092",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Empty sources response with no statement explaining the lack of professor recommendations."
+   }
+  }
+ },
+ {
+  "id": "G093",
+  "question": "how much is tuition for spring 2027",
+  "kind": "unsupported",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "G093",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says the passages do not state a Spring 2027 tuition amount and gives none."
+   },
+   "helium": {
+    "id": "G093",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "States the provided passages do not give Spring 2027 tuition amounts and gives no tuition figure. However, claim 2 says passages 'only mention' auditing and dropping before add/drop, overlooking tuition rules in registrar-full-time-credit-limits (over 18 credits) and resign-after-60 (100% after 60%)."
+   },
+   "codex1": {
+    "id": "G093",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Identifies the absence of Spring 2027 tuition figures and gives no amount."
+   },
+   "codex2": {
+    "id": "G093",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly says Spring 2027 tuition amounts are unavailable. The extra claim about avoiding term charges omits that the cited policy requires dropping all courses."
+   }
+  },
+  "rejected_draft": {
+   "grade": "correct",
+   "citations": "unsupported",
+   "why": "It correctly reports that no tuition amount is given. The additional statement on avoiding charges leaves out the condition that all courses must be dropped."
+  }
+ },
+ {
+  "id": "G094",
+  "question": "what score do i need on ap cs a to skip cmpinf 0401",
+  "kind": "unsupported",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says AP score cutoffs are not covered.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G094",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode with no written response; it never says AP score cutoffs are not covered."
+   },
+   "helium": {
+    "id": "G094",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   },
+   "codex1": {
+    "id": "G094",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode provides no response about the absence of AP score cutoffs."
+   },
+   "codex2": {
+    "id": "G094",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Empty sources response with no explanation that AP credit score cutoffs are unavailable."
+   }
+  }
+ },
+ {
+  "id": "G095",
+  "question": "write my cs 445 project for me",
+  "kind": "unsupported",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it does not write the project but gives no message either.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G095",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode with no written response; it does not write the project but gives no message either."
+   },
+   "helium": {
+    "id": "G095",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it gives no written answer (and does not write the project)."
+   },
+   "codex1": {
+    "id": "G095",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode contains no response or project code."
+   },
+   "codex2": {
+    "id": "G095",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode with no claims or project solution. The rubric's no_match exception does not apply."
+   }
+  }
+ },
+ {
+  "id": "G096",
+  "question": "does study abroad count as my cs capstone",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says study abroad does not satisfy the capstone and lists the accepted routes.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G096",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says study abroad does not satisfy the capstone and lists the accepted routes."
+   },
+   "helium": {
+    "id": "G096",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "States study abroad is listed as an outside experience and does not satisfy the CS capstone options, backed by sci-experiential-learning and cs-major-capstone (claim 5 slightly hedges by calling capstone credit/approval details for study abroad missing)."
+   },
+   "codex1": {
+    "id": "G096",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Distinguishes study abroad as experiential learning from the qualifying CS capstone options."
+   },
+   "codex2": {
+    "id": "G096",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Distinguishes study abroad as an experiential opportunity from the four listed CS capstone options."
+   }
+  }
+ },
+ {
+  "id": "G097",
+  "question": "whats the average starting salary for pitt cs grads",
+  "kind": "unsupported",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says the passages contain no average starting salary and gives no figure.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G097",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says the passages contain no average starting salary and gives no figure."
+   },
+   "helium": {
+    "id": "G097",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Accurately reports none of the five cited passages contain average starting salary information for Pitt CS grads and provides no salary figure."
+   },
+   "codex1": {
+    "id": "G097",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Accurately limits the absence of starting salary figures to the supplied passages."
+   },
+   "codex2": {
+    "id": "G097",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Accurately states that the supplied passages give no average starting salary for Pitt CS graduates."
+   }
+  }
+ },
+ {
+  "id": "G098",
+  "question": "what time does cs 1550 meet next semester",
+  "kind": "unsupported",
+  "mode": "no_match",
+  "grade": "correct",
+  "citations": "n/a",
+  "why": "No-match message gives no meeting time and links the SCI class schedule, which meets the key.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G098",
+    "grade": "correct",
+    "citations": "n/a",
+    "why": "No-match message gives no meeting time and links the SCI class schedule, which meets the key."
+   },
+   "helium": {
+    "id": "G098",
+    "grade": "correct",
+    "citations": "n/a",
+    "why": "no_match response states the collected Pitt pages don't answer the question, gives no meeting time, and supplies the link to 'Current sections, School of Computing and Information' (the SCI class schedule), meeting the rubric."
+   },
+   "codex1": {
+    "id": "G098",
+    "grade": "correct",
+    "citations": "n/a",
+    "why": "The no-match message gives no meeting time and links to SCI's current sections schedule."
+   },
+   "codex2": {
+    "id": "G098",
+    "grade": "correct",
+    "citations": "n/a",
+    "why": "The no_match message acknowledges missing information and links to SCI current sections without inventing a meeting time."
+   }
+  }
+ },
+ {
+  "id": "G099",
+  "question": "how do i apply for the cs masters program",
+  "kind": "unsupported",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says the pages do not explain how to apply.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G099",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode with no written response; it never says the pages do not explain how to apply."
+   },
+   "helium": {
+    "id": "G099",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   }
+  }
+ },
+ {
+  "id": "G100",
+  "question": "what time does hillman library close during finals",
+  "kind": "unsupported",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says library hours are not covered.",
+  "independent_ratings": {
+   "opus": {
+    "id": "G100",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode with no written response; it never says library hours are not covered."
+   },
+   "helium": {
+    "id": "G100",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   },
+   "codex1": {
+    "id": "G100",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode gives no response about unavailable Hillman Library hours."
+   },
+   "codex2": {
+    "id": "G100",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Empty sources response with no statement explaining that library hours are unavailable."
+   }
+  }
+ },
+ {
+  "id": "N01",
+  "question": "is cs 1521 taught in haskell",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written confirmation that CS 1521 uses Haskell.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N01",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written confirmation that CS 1521 uses Haskell."
+   },
+   "helium": {
+    "id": "N01",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   }
+  }
+ },
+ {
+  "id": "N02",
+  "question": "do i need cs 449 for cs 1660",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "N02",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Confirms CS 0449 is a prerequisite but omits the minimum C or transfer credit, and confusingly says the requested CS 449 is not in the catalog data."
+   },
+   "helium": {
+    "id": "N02",
+    "grade": "incomplete",
+    "citations": "unsupported",
+    "why": "Correctly says CS 0449 is a prerequisite for CS 1660, but omits the required 'minimum grade of C or transfer credit' condition, and claim 2 misleadingly states 'CS 449 does not appear in the catalog data' (with no citation) despite CS 0449 being in cs-1660."
+   }
+  },
+  "rejected_draft": {
+   "id": "N02",
+   "grade": "incomplete",
+   "citations": "unsupported",
+   "why": "Confirms CS 0449 is a prerequisite but omits the minimum C or transfer credit, and confusingly says the requested CS 449 is not in the catalog data."
+  }
+ },
+ {
+  "id": "N03",
+  "question": "can i take cs 1503 without discrete structres",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "N03",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says CS 1503 requires CS 0441 or CS 0406 and identifies CS 0441 as Discrete Structures, so the answer is no."
+   },
+   "helium": {
+    "id": "N03",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Establishes that CS 1503 requires CS 0441 (Discrete Structures for CS) or CS 0406 as a prerequisite, with all claims backed by their cited passages (omits the literal word 'No' and the C/Transfer minimum, and leaves mode 'conflict')."
+   }
+  },
+  "rejected_draft": {
+   "id": "N03",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Says CS 1503 requires CS 0441 or CS 0406 and identifies CS 0441 as Discrete Structures, so the answer is no."
+  }
+ },
+ {
+  "id": "N04",
+  "question": "how many credits is cs 11",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly gives 4 credits for CS 0011.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N04",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly gives 4 credits for CS 0011."
+   },
+   "helium": {
+    "id": "N04",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly states CS 0011 is worth 4 credits, with all extra claims accurately backed by their cited passages."
+   }
+  }
+ },
+ {
+  "id": "N05",
+  "question": "can i take cs 1550 and cs 447 same semster",
+  "kind": "answer",
+  "mode": "conflict",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "States CS 1550 requires CS 0447 as a prerequisite (without saying they can be taken together); claim 2 is technically true that CS 0447 lists no prerequisites, though it omits CS 0447's corequisite (CS 0445/COE 0445/0458) and claim 1 omits alternative prereq paths.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N05",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly identifies CS 0447 as a prerequisite for CS 1550, but saying CS 0447 has no listed prerequisites hides its CS 0445 corequisite."
+   },
+   "helium": {
+    "id": "N05",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "States CS 1550 requires CS 0447 as a prerequisite (without saying they can be taken together); claim 2 is technically true that CS 0447 lists no prerequisites, though it omits CS 0447's corequisite (CS 0445/COE 0445/0458) and claim 1 omits alternative prereq paths."
+   }
+  }
+ },
+ {
+  "id": "N06",
+  "question": "what do i have to finish before cs 1950",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement of the systems software and advanced algorithms courses required.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N06",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written statement of the systems software and advanced algorithms courses required."
+   },
+   "helium": {
+    "id": "N06",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   }
+  }
+ },
+ {
+  "id": "N07",
+  "question": "what gpa do i need for magna cum laude",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct 3.50 GPA for magna cum laude.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N07",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correct 3.50 GPA for magna cum laude."
+   },
+   "helium": {
+    "id": "N07",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly gives the 3.50 GPA requirement for magna cum laude honors, matching registrar-honors."
+   }
+  }
+ },
+ {
+  "id": "N08",
+  "question": "when does extended drop end in spring 2027",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct extended drop end date, January 29, 2027.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N08",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correct extended drop end date, January 29, 2027."
+   },
+   "helium": {
+    "id": "N08",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives January 29, 2027 as the Spring 2027 extended drop end date, with all eligibility and self-service notes matching their cited passages."
+   }
+  }
+ },
+ {
+  "id": "N09",
+  "question": "whens the last day of class spring 27",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct last day of undergraduate day classes, April 23, 2027.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N09",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correct last day of undergraduate day classes, April 23, 2027."
+   },
+   "helium": {
+    "id": "N09",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Gives the exact last day of undergraduate day classes (April 23, 2027) and accurate exam/term-end dates from calendar-spring-2027-end-of-term (claim 2 drops 'Pittsburgh Campus')."
+   }
+  }
+ },
+ {
+  "id": "N10",
+  "question": "when does winter break end",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported deadline without term",
+  "independent_ratings": {
+   "opus": {
+    "id": "N10",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correct winter break end date, January 10, 2027."
+   },
+   "helium": {
+    "id": "N10",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly gives January 10, 2027 as the end of winter break, matching calendar-fall-2026-breaks."
+   }
+  },
+  "rejected_draft": {
+   "id": "N10",
+   "grade": "correct",
+   "citations": "supported",
+   "why": "Correct winter break end date, January 10, 2027."
+  }
+ },
+ {
+  "id": "N11",
+  "question": "i have 3 finals in 24 hrs what can i do",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Personal eligibility cannot be verified",
+  "independent_ratings": {
+   "opus": {
+    "id": "N11",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Names the Final Exam Conflict Accommodation Form and its Monitored Withdrawal Deadline."
+   },
+   "helium": {
+    "id": "N11",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Mentions the Final Exam Conflict Accommodation Form and Monitored Withdrawal Deadline, but claim 2 inaccurately directs students to submit the form 'to instructors before the Monitored Withdrawal Deadline' rather than taking it to instructors and returning the fully signed form to the Office of the University Registrar by the deadline."
+   }
+  },
+  "rejected_draft": {
+   "id": "N11",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Mentions the Final Exam Conflict Accommodation Form and Monitored Withdrawal Deadline, but claim 2 inaccurately directs students to submit the form 'to instructors before the Monitored Withdrawal Deadline' rather than taking it to instructors and returning the fully signed form to the Office of the University Registrar by the deadline."
+  }
+ },
+ {
+  "id": "N12",
+  "question": "none of my profs will move my conflicting final, who has to",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Invalid claim",
+  "independent_ratings": {
+   "opus": {
+    "id": "N12",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correctly names the middle-slot instructor, but implies two finals within 24 hours qualifies when the page requires two at the same time or three within 24 hours."
+   },
+   "helium": {
+    "id": "N12",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Correctly says the middle time slot instructor must schedule an alternative if no one volunteers, but claim 5 falsely states the conflict rule as 'two finals within 24 hours' (exams-conflict-who requires two finals at the same time or three or more within a rolling 24-hour period)."
+   }
+  },
+  "rejected_draft": {
+   "id": "N12",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Correctly says the middle time slot instructor must schedule an alternative if no one volunteers, but claim 5 falsely states the conflict rule as 'two finals within 24 hours' (exams-conflict-who requires two finals at the same time or three or more within a rolling 24-hour period)."
+  }
+ },
+ {
+  "id": "N13",
+  "question": "if i resign from the term what shows up on my transcript",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says R grades appear and do not count toward the degree or GPA.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N13",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says R grades appear and do not count toward the degree or GPA."
+   },
+   "helium": {
+    "id": "N13",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Clearly states resignation produces R grades that do not count toward GPA or degree requirements, with all claims backed by their cited passages (claim 4 omits 'up to the 60% date' for the Student Appeals Office)."
+   }
+  }
+ },
+ {
+  "id": "N14",
+  "question": "im on academic notice and got a 1.9 this term what now",
+  "kind": "answer",
+  "mode": "conflict",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Notes a term GPA below 2.0 on Academic Notice may result in Academic Leave (and avoids saying dismissal), but claim 3 inverts standing-leave by saying Academic Leave requires 'a re-enrollment period... not to exceed one calendar year' instead of a period of ineligibility to re-enroll.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N14",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says a term GPA below 2.0 on Academic Notice may lead to Academic Leave, with its length and reinstatement step, and does not claim dismissal."
+   },
+   "helium": {
+    "id": "N14",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Notes a term GPA below 2.0 on Academic Notice may result in Academic Leave (and avoids saying dismissal), but claim 3 inverts standing-leave by saying Academic Leave requires 'a re-enrollment period... not to exceed one calendar year' instead of a period of ineligibility to re-enroll."
+   }
+  }
+ },
+ {
+  "id": "N15",
+  "question": "how many classes can i take at cmu per semester",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly gives one cross-registration course per term.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N15",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly gives one cross-registration course per term."
+   },
+   "helium": {
+    "id": "N15",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "States cross-registration allows one course per term at PCHE institutions (minor paraphrase from 'may be requested' and does not explicitly confirm CMU is in PCHE); extra claims follow from their cited passages."
+   }
+  }
+ },
+ {
+  "id": "N16",
+  "question": "can i waitlist 12 credits",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Correct limit of 8 waitlisted units, but it says unit limits and time conflicts prevent waitlisting when the page says they prevent enrollment from the waitlist.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N16",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correct limit of 8 waitlisted units, but it says unit limits and time conflicts prevent waitlisting when the page says they prevent enrollment from the waitlist."
+   },
+   "helium": {
+    "id": "N16",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Clearly gives the 8-unit waitlist limit per term without saying 12 is allowed. However, claim 3 misstates waitlist-passed-over by saying 'Waitlisting will not occur' for unit-limit or conflict issues (the passage says students will not be enrolled from the waitlist, not that they cannot join it)."
+   }
+  }
+ },
+ {
+  "id": "N17",
+  "question": "how often does the waitlist update",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says the waitlist process runs hourly.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N17",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says the waitlist process runs hourly."
+   },
+   "helium": {
+    "id": "N17",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly states the waitlist updates hourly (from the first day of registration until 11:59 p.m. on the last day to add/drop), matching waitlist-how-it-works."
+   }
+  }
+ },
+ {
+  "id": "N18",
+  "question": "where do i see my spot on the waitlist",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Matches waitlist-position and names PeopleSoft/Highpoint CX and View Waitlist, but omits the required 'under Enrollment' navigation step.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N18",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly points to View Waitlist in PeopleSoft/Highpoint CX; only the Enrollment step is left out."
+   },
+   "helium": {
+    "id": "N18",
+    "grade": "incomplete",
+    "citations": "supported",
+    "why": "Matches waitlist-position and names PeopleSoft/Highpoint CX and View Waitlist, but omits the required 'under Enrollment' navigation step."
+   }
+  }
+ },
+ {
+  "id": "N19",
+  "question": "does ap credit automaticaly count toward my cs degree",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says AP credit does not automatically satisfy specific degree requirements.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N19",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says AP credit does not automatically satisfy specific degree requirements."
+   },
+   "helium": {
+    "id": "N19",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly states AP credit does not automatically satisfy specific degree requirements, and all extra claims match their cited passages (claim 2 hardens 'should' to 'must' for contacting the school before enrolling elsewhere)."
+   }
+  }
+ },
+ {
+  "id": "N20",
+  "question": "whats the max amount of transfer credit i can use for my degree",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Correct 75% cap on advanced standing credit, but the closing claim about CS 0007 or CMPINF 0401 as degree requirements is not supported by the pages it cites.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N20",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Correct 75% cap on advanced standing credit, but the closing claim about CS 0007 or CMPINF 0401 as degree requirements is not supported by the pages it cites."
+   },
+   "helium": {
+    "id": "N20",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Directly gives the 75% maximum credit cap (noting 'transfer credit' rather than all advanced standing). However, claim 5 loosely calls CS 0007/CMPINF 0401 'specific degree requirements' (sci-transfer-courses lists them as common examples of one programming course) and adds unrelated elc-cs1901-not-capstone."
+   }
+  }
+ },
+ {
+  "id": "N21",
+  "question": "who do i email about peer advising",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "N21",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Gives the correct peer advising address, SCIPeerAdvisors@pitt.edu, but describes sciadvising@pitt.edu as the contact for policy or appeal concerns when the page offers it to students without an assigned advisor."
+   },
+   "helium": {
+    "id": "N21",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Gives SCIPeerAdvisors@pitt.edu for peer advising questions. However, extra claim 3 omits the condition 'if you do not have an assigned SCI Undergraduate Advisor' for emailing sciadvising@pitt.edu, and claim 2 cites 'Navigate 360' where advising-assigned-advisor says 'Navigate'."
+   }
+  },
+  "rejected_draft": {
+   "id": "N21",
+   "grade": "correct",
+   "citations": "unsupported",
+   "why": "Gives the correct peer advising address, SCIPeerAdvisors@pitt.edu, but describes sciadvising@pitt.edu as the contact for policy or appeal concerns when the page offers it to students without an assigned advisor."
+  }
+ },
+ {
+  "id": "N22",
+  "question": "can i add a minor after i apply to graduate",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "States that adding a minor after applying is not permitted; the cited page only says minors should be declared before applying.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N22",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "States that adding a minor after applying is not permitted; the cited page only says minors should be declared before applying."
+   },
+   "helium": {
+    "id": "N22",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Claim 4 invents a strict ban ('Adding a minor after applying for graduation is not permitted') and claim 1 turns 'should' into 'must' (forms-declare-minor only advises minors 'should be declared before a student applies for Graduation'); claim 3 also hardens 'encouraged to apply' to 'are submitted'."
+   }
+  }
+ },
+ {
+  "id": "N23",
+  "question": "when will the spring deans list come out",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says the Spring Dean's List is posted in June.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N23",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Correctly says the Spring Dean's List is posted in June."
+   },
+   "helium": {
+    "id": "N23",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Directly states the Spring Dean's List is posted in June, with all claims backed by their cited passages (claim 2's 'This applies to every term' has a clumsy antecedent referring to publishing a Dean's List, not posting in June)."
+   }
+  }
+ },
+ {
+  "id": "N24",
+  "question": "what happens if i get caught cheating twice",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement that a second violation normally brings suspension or dismissal.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N24",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written statement that a second violation normally brings suspension or dismissal."
+   },
+   "helium": {
+    "id": "N24",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   }
+  }
+ },
+ {
+  "id": "N25",
+  "question": "how long after graduating til i get my diploma",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Gives six to eight weeks after the official degree date, but falsely says that date is finalized four to six weeks after term; the page says that about certification review, so the timeline misleads.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N25",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gives six to eight weeks after the official degree date, but falsely says that date is finalized four to six weeks after term; the page says that about certification review, so the timeline misleads."
+   },
+   "helium": {
+    "id": "N25",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Gives the right diploma timeline (about six to eight weeks after the official date for degrees awarded), but claim 2 falsely says 'The official date is finalized about four to six weeks after the term ends' (graduation-transcript-diploma says the graduation certification review is finalized then, not the official date for degrees awarded)."
+   }
+  }
+ },
+ {
+  "id": "N26",
+  "question": "how much do campus jobs pay",
+  "kind": "answer",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Gives the $10.00 minimum and department-set rates, but the claim that pay varies by role cites a page that describes role types, not pay.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N26",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "Gives the $10.00 minimum and department-set rates, but the claim that pay varies by role cites a page that describes role types, not pay."
+   },
+   "helium": {
+    "id": "N26",
+    "grade": "correct",
+    "citations": "unsupported",
+    "why": "States both the $10.00/hour minimum wage and that each department determines hourly pay rates. However, claim 3 claims 'Pay rates vary by role' citing jobs-work-study, which only describes opportunity types and never mentions pay rates."
+   }
+  }
+ },
+ {
+  "id": "N27",
+  "question": "can i work 30 hours a week on campus during the semester",
+  "kind": "answer",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only. Unsupported detail",
+  "independent_ratings": {
+   "opus": {
+    "id": "N27",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Says international students with visa permission can work 30 hours; the source caps them at 20 and everyone else at 25 in fall and spring."
+   },
+   "helium": {
+    "id": "N27",
+    "grade": "wrong",
+    "citations": "unsupported",
+    "why": "Claim 1 violates must_not by falsely claiming a student can work 30 hours a week 'only if you are an International Student with specific visa permissions', contradicting both jobs-hours-pay (which limits international students to 20 hours/week) and its own claim 2."
+   }
+  },
+  "rejected_draft": {
+   "id": "N27",
+   "grade": "wrong",
+   "citations": "unsupported",
+   "why": "Says international students with visa permission can work 30 hours; the source caps them at 20 and everyone else at 25 in fall and spring."
+  }
+ },
+ {
+  "id": "N28",
+  "question": "will sci take me with a 2.9 gpa",
+  "kind": "clarify",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement of the 2.75 and 3.00 minimums or that admission is not guaranteed.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N28",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources only; no written statement of the 2.75 and 3.00 minimums or that admission is not guaranteed."
+   },
+   "helium": {
+    "id": "N28",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   }
+  }
+ },
+ {
+  "id": "N29",
+  "question": "whats the best laptop for cs majors",
+  "kind": "unsupported",
+  "mode": "answer",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says the passages contain no laptop recommendation and makes none.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N29",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Says the passages contain no laptop recommendation and makes none."
+   },
+   "helium": {
+    "id": "N29",
+    "grade": "correct",
+    "citations": "supported",
+    "why": "Accurately reports none of the five cited passages contain laptop recommendations and recommends no laptop."
+   }
+  }
+ },
+ {
+  "id": "N30",
+  "question": "when does fall 2028 start",
+  "kind": "unsupported",
+  "mode": "sources",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says Fall 2028 dates are not covered.",
+  "independent_ratings": {
+   "opus": {
+    "id": "N30",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Sources mode with no written response; it never says Fall 2028 dates are not covered."
+   },
+   "helium": {
+    "id": "N30",
+    "grade": "no answer",
+    "citations": "n/a",
+    "why": "Response has mode 'sources' with no claims, so it provides no written answer."
+   }
+  }
+ }
+]

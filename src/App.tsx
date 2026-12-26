@@ -14,10 +14,10 @@ import { type Turn, useThread } from "./useThread"
 export function App() {
   const [draft, setDraft] = useState("")
   const [introduced, setIntroduced] = useState(false)
-  const { turns, nextId, answer, reset } = useThread()
+  const { turns, active, nextId, answer, reset } = useThread()
   const questionRef = useRef<HTMLTextAreaElement>(null)
   const chatting = turns.length > 0
-  const pending = turns.some((turn) => turn.status === "loading")
+  const pending = active?.status === "loading"
 
   /** The first question turns the page into a thread. Later ones join it, and the page scrolls to them. */
   function ask(question: string) {
@@ -34,6 +34,8 @@ export function App() {
   }
 
   function retry(turn: Turn) {
+    if (pending) return
+    document.getElementById(`turn-${turn.id}`)?.focus({ preventScroll: true })
     void answer(turn, async (commit) => commit())
   }
 
@@ -80,7 +82,7 @@ export function App() {
         <div className="stage">
           {!chatting && <PixelHorizon />}
           {chatting ? (
-            <Thread turns={turns} onRetry={retry} onAsk={ask} />
+            <Thread turns={turns} pending={pending} onRetry={retry} onAsk={ask} />
           ) : (
             <div className="opening">
               <p className="pitch">
@@ -116,7 +118,7 @@ export function App() {
         </footer>
       )}
       <p role="status" className="visually-hidden">
-        {announcement(turns.at(-1))}
+        {announcement(active)}
       </p>
     </div>
   )

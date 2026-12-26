@@ -1,7 +1,7 @@
 import { Button } from "@ui-sdk/react/button"
 import { Field, FieldError, FieldLabel } from "@ui-sdk/react/field"
 import { Textarea } from "@ui-sdk/react/textarea"
-import { type Ref, type RefObject, type SubmitEvent, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { type Ref, type RefObject, type SubmitEvent, useLayoutEffect, useRef, useState } from "react"
 import { MAX_QUESTION_LENGTH, questionLength } from "../api"
 import { GROQ_DATA_URL, HINTS } from "../content"
 import { ExternalLink } from "./ExternalLink"
@@ -22,7 +22,7 @@ type QuestionFormProps = {
 export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending, chatting }: QuestionFormProps) {
   const [submitted, setSubmitted] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
-  useReportedHeight(formRef)
+  useReportedHeight(formRef, chatting)
   const question = draft.trim()
   const length = questionLength(question)
   // A question that runs long is pointed out while writing. A missing one, only after asking.
@@ -101,18 +101,20 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending, cha
 }
 
 /** Tells the page how much of the thread the box covers, for scrolling and for room under an answer. */
-function useReportedHeight(ref: RefObject<HTMLElement | null>) {
-  function report() {
-    document.documentElement.style.setProperty("--composer", `${ref.current?.offsetHeight ?? 0}px`)
-  }
-  // Right after every render, because a new question scrolls into place before the next frame.
-  useLayoutEffect(report)
-  useEffect(() => {
-    if (!ref.current) return
-    const observer = new ResizeObserver(report)
-    observer.observe(ref.current)
+function useReportedHeight(ref: RefObject<HTMLElement | null>, chatting: boolean) {
+  useLayoutEffect(() => {
+    const form = ref.current
+    if (!form || !chatting) return
+    const style = document.documentElement.style
+    function report(height: number) {
+      const value = `${height}px`
+      if (style.getPropertyValue("--composer") !== value) style.setProperty("--composer", value)
+    }
+    report(form.offsetHeight)
+    const observer = new ResizeObserver(([entry]) => report(entry?.borderBoxSize[0]?.blockSize ?? form.offsetHeight))
+    observer.observe(form, { box: "border-box" })
     return () => observer.disconnect()
-  }, [ref])
+  }, [ref, chatting])
 }
 
 /** Moves to the next hint each time one has faded out. Without motion, the first one stays. */

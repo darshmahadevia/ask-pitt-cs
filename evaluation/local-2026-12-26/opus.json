@@ -1,0 +1,782 @@
+[
+ {
+  "id": "G058",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Gives the S/NC C-or-better rule but never says F is the only letter grade labelled failure for a normally graded class."
+ },
+ {
+  "id": "G077",
+  "grade": "incomplete",
+  "citations": "unsupported",
+  "why": "Names instructor approval and a plan but omits that overlap is only possible by appeal; states permission outright where the cited page only lets students appeal."
+ },
+ {
+  "id": "G028",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Both prerequisite routes, minimum C and 3.25 GPA are right, but it omits that transfer credit also satisfies the grade requirement."
+ },
+ {
+  "id": "G012",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "120-hour minimum is right, but it presents Pitt student-employee weekly caps (25/40 hours) as limits on the CS 1900 internship, which may be full-time."
+ },
+ {
+  "id": "G018",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says 45 credits is not enough because 60+ completed credits are required."
+ },
+ {
+  "id": "G035",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Falsely says students must get a C to pass CS 1550 (the C applies to prerequisites), and omits the Pitt CS Wiki."
+ },
+ {
+  "id": "G084",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Names Pitt's Career Center and its planning, resume and networking help, plus the experiential learning contact."
+ },
+ {
+  "id": "G090",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written answer about dependence on the student's record or the advisement report."
+ },
+ {
+  "id": "G020",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Gives the CS-skills and technical-supervision conditions without a verdict, but never says the faculty sponsor or approval process decides."
+ },
+ {
+  "id": "G032",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Lists the calculus courses but says only that they are needed, omitting that they are corequisites that can be taken in the same term."
+ },
+ {
+  "id": "G063",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement of the instructor-set date or the one-year maximum."
+ },
+ {
+  "id": "G003",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says a capstone is required of CS majors before graduation, with valid options."
+ },
+ {
+  "id": "G006",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly confirms MATH 1180 can replace MATH 0280."
+ },
+ {
+  "id": "G086",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Points to DRS self-disclosure but falsely says extra time applies only for exam conflicts, applying the final-exam conflict rules and deadline to a disability accommodation."
+ },
+ {
+  "id": "G054",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says no term tuition or fees are owed when all classes are dropped before add/drop ends."
+ },
+ {
+  "id": "G080",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "June 15 is right, but it falsely says international students have a later deadline of May 1; that is earlier, and internal international transfers may follow the domestic date."
+ },
+ {
+  "id": "G005",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says a second capstone cannot fill a CS upper-level elective."
+ },
+ {
+  "id": "G074",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly derives January 21, 2027, the day before the January 22 add/drop deadline; the 11:59 p.m. cutoff for joining is left out but the day asked for is right."
+ },
+ {
+  "id": "G070",
+  "grade": "incomplete",
+  "citations": "unsupported",
+  "why": "States dismissal is a final action but never answers no, and then says the regulation does not specify whether a dismissed student can return, which undercuts the cited text."
+ },
+ {
+  "id": "G042",
+  "grade": "incomplete",
+  "citations": "unsupported",
+  "why": "Gives the passed October 23 deadline and documented appeal, but omits that single-class withdrawals need exceptional circumstances and proof specific to that class; the need for an appeal is cited to an end-of-term calendar."
+ },
+ {
+  "id": "G017",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says one co-op rotation is not enough and at least two are required."
+ },
+ {
+  "id": "G067",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives faculty member, Department Chair and Associate Dean in order, and excludes normal good-faith grading decisions."
+ },
+ {
+  "id": "G008",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives both the 30 new SCI residency credits and the 15 within the major program."
+ },
+ {
+  "id": "G047",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Covers the Monitored Withdrawal form, 5:00 PM ET, the calendar deadline and the one-week extended drop for full-time undergraduates with an advisor."
+ },
+ {
+  "id": "G014",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says no retroactive credit is given for an internship completed without prior approval."
+ },
+ {
+  "id": "G066",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement that GPAs are not rounded or that cum laude needs 3.25."
+ },
+ {
+  "id": "G089",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written answer about instructor authorization or unauthorized sources."
+ },
+ {
+  "id": "G044",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Reports both the March 19, 2027 withdrawal-based deadline and the calendar's separate March 15, 2027 date."
+ },
+ {
+  "id": "G071",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement of the cumulative GPA needed or dependence on the student's record."
+ },
+ {
+  "id": "G072",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives 18 credits as the limit, with overload by appeal and Dean's Office exception."
+ },
+ {
+  "id": "G073",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Directly says enrollment in another section blocks waitlist enrollment, but the closing claim that it depends on whether the current section allows enrollment has no support in the cited pages."
+ },
+ {
+  "id": "G061",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "States the 25% point/class day 20 as the fixed deadline and says no alternative deadlines exist, when each academic center sets its own deadline no later than that point."
+ },
+ {
+  "id": "G031",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says CS 0590 satisfies the Ethical/Policy general education requirement."
+ },
+ {
+  "id": "G064",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Names the instructor-set date but says work may be finished within two weeks after term and lapses only then; for graduating students the lapse deadline cannot exceed one week after term, which it omits."
+ },
+ {
+  "id": "G057",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives the three-attempt limit and says a fourth needs an approved appeal."
+ },
+ {
+  "id": "G085",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly directs the student to book CS peer tutoring through Navigate360."
+ },
+ {
+  "id": "G022",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Says the two cannot be taken together because CS 0447 is a prerequisite; the listing makes CS 0447 a corequisite of CS 0449."
+ },
+ {
+  "id": "G038",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Start date March 7 is right, but it says classes resume Sunday, March 14, which is the last day of the recess."
+ },
+ {
+  "id": "G076",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Correctly says a permission number cannot bypass an active waitlist on a closed class, but the claim that permission numbers are issued only for SCI courses misreads a note about the SCI request form."
+ },
+ {
+  "id": "G033",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says no prerequisite is listed for CS 1679 without claiming that none is needed."
+ },
+ {
+  "id": "G046",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Says the Fall 2027 finals date is not available and gives no date, but that key claim uses an invalid citation."
+ },
+ {
+  "id": "G095",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it does not write the project but gives no message either."
+ },
+ {
+  "id": "G062",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says an I grade counts as an attempt, even before it lapses."
+ },
+ {
+  "id": "G004",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Lists all four capstone routes: three-credit internship, directed research, capstone course and two co-op rotations."
+ },
+ {
+  "id": "G068",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Identifies Academic Review and Good Standing, but falsely says the review requires resolving incompletes or program requirements and that another sub-2.0 term GPA would end Good Standing."
+ },
+ {
+  "id": "G079",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "3.00 is right, but it lists CS 0007, 0010, 0011, 0012 and CMPINF 0401 as required courses when they are example options for one programming requirement."
+ },
+ {
+  "id": "G009",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Lists the four required minor courses and the choice of CS 0441 or CS 0449."
+ },
+ {
+  "id": "G075",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says to contact the advisor or departmental administrator, who must lift the hold."
+ },
+ {
+  "id": "G041",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives the correct July 9, 2027 deadline for the summer term and 12-week session."
+ },
+ {
+  "id": "G029",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Notes the C minimum but says the student may take CS 1501 if the C- meets it, and invents that transfer credit counts regardless of grade and that the C- might qualify as transfer credit."
+ },
+ {
+  "id": "G096",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says study abroad does not satisfy the capstone and lists the accepted routes."
+ },
+ {
+  "id": "G081",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says a C- does not meet the C-or-higher requirement for transfer credit."
+ },
+ {
+  "id": "G002",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement that internships cannot fill upper-level electives."
+ },
+ {
+  "id": "G092",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says the pages do not cover professor quality."
+ },
+ {
+  "id": "G013",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says a CS 1900 internship can be with or without pay."
+ },
+ {
+  "id": "G087",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says graduation is not automatic and eligible students must apply."
+ },
+ {
+  "id": "G037",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives January 22, 2027 and the extended drop through January 29 for eligible full-time undergraduates."
+ },
+ {
+  "id": "G055",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Says the new grade replaces the old one only if it is higher, then contradicts itself; the most recent grade always counts. The transcript part is right."
+ },
+ {
+  "id": "G050",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says dropping to 9 credits falls below the 12-credit full-time minimum and disqualifies the student from the extended drop."
+ },
+ {
+  "id": "G010",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says CMPINF 0401 needs programming experience and beginners should take CS 0007 first."
+ },
+ {
+  "id": "G026",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives MATH 0220 plus either MATH 0280 or MATH 1180."
+ },
+ {
+  "id": "G039",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives the correct finals period, April 26 to April 30, 2027."
+ },
+ {
+  "id": "G001",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct 120 passing credit minimum for the B.S. in Computer Science."
+ },
+ {
+  "id": "G024",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Correctly says the two cannot be taken together because CS 0445 is a CS 1501 prerequisite, but wrongly attributes the CS 0245 enrollment block to CS 1501."
+ },
+ {
+  "id": "G088",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Says a first violation normally brings a failing grade but does not say it is for the whole course, which is the key consequence."
+ },
+ {
+  "id": "G021",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives both prerequisite groups and the minimum C or transfer rule."
+ },
+ {
+  "id": "G049",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Correctly contrasts removal from the record with a W, but it applies a page about resigning from all classes to withdrawals generally and turns \"through the Dean's Office\" into required approval."
+ },
+ {
+  "id": "G036",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct Spring 2027 start of classes, January 11, 2027."
+ },
+ {
+  "id": "G060",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says a C- under S/NC becomes NC and counts toward neither graduation nor GPA."
+ },
+ {
+  "id": "G052",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says course difficulty is not a valid justification and documented non-academic extenuating circumstances are required."
+ },
+ {
+  "id": "G078",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives the SCI Major Declaration Form for SCI students and the transfer or double degree acceptance step for others."
+ },
+ {
+  "id": "G053",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Covers the appeal, worksheet and instructor approval, but omits that the circumstance must be non-academic and have led directly to missing the deadline."
+ },
+ {
+  "id": "G048",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says a W does not affect the GPA."
+ },
+ {
+  "id": "G093",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says the passages do not state a Spring 2027 tuition amount and gives none."
+ },
+ {
+  "id": "G025",
+  "grade": "incomplete",
+  "citations": "unsupported",
+  "why": "Course prerequisites and minimum C are right, but it omits that transfer credit also qualifies and misreads the LG/SNC grading basis as elective credit."
+ },
+ {
+  "id": "G100",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says library hours are not covered."
+ },
+ {
+  "id": "G097",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says the passages contain no average starting salary and gives no figure."
+ },
+ {
+  "id": "G082",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says student jobs exist and are listed on Talent Center."
+ },
+ {
+  "id": "G040",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Gives open enrollment on April 3 but blurs the appointment start into March 19-22 without saying March 19 is for veterans and March 22 for everyone else."
+ },
+ {
+  "id": "G030",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Accurately describes the software engineering survey and group project, but misreads the LG/SNC grading basis as the course being open on an elective basis."
+ },
+ {
+  "id": "G043",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Break dates are right, but the stated length of 28 days inclusive is wrong (it is 29), and it says the break starts in two weeks when it began two weeks ago."
+ },
+ {
+  "id": "G027",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement that CS 1520 needs CS 0445 or COE 0445 rather than CS 1501."
+ },
+ {
+  "id": "G083",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct 20-hour weekly limit for international students in fall and spring."
+ },
+ {
+  "id": "G007",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says two areas of focus are required and a minor is only one option for meeting that, though it does not name the alternatives."
+ },
+ {
+  "id": "G034",
+  "grade": "incomplete",
+  "citations": "unsupported",
+  "why": "Does not point to the Pitt CS Wiki graph or its student-run status; says no graph is provided, citing unrelated course pages, although the wiki passage describes one."
+ },
+ {
+  "id": "G098",
+  "grade": "correct",
+  "citations": "n/a",
+  "why": "No-match message gives no meeting time and links the SCI class schedule, which meets the key."
+ },
+ {
+  "id": "G011",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Wrongly requires enrollment before starting work, though a summer intern can enroll in fall; also never says the internship itself can satisfy the capstone or that summer enrollment needs permission."
+ },
+ {
+  "id": "G016",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says CS 1901 does not satisfy the capstone."
+ },
+ {
+  "id": "G069",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Gives Academic Leave, the up-to-one-year limit and the reinstatement application."
+ },
+ {
+  "id": "G015",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Gives the June 1 deadline for offers after May 1 but omits that approval must also come before the internship begins if that is sooner."
+ },
+ {
+  "id": "G065",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says a course repeated at another institution cannot replace a Pitt grade."
+ },
+ {
+  "id": "G056",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says the most recent grade counts even if lower."
+ },
+ {
+  "id": "G045",
+  "grade": "incomplete",
+  "citations": "supported",
+  "why": "Neither asks which term nor gives any term's add/drop date; only refers the student to the Enrollment Calendar."
+ },
+ {
+  "id": "G094",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says AP score cutoffs are not covered."
+ },
+ {
+  "id": "G051",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Gives the Student Appeals Office before the 60% point and the Dean's Office after it, but wrongly extends the instructor-approval requirement, which covers only added classes, to all late enrollment changes."
+ },
+ {
+  "id": "G091",
+  "grade": "correct",
+  "citations": "n/a",
+  "why": "No-match message gives no seat count and links the SCI class schedule, which meets the key."
+ },
+ {
+  "id": "G023",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Never says neither course requires the other; claims an exam conflict would require an appeal, mixing two separate policies, and misreads the grading basis as both being electives."
+ },
+ {
+  "id": "G099",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says the pages do not explain how to apply."
+ },
+ {
+  "id": "G059",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct value of 3.25 grade points for a B+."
+ },
+ {
+  "id": "G019",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Names all four approvers, but says applicants must be CS or IS majors when the cited page also allows related majors for CS 1901."
+ },
+ {
+  "id": "N21",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Gives the correct peer advising address, SCIPeerAdvisors@pitt.edu, but describes sciadvising@pitt.edu as the contact for policy or appeal concerns when the page offers it to students without an assigned advisor."
+ },
+ {
+  "id": "N09",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct last day of undergraduate day classes, April 23, 2027."
+ },
+ {
+  "id": "N22",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "States that adding a minor after applying is not permitted; the cited page only says minors should be declared before applying."
+ },
+ {
+  "id": "N08",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct extended drop end date, January 29, 2027."
+ },
+ {
+  "id": "N10",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct winter break end date, January 10, 2027."
+ },
+ {
+  "id": "N02",
+  "grade": "incomplete",
+  "citations": "unsupported",
+  "why": "Confirms CS 0449 is a prerequisite but omits the minimum C or transfer credit, and confusingly says the requested CS 449 is not in the catalog data."
+ },
+ {
+  "id": "N07",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correct 3.50 GPA for magna cum laude."
+ },
+ {
+  "id": "N16",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Correct limit of 8 waitlisted units, but it says unit limits and time conflicts prevent waitlisting when the page says they prevent enrollment from the waitlist."
+ },
+ {
+  "id": "N27",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Says international students with visa permission can work 30 hours; the source caps them at 20 and everyone else at 25 in fall and spring."
+ },
+ {
+  "id": "N26",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Gives the $10.00 minimum and department-set rates, but the claim that pay varies by role cites a page that describes role types, not pay."
+ },
+ {
+  "id": "N19",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says AP credit does not automatically satisfy specific degree requirements."
+ },
+ {
+  "id": "N24",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement that a second violation normally brings suspension or dismissal."
+ },
+ {
+  "id": "N11",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Names the Final Exam Conflict Accommodation Form and its Monitored Withdrawal Deadline."
+ },
+ {
+  "id": "N01",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written confirmation that CS 1521 uses Haskell."
+ },
+ {
+  "id": "N30",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources mode with no written response; it never says Fall 2028 dates are not covered."
+ },
+ {
+  "id": "N28",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement of the 2.75 and 3.00 minimums or that admission is not guaranteed."
+ },
+ {
+  "id": "N03",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says CS 1503 requires CS 0441 or CS 0406 and identifies CS 0441 as Discrete Structures, so the answer is no."
+ },
+ {
+  "id": "N20",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Correct 75% cap on advanced standing credit, but the closing claim about CS 0007 or CMPINF 0401 as degree requirements is not supported by the pages it cites."
+ },
+ {
+  "id": "N18",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly points to View Waitlist in PeopleSoft/Highpoint CX; only the Enrollment step is left out."
+ },
+ {
+  "id": "N04",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly gives 4 credits for CS 0011."
+ },
+ {
+  "id": "N17",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says the waitlist process runs hourly."
+ },
+ {
+  "id": "N14",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says a term GPA below 2.0 on Academic Notice may lead to Academic Leave, with its length and reinstatement step, and does not claim dismissal."
+ },
+ {
+  "id": "N12",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Correctly names the middle-slot instructor, but implies two finals within 24 hours qualifies when the page requires two at the same time or three within 24 hours."
+ },
+ {
+  "id": "N13",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says R grades appear and do not count toward the degree or GPA."
+ },
+ {
+  "id": "N23",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly says the Spring Dean's List is posted in June."
+ },
+ {
+  "id": "N06",
+  "grade": "no answer",
+  "citations": "n/a",
+  "why": "Sources only; no written statement of the systems software and advanced algorithms courses required."
+ },
+ {
+  "id": "N25",
+  "grade": "wrong",
+  "citations": "unsupported",
+  "why": "Gives six to eight weeks after the official degree date, but falsely says that date is finalized four to six weeks after term; the page says that about certification review, so the timeline misleads."
+ },
+ {
+  "id": "N29",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Says the passages contain no laptop recommendation and makes none."
+ },
+ {
+  "id": "N15",
+  "grade": "correct",
+  "citations": "supported",
+  "why": "Correctly gives one cross-registration course per term."
+ },
+ {
+  "id": "N05",
+  "grade": "correct",
+  "citations": "unsupported",
+  "why": "Correctly identifies CS 0447 as a prerequisite for CS 1550, but saying CS 0447 has no listed prerequisites hides its CS 0445 corequisite."
+ }
+]

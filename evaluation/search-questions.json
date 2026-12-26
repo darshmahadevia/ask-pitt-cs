@@ -1,0 +1,668 @@
+[
+ {
+  "id": "S01",
+  "kind": "answer",
+  "question": "is there a class on game development",
+  "sources": [
+   "cs-1666"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S02",
+  "kind": "answer",
+  "question": "which cs class covers databases",
+  "sources": [
+   "cs-1555"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S03",
+  "kind": "answer",
+  "question": "i wanna learn about hacking and network security, what class",
+  "sources": [
+   "cs-1653"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S04",
+  "kind": "answer",
+  "question": "any class about computer vision",
+  "sources": [
+   "cs-1674"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S05",
+  "kind": "answer",
+  "question": "which class teaches compilers",
+  "sources": [
+   "cs-1622"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S06",
+  "kind": "answer",
+  "question": "whats the difference between cs 1900 and cs 1901",
+  "sources": [
+   "cs-1900",
+   "cs-1901"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S07",
+  "kind": "answer",
+  "question": "can i swap a required cs class for a different one",
+  "sources": [
+   "appeals-major-requirement-substitution"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S08",
+  "kind": "answer",
+  "question": "how long does an appeal take to get decided",
+  "sources": [
+   "appeals-review-turnaround"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S09",
+  "kind": "answer",
+  "question": "what should i write in my appeal",
+  "sources": [
+   "appeals-preparing"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S10",
+  "kind": "answer",
+  "question": "my job wants proof i graduated but i dont have my diploma yet",
+  "sources": [
+   "graduation-proof-for-employer"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S11",
+  "kind": "answer",
+  "question": "i applied to graduate but failed a class and cant graduate anymore",
+  "sources": [
+   "graduation-no-longer-eligible"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S12",
+  "kind": "answer",
+  "question": "how do i get my transcript",
+  "sources": [
+   "registrar-transcripts"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S13",
+  "kind": "answer",
+  "question": "can i sit in on a class without getting a grade",
+  "sources": [
+   "registrar-auditing"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S14",
+  "kind": "answer",
+  "question": "im sick and gonna miss class who do i tell",
+  "sources": [
+   "faq-miss-class"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S15",
+  "kind": "answer",
+  "question": "where can i go for mental health support",
+  "sources": [
+   "pitt-counseling"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S16",
+  "kind": "answer",
+  "question": "pitt wifi isnt working on my laptop who do i contact",
+  "sources": [
+   "pitt-help-desk"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S17",
+  "kind": "answer",
+  "question": "can i get a cs degree and an engineering degree at the same time",
+  "sources": [
+   "sci-dual-degree"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S18",
+  "kind": "answer",
+  "question": "can undergrads take grad level classes",
+  "sources": [
+   "overlap-graduate-courses"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S19",
+  "kind": "answer",
+  "question": "can i use a class thats not on the list for a gen ed",
+  "sources": [
+   "appeals-gen-ed-substitution"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S20",
+  "kind": "answer",
+  "question": "when do grades come out",
+  "sources": [
+   "graduation-grades-posted"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S21",
+  "kind": "answer",
+  "question": "when does enrollment for spring 2027 start",
+  "sources": [
+   "calendar-spring-2027-registration"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S22",
+  "kind": "answer",
+  "question": "when can i sign up for summer 2027",
+  "sources": [
+   "calendar-summer-2027-registration"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S23",
+  "kind": "answer",
+  "question": "im falling behind in a class who can help",
+  "sources": [
+   "faq-struggling"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S24",
+  "kind": "answer",
+  "question": "is work study different from a regular campus job",
+  "sources": [
+   "jobs-work-study"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S25",
+  "kind": "answer",
+  "question": "i have never programmed, what cs class should i start with",
+  "sources": [
+   "cs-0007"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S26",
+  "kind": "answer",
+  "question": "how big are the teams in cs 1980",
+  "sources": [
+   "cs-1980"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S27",
+  "kind": "answer",
+  "question": "does cs 1951 count as my capstone",
+  "sources": [
+   "cs-1951"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S28",
+  "kind": "answer",
+  "question": "can my directed research be paid",
+  "sources": [
+   "elc-cs1950-directed-research-capstone"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S29",
+  "kind": "answer",
+  "question": "when is the capstone paper for my internship due",
+  "sources": [
+   "internship-capstone-option"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S30",
+  "kind": "answer",
+  "question": "does cs 699 count for the major",
+  "sources": [
+   "cs-0699"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S31",
+  "kind": "answer",
+  "question": "prereqs for the ai class cs1571",
+  "sources": [
+   "cs-1571"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S32",
+  "kind": "answer",
+  "question": "is there a natural language processing class",
+  "sources": [
+   "cs-1671"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S33",
+  "kind": "answer",
+  "question": "is there an intro data science class",
+  "sources": [
+   "cs-1656"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S34",
+  "kind": "answer",
+  "question": "my class counts for two gen eds, can i switch which one it fills",
+  "sources": [
+   "forms-gen-ed-best-fit"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S35",
+  "kind": "answer",
+  "question": "im in the business school, can i meet with an sci advisor",
+  "sources": [
+   "advising-prospective-students"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S36",
+  "kind": "answer",
+  "question": "how do i resign for spring 2027",
+  "sources": [
+   "resign-how"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S37",
+  "kind": "answer",
+  "question": "what does good academic standing mean",
+  "sources": [
+   "standing-good"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S38",
+  "kind": "answer",
+  "question": "is there a class on quantum computing",
+  "sources": [
+   "cs-1613"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S39",
+  "kind": "answer",
+  "question": "i retook a similar course instead of the same one, do i need a form",
+  "sources": [
+   "forms-repeat-course"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S40",
+  "kind": "answer",
+  "question": "whats a beginner web design class",
+  "sources": [
+   "cs-0134"
+  ],
+  "set": "first"
+ },
+ {
+  "id": "S41",
+  "kind": "unsupported",
+  "question": "is the gym open on sunday",
+  "sources": [],
+  "set": "first"
+ },
+ {
+  "id": "S42",
+  "kind": "unsupported",
+  "question": "how do i pay my tuition bill",
+  "sources": [],
+  "set": "first"
+ },
+ {
+  "id": "S43",
+  "kind": "unsupported",
+  "question": "what meal plan should i get",
+  "sources": [],
+  "set": "first"
+ },
+ {
+  "id": "S44",
+  "kind": "unsupported",
+  "question": "whats a good gpa for a google internship",
+  "sources": [],
+  "set": "first"
+ },
+ {
+  "id": "S45",
+  "kind": "unsupported",
+  "question": "who is the dean of dietrich",
+  "sources": [],
+  "set": "first"
+ },
+ {
+  "id": "S46",
+  "kind": "answer",
+  "question": "i got locked out of enrolling because of an advising thing, what do i do",
+  "sources": [
+   "registrar-holds"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S47",
+  "kind": "answer",
+  "question": "can i take 21 credits next term",
+  "sources": [
+   "appeals-credit-overload"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S48",
+  "kind": "answer",
+  "question": "how do i know when its my turn to pick classes",
+  "sources": [
+   "registrar-enrollment-appointments"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S49",
+  "kind": "answer",
+  "question": "who is my advisor and how do i reach them",
+  "sources": [
+   "advising-assigned-advisor"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S50",
+  "kind": "answer",
+  "question": "i wanna talk to a professor about careers in machine learning",
+  "sources": [
+   "advising-faculty-mentors"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S51",
+  "kind": "answer",
+  "question": "are there clubs for women in computing",
+  "sources": [
+   "orgs-community"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S52",
+  "kind": "answer",
+  "question": "i took a year off, how do i get back into sci",
+  "sources": [
+   "sci-reinstatement"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S53",
+  "kind": "answer",
+  "question": "does pitt accept clep credit",
+  "sources": [
+   "advanced-standing-tests"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S54",
+  "kind": "answer",
+  "question": "which math classes does the cs major need",
+  "sources": [
+   "cs-major-mathematics"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S55",
+  "kind": "answer",
+  "question": "how many upper level electives do cs majors take",
+  "sources": [
+   "cs-major-upper-level-electives"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S56",
+  "kind": "answer",
+  "question": "is audit the same as an attempt when i repeat a class",
+  "sources": [
+   "registrar-repeat-faq-attempts"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S57",
+  "kind": "answer",
+  "question": "how many gpa points is a C+ worth",
+  "sources": [
+   "grading-points"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S58",
+  "kind": "answer",
+  "question": "whats the last day of spring 2027 classes",
+  "sources": [
+   "calendar-spring-2027-end-of-term"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S59",
+  "kind": "answer",
+  "question": "is there school on mlk day 2027",
+  "sources": [
+   "calendar-spring-2027-breaks"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S60",
+  "kind": "answer",
+  "question": "when are spring 2027 grades due from professors",
+  "sources": [
+   "calendar-spring-2027-grades"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S61",
+  "kind": "answer",
+  "question": "what cs class covers operating systems",
+  "sources": [
+   "cs-1550"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S62",
+  "kind": "answer",
+  "question": "is there a class about cryptography",
+  "sources": [
+   "cs-1653"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S63",
+  "kind": "answer",
+  "question": "class on human computer interaction",
+  "sources": [
+   "cs-1637"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S64",
+  "kind": "answer",
+  "question": "prereqs for cs 1632",
+  "sources": [
+   "cs-1632"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S65",
+  "kind": "answer",
+  "question": "do i need cs 1501 for cs 1674",
+  "sources": [
+   "cs-1674"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S66",
+  "kind": "answer",
+  "question": "can i do an ai ethics class",
+  "sources": [
+   "cs-1684"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S67",
+  "kind": "answer",
+  "question": "whos allowed to do a co-op",
+  "sources": [
+   "elc-cs1906-coop-capstone"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S68",
+  "kind": "answer",
+  "question": "can i do my cs 1900 internship part time",
+  "sources": [
+   "internship-cs1900-position-requirements"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S69",
+  "kind": "answer",
+  "question": "professor accused me of plagiarism, what happens next",
+  "sources": [
+   "integrity-process"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S70",
+  "kind": "answer",
+  "question": "what address is the sci office at",
+  "sources": [
+   "sci-office-contact"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S71",
+  "kind": "answer",
+  "question": "when do i submit my graduation application",
+  "sources": [
+   "graduation-apply"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S72",
+  "kind": "answer",
+  "question": "i need a tutor for a cs class",
+  "sources": [
+   "success-cs-peer-tutoring"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S73",
+  "kind": "answer",
+  "question": "will the withdrawn class show on my transcript",
+  "sources": [
+   "registrar-monitored-withdrawal"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S74",
+  "kind": "answer",
+  "question": "can an incomplete last more than a year",
+  "sources": [
+   "incomplete-deadline"
+  ],
+  "set": "sealed"
+ },
+ {
+  "id": "S75",
+  "kind": "answer",
+  "question": "what happens to my tuition if i resign after 60% of the term",
+  "sources": [
+   "resign-after-60"
+  ],
+  "set": "sealed"
+ }
+]

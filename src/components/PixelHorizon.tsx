@@ -56,12 +56,14 @@ export function PixelHorizon() {
 
       const wordsEnd = last.offsetTop + last.offsetHeight
       const resized = horizon?.columns !== columns || horizon.rows !== rows
-      horizon = {
+      const updated = {
         columns,
         rows,
         clear: Math.max(1, Math.floor((frame.clientHeight - wordsEnd) / PIXEL) - 1),
         column: Math.ceil(box.offsetWidth / PIXEL),
       }
+      if (!resized && updated.column === horizon?.column && updated.clear === horizon.clear) return
+      horizon = updated
       // Held still, it keeps the moment it shows, so late fonts or a longer question don't make it jump.
       const moment = stillness.matches && previous > 0 ? previous : performance.now()
       if (!resized) {
@@ -84,8 +86,7 @@ export function PixelHorizon() {
     })
     showing.observe(frame)
     stillness.addEventListener("change", start)
-    fit()
-    start()
+    // Both observers deliver an initial notification before painting.
 
     return () => {
       cancelAnimationFrame(request)
