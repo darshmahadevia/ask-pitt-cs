@@ -1,6 +1,8 @@
 import type { Failure, Mode, Reason } from "./api"
 
 export const GROQ_DATA_URL = "https://console.groq.com/docs/your-data"
+export const EVALUATION_URL =
+  "https://github.com/darshmahadevia/ask-pitt-cs/blob/main/evaluation/README.md"
 export const ADVISING_URL = "https://www.sci.pitt.edu/student-resources/academic-advising"
 
 export const EXAMPLES = [

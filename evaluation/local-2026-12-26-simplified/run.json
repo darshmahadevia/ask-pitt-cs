@@ -1,0 +1,25 @@
+{
+ "model": "qwen3.5:4b-q4_K_M",
+ "model_id": "d8b0f5e9760c",
+ "runtime": "Ollama",
+ "hardware": "Apple M4, 16 GB",
+ "seed": 1,
+ "temperature": 0,
+ "reasoning_effort": "none",
+ "completion_cap": 500,
+ "started": "2026-12-26T15:54:24-05:00",
+ "finished": "2026-12-26T16:04:14-05:00",
+ "commit": "c56b7e8",
+ "files": {
+  "pitt/answer.py": "285b4e91b57633afbf8d49688779c2f8daaea8da4fe5a56e1b43f3cb53c3236a",
+  "pitt/dates.py": "73ac4c599dad8880b9b095c65335f26239214718f2f38060c71f197a6add79b2",
+  "pitt/literals.py": "96387574648b93f4388ddb57b5213ab8e2be7d0a8d34a9487b9aba137f16d5ed",
+  "pitt/models.py": "c1fbf150c98dc64a8f6421d71f77d985b03270f5d800ac15715f7afc518564a1",
+  "pitt/pointers.py": "4877db43efbcc7108161e21b38ebddb02da8e68137d82443b38ac3b23e58fcde",
+  "pitt/search.py": "e4101bd8ff0b17abf8425d5385b2aa7119233db018fedcd2c9e93abf851fe4ee",
+  "data/courses.json": "9087860773009c926cc2f3c3bf53f665023a9f47d61de7c25157341d227028da",
+  "data/policies.json": "2ceaa21d36d140630f4780fc51de7eaac2bfcb4f7195684346a9879633b28196",
+  "evaluation/graded-questions.json": "4081a2fd0c1679b502136cf4f32a6ffba9e29682093cafd07b08d15a92c7666c",
+  "evaluation/new-questions.json": "724234cdc27636afde4a548958cc1dead80ac23406b62dce7708f3fd369db880"
+ }
+}

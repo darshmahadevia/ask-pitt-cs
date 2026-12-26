@@ -26,19 +26,30 @@ Prerequisites come from the School of Computing and Information (SCI). The app c
 
 The React 19 and TypeScript interface runs on Vite during development. Vercel hosts the built site and the [FastAPI endpoint](api/ask.py).
 
-1. **Find passages.** [Search](pitt/search.py) uses BM25, a keyword ranking method, to search the collection in memory. It treats `cs445` and `CS 0445` alike, filters calendar events by term and returns up to five passages.
-2. **Write the answer.** Every question with matching evidence, including the five examples, follows the same path. The [server](pitt/answer.py) sends the original question, the current Pittsburgh date and complete public passages to Groq. The request must fit a 6,000-byte budget, including instructions and schema. One shared prompt asks the model to cite each claim. A second model steps in if the first is unavailable or its answer fails validation. Each attempt has a 10-second deadline.
-3. **Check the citations.** The server rejects missing or unknown citations and checks details such as dates and grades against the cited text. These checks cannot prove that a claim follows from its sources. If generation is unavailable or the answer fails validation, the app shows excerpts. For unsupported questions it can point to resources such as the live schedule.
+1. **Find passages.** [Search](pitt/search.py) ranks the collection in memory with BM25, a keyword method. It matches word endings, fixes small typos, treats `cs445` and `CS 0445` alike and filters calendar events by term. Up to five passages go on, and any scoring far below the best match is left out.
+2. **Write the answer.** Every question with matching evidence, including the five examples, follows the same path. The [server](pitt/answer.py) sends the original question, the current Pittsburgh date and complete public passages to Groq. The request must fit a 6,000-byte budget, including instructions and schema. One short prompt asks for at most three sentences, each with its citations. A second model steps in if the first is unavailable or its answer fails validation. Each attempt has a 10-second deadline.
+3. **Check the citations.** The server drops sentences without a citation. It rejects the answer if a citation is unknown, or if a date, grade, number or course code isn't in the cited text. These checks cannot prove that a claim follows from its sources. If generation is unavailable or the answer fails validation, the app shows excerpts. For unsupported questions it can point to resources such as the live schedule.
 
-## How often did search find every passage?
+## How often is it right?
 
-On the [first run](evaluation/first-run.json), Ask Pitt CS found all required passages in the top five for **13 of 14** answerable questions set aside before tuning. Plain BM25 found them for **10 of 14**. A withdrawal question needed both the calendar deadline and the form to count.
+On 130 student-style questions, **79 answers were fully right**, 23 were incomplete, 16 were wrong and 12 questions got no written answer.
 
-Search missed “credit value” for CS 1550 because it recognized only “credits.” After the fix, the [retest](evaluation/retest.json) scored 14/14 on the same questions.
+That test ran `qwen3.5:4b` (4-bit) through Ollama on a 16 GB Apple M4, so it's free to repeat. The live site uses larger models on Groq that haven't had this test.
 
-This small test measures search alone. A model once said a C was required to pass a class. The citation check passed because the grade appeared in the source.
+Simplifying the app improved it. Same model, same questions, before and after replacing hand-written search rules and most answer checks:
 
-The following full-answer measurements predate the removal of scripted answers. On 100 student-style questions, the live version got 56 fully right. Most misses came from search not finding a page or the citation check blocking a right answer. After fixing both, search found every needed page for **85%** of answerable held-back questions, up from **70%**. With one small local model answering for both versions, fully correct answers rose from **29 to 48** of 100, and from 11 to 16 of 30 held-back questions. AI models wrote the questions and graded the answers. [Read the evaluation and known failures](evaluation/README.md).
+| | Before | After |
+| --- | ---: | ---: |
+| Fully right | 46 | **79** |
+| Fully right, with every claim supported by its citation | 33 | **72** |
+| Incomplete | 11 | 23 |
+| Wrong | 12 | 16 |
+| No written answer | 61 | 12 |
+| Median time to answer | 10.1 s | 4.6 s |
+
+It now answers far more questions, so the number of wrong answers rose while their share of written answers fell from 18% to 14%. A typical mistake drops a condition or turns a maximum into a promise. Open the source before you rely on an answer.
+
+Two AI graders scored each version separately, and where they disagreed the lower grade counts. No person has checked the grades, and these questions were used during development. [Read the method, every grade and the known failures](evaluation/README.md).
 
 ## Run locally
 
@@ -63,7 +74,7 @@ npm run dev
 Open the URL Vite prints and try **Internship as capstone**. Look for the capstone and upper-level elective passages. Generated wording can vary.
 
 <details>
-<summary>Run tests and repeat the search evaluation</summary>
+<summary>Run tests and repeat the evaluation</summary>
 
 From the repository root with the Python environment active, run the [GitHub Actions checks](.github/workflows/check.yml).
 
@@ -78,6 +89,8 @@ npm run build
 npx playwright install --with-deps chromium
 npm run test:e2e
 ```
+
+To ask all 130 questions on your own computer, install [Ollama](https://ollama.com) and follow the [evaluation steps](evaluation/README.md#reproduce). It took 10 minutes on the M4.
 
 </details>
 

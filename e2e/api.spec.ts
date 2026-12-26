@@ -27,7 +27,7 @@ for (const generated of [false, true]) {
     } else {
       await expect(page.getByRole("heading", { name: "Sources only" })).toBeVisible()
     }
-    await expect(page.locator(".passage").first()).toContainText("Begins: 3/19/2027")
+    await expect(page.locator(".passage", { hasText: "Begins: 3/19/2027" }).first()).toBeVisible()
     expect(violations).toEqual([])
   })
 }

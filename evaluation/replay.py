@@ -36,7 +36,7 @@ def replay(run: Path) -> None:
             outcome = "newly accepted"
         grade = grades[row["id"]]
         if rejected:
-            grade = grade["rejected_draft"]
+            grade = grade.get("rejected_draft", grade)
         print(row["id"], outcome, grade["grade"], grade["citations"])
         changed += 1
     print(f"{changed} decisions changed across {checked} written drafts")

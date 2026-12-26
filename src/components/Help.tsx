@@ -6,7 +6,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@ui-sdk/react/popover"
-import { GROQ_DATA_URL } from "../content"
+import { EVALUATION_URL, GROQ_DATA_URL } from "../content"
 import { Coverage } from "./Coverage"
 import { ExternalLink } from "./ExternalLink"
 import { CrossIcon, QuestionIcon } from "./Icons"
@@ -24,7 +24,15 @@ export function Help() {
           Ask in your own words. Every answer links to the Pitt page behind it.
         </PopoverDescription>
         <Coverage />
-        <div className="help-privacy">
+        <div className="help-note">
+          <h3>How often it's right</h3>
+          <p>
+            In a test of 130 questions, a small AI model on a laptop, using this site's search, got 79 fully right
+            and 16 wrong. The site itself runs larger models that haven't had this test. Open the source before you
+            rely on an answer. <ExternalLink href={EVALUATION_URL}>See the results</ExternalLink>
+          </p>
+        </div>
+        <div className="help-note">
           <h3>Your privacy</h3>
           <p>
             Ask Pitt CS doesn't save your questions. To write an answer, it sends your question and matching public

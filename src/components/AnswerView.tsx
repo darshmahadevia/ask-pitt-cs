@@ -1,5 +1,5 @@
 import { memo, useState } from "react"
-import type { Answer } from "../api"
+import type { Answer, Source } from "../api"
 import { ADVISING_URL, MODE_TITLES, sourcesOnlyNote } from "../content"
 import { followIntoView } from "../motion"
 import { calendarEvents, plainText, usefulLinks } from "../structure"
@@ -21,7 +21,7 @@ type AnswerViewProps = {
 /** Every answer keeps one order: what Pitt says, what to watch for, where to go next, then the evidence. */
 export const AnswerView = memo(function AnswerView({ turnId, question, answer }: AnswerViewProps) {
   const { mode, claims, sources, reason } = answer
-  const [openIds, setOpenIds] = useState(() => initiallyOpen(answer))
+  const [openIds, setOpenIds] = useState(() => initiallyOpen(question, answer))
   const [citedId, setCitedId] = useState<string | null>(null)
 
   const elementId = (number: number) => `source-${turnId}-${number}`
@@ -60,9 +60,8 @@ export const AnswerView = memo(function AnswerView({ turnId, question, answer }:
   )
 
   if (mode === "sources") {
-    const first = sources[0]
-    const namedTerm = first?.period && question.toLowerCase().includes(first.period.toLowerCase())
-    const events = first && namedTerm ? calendarEvents(first) : []
+    const dated = datedSource(question, sources)
+    const events = dated ? calendarEvents(dated) : []
     return (
       <ResultSection title={MODE_TITLES[mode]}>
         <p className="note">{sourcesOnlyNote(reason)}</p>
@@ -99,8 +98,15 @@ export const AnswerView = memo(function AnswerView({ turnId, question, answer }:
 })
 
 /** Passages open by themselves only when reading them is the answer. */
-function initiallyOpen({ mode, claims, sources }: Answer): string[] {
-  if (mode === "sources") return sources.slice(0, 1).map((source) => source.id)
+function initiallyOpen(question: string, { mode, claims, sources }: Answer): string[] {
+  if (mode === "sources") return [datedSource(question, sources) ?? sources[0]].flatMap((source) => source?.id ?? [])
   if (mode === "conflict") return [...new Set(claims.flatMap((claim) => claim.source_ids))]
   return []
+}
+
+/** The calendar entry for the term a question names, when it is one of the two closest matches. */
+function datedSource(question: string, sources: Source[]): Source | undefined {
+  return sources
+    .slice(0, 2)
+    .find(({ period }) => period && question.toLowerCase().includes(period.toLowerCase()))
 }
