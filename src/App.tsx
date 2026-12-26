@@ -1,12 +1,13 @@
 import { useRef, useState } from "react"
 import { Examples } from "./components/Examples"
+import { ExternalLink } from "./components/ExternalLink"
 import { Help } from "./components/Help"
 import { NewChatIcon } from "./components/Icons"
 import { PittName } from "./components/PittName"
 import { PixelHorizon } from "./components/PixelHorizon"
 import { QuestionForm } from "./components/QuestionForm"
 import { Thread } from "./components/Thread"
-import { FAILURE_MESSAGES, MODE_TITLES } from "./content"
+import { FAILURE_MESSAGES, GROQ_DATA_URL, MODE_TITLES } from "./content"
 import { glide, scrollToTurn } from "./motion"
 import { type Turn, useThread } from "./useThread"
 
@@ -96,7 +97,15 @@ export function App() {
             pending={pending}
             chatting={chatting}
           />
-          {!chatting && <Examples onAsk={ask} />}
+          {!chatting && (
+            <>
+              <Examples onAsk={ask} />
+              <p className="privacy">
+                Questions go to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink> and aren't saved here. Leave
+                out personal details.
+              </p>
+            </>
+          )}
         </div>
       </main>
       {!chatting && (

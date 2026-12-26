@@ -4,7 +4,7 @@
 
 Ask about a Pitt computer science deadline, prerequisite, form or degree rule. Get a short answer and open each citation to read the exact passage from Pitt. This free, unofficial student project requires no sign-in.
 
-[**Try Ask Pitt CS**](https://askpittcs.darshmahadevia.tech) · [Watch the 31-second walkthrough](docs/walkthrough.mp4)
+[**Try Ask Pitt CS**](https://askpittcs.darshmahadevia.tech) · [Watch the 32-second walkthrough](docs/walkthrough.mp4)
 
 [![Ask Pitt CS home screen with the headline “Pitt CS answers you can check,” a question box and five example questions on deep blue that dissolves into white pixels](docs/ask-pitt-cs.png)](https://askpittcs.darshmahadevia.tech)
 

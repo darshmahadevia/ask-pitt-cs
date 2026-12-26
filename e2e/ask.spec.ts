@@ -28,7 +28,8 @@ test("an example is asked in full as soon as it is chosen", async ({ page }) => 
     return route.fulfill({ json: answers.answer })
   })
   await page.goto("/")
-  await expect(page.getByText("Leave out names, student IDs and private records.")).toBeVisible()
+  // Where a question goes is said before anyone types one.
+  await expect(page.locator(".privacy")).toHaveText(/^Questions go to Groq.* Leave out personal details\.$/)
   await expect(examples(page)).toHaveCount(EXAMPLES.length)
 
   await page.getByRole("button", { name: QUESTION }).click()
@@ -51,6 +52,7 @@ test("the question mark says what can be asked, fits the screen and gives focus 
     await expect(panel.getByRole("listitem")).toHaveCount(CAN_ANSWER.length + CANNOT_ANSWER.length)
     await expect(panel).toHaveCSS("opacity", "1")
     await expect(panel).toBeInViewport({ ratio: 1 })
+    await expect(panel).toContainText("doesn't save your questions")
     await expectAccessible(page, "help")
     await page.keyboard.press("Escape")
     await expect(panel).toBeHidden()

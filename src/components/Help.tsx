@@ -6,10 +6,12 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@ui-sdk/react/popover"
+import { GROQ_DATA_URL } from "../content"
 import { Coverage } from "./Coverage"
+import { ExternalLink } from "./ExternalLink"
 import { CrossIcon, QuestionIcon } from "./Icons"
 
-/** A question mark in the corner of the first screen that says what the site can do. */
+/** A question mark in the corner of the first screen that says what the site can do and where a question goes. */
 export function Help() {
   return (
     <Popover>
@@ -22,6 +24,14 @@ export function Help() {
           Ask in your own words. Every answer links to the Pitt page behind it.
         </PopoverDescription>
         <Coverage />
+        <div className="help-privacy">
+          <h3>Your privacy</h3>
+          <p>
+            Ask Pitt CS doesn't save your questions. To write an answer, it sends your question and matching public
+            Pitt text to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>, an AI service. Leave out names,
+            student IDs and private records.
+          </p>
+        </div>
         <PopoverClose className="help-close" aria-label="Close">
           <CrossIcon />
         </PopoverClose>

@@ -87,20 +87,13 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending, cha
               {length} of {MAX_QUESTION_LENGTH} characters
             </p>
           )}
-          <p className="privacy">
-            {chatting ? (
-              <>
-                Each question stands alone and isn't saved. It goes to{" "}
-                <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>, so leave out personal details.
-              </>
-            ) : (
-              <>
-                Ask Pitt CS doesn't save your questions. To generate an answer, we send your question and relevant
-                public Pitt excerpts to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>. Leave out names,
-                student IDs and private records.
-              </>
-            )}
-          </p>
+          {/* The first screen has its own, under the examples. */}
+          {chatting && (
+            <p className="privacy">
+              Each question stands alone and isn't saved. It goes to{" "}
+              <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>, so leave out personal details.
+            </p>
+          )}
         </div>
       </Field>
     </form>

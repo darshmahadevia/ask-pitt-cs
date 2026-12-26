@@ -558,6 +558,16 @@ main {
   text-wrap: balance;
 }
 
+/* Faint, so it can be read before typing without competing with the question. The panel says more. */
+.stage > .privacy {
+  margin-top: 0.75rem;
+  color: rgb(255 255 255 / 0.62);
+}
+
+.stage > .privacy a {
+  color: inherit;
+}
+
 [data-chatting] .privacy {
   padding-block: 0.5rem 0.25rem;
   font-size: 0.8125rem;
@@ -649,6 +659,23 @@ main {
 
 .coverage .out .icon {
   color: var(--ink-quiet);
+}
+
+.help-privacy {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.help-privacy h3 {
+  font-weight: 650;
+}
+
+.help-privacy p {
+  margin-top: 0.375rem;
+  line-height: 1.5;
+  color: var(--ink-quiet);
+  text-wrap: pretty;
 }
 
 footer {
@@ -1340,7 +1367,7 @@ footer {
   }
 
   /* On the first visit the words and the box arrive together, as Pitt's name settles into its place. */
-  [data-intro] :is(.pitch .rest, .ask, .stage > .examples) {
+  [data-intro] :is(.pitch .rest, .ask, .stage > :is(.examples, .privacy)) {
     animation: settle 600ms var(--ease-out) 950ms backwards;
   }
 
