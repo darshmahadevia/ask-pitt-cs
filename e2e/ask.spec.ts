@@ -430,6 +430,23 @@ test("nothing covers the answer on a phone held sideways", async ({ page }) => {
   expect(await page.locator(".ask").evaluate((box) => getComputedStyle(box).position)).toBe("relative")
 })
 
+test("a shared link shows a title, a description and a picture that is really there", async ({ page, baseURL }) => {
+  await page.goto("/")
+  const shared = (name: string) => page.locator(`meta[property="og:${name}"]`).getAttribute("content")
+  expect(await shared("title")).toContain("Ask Pitt CS")
+  expect(await shared("description")).toContain("Unofficial student project")
+
+  const picture = new URL((await shared("image")) ?? "")
+  expect(picture.origin).toBe(new URL((await shared("url")) ?? "").origin)
+  const icon = await page.locator('link[rel="apple-touch-icon"]').getAttribute("href")
+  for (const [path, width, height] of [[picture.pathname, 1200, 630], [icon, 180, 180]] as const) {
+    const response = await page.request.get(`${baseURL}${path}`)
+    expect(response.headers()["content-type"]).toBe("image/png")
+    const png = await response.body()
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([width, height])
+  }
+})
+
 test("fonts and every other asset come from the site itself", async ({ page, baseURL }) => {
   const origins = new Set<string>()
   page.on("request", (request) => origins.add(new URL(request.url()).origin))
