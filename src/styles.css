@@ -2,6 +2,14 @@
 @import "@fontsource-variable/hanken-grotesk/wght.css";
 @import "@fontsource-variable/source-serif-4/wght.css";
 
+/* Fraunces at its heaviest and softest, cut down to the letters of one word, so it arrives with the page. */
+@font-face {
+  font-family: "Fraunces Pitt";
+  font-weight: 900;
+  font-display: block;
+  src: url("./assets/fraunces-pitt.woff2") format("woff2");
+}
+
 /* Gold always means evidence: the ask that looks for it, the citation, and the passage it opens. The
    one exception is Pitt's name in the headline. */
 :root {
@@ -26,9 +34,11 @@
   --sky-high: #001f63;
 
   /* One sans speaks for the site and the student. The serif is kept for the words of Pitt's own
-     pages, so a quotation always looks like one. */
+     pages, so a quotation always looks like one. Fraunces is for one word, Pitt's name in the
+     headline. */
   --sans: "Hanken Grotesk Variable", system-ui, sans-serif;
   --serif: "Source Serif 4 Variable", Georgia, serif;
+  --name: "Fraunces Pitt", Georgia, serif;
 
   --text-small: 1rem;
   --text-body: 1.125rem;
@@ -393,11 +403,18 @@ main {
   letter-spacing: -0.04em;
 }
 
-.pitch .promise {
+.pitch .rest {
+  display: inline-block;
+}
+
+.pitch .line {
   display: block;
 }
 
 .pitt {
+  display: inline-block;
+  font: 900 1.06em / 1 var(--name);
+  letter-spacing: -0.02em;
   color: var(--gold);
 }
 
@@ -1321,9 +1338,14 @@ footer {
     animation: suggest 4.2s ease-in-out both;
   }
 
-  /* On the first visit the words and the box arrive together. */
-  [data-intro] :is(.opening, .ask, .stage > .examples) {
-    animation: settle 600ms var(--ease-out) backwards;
+  /* On the first visit the words and the box arrive together, as Pitt's name settles into its place. */
+  [data-intro] :is(.pitch .rest, .ask, .stage > .examples) {
+    animation: settle 600ms var(--ease-out) 950ms backwards;
+  }
+
+  /* The name is still large as it nears its place, so the words beside it wait until it has room. */
+  [data-intro] .pitch .rest {
+    animation-delay: 1180ms;
   }
 }
 

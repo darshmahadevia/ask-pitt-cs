@@ -12,6 +12,8 @@ const answerHeadings = (page: Page) => page.getByRole("heading", { name: "Answer
 const examples = (page: Page) => page.locator(".examples button")
 const sourceToggle = (page: Page, name: RegExp) => page.getByRole("heading", { level: 3 }).getByRole("button", { name })
 
+const openingIsPlaying = (page: Page) => page.locator(".pitt").evaluate((name) => name.getAnimations().length > 0)
+
 async function askQuestion(page: Page, body: unknown, options?: Parameters<typeof mockAsk>[2]) {
   await mockAsk(page, body, options)
   await page.goto("/")
@@ -58,6 +60,22 @@ test("the question mark says what can be asked, fits the screen and gives focus 
   await askQuestion(page, answers.answer)
   await expect(answerHeadings(page)).toBeAttached()
   await expect(button).toHaveCount(0)
+})
+
+test("the site opens on Pitt's name, and a resize or reduced motion skips that", async ({ page }) => {
+  await page.goto("/")
+  expect(await openingIsPlaying(page)).toBe(true)
+  await expect.poll(() => openingIsPlaying(page)).toBe(false)
+  await expect(page.locator(".pitch")).toHaveText("Pitt CS answers you can check.")
+
+  await page.reload()
+  await page.setViewportSize({ width: 320, height: 700 })
+  await expect.poll(() => openingIsPlaying(page), { timeout: 500 }).toBe(false)
+
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.reload()
+  await expect(page.locator(".pitt")).toBeVisible()
+  expect(await openingIsPlaying(page)).toBe(false)
 })
 
 test("citations open their own passage, stay open and take focus", async ({ page }) => {
@@ -326,6 +344,7 @@ for (const fonts of ["site", "fallback"] as const) {
   test(`enlarged text in ${fonts} fonts reflows without overflowing`, async ({ page }) => {
     if (fonts === "fallback") await page.route("**/*.woff2", (route) => route.abort())
     await page.goto("/")
+    await expect.poll(() => openingIsPlaying(page)).toBe(false)
     for (const width of [320, 360, 390, 512, 640, 768, 960, 1024, 1280, 1920]) {
       await page.setViewportSize({ width, height: 844 })
       for (const scale of [100, 125, 150, 200]) {
@@ -414,11 +433,11 @@ test("fonts and every other asset come from the site itself", async ({ page, bas
   await expect(page.getByRole("heading", { name: "Sources only" })).toBeVisible()
   const loaded = await page.evaluate(async () => {
     await document.fonts.ready
-    return ["Hanken Grotesk", "Source Serif 4"].filter((name) =>
+    return ["Hanken Grotesk", "Source Serif 4", "Fraunces Pitt"].filter((name) =>
       [...document.fonts].some((font) => font.family.includes(name) && font.status === "loaded"),
     )
   })
-  expect(loaded).toEqual(["Hanken Grotesk", "Source Serif 4"])
+  expect(loaded).toEqual(["Hanken Grotesk", "Source Serif 4", "Fraunces Pitt"])
   expect([...origins]).toEqual([baseURL])
 })
 

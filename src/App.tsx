@@ -2,6 +2,7 @@ import { useRef, useState } from "react"
 import { Examples } from "./components/Examples"
 import { Help } from "./components/Help"
 import { NewChatIcon } from "./components/Icons"
+import { PittName } from "./components/PittName"
 import { PixelHorizon } from "./components/PixelHorizon"
 import { QuestionForm } from "./components/QuestionForm"
 import { Thread } from "./components/Thread"
@@ -82,7 +83,8 @@ export function App() {
           ) : (
             <div className="opening">
               <p className="pitch">
-                <span className="pitt">Pitt</span> CS answers <span className="promise">you can check.</span>
+                <PittName opening={!introduced} /> <span className="rest">CS answers</span>{" "}
+                <span className="rest line">you can check.</span>
               </p>
             </div>
           )}
