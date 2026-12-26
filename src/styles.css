@@ -398,8 +398,9 @@ main {
   text-align: center;
 }
 
+/* With enlarged text the smallest size gives way, so the longest word still fits a narrow phone. */
 .pitch {
-  font: 650 clamp(1.75rem, min(11cqi, 9.5svh), 4.75rem) / 1.02 var(--sans);
+  font: 650 clamp(min(1.75rem, 16cqi), min(11cqi, 9.5svh), 4.75rem) / 1.02 var(--sans);
   letter-spacing: -0.04em;
 }
 

@@ -344,6 +344,8 @@ for (const fonts of ["site", "fallback"] as const) {
   test(`enlarged text in ${fonts} fonts reflows without overflowing`, async ({ page }) => {
     if (fonts === "fallback") await page.route("**/*.woff2", (route) => route.abort())
     await page.goto("/")
+    // Fallback fonts differ between systems, so the test asks for the widest a visitor is likely to have.
+    if (fonts === "fallback") await page.addStyleTag({ content: `:root { --sans: Verdana, "DejaVu Sans", sans-serif }` })
     await expect.poll(() => openingIsPlaying(page)).toBe(false)
     for (const width of [320, 360, 390, 512, 640, 768, 960, 1024, 1280, 1920]) {
       await page.setViewportSize({ width, height: 844 })
