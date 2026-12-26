@@ -73,7 +73,8 @@
       "double count",
       "both",
       "cs 1900 elective",
-      "cs 1906 elective"
+      "cs 1906 elective",
+      "advanced electives"
     ]
   },
   {
@@ -532,7 +533,8 @@
       "submit withdrawal form",
       "time",
       "withdrawal deadline",
-      "last day to withdraw"
+      "last day to withdraw",
+      "get out of a class"
     ]
   },
   {
@@ -919,7 +921,9 @@
       "repeat appeal",
       "maximum attempts",
       "three attempts",
-      "retake"
+      "retake",
+      "fourth time",
+      "4th time"
     ]
   },
   {
@@ -942,7 +946,9 @@
       "exemption",
       "course substitution",
       "degree requirement",
-      "syllabus"
+      "syllabus",
+      "swap a required class",
+      "different course"
     ]
   },
   {
@@ -1022,7 +1028,8 @@
       "without penalty",
       "without a w",
       "after add/drop is over",
-      "below full time"
+      "below full time",
+      "get out of a class"
     ]
   },
   {
@@ -1146,7 +1153,8 @@
       "transcript",
       "no record",
       "after add/drop",
-      "drop after add/drop"
+      "drop after add/drop",
+      "get out of a class"
     ]
   },
   {
@@ -1770,7 +1778,9 @@
       "postpone graduation",
       "delay graduation",
       "withdraw graduation application",
-      "enrollment blocked"
+      "enrollment blocked",
+      "cannot graduate",
+      "can't graduate anymore"
     ]
   },
   {
@@ -2084,7 +2094,9 @@
       "dual degree",
       "double degree",
       "two degrees",
-      "double major"
+      "double major",
+      "second degree",
+      "degree from another school"
     ]
   },
   {
@@ -2614,7 +2626,9 @@
       "s nc",
       "satisfactory no credit",
       "take a class pass fail",
-      "affect gpa"
+      "affect gpa",
+      "an s",
+      "s grade"
     ]
   },
   {
@@ -2709,7 +2723,10 @@
       "on track",
       "can i graduate",
       "ready to graduate",
-      "when can i graduate"
+      "when can i graduate",
+      "graduate next semester",
+      "graduate on time",
+      "graduate early"
     ]
   },
   {
@@ -3063,7 +3080,8 @@
       "semester off",
       "refund",
       "r grade",
-      "after the add/drop deadline"
+      "after the add/drop deadline",
+      "withdraw from all classes"
     ]
   },
   {
@@ -3093,7 +3111,9 @@
       "refund",
       "late resignation",
       "after 60%",
-      "after the 60% date"
+      "after the 60% date",
+      "withdraw from all classes",
+      "after the add/drop deadline"
     ]
   },
   {
@@ -3124,7 +3144,8 @@
       "cancel enrollment",
       "do i have to pay",
       "tuition",
-      "before add/drop ends"
+      "before add/drop ends",
+      "withdraw from all classes"
     ]
   },
   {

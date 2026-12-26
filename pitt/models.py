@@ -75,8 +75,9 @@ class Claim(BaseModel):
 
 class Generated(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    mode: Literal["answer", "partial", "conflict", "insufficient"]
+    # Models fill fields in order. The mode is a judgment about the claims, so it comes last.
     claims: list[Claim]
+    mode: Literal["answer", "partial", "conflict"]
 
 
 FallbackReason = Literal["unavailable", "limit", "invalid", "insufficient"]

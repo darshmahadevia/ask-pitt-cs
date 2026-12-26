@@ -136,3 +136,9 @@ def facts(text: str) -> set[str]:
     found.update(re.findall(r"\b\d+(?:\.\d+)?\b", text))
     found.update(re.findall(r"[\w.+-]+@[\w.-]+\.\w+", text.lower()))
     return found
+
+
+def kind(fact: str) -> str:
+    if re.fullmatch(r"[A-F][+-]?", fact):
+        return "grade"
+    return "date" if fact.startswith("date:") else "number"

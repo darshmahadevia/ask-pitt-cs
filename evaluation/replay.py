@@ -1,6 +1,7 @@
 """Replay saved drafts through the current validator without model requests."""
 
 import json
+import sys
 from pathlib import Path
 
 from pitt.answer import checked_result
@@ -19,12 +20,12 @@ def replay(run: Path) -> None:
         evidence = [passages[key] for key in row["sent"]]
         checked += 1
         try:
-            draft = (
-                Generated.model_validate_json(rejected)
-                if rejected
-                else Generated(mode=row["mode"], claims=row["claims"])
+            draft = json.loads(rejected) if rejected else row
+            result = checked_result(
+                Generated(mode=draft["mode"], claims=draft["claims"]), evidence, row["question"]
             )
-            checked_result(draft, evidence, row["question"])
+            if not result.claims:
+                raise ValueError("No cited claims")
         except ValueError as error:
             if rejected:
                 continue
@@ -42,4 +43,4 @@ def replay(run: Path) -> None:
 
 
 if __name__ == "__main__":
-    replay(Path(__file__).with_name("local-2026-12-26"))
+    replay(Path(__file__).parent / (sys.argv[1] if len(sys.argv) > 1 else "local-2026-12-26"))

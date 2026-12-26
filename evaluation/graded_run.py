@@ -57,6 +57,7 @@ def record(question: dict, hits: list, result) -> dict:
         "id": question["id"],
         "question": question["question"],
         "found": [p.id for p in hits],
+        "sent": [p.id for p in pitt.answer.within_budget(question["question"], hits)],
         "answered_by": "site",
         "mode": result.mode,
         "reason": result.reason,
@@ -67,6 +68,7 @@ def record(question: dict, hits: list, result) -> dict:
         body = Recorder.last.json()
         row["answered_by"] = "model"
         row["tokens"] = body["usage"]["total_tokens"]
+        row["seconds"] = round(Recorder.last.elapsed.total_seconds(), 1)
         if result.reason == "invalid":
             row["rejected"] = body["choices"][0]["message"]["content"]
     return row

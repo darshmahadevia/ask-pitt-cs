@@ -55,8 +55,7 @@ def test_eligibility_preserves_all_published_alternatives(monkeypatch):
         {"question": "I received a C in CS 0445. Do I meet CS 1501 prerequisites?"}
     ).json()
     assert result["mode"] == "sources" and not result["claims"]
-    listing = result["sources"][0]
-    assert listing["id"] == "cs-1501"
+    listing = next(s for s in result["sources"] if s["id"] == "cs-1501")
     assert "CS 0245 and CS 0207" in listing["text"]
     assert "Transfer" in listing["text"]
 

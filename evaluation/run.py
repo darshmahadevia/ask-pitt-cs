@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from pitt.answer import answer, within_budget
-from pitt.search import Index, load_passages
+from pitt.search import Index, PlainIndex, load_passages
 
 ROOT = Path(__file__).parent
 
@@ -69,7 +69,7 @@ def main():
     unknown = {key for group in expected for key in group} - {p.id for p in passages}
     if unknown:
         raise ValueError(f"Missing evidence in the index: {unknown}")
-    indexes = {"plain": Index(passages, enhanced=False), "enhanced": Index(passages)}
+    indexes = {"plain": PlainIndex(passages), "enhanced": Index(passages)}
     results = list(score(cases(args.split), expected, indexes))
     if args.live:
         asyncio.run(audit(results, indexes["enhanced"]))

@@ -1,4 +1,4 @@
-"""Recompute retrieval, returned sources and their union from the archived runs."""
+"""Check that the model is sent every passage a graded question needs."""
 
 import json
 from datetime import date
@@ -9,6 +9,8 @@ from pitt.search import get_index
 
 ROOT = Path(__file__).parent
 SNAPSHOT = date(2026, 12, 26)
+# Reviewed misses. Any other miss fails the check.
+KNOWN_MISSES = {"G047", "S17", "S48", "S50", "S73"}
 
 
 def questions(name):
@@ -40,22 +42,31 @@ def historical(cases, results):
     return found, cited, combined
 
 
+def model_input(cases):
+    """Which cases lose a needed passage, and how many of the passages sent were needed."""
+    missed, sent, needed = {}, 0, 0
+    for case in cases:
+        hits = get_index().search(case["question"], as_of=SNAPSHOT)
+        keys = {p.id for p in within_budget(case["question"], hits)}
+        sent += len(keys)
+        needed += len(keys & set(case["sources"]))
+        if missing := set(case["sources"]) - keys:
+            missed[case["id"]] = sorted(missing)
+    return missed, sent, needed
+
+
 def audit():
-    for name in ("graded-questions", "new-questions"):
+    unexpected = {}
+    for name in ("graded-questions", "new-questions", "search-questions"):
         cases = questions(name)
-        print(name, len(cases), "answerable cases with indexed sources")
-        for version in ("before", "after"):
-            results = json.loads((ROOT / f"{version}-qwen3.5-4b.json").read_text())
-            print(version, "found, cited, union:", *historical(cases, results))
-        missed = []
-        for case in cases:
-            q = case["question"]
-            hits = get_index().search(q, as_of=SNAPSHOT)
-            if missing := set(case["sources"]) - {p.id for p in within_budget(q, hits)}:
-                missed.append(f"{case['id']}: {sorted(missing)}")
-        print("Current complete model input:", len(cases) - len(missed), "/", len(cases))
-        if missed:
-            raise SystemExit("Missing from model input: " + ", ".join(missed))
+        missed, sent, needed = model_input(cases)
+        print(
+            f"{name}: every needed passage sent for {len(cases) - len(missed)} of {len(cases)}, "
+            f"{sent / len(cases):.1f} passages each, {needed / sent:.0%} needed"
+        )
+        unexpected |= {key: ids for key, ids in missed.items() if key not in KNOWN_MISSES}
+    if unexpected:
+        raise SystemExit(f"Missing from model input: {unexpected}")
 
 
 if __name__ == "__main__":

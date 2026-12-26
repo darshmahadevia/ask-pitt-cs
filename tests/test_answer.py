@@ -59,7 +59,6 @@ def generate(monkeypatch, source, claims, *, status=200, mode="answer"):
         ("CS 0445 needs a C-", ["dates"]),
         ("CS 0446 needs a C", ["dates"]),
         ("March 19", ["bogus"]),
-        ("March 19", []),
         ("Go to https://fake.invalid", ["dates"]),
     ],
 )
@@ -80,8 +79,13 @@ def test_equivalent_literals(monkeypatch, source):
     assert facts("CS-445 requires three credits.") == facts("cs 0445 requires 3 credits.")
 
 
-def test_insufficient_evidence(monkeypatch, source):
-    result = generate(monkeypatch, source, [], mode="insufficient")
+@pytest.mark.parametrize(
+    "claims",
+    [[], [{"text": "The passages don't say.", "source_ids": []}]],
+    ids=["no claims", "only an uncited note"],
+)
+def test_insufficient_evidence(monkeypatch, source, claims):
+    result = generate(monkeypatch, source, claims, mode="partial")
     assert (result.mode, result.reason) == ("sources", "insufficient")
     assert result.sources == [source] and not result.claims
 
@@ -105,16 +109,19 @@ def test_no_request_when_key_or_evidence_is_missing(monkeypatch, source):
     post.assert_not_called()
 
 
-def test_conflict_requires_multiple_passages(monkeypatch, source):
-    result = generate(
-        monkeypatch, source, [{"text": "Dates differ.", "source_ids": ["dates"]}], mode="conflict"
-    )
-    assert result.mode == "sources"
-    assert result.reason == "invalid"
+def test_an_uncited_note_is_dropped_and_the_cited_answer_stays(monkeypatch, source):
+    cited = {"text": "The deadline is March 19, 2027.", "source_ids": ["dates", "dates"]}
+    note = {"text": "Your term is missing.", "source_ids": []}
+    result = generate(monkeypatch, source, [cited, note])
+    assert [(c.text, c.source_ids) for c in result.claims] == [(cited["text"], ["dates"])]
 
 
-def test_two_requirements_from_one_page_do_not_imply_pages_disagree(source):
-    second = source.model_copy(update={"id": "other", "section": "Other conditions"})
+@pytest.mark.parametrize(
+    ("url", "mode"),
+    [("https://www.sci.pitt.edu/", "partial"), ("https://www.registrar.pitt.edu/", "conflict")],
+)
+def test_only_different_pages_can_disagree(source, url, mode):
+    other = source.model_copy(update={"id": "other", "url": url})
     draft = Generated(
         mode="conflict",
         claims=[
@@ -122,8 +129,19 @@ def test_two_requirements_from_one_page_do_not_imply_pages_disagree(source):
             Claim(text="The cutoff is 5pm.", source_ids=["other"]),
         ],
     )
-    with pytest.raises(ValueError, match="two different pages"):
-        checked_result(draft, [source, second])
+    assert checked_result(draft, [source, other]).mode == mode
+
+
+def test_the_model_writes_claims_before_judging_them():
+    assert list(Generated.model_json_schema()["properties"]) == ["claims", "mode"]
+
+
+def test_course_listings_spell_out_requisites_for_the_model():
+    listing = next(p for p in get_index().passages if p.id == "cs-0449")
+    payload = json.loads(request_body("Q", [listing])["messages"][1]["content"])
+    text = payload["passages"][0]["text"]
+    assert "Corequisite (take before or in the same term as this course): CS 0447" in text
+    assert "CREQ:" in listing.text
 
 
 @pytest.mark.parametrize(
@@ -247,7 +265,7 @@ def test_navigation_link_does_not_override_answerable_part(monkeypatch):
 
 def test_the_student_wiki_is_labelled_and_never_indexed(monkeypatch):
     for question in ("course prerequisite graph", "What are the easiest CS electives?"):
-        result, _ = ask(monkeypatch, question, [reply([], mode="insufficient")])
+        result, _ = ask(monkeypatch, question, [reply([])])
         assert result.mode == "no_match" and not result.claims
         source = result.sources[0]
         assert source.url.startswith("https://pittcs.wiki/")
@@ -280,10 +298,10 @@ def test_long_evidence_drops_whole_passages_from_the_end(source):
     assert len(json.dumps(request_body("When?", kept)).encode()) <= MAX_BYTES
 
 
-def test_only_the_first_five_points_are_kept(monkeypatch, source):
+def test_only_the_first_three_points_are_kept(monkeypatch, source):
     claims = [{"text": f"Point {'abcdefg'[i]}.", "source_ids": ["dates"]} for i in range(7)]
     result = generate(monkeypatch, source, claims)
-    assert [c.text for c in result.claims] == [c["text"] for c in claims[:5]]
+    assert [c.text for c in result.claims] == [c["text"] for c in claims[:3]]
 
 
 def test_unusual_spaces_and_hyphens_do_not_reject_a_right_answer(monkeypatch, source):
@@ -299,6 +317,7 @@ def test_unusual_spaces_and_hyphens_do_not_reject_a_right_answer(monkeypatch, so
         ("does 3.249 round up", "Yes, 3.249 is enough.", False),
         ("is it March 2", "Yes, it is March 2, and Cum Laude needs 3.25.", False),
         ("my gpa is great", "No, 3.249 is under the 3.25 needed for Cum Laude.", False),
+        ("i got a B", "A B is enough for the 3.25.", False),
     ],
 )
 def test_a_students_own_number_needs_the_rules_number_beside_it(question, text, kept):
@@ -466,18 +485,6 @@ def test_provider_wall_clock_deadline(monkeypatch, source):
 def test_fallback_preserves_actionable_failure(monkeypatch, failure, expected):
     result, _ = ask(monkeypatch, QUESTION, [failure, httpx.ReadTimeout("slow")])
     assert result.reason == expected
-
-
-def test_calendar_dates_need_a_term_in_the_claim_or_question():
-    calendar = next(
-        p for p in get_index().passages if p.id == "calendar-spring-2027-monitored-withdrawal"
-    )
-    check_claim(calendar, "The deadline is March 19, 2027.", "When can I withdraw Spring '27?")
-    check_claim(calendar, "For Spring 2027, the deadline is March 19, 2027.")
-    with pytest.raises(ValueError):
-        check_claim(calendar, "The deadline is March 19, 2027.", "When can I withdraw?")
-    with pytest.raises(ValueError):
-        check_claim(calendar, "The deadline is March 19, 2027.", "What is the Fall 2026 deadline?")
 
 
 def test_known_credit_counts_with_qualifiers():

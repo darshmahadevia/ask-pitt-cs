@@ -4,17 +4,24 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
+import snowballstemmer
 from pydantic import TypeAdapter
 from rank_bm25 import BM25Okapi
 
-from .dates import expand_terms, matches_period, today
+from .dates import TERM, expand_terms, matches_period, today
 from .models import Passage
 from .pointers import live_query
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 COURSE = re.compile(r"\b(cs|cmpinf|math|infsci|stat|coe|ece|cist|biosc|engr)[ -]?(\d{3,4})\b", re.I)
+STEM = snowballstemmer.stemmer("english").stemWord
+LIMIT = 5
 MIN_SCORE = 2.0
-RELATIVE_FLOOR = 0.28
+# Passages far below the best match distract the model, so they are left out.
+RELATIVE_FLOOR = 0.45
+PHRASE_BONUS = 4
+# A named term already filters the calendar. At full weight it would outrank the topic.
+TERM_WEIGHT = 0.75
 # Everyday words the passages may not use, so they are never "corrected" into Pitt's words.
 COMMON = set(
     """
@@ -27,34 +34,19 @@ work worst write year
 )
 STOP = set(
     """
-a about after all am an and any are as at be before both by can class classes could course courses
+a about after am an and any are as at be before both by can class classes could course courses
 did do does for from get got have help how i if in into is it me my need of on or please right should
-so take that the there this to was what when where which who why will with would you your s t m
+so take that the there this to was what when where which who why will with would you your
+id im ive many much whats whens
 """.split()
 )
 
 
 def tidy(question: str) -> str:
     """Join the words students split in different ways and fix small typos."""
-    question = re.sub(r"\b(pre|co)[ -]req", r"\1req", question, flags=re.I)
+    question = re.sub(r"\b(pre|co)[ -]?req(?:uisite)?s?\b", r"\1requisite", question, flags=re.I)
     question = re.sub(r"\bwait(?:ing)?[ -]list", "waitlist", question, flags=re.I)
     return spelled(question)
-
-
-# What a phrase means to Pitt, when none of its words say so alone.
-MEANS = [
-    (
-        r"\b(?:drop|withdraw|quit|leave)\w*\b.{0,20}\b(?:all|every|everything)\b"
-        r"(?! (?:my )?credits)",
-        "resign resignation",
-    ),
-    (r"\b(?:an s|s grade|grade of s|snc)\b", "satisfactory nc"),
-    (r"\bget out of\b.*\badd.drop\b", "extended drop monitored withdrawal"),
-    (
-        r"\b(?:can|will|am|do) i\b.{0,20}\bgraduat(?:e|ing)\b.{0,12}\b(?:next|this|on time|early)\b",
-        "advisement report progress",
-    ),
-]
 
 
 def one_edit_apart(word: str, other: str) -> bool:
@@ -110,212 +102,103 @@ def normalize_codes(text: str) -> str:
     return COURSE.sub(lambda m: m[1].lower() + m[2].zfill(4), text)
 
 
-def target_course(question: str) -> str | None:
-    """The course a question wants to get into, when it names more than one."""
-    text = normalize_codes(question).lower()
-    code = r"((?:cs|cmpinf|math|infsci|stat|coe|ece|cist|biosc|engr)\d{4})"
-    found = (
-        re.search(rf"\b{code}\s+(?:prereq|coreq|require|need)", text)
-        or re.search(rf"\b(?:before|for|into|enroll in)\s+{code}\b", text)
-        or re.search(rf"\b(?:take|taking)\s+{code}\b", text)
-        or re.search(rf"\b{code}\b", text)
-    )
-    return found[1] if found else None
+# Words nearly every passage is about, so sharing them says little.
+SUBJECT = {"cs", "pitt", "sci", "student"}
 
 
-def terms(text: str, enhanced: bool = True) -> list[str]:
-    if enhanced:
-        text = normalize_codes(text)
-        text = re.sub(r"\benroll(?:ment)?\b", "enroll", text, flags=re.I)
-    words = re.findall(r"[a-z]+\d{4}|\d+|[a-z]+", text.lower())
-    return [word for word in words if word not in STOP]
+def words(text: str) -> list[str]:
+    text = re.sub(r"['’](?:s|t|m|re|ve|d|ll)\b", "", normalize_codes(text).lower())
+    return re.findall(r"[a-z]+\d{4}|\d+|[a-z]+", text)
+
+
+def terms(text: str) -> list[str]:
+    """Reduce words to their stems, so "withdrawal" matches "withdraw"."""
+    return [STEM(word) for word in words(text) if word not in STOP]
+
+
+def term_words(question: str) -> set[str]:
+    return set(terms(" ".join(match[0] for match in TERM.finditer(question))))
+
+
+class PlainIndex:
+    """Unmodified BM25, kept as the baseline for the evaluation."""
+
+    def __init__(self, passages: list[Passage]):
+        self.passages = passages
+        self.bm25 = BM25Okapi(
+            [self.split(f"{p.title} {p.section} {p.text} {p.period or ''}") for p in passages]
+        )
+
+    @staticmethod
+    def split(text: str) -> list[str]:
+        return [w for w in re.findall(r"[a-z]+\d{4}|\d+|[a-z]+", text.lower()) if w not in STOP]
+
+    def search(self, question: str) -> list[Passage]:
+        scores = self.bm25.get_scores(list(dict.fromkeys(self.split(question))))
+        ranked = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
+        return [self.passages[i] for i in ranked[:LIMIT] if scores[i] > 0]
 
 
 class Index:
-    def __init__(self, passages: list[Passage], *, enhanced: bool = True):
+    def __init__(self, passages: list[Passage]):
         self.passages = passages
-        self.enhanced = enhanced
-        corpus = []
-        self.by_course: dict[str, list[int]] = {}
-        for i, passage in enumerate(passages):
-            fields = [passage.title, passage.section, passage.text, passage.period or ""]
-            if enhanced:
-                fields.extend(passage.keywords)
-            corpus.append(terms(" ".join(fields), enhanced))
-            match = COURSE.match(passage.title)
-            if match:
-                self.by_course.setdefault(normalize_codes(match[0]), []).append(i)
-        self.course_rows = {i for rows in self.by_course.values() for i in rows}
-        self.keywords = [set(terms(" ".join(p.keywords))) for p in passages]
-        self.phrases = [
-            {tuple(words) for k in p.keywords if len(words := terms(k)) == 2} for p in passages
+        corpus = [
+            terms(" ".join([p.title, p.section, p.text, p.period or "", *p.keywords]))
+            for p in passages
         ]
         self.corpus = list(map(set, corpus))
         self.bm25 = BM25Okapi(corpus)
+        self.phrases = [
+            {tuple(pair) for k in p.keywords if len(pair := terms(k)) == 2} for p in passages
+        ]
+        self.listings = {
+            normalize_codes(match[0]).lower(): i
+            for i, p in enumerate(passages)
+            if (match := COURSE.match(p.title))
+        }
+
+    def score(self, question: str) -> list[float]:
+        dated = term_words(question)
+        sequence = terms(question)
+        topic = list(dict.fromkeys(w for w in sequence if w not in dated))
+        scores = self.bm25.get_scores(topic) + TERM_WEIGHT * self.bm25.get_scores(list(dated))
+        # Prefer an indexed phrase over its words appearing apart.
+        pairs = {p for p in zip(sequence, sequence[1:], strict=False) if not dated & set(p)}
+        return [
+            score + PHRASE_BONUS * bool(phrases & pairs)
+            for score, phrases in zip(scores, self.phrases, strict=True)
+        ]
 
     def search(self, question: str, *, as_of: date | None = None) -> list[Passage]:
-        target = None
-        if self.enhanced:
-            question = tidy(expand_terms(question))
-            question = re.sub(
-                r"\b(pre|co)req(?:uisite)?s?\b", r"\1requisites", question, flags=re.I
-            )
-            target = target_course(question)
-            meant = [extra for phrase, extra in MEANS if re.search(phrase, question, re.I)]
-            if COURSE.search(question) and re.search(
-                r"\b(?:can i (?:enroll|apply|take)|who can take|gpa|eligib\w*|needed|requirements?)\b",
-                question,
-                re.I,
-            ):
-                meant.append("prerequisites")
-            question = " ".join([question, *meant])
-        tokens = list(dict.fromkeys(terms(question, self.enhanced)))
-        if not tokens:
+        """Listings of the courses a question names, then the policies that match it best."""
+        if live_query(question):
             return []
-        scores = self.bm25.get_scores(tokens)
-        if self.enhanced:
-            # Prefer an indexed phrase over incidental occurrences of individual words.
-            sequence = terms(question)
-            pairs = set(zip(sequence, sequence[1:], strict=False))
-            for i, phrases in enumerate(self.phrases):
-                if phrases & pairs:
-                    scores[i] += 4
-        ranked = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
-        if not self.enhanced:
-            return [self.passages[i] for i in ranked[:5] if scores[i] > 0]
-
-        if live_query(question) or re.search(
-            r"\bwhat(?: is|’s|'s) my (?:current )?gpa\b", question, re.I
-        ):
-            return []
-        codes = [token for token in tokens if re.fullmatch(r"[a-z]+\d{4}", token)]
-        if target:
-            codes.sort(key=lambda code: code != target)
-        direct = [i for code in codes for i in self.by_course.get(code, [])]
-        words = set(tokens).difference(codes)
-        if (
-            not codes
-            and len(words) >= 3
-            and all(len(words & doc) < 2 for doc in self.corpus)
-            and not (words & {"pass", "waitlist"})
-        ):
-            return []
-        if direct and not words:
-            return [self.passages[i] for i in direct[:5]]
-
-        # Keep general policies alongside dated events, but exclude other terms.
-        as_of = as_of or today()
-        resignation = bool(words & {"resign", "resignation"})
-        event_words = words - {
-            "whens",
-            "whats",
-            "does",
-            "end",
-            "ends",
-            "begin",
-            "begins",
-            "due",
-            "day",
-            "deadline",
-            "last",
-            "date",
-            "term",
-            "semester",
-            "full",
-            "spring",
-            "fall",
-            "summer",
-            "cs",
-            "sci",
-            "pitt",
-            "form",
-            "time",
-            "my",
-            "next",
-        }
-        event_words = {w for w in event_words if not w.isdecimal()}
-
-        def fits(i: int) -> bool:
-            p = self.passages[i]
-            if not matches_period(p.period, question, p.text, as_of):
-                return False
-            if p.id.startswith("calendar-"):
-                if resignation and not words & {"compare", "difference"}:
-                    return False
-                if event_words and not event_words & self.corpus[i]:
-                    return False
-            if (
-                p.id.startswith("resign-")
-                and words & {"withdraw", "withdrawal"}
-                and not resignation
-            ):
-                return False
-            return True
-
-        topics = words - {
-            *("cs", "sci", "pitt", "student", "students"),
-            *("term", "full", "spring", "fall", "summer"),
-        }
-        topics = {t for t in topics if not t.isdecimal()}
-        # A generic field like "credits" only matters on pages naming the course.
-        fields = {
-            "a",
-            "b",
-            "c",
-            "d",
-            "f",
-            "credit",
-            "credits",
-            "value",
-            "cover",
-            "covers",
-            "many",
-            "eligible",
-            "meet",
-            "gpa",
-            "eligibility",
-            "prerequisites",
-            "corequisites",
-        }
-        named = set(codes)
+        question = tidy(expand_terms(question))
+        asked = {word: None for word in terms(question) if word not in SUBJECT}
+        topic = asked.keys() - term_words(question) or asked.keys()
+        codes = [word for word in asked if re.fullmatch(r"[a-z]+\d{4}", word)]
+        named = [self.listings[code] for code in codes if code in self.listings]
         if codes:
-            # Policies may be the only pages mentioning a course outside the CS listings.
-            relevant = (topics - fields) | (named - self.by_course.keys())
+            known = any(code in document for code in codes for document in self.corpus)
         else:
-            relevant = topics or words
-        if words & {"withdraw", "withdrawal"}:
-            relevant -= {"semester", "next", "last", "day", "deadline", "date", "time"}
-        if resignation:
-            relevant -= {"deadline", "date", "last", "day", "withdraw", "withdrawal"}
-        candidates = [
+            # One shared word in a longer question is a coincidence, not a match.
+            known = len(topic) < 4 or any(len(topic & d) > 1 for d in self.corpus)
+        if not known:
+            return []
+        scores = self.score(question)
+        as_of = as_of or today()
+        skipped = set(self.listings.values()) if codes else set()
+        ranked = [
             i
-            for i in ranked
-            if scores[i] >= MIN_SCORE
-            and (not codes or i not in self.course_rows)
-            and (
-                relevant & self.corpus[i] or (named & self.keywords[i] and topics & self.corpus[i])
-            )
-            and fits(i)
+            for i in sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
+            if i not in skipped
+            and topic & self.corpus[i]
+            and scores[i] >= MIN_SCORE
+            and matches_period(self.passages[i].period, question, self.passages[i].text, as_of)
         ]
-        if not candidates:
-            return [self.passages[i] for i in direct[:5]]
-        floor = scores[candidates[0]] * RELATIVE_FLOOR
-        chosen = [i for i in candidates if scores[i] >= floor]
-        # Student Success appointments and tutoring use different booking workflows.
-        if self.passages[chosen[0]].id == "success-cs-peer-tutoring":
-            chosen = [i for i in chosen if "tutoring" in self.corpus[i]]
-        elif self.passages[chosen[0]].id == "standing-dismissal":
-            # SCI's reinstatement page covers leaving and suspension. Dismissal is final.
-            chosen = [i for i in chosen if self.passages[i].id != "sci-reinstatement"]
-        if direct:
-            # A specific policy match should open before an incidental course
-            # description. Keep the listings beside it for cross-checking.
-            policy = relevant & self.keywords[chosen[0]]
-            if policy and len(direct) == 1 and not policy & self.corpus[direct[0]]:
-                chosen = [chosen[0], *direct, *chosen[1:]]
-            else:
-                chosen = [*direct, *chosen]
-        return [self.passages[i] for i in chosen[:5]]
+        best = max((scores[i] for i in [*named, *ranked]), default=0)
+        close = [i for i in ranked if scores[i] >= RELATIVE_FLOOR * best]
+        return [self.passages[i] for i in [*named, *close][:LIMIT]]
 
 
 def load_passages() -> list[Passage]:
