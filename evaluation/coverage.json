@@ -1,0 +1,314 @@
+[
+  {
+    "kind": "student",
+    "question": "would doing my internship in summer, would i have to take capstone before it or after it.",
+    "required": [
+      "internship-cs1900-enrollment",
+      "cs-major-capstone"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "how do i apply for major.",
+    "required": [
+      "forms-declare-major"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "seeing the course pre req graph for SCI itself",
+    "required": [
+      "@pitt-cs-wiki"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "how hard is CS 1501?",
+    "required": [
+      "@pitt-cs-wiki"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "what is the pre req for taking CS 1502",
+    "required": [
+      "cs-1502"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "can i take CS 0449 and CS 0447 together",
+    "required": [
+      "cs-0449",
+      "cs-0447"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "what grade do i need to pass a class",
+    "required": [
+      "grading-points",
+      "grading-s-nc"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "does retaking a class replace a grade?",
+    "required": [
+      "registrar-repeat-faq-gpa"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "does retaking a class replace a grade and does it show on the final transcript?",
+    "required": [
+      "registrar-repeat-faq-gpa",
+      "registrar-repeat-faq-transcript"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "are there student jobs?",
+    "required": [
+      "jobs-find"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "any student resources that can help me with internships or finding jobs.",
+    "required": [
+      "sci-career-services"
+    ]
+  },
+  {
+    "kind": "student",
+    "question": "anyone who can help me with finding jobs or career.",
+    "required": [
+      "sci-career-services"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I become a TA or UTA for a CS class?",
+    "required": [
+      "@pitt-cs-wiki-ta"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I get involved in undergraduate research?",
+    "required": [
+      "advising-faculty-mentors"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "What GPA do I need to graduate with honors?",
+    "required": [
+      "registrar-honors"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "What are the gen ed requirements for SCI?",
+    "required": [
+      "sci-gen-ed-categories"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How many credits do I need to graduate?",
+    "required": [
+      "cs-major-degree-requirements"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "When does fall registration open?",
+    "required": [
+      "calendar-fall-2027-registration"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "When is spring break 2027?",
+    "required": [
+      "calendar-spring-2027-breaks"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I transfer credits from community college?",
+    "required": [
+      "registrar-transfer-current-students",
+      "advanced-standing-transfer"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "Do AP credits count for CS 0401?",
+    "required": [
+      "advanced-standing-tests"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I transfer into SCI from Dietrich?",
+    "required": [
+      "sci-transfer-how-to-start",
+      "sci-transfer-gpa",
+      "sci-transfer-deadlines"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "What happens if I fail a class?",
+    "required": [
+      "registrar-repeat-faq-gpa"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "What is academic probation in SCI?",
+    "required": [
+      "standing-probation-renamed",
+      "standing-review",
+      "standing-notice"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I take a class pass/fail?",
+    "required": [
+      "grading-s-nc",
+      "grading-basis-deadline"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "Can I use ChatGPT on my homework?",
+    "required": [
+      "integrity-student-obligations"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "Can I double major in CS and math?",
+    "required": [
+      "overlap-double-major"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "Can I do the accelerated masters in CS?",
+    "required": [
+      "overlap-accelerated-masters"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "Which CS clubs can I join?",
+    "required": [
+      "orgs-cs-tech",
+      "orgs-community"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I get disability accommodations?",
+    "required": [
+      "pitt-disability-services"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How many credits can I take in one semester?",
+    "required": [
+      "registrar-full-time-credit-limits"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I take a leave of absence?",
+    "required": [
+      "resign-how",
+      "sci-reinstatement"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "What if I get an incomplete grade?",
+    "required": [
+      "incomplete-when",
+      "incomplete-deadline"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I appeal a grade?",
+    "required": [
+      "integrity-grade-grievance",
+      "integrity-grade-grievance-steps"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "Where is the SCI building?",
+    "required": [
+      "sci-office-contact"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I get a permission number for a full class?",
+    "required": [
+      "registrar-permission-numbers"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "How do I join the waitlist?",
+    "required": [
+      "waitlist-join"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "I have three finals in one day, what can I do?",
+    "required": [
+      "exams-conflict-who"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "When will I get my diploma?",
+    "required": [
+      "graduation-transcript-diploma"
+    ]
+  },
+  {
+    "kind": "coverage",
+    "question": "Can I take a class at CMU?",
+    "required": [
+      "registrar-cross-registration",
+      "forms-cross-registration"
+    ]
+  },
+  {
+    "kind": "unsupported",
+    "question": "What is the waitlist for CS 1501 like?",
+    "required": [
+      "@schedule"
+    ]
+  },
+  {
+    "kind": "unsupported",
+    "question": "What scholarships are there for SCI students?",
+    "required": []
+  },
+  {
+    "kind": "unsupported",
+    "question": "What's the best dorm on campus?",
+    "required": []
+  }
+]

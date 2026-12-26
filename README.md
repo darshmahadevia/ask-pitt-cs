@@ -29,10 +29,10 @@ The app uses retrieval-augmented generation over a small, reviewed collection of
 | --- | --- |
 | Ask | [React, TypeScript and UI SDK](src/App.tsx) send one question to [FastAPI](api/ask.py) at `POST /api/ask`. Each request stands alone. |
 | Retrieve | [BM25 search](pitt/search.py) recognizes `cs445` and `CS 0445` as the same course, filters calendar events by term and returns up to five passages. |
-| Answer | [The answer service](pitt/answer.py) uses Groq’s `openai/gpt-oss-20b` for structured claims with source IDs. `openai/gpt-oss-120b` steps in when the first model is out of quota, unreachable or fails the check below. For prerequisite checks it can quote the full SCI rule directly, preserving alternatives and grade thresholds. |
+| Answer | [The answer service](pitt/answer.py) uses Groq’s `openai/gpt-oss-20b` for structured claims with source IDs. `openai/gpt-oss-120b` steps in when the first model is out of quota, unreachable or fails the check below. For prerequisite checks it can quote the full SCI rule directly, preserving alternatives and grade thresholds. It also reads those rules to say whether two courses can share a term. |
 | Check | The server rejects unknown citation IDs and checks details such as dates, grades and credit counts against cited text. [The source viewer](src/components/SourceList.tsx) gets excerpts and links from the collection. |
 
-**The five example questions never wait on a model.** Four have [saved answers](data/examples.json), drafted by the model, then edited and checked against the passages they cite. The CS 1501 one quotes SCI’s published rule. Each saved answer stores a fingerprint of its passages. If Pitt’s text changes, the app stops using that answer and a test asks for a new review.
+**The five example questions never wait on a model.** Four have [saved answers](data/examples.json), drafted by the model, then edited and checked against the passages they cite. The CS 1501 one quotes SCI’s published rule. Each saved answer stores a fingerprint of its passages. If Pitt’s text changes, the app stops using that answer and a test asks for a new review. Three more questions that models answered badly, including “What grade do I need to pass a class?”, have reviewed answers that also match rewordings.
 
 **When the evidence runs out**, the app can give a partial answer, flag conflicting sources or say it found no match. If both models time out, hit a quota or return an invalid answer, students can still read the retrieved passages in **Sources only** mode.
 
@@ -46,6 +46,8 @@ The [benchmark](evaluation/questions.csv) has 10 development questions and 20 he
 | BM25 with course normalization, curated terms and filtering | **13 / 14** |
 
 The missed question asked for the “credit value” of CS 1550. The lookup recognized “credits” but missed the singular. After that fix, the same set scored 14/14 in a regression run. The original 13/14 is the fair comparison. This small benchmark measures retrieval only. A model can still misinterpret a passage.
+
+A separate list of [43 coverage questions](evaluation/coverage.json), 12 of them asked by a Pitt CS student in their own words, runs as a test. It was written while the collection was growing, so it guards against regressions and is not a score.
 
 [Read the methodology](evaluation/README.md) · [First run](evaluation/first-run.json) · [Regression run](evaluation/retest.json)
 
@@ -123,7 +125,9 @@ The policy checker flags changed wording for manual review. It never overwrites 
 
 ## Coverage and privacy
 
-The December 25, 2026 snapshot covers **62 undergraduate CS course listings** and **55 passages from 17 policy and support documents** for the Pittsburgh campus. Calendar coverage includes selected Fall 2026 and Spring 2027 dates. One Registrar FAQ passage is excluded from search pending review.
+The December 25, 2026 snapshot covers **62 undergraduate CS course listings** and **144 passages from 44 policy and support documents** for the Pittsburgh campus: SCI’s student pages, plus the University rules that affect a CS degree, such as grading, academic standing, incompletes, registration, transfer credit and campus jobs. Calendar coverage runs from Fall 2026 to registration for Fall 2027.
+
+Financial aid, scholarships, study abroad and AP score charts are missing because those Pitt sites block automated readers. Questions about how hard a course is, or how courses connect, point to the [Pitt CS Wiki](https://pittcs.wiki/guides/academics/scheduling). It is labeled as student-run and never used as evidence for a Pitt rule.
 
 Course rules come from SCI listings. The importer could not reliably access the catalog, so the app cannot confirm catalog equivalencies or individual eligibility. Check the [live schedule](https://courses.sci.pitt.edu/) for seats and [SCI advising](https://www.sci.pitt.edu/student-resources/academic-advising) for approvals and exceptions.
 

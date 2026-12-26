@@ -35,7 +35,11 @@
       "gen ed",
       "secondary field of study",
       "capstone",
-      "residency"
+      "residency",
+      "how many credits to graduate",
+      "graduate",
+      "credits to graduate",
+      "requirements for the cs major"
     ]
   },
   {
@@ -97,7 +101,9 @@
       "math280",
       "math 1180",
       "math1180",
-      "math courses"
+      "math courses",
+      "math classes",
+      "what math do i need"
     ]
   },
   {
@@ -175,7 +181,8 @@
       "cs 0449",
       "cs449",
       "cs 0007",
-      "cs7"
+      "cs7",
+      "requirements for a cs minor"
     ]
   },
   {
@@ -1069,7 +1076,13 @@
       "credit limit",
       "overload",
       "part time",
-      "tuition"
+      "tuition",
+      "how many credits can i take",
+      "credits per semester",
+      "semester",
+      "one semester",
+      "max credits",
+      "maximum credits"
     ]
   },
   {
@@ -1110,7 +1123,7 @@
       },
       {
         "label": "Registrar course repeat FAQ",
-        "url": "https://www.registrar.pitt.edu/course-repeat-policy-frequently-asked-questions"
+        "url": "https://www.registrar.pitt.edu/course-repeat-academic-regulation-frequently-asked-questions"
       }
     ],
     "keywords": [
@@ -1131,30 +1144,6 @@
       "times can i take",
       "first time",
       "maximum attempts"
-    ]
-  },
-  {
-    "id": "registrar-repeat-faq-withdrawal",
-    "title": "Course Repeat Policy — Frequently Asked Questions",
-    "section": "What Counts as an Attempt",
-    "text": "I withdrew from a course. Does that count?\nYes. A withdrawal (W grade) counts as an attempt under the policy. If you enrolled and then withdrew, that counts toward your three-attempt maximum.\nI audited the course. Does that count?\nNo. An audit (N grade) does not count as an attempt.",
-    "url": "https://www.registrar.pitt.edu/course-repeat-policy-frequently-asked-questions",
-    "checked": "2026-12-25",
-    "period": "Effective Fall 2025",
-    "links": [
-      {
-        "label": "Course Repeat regulation (Office of the Provost)",
-        "url": "https://www.provost.pitt.edu/course-repeat"
-      }
-    ],
-    "keywords": [
-      "withdrawal attempt",
-      "w counts",
-      "audit",
-      "n grade",
-      "attempt",
-      "three-attempt maximum",
-      "fall 2026"
     ]
   },
   {
@@ -1201,7 +1190,10 @@
       "navigate",
       "office hours",
       "who is my advisor",
-      "confirm"
+      "confirm",
+      "find my advisor",
+      "my academic advisor",
+      "find my academic advisor"
     ]
   },
   {
@@ -1558,6 +1550,2060 @@
       "final exams",
       "term ends",
       "degrees awarded"
+    ]
+  },
+  {
+    "id": "sci-deans-list",
+    "title": "Dean's List",
+    "section": "Dean's List",
+    "text": "Every term, the School of Computing and Information publishes a Dean's List, to celebrate the exciting academic achievements of our students. The publication schedule is as follows:\nThe Fall Dean’s List will be posted in January\nThe Spring Dean’s List will be posted in June\nThe Summer Dean’s List will be posted in September",
+    "url": "https://www.sci.pitt.edu/student-resources/deans-list",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "deans list",
+      "dean's list",
+      "academic achievement",
+      "honor roll"
+    ]
+  },
+  {
+    "id": "integrity-student-obligations",
+    "title": "Academic Integrity Policy",
+    "section": "Academic Integrity: Student Obligations (page dated: effective August 2018, last revised February 2018)",
+    "text": "a student may be found to have violated this obligation if they:* … Refers during an academic evaluation to materials or sources or employs devices not authorized by the instructor. … Receives assistance during academic evaluation from another person in a manner not authorized by the instructor. … Presents as one’s own, for academic evaluation, the ideas, representations, or words of another person or persons without customary and proper acknowledgement of sources.\nSubmits the work of another person in a manner which represents the work to be one’s own.",
+    "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "academic integrity",
+      "cheating",
+      "cheat",
+      "plagiarism",
+      "copying code",
+      "copy",
+      "honor code",
+      "chatgpt",
+      "copilot",
+      "use ai",
+      "ai tools",
+      "homework",
+      "assignment",
+      "collaboration"
+    ]
+  },
+  {
+    "id": "integrity-process",
+    "title": "Academic Integrity Policy",
+    "section": "Academic Integrity: Student Obligations › Procedures for Adjudication (page dated: effective August 2018, last revised February 2018)",
+    "text": "the instructor will advise the student that they have reason to believe that the student has committed an offense related to academic integrity, and the student will be afforded an opportunity to respond. If the accused student and the instructor accept a specific resolution offered by either of them, the matter shall be considered closed if both parties sign a written agreement to that effect and submit it to the Office of the Dean. … If a resolution between the instructor and the student cannot be reached, a meeting should be scheduled with the student, instructor, and department chair",
+    "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "academic integrity",
+      "accused",
+      "accused of cheating",
+      "cheating",
+      "plagiarism",
+      "violation",
+      "hearing",
+      "process"
+    ]
+  },
+  {
+    "id": "integrity-sanctions",
+    "title": "Academic Integrity Policy",
+    "section": "Sanctions (page dated: effective August 2018, last revised February 2018)",
+    "text": "While all sanctions indicated above may be considered in each particular case, the sanction for a first violation of the Academic Integrity Code will normally be a failing grade in the course. Furthermore, once the Dean’s Office learns of a second offense, even if a sanction has been agreed upon by the instructor and the student, an additional sanction may be imposed by the School. A second violation will normally result in suspension or dismissal from the School.",
+    "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "academic integrity",
+      "caught cheating",
+      "cheating",
+      "plagiarism",
+      "penalty",
+      "punishment",
+      "consequences",
+      "happens"
+    ]
+  },
+  {
+    "id": "integrity-grade-grievance",
+    "title": "Academic Integrity Policy",
+    "section": "Student grievance procedures › Procedures (page dated: effective August 2018, last revised February 2018)",
+    "text": "Serious academic injury includes, but is not necessarily limited to, the awarding of a lower course grade than that which the student has earned or suspension from a class. However, this is not intended to address normal grading decisions of faculty in exercising good-faith professional judgment in evaluating a student’s work.",
+    "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "grade appeal",
+      "appeal a grade",
+      "appeal",
+      "dispute a grade",
+      "unfair grade",
+      "wrong grade",
+      "grievance",
+      "challenge a grade",
+      "professor"
+    ]
+  },
+  {
+    "id": "integrity-grade-grievance-steps",
+    "title": "Academic Integrity Policy",
+    "section": "Student grievance procedures › Procedures › Steps before a hearing (page dated: effective August 2018, last revised February 2018)",
+    "text": "It is the responsibility of the student, before seeking to have a grievance adjudicated, to attempt to resolve the matter by personal conference with the faculty member concerned, and, if such attempts are unavailing, to call the matter to the attention of the Department Chair (or her/his designated representative) for consideration and adjustment by informal means. If unsatisfied with the outcome at that level, the student or faculty member may take the case to the Associate Dean for Academic Programs.",
+    "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "grade appeal",
+      "appeal a grade",
+      "appeal",
+      "dispute a grade",
+      "unfair grade",
+      "wrong grade",
+      "grievance",
+      "challenge a grade",
+      "professor"
+    ]
+  },
+  {
+    "id": "graduation-grades-posted",
+    "title": "Graduation",
+    "section": "Graduation FAQs › When will grades be posted on my record?",
+    "text": "The official grade posting deadline is published in the Academic and Grades Calendars. Instructors have until 11:59 p.m. to submit their grade rosters, and any rosters submitted after 5 p.m. on the day of the deadline may not appear on your record for another 24 hours.",
+    "url": "https://www.sci.pitt.edu/student-resources/graduation",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      }
+    ],
+    "keywords": [
+      "grades posted",
+      "final grades",
+      "when do grades come out",
+      "grade release"
+    ]
+  },
+  {
+    "id": "graduation-no-longer-eligible",
+    "title": "Graduation",
+    "section": "Graduation FAQs › What should I do if I'm no longer eligible to graduate?",
+    "text": "Contact your advisor or department representative. They will assist with withdrawing your graduation application and plotting a new path to degree completion. Course enrollment for the upcoming term will be blocked in the enrollment system until your application is withdrawn, so be sure to reach out to your advisor or department representative as soon as possible.",
+    "url": "https://www.sci.pitt.edu/student-resources/graduation",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "not graduating",
+      "postpone graduation",
+      "delay graduation",
+      "withdraw graduation application",
+      "enrollment blocked"
+    ]
+  },
+  {
+    "id": "graduation-transcript-diploma",
+    "title": "Graduation",
+    "section": "Graduation FAQs › Official transcript and diploma",
+    "text": "Graduation certification review is finalized about four to six weeks after the term ends. After this time, students may request an updated, official transcript through the University Registrar transcript request form. … All diplomas are mailed to students approximately six to eight weeks after the “official date for degrees awarded.”",
+    "url": "https://www.sci.pitt.edu/student-resources/graduation",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Registrar transcript request form",
+        "url": "https://www.registrar.pitt.edu/students/transcriptsverifications"
+      },
+      {
+        "label": "Certified Electronic Diploma",
+        "url": "https://www.registrar.pitt.edu/cediploma"
+      }
+    ],
+    "keywords": [
+      "diploma",
+      "diploma mailed",
+      "final transcript",
+      "degree posted",
+      "when will i receive my diploma"
+    ]
+  },
+  {
+    "id": "graduation-proof-for-employer",
+    "title": "Graduation",
+    "section": "Graduation FAQs › What should I do if an employer requests proof of graduation?",
+    "text": "After grades are posted but before degrees are officially conferred, students may request a graduation progress verification letter from SCI Academic Records by emailing scirecords@pitt.edu. The team will confirm dates of enrollment and the most recent documentation of your degree progress. The letter will NOT state that the degree has been awarded",
+    "url": "https://www.sci.pitt.edu/student-resources/graduation",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "proof of graduation",
+      "employer",
+      "verification letter",
+      "degree verification",
+      "job offer"
+    ]
+  },
+  {
+    "id": "graduation-incomplete-grade",
+    "title": "Graduation",
+    "section": "Graduation FAQs › What if I have an incomplete grade (G or I) in a class but I still want to graduate this term?",
+    "text": "Incomplete coursework needs to be completed in time for the instructor to review and grade the work within two weeks after the last day of your intended graduation term. … Instructors must post a grade change to your student record no later than two weeks after the last day of the student’s intended graduation term. Grade changes submitted later than that date will likely result in a postponement of the student’s graduation to the following term.",
+    "url": "https://www.sci.pitt.edu/student-resources/graduation",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "incomplete",
+      "i grade",
+      "graduating",
+      "graduate with an incomplete",
+      "two weeks"
+    ]
+  },
+  {
+    "id": "orgs-cs-tech",
+    "title": "Student Organizations",
+    "section": "SCI student organizations › CSC, KTP, T4G",
+    "text": "Computer Science Club (CSC)\nAs the largest computer science organization on campus, our mission is to grow and strengthen the student developer community … Kappa Theta Pi (KTP) Professional Fraternity\nThe world's first co-educational professional technology fraternity works to build an active community of students with a shared interest in technology. … Technology for Good (T4G)\nTechnology for Good (T4G) is dedicated to growing the responsible technology community through learning, career growth, and research enrichment.",
+    "url": "https://www.sci.pitt.edu/student-resources/student-organizations",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Computer Science Club",
+        "url": "https://pittcsc.org"
+      }
+    ],
+    "keywords": [
+      "cs clubs",
+      "clubs",
+      "club",
+      "student organizations",
+      "student organization",
+      "join",
+      "get involved",
+      "computer science club",
+      "fraternity"
+    ]
+  },
+  {
+    "id": "orgs-community",
+    "title": "Student Organizations",
+    "section": "SCI student organizations › OASIS, MAC, WiCS, WiCyS, UXD",
+    "text": "OASIS is open to all undergraduate students who are majoring in information science, a related area, or just have an interest in learning more about information science. … MAC is focused on creating an inclusive environment that highlights different minority groups that are underrepresented in the field of technology. … The goal of WiCS is to foster diversity in the field of computing. … As Women in CyberSecurity (WiCyS), we want to create a strong, inclusive community … The UX Design Club (UXD) at Pitt is a student organization dedicated to promoting user experience (UX) and user interface (UI) design.",
+    "url": "https://www.sci.pitt.edu/student-resources/student-organizations",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "WiCS",
+        "url": "https://wics.cs.pitt.edu"
+      }
+    ],
+    "keywords": [
+      "cs clubs",
+      "clubs",
+      "club",
+      "student organizations",
+      "student organization",
+      "join",
+      "get involved",
+      "women in computer science",
+      "cybersecurity",
+      "ux design",
+      "minority association in computing"
+    ]
+  },
+  {
+    "id": "sci-career-services",
+    "title": "Career Services",
+    "section": "Pitt's Career Center is here to help",
+    "text": "They’re ready to help with career planning and exploration, resumes and cover letters, building connections, gaining experience, interview practice, offers and negotiations.\nCareer Central\nExplore careers, learn about internships and networking, find career resources, and more.\nCareer Consulting\nMeet with a career consultant one-on-one for personalized guidance.",
+    "url": "https://www.sci.pitt.edu/student-resources/career-services",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Career Central",
+        "url": "https://careercentral.pitt.edu/"
+      },
+      {
+        "label": "Find your career consultant",
+        "url": "https://careercentral.pitt.edu/resources/find-your-career-consultant/"
+      },
+      {
+        "label": "Alumni-in-Residence",
+        "url": "https://careercentral.pitt.edu/alumni-in-residence/"
+      }
+    ],
+    "keywords": [
+      "career",
+      "career center",
+      "career services",
+      "resume",
+      "cover letter",
+      "interview",
+      "internship",
+      "find an internship",
+      "find a job",
+      "jobs",
+      "job search",
+      "networking",
+      "career fair",
+      "finding jobs",
+      "finding internships",
+      "help finding a job",
+      "career help",
+      "student resources"
+    ]
+  },
+  {
+    "id": "sci-experiential-learning",
+    "title": "Experiential Learning",
+    "section": "Empowered by experience. / Contact Us",
+    "text": "Outside the classroom experiences include internships, co-op, community and civic engagement, research, entrepreneurship, study abroad, and more. … Contact Us\nEmily Bennett\nManager of Experiential Learning\nemb108@pitt.edu",
+    "url": "https://www.sci.pitt.edu/student-resources/experiential-learning",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "experiential learning",
+      "internship",
+      "find an internship",
+      "study abroad",
+      "research",
+      "undergraduate research",
+      "co-op",
+      "who do i contact"
+    ]
+  },
+  {
+    "id": "advising-faculty-mentors",
+    "title": "Academic Advising",
+    "section": "Faculty Mentors",
+    "text": "These professors provide domain-specific advice to undergraduate students. They can help students with career and graduate school mentoring, internship opportunities, research, and capstone approval. Contact your academic advisor to find out your assigned faculty mentor.",
+    "url": "https://www.sci.pitt.edu/student-resources/academic-advising",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "faculty mentor",
+      "mentor",
+      "graduate school advice",
+      "grad school",
+      "research",
+      "undergraduate research",
+      "capstone approval"
+    ]
+  },
+  {
+    "id": "advising-prospective-students",
+    "title": "Academic Advising",
+    "section": "Schedule a Prospective Student Meeting via Navigate360",
+    "text": "Pitt students enrolled in schools other than SCI can meet with us via Zoom or in person.\nAfter choosing \"Undergraduate Advising\" as the type of appointment in Navigate360, start typing and then select \"SCI-Prospective Students\" as the service.",
+    "url": "https://www.sci.pitt.edu/student-resources/academic-advising",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "prospective student",
+      "other school",
+      "dietrich",
+      "engineering student",
+      "thinking about sci",
+      "switch to cs",
+      "transfer into sci"
+    ]
+  },
+  {
+    "id": "sci-transfer-gpa",
+    "title": "Undergraduate Admissions",
+    "section": "Transfer and Second Bachelor's Degree › Eligibility",
+    "text": "The following requirements apply to all students applying for internal transfer,* external transfer, dual-degree declaration, second bachelor’s degree, and readmission. … Complete at least 24 credits with a GPA of at least\n2.75 (Pittsburgh campus) or\n3.00 (Regional campuses, second Pitt bachelor’s, and external transfers)\nFinish the equivalent of the first-year SCI Curriculum with grades of “C” or better in each course. … Please note that these requirements are for eligibility and do not guarantee admission.",
+    "url": "https://www.sci.pitt.edu/admissions/undergraduate-admissions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "transfer into sci",
+      "internal transfer",
+      "switch to cs",
+      "switch schools",
+      "change school",
+      "dietrich",
+      "engineering",
+      "minimum gpa",
+      "transfer gpa",
+      "get into sci",
+      "dual degree",
+      "double degree"
+    ]
+  },
+  {
+    "id": "sci-transfer-courses",
+    "title": "Undergraduate Admissions",
+    "section": "Transfer and Second Bachelor's Degree › First-year SCI curriculum",
+    "text": "Students must complete a course in which they learn to solve programs through algorithmic thinking and programming in a language such as Java, Python, C, or C#. … For Pitt students, common courses include CS 0007, CS 0010, CS 0011, CS 0012, and CMPINF 0401.\nQuantitative Skills:\nStudents must complete two courses. … Introductory Composition:\nStudents must complete a course in which they use composition as a creative form of critical inquiry … Completion of CMPINF 0010: Big Ideas in Computing and Information course is strongly recommended for Pittsburgh campus internal transfer applicants.",
+    "url": "https://www.sci.pitt.edu/admissions/undergraduate-admissions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "transfer into sci",
+      "internal transfer",
+      "transfer courses",
+      "transfer requirements",
+      "first-year curriculum",
+      "dietrich",
+      "switch to cs"
+    ]
+  },
+  {
+    "id": "sci-transfer-deadlines",
+    "title": "Undergraduate Admissions",
+    "section": "Deadlines › Transfer and Second Bachelor's Deadlines",
+    "text": "Fall\nDomestic students: Rolling\nInternational students: April 1\nEarly deadline: March 1\nLate deadline, international students: May 1*\nLate deadline, domestic students: June 15\nSpring\nNo spring entry\nAll students: October 1\nSummer\nNo summer entry\nAll students: February 1 … International students applying for transfer within the University may follow the domestic deadlines.",
+    "url": "https://www.sci.pitt.edu/admissions/undergraduate-admissions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "transfer deadline",
+      "internal transfer deadline",
+      "apply to transfer",
+      "transfer into sci",
+      "application deadline"
+    ]
+  },
+  {
+    "id": "sci-transfer-how-to-start",
+    "title": "Undergraduate Admissions",
+    "section": "Transfer and Second Bachelor's Degree › Internal (including regional) Transfer Students",
+    "text": "Students in Pitt’s undergraduate schools or regional campuses at the University should initiate the process of transferring into an SCI program by submitting an Undergraduate Academic Program / Plan Add / Change form with their current campus’s Records Office or other administrative center.",
+    "url": "https://www.sci.pitt.edu/admissions/undergraduate-admissions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "transfer into sci",
+      "internal transfer",
+      "dietrich",
+      "switch to cs",
+      "change school",
+      "how do i transfer",
+      "form",
+      "regional campus"
+    ]
+  },
+  {
+    "id": "sci-dual-degree",
+    "title": "Undergraduate Admissions",
+    "section": "Transfer and Second Bachelor's Degree › Dual Degrees",
+    "text": "Students in Pitt’s undergraduate schools may pursue more than one undergraduate degree within the University simultaneously. Students wishing to apply for a dual degree with SCI should confer with their academic advisor. When ready to apply, they should initiate the process by submitting an Undergraduate Academic Program / Plan Add / Change form with their current school’s Records Office or other administrative center.",
+    "url": "https://www.sci.pitt.edu/admissions/undergraduate-admissions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "dual degree",
+      "double degree",
+      "two degrees",
+      "double major"
+    ]
+  },
+  {
+    "id": "sci-reinstatement",
+    "title": "Undergraduate Admissions",
+    "section": "Reinstatement",
+    "text": "Reinstatements are reviewed on a rolling basis and must be submitted by the end of classes in the previous term. … Students who have left the University for one calendar year or more (whether of their own volition or as a result of a suspension), who did not complete work at another institution, and who wish to continue their studies must apply for reinstatement through the school.",
+    "url": "https://www.sci.pitt.edu/admissions/undergraduate-admissions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "reinstatement",
+      "come back",
+      "return to pitt",
+      "time off",
+      "leave of absence",
+      "gap year",
+      "suspension",
+      "readmission"
+    ]
+  },
+  {
+    "id": "forms-declare-minor",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Declare or Change a Minor",
+    "text": "To declare or change a Minor within SCI, fill out the Undergraduate Minor Declaration/Change Form.\nAny addition or change to a Minor will be active within the term.\nPlease be advised that Minors should be declared before a student applies for Graduation.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Undergraduate Minor Declaration/Change Form",
+        "url": "https://powerforms.docusign.net/2350c22e-f9eb-411f-a445-7fa54ba386f2?env=na2&acct=5f235d73-8911-4785-9715-399671fb99eb"
+      }
+    ],
+    "keywords": [
+      "declare a minor",
+      "cs minor",
+      "add a minor",
+      "change minor",
+      "computer science minor"
+    ]
+  },
+  {
+    "id": "forms-gen-ed-best-fit",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Fulfill a General Education Requirement",
+    "text": "If a class is approved to fulfill two General Education Requirements and you want to change the requirement that the class fulfills, complete a Best Fit Form. … This form will not allow a course to count towards a general education requirement without formal approval.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Best Fit Form",
+        "url": "https://sciatpitt.wufoo.com/forms/quc3enq1g7pa90/"
+      }
+    ],
+    "keywords": [
+      "gen ed",
+      "gen eds",
+      "general education",
+      "ger",
+      "best fit form"
+    ]
+  },
+  {
+    "id": "forms-cross-registration",
+    "title": "Undergraduate Forms",
+    "section": "I need to... › Cross-register for a Course (PCHE Cross-Registration Request)",
+    "text": "Students who are interested in enrolling in a course at a PCHE institution must submit the advisor signed PCHE Cross Registration Form to SCI Academic Records by the deadline determined by the University of Pittsburgh Registrar's office.",
+    "url": "https://www.sci.pitt.edu/student-resources/undergraduate-forms",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "PCHE Cross Registration Form",
+        "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PCHE_Cross_Registration_Form.pdf"
+      }
+    ],
+    "keywords": [
+      "cross register",
+      "cross registration",
+      "cmu",
+      "carnegie mellon",
+      "pche",
+      "duquesne",
+      "class at another school"
+    ]
+  },
+  {
+    "id": "appeals-time-conflict",
+    "title": "Student Appeals",
+    "section": "Undergraduate Students › Course Enrollment-related Appeals › Course Time Conflict",
+    "text": "Students may appeal to enroll in two courses that overlap in time, creating a conflict.\nRequired supplemental materials:\nEnrollment worksheet documenting proposed enrollment plan\nApproval from the instructor of each conflicting course",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "time conflict",
+      "schedule conflict",
+      "overlapping classes",
+      "two classes at the same time"
+    ]
+  },
+  {
+    "id": "appeals-gen-ed-substitution",
+    "title": "Student Appeals",
+    "section": "Undergraduate Students › Degree Requirement-related Appeals › General Education Requirement",
+    "text": "Students may appeal to fulfill a GER with a course that is not currently approved for the GER.\nRequired supplemental materials:\nSyllabus for the course that is being requested\nJustification for the substitution in lieu of an approved course",
+    "url": "https://www.sci.pitt.edu/student-resources/student-appeals#undergrad",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "gen ed",
+      "gen eds",
+      "general education",
+      "ger",
+      "substitute",
+      "substitution"
+    ]
+  },
+  {
+    "id": "standing-good",
+    "title": "Academic Standing for Undergraduate Students (Office of the Provost)",
+    "section": "III. Regulation › Good Academic Standing",
+    "text": "To be in Good Academic Standing, students are expected to maintain a cumulative GPA and term GPA of 2.0 or above during each term of enrollment. Any student not on Academic Notice, Academic Leave, or Academic Dismissal will be in Good Academic Standing.",
+    "url": "https://www.provost.pitt.edu/academic-standing-undergraduate-students",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2026",
+    "links": [
+      {
+        "label": "Academic Standing regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Academic-Standing-UG-2025.pdf"
+      }
+    ],
+    "keywords": [
+      "academic standing",
+      "academic probation",
+      "probation",
+      "bad grades",
+      "low gpa",
+      "good standing",
+      "minimum gpa",
+      "gpa requirement"
+    ]
+  },
+  {
+    "id": "standing-review",
+    "title": "Academic Standing for Undergraduate Students (Office of the Provost)",
+    "section": "III. Regulation › Academic Review",
+    "text": "A student on Academic Review maintains Good Academic Standing.\nA student with a term GPA below 2.0, or more than one unresolved incomplete grade, or who fails to fulfill a specific academic program requirement will receive an Academic Review.",
+    "url": "https://www.provost.pitt.edu/academic-standing-undergraduate-students",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2026",
+    "links": [
+      {
+        "label": "Academic Standing regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Academic-Standing-UG-2025.pdf"
+      }
+    ],
+    "keywords": [
+      "academic standing",
+      "academic probation",
+      "probation",
+      "bad grades",
+      "low gpa",
+      "academic review",
+      "academic warning",
+      "warning",
+      "term gpa below 2.0"
+    ]
+  },
+  {
+    "id": "standing-notice",
+    "title": "Academic Standing for Undergraduate Students (Office of the Provost)",
+    "section": "III. Regulation › Academic Notice",
+    "text": "After receiving one Academic Review, if a student’s cumulative GPA falls below 2.0, the student is not in Good Academic Standing and will be placed on Academic Notice. To return to Good Academic Standing, a student must achieve a cumulative GPA of greater than 2.0. … Students on Academic Notice will be required to meet with a designee of their Dean’s or Campus President’s Office and will be provided with an academic improvement plan",
+    "url": "https://www.provost.pitt.edu/academic-standing-undergraduate-students",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2026",
+    "links": [
+      {
+        "label": "Academic Standing regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Academic-Standing-UG-2025.pdf"
+      }
+    ],
+    "keywords": [
+      "academic standing",
+      "academic probation",
+      "probation",
+      "bad grades",
+      "low gpa",
+      "academic notice",
+      "cumulative gpa below 2.0",
+      "improvement plan"
+    ]
+  },
+  {
+    "id": "standing-leave",
+    "title": "Academic Standing for Undergraduate Students (Office of the Provost)",
+    "section": "III. Regulation › Academic Leave",
+    "text": "Students on Academic Notice who earn a term GPA below 2.0 or fail to satisfy their academic improvement plan by the specified deadline will be subject to Academic Leave. Upon being placed on Academic Leave, students are not eligible to re-enroll for a time period determined by their Dean’s or Campus President’s Office, not to exceed one calendar year. … Following Academic Leave, students are required to apply for reinstatement.",
+    "url": "https://www.provost.pitt.edu/academic-standing-undergraduate-students",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2026",
+    "links": [
+      {
+        "label": "Academic Standing regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Academic-Standing-UG-2025.pdf"
+      }
+    ],
+    "keywords": [
+      "academic standing",
+      "academic leave",
+      "suspension",
+      "suspended",
+      "academic suspension",
+      "kicked out"
+    ]
+  },
+  {
+    "id": "standing-dismissal",
+    "title": "Academic Standing for Undergraduate Students (Office of the Provost)",
+    "section": "III. Regulation › Academic Dismissal",
+    "text": "Students who have been reinstated from Academic Leave must earn a GPA of at least 2.0 for each term that they enroll until they have achieved a cumulative GPA of 2.0. If a student fails to earn a 2.0 term GPA, they are subject to Academic Dismissal by their Dean’s or Campus President’s Office. Academic Dismissal is a final action.",
+    "url": "https://www.provost.pitt.edu/academic-standing-undergraduate-students",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2026",
+    "links": [
+      {
+        "label": "Academic Standing regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Academic-Standing-UG-2025.pdf"
+      }
+    ],
+    "keywords": [
+      "academic standing",
+      "academic dismissal",
+      "dismissal",
+      "dismissed",
+      "expelled",
+      "kicked out"
+    ]
+  },
+  {
+    "id": "standing-probation-renamed",
+    "title": "Academic Regulations (Office of the Provost)",
+    "section": "Changes to Academic Regulations",
+    "text": "Discontinued Regulation\nNow Contained within This Regulation\nAcademic Probation/Dismissal\nAcademic Standing for Graduate and Professional Students\nAcademic Standing for Undergraduate Students",
+    "url": "https://www.provost.pitt.edu/regulations-guidelines/academic-regulations",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Academic Standing for Undergraduate Students",
+        "url": "https://www.provost.pitt.edu/academic-standing-undergraduate-students"
+      }
+    ],
+    "keywords": [
+      "academic probation",
+      "probation",
+      "what is academic probation"
+    ]
+  },
+  {
+    "id": "advanced-standing-tests",
+    "title": "Advanced Standing Credits (Office of the Provost)",
+    "section": "II. Regulation › Standardized Tests",
+    "text": "Standardized Tests\n- credit earned through standardized examinations such as the College Level Examination Program (CLEP), Occupational Competency, ACT-PEP Challenge, and Advanced Placement Exams. … Acceptance and posting of advanced standing credits by the University does not necessarily imply that all credits posted to a student’s academic record will satisfy specific degree requirements within the student’s program of study.",
+    "url": "https://www.provost.pitt.edu/advanced-standing-credits",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025",
+    "links": [
+      {
+        "label": "Advanced Standing Credits Regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Advanced-Standing-2025.pdf"
+      }
+    ],
+    "keywords": [
+      "ap credit",
+      "ap credits",
+      "ap exam",
+      "ap score",
+      "ap",
+      "ap computer science",
+      "advanced placement",
+      "clep",
+      "test credit",
+      "high school credit"
+    ]
+  },
+  {
+    "id": "advanced-standing-transfer",
+    "title": "Advanced Standing Credits (Office of the Provost)",
+    "section": "II. Regulation › Undergraduate Programs",
+    "text": "For undergraduate programs, the maximum number of advanced standing credits applied toward completion of a degree may not exceed 75% of the credits needed for the degree. … Students enrolled at the University of Pittsburgh should contact the appropriate office within their school of enrollment to ensure the equivalency and applicability of any transfer credit prior to enrolling at another institution.\nGrade Requirements:\nA grade of “C” or higher is required for the acceptance of individual course transfer credit at the undergraduate level.",
+    "url": "https://www.provost.pitt.edu/advanced-standing-credits",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025",
+    "links": [
+      {
+        "label": "Advanced Standing Credits Regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Advanced-Standing-2025.pdf"
+      }
+    ],
+    "keywords": [
+      "transfer credits",
+      "transfer credit",
+      "community college",
+      "ccac",
+      "class at another college",
+      "summer class elsewhere",
+      "minimum grade to transfer"
+    ]
+  },
+  {
+    "id": "incomplete-when",
+    "title": "Incomplete Grade (Office of the Provost)",
+    "section": "II. Regulation › When an I grade is appropriate",
+    "text": "The assignment of an incomplete grade is appropriate if the student:\nhas been making satisfactory progress in the course;\nhas been active in the course; and\nis able to independently complete the remaining requirements without attending additional classes beyond the term or receiving additional instruction.",
+    "url": "https://www.provost.pitt.edu/incomplete-grade",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2026",
+    "links": [
+      {
+        "label": "Incomplete Grade Regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Incomplete-Grade-2026.pdf"
+      }
+    ],
+    "keywords": [
+      "incomplete",
+      "incomplete grade",
+      "i grade",
+      "g grade",
+      "get an incomplete",
+      "ask for an incomplete",
+      "unfinished work",
+      "extension"
+    ]
+  },
+  {
+    "id": "incomplete-deadline",
+    "title": "Incomplete Grade (Office of the Provost)",
+    "section": "II. Regulation › Completion deadline and lapse grade",
+    "text": "The completion deadline should take into account the work to be completed and any other mitigating factors, and it must be no longer than one year beyond the end of the term in which the class was taken. … If the work is not completed and a final grade is not submitted by the deadline, the incomplete will automatically be replaced by the lapse grade.",
+    "url": "https://www.provost.pitt.edu/incomplete-grade",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2026",
+    "links": [
+      {
+        "label": "Incomplete Grade Regulation (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/AR-Incomplete-Grade-2026.pdf"
+      }
+    ],
+    "keywords": [
+      "incomplete",
+      "incomplete grade",
+      "i grade",
+      "g grade",
+      "how long",
+      "finish an incomplete",
+      "lapse grade"
+    ]
+  },
+  {
+    "id": "registrar-incomplete-graduating",
+    "title": "Incomplete Grades (Registrar)",
+    "section": "Students › I'm graduating this term. Does that change my deadline?",
+    "text": "If you plan to graduate at the end of the current term, the Lapse Deadline on any \"I\" grade cannot be set more than one week beyond the end of that term. You will not be able to graduate with an unresolved \"I\" on your record, even if the course isn't required for your degree.",
+    "url": "https://www.registrar.pitt.edu/faculty-staff/incomplete-grades",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2026",
+    "links": [
+      {
+        "label": "Incomplete Grade Regulation",
+        "url": "https://www.provost.pitt.edu/incomplete-grade"
+      }
+    ],
+    "keywords": [
+      "incomplete",
+      "i grade",
+      "graduating",
+      "graduate with an incomplete",
+      "one week"
+    ]
+  },
+  {
+    "id": "registrar-incomplete-plan",
+    "title": "Incomplete Grades (Registrar)",
+    "section": "Students › Work completion date and written agreement",
+    "text": "Your actual due date is the Student Work Completion Date your instructor sets in the I-Grade Completion Plan, not the Lapse Deadline. … You and your instructor are required to document your agreement in writing, including the outstanding coursework, your Student Work Completion Date, and the grade that will result if the work is not completed.",
+    "url": "https://www.registrar.pitt.edu/faculty-staff/incomplete-grades",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2026",
+    "links": [
+      {
+        "label": "Incomplete Grade Regulation",
+        "url": "https://www.provost.pitt.edu/incomplete-grade"
+      }
+    ],
+    "keywords": [
+      "incomplete",
+      "incomplete grade",
+      "i grade",
+      "completion plan",
+      "due date",
+      "sign",
+      "agreement"
+    ]
+  },
+  {
+    "id": "overlap-double-major",
+    "title": "Credential Overlap (Office of the Provost)",
+    "section": "III. Regulation › Concurrent Pathways",
+    "text": "the student must complete all approved requirements for each degree or credential. … Credit overlap between degrees or credentials completed at the same academic career level via a concurrent pathway is permissible. … Students may pursue two independent degrees simultaneously in two different schools or campuses within the University or two different departments within the same school.",
+    "url": "https://www.provost.pitt.edu/credential-overlap",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025",
+    "links": [],
+    "keywords": [
+      "double major",
+      "dual major",
+      "two majors",
+      "second major",
+      "double count",
+      "double dip",
+      "count for both",
+      "overlap"
+    ]
+  },
+  {
+    "id": "overlap-accelerated-masters",
+    "title": "Credential Overlap (Office of the Provost)",
+    "section": "III. Regulation › Accelerated Pathways",
+    "text": "Accelerated Bachelors/Graduate (for example, “4+1”) programs allow students to complete two sequential degrees on an accelerated timeline. Students enrolled in an Accelerated Bachelors/Graduate program may, in their final year of undergraduate study, take a limited amount of graduate coursework that satisfies both undergraduate and graduate requirements. Typically, no more than 40% of the credits towards the graduate degree may be taken during the final year of undergraduate study.",
+    "url": "https://www.provost.pitt.edu/credential-overlap",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025",
+    "links": [],
+    "keywords": [
+      "accelerated masters",
+      "accelerated master's",
+      "4+1",
+      "bs ms",
+      "masters",
+      "ms in cs",
+      "five year"
+    ]
+  },
+  {
+    "id": "overlap-graduate-courses",
+    "title": "Credential Overlap (Office of the Provost)",
+    "section": "III. Regulation › Sequential Pathways › Counting Graduate Courses Toward the Undergraduate Degree",
+    "text": "Undergraduate students with sufficient preparation are permitted to enroll in graduate courses following procedures determined by each school. The graduate credits earned may be counted toward the undergraduate degree if approved by the student’s school.",
+    "url": "https://www.provost.pitt.edu/credential-overlap",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025",
+    "links": [],
+    "keywords": [
+      "graduate course",
+      "graduate courses",
+      "grad class",
+      "grad courses",
+      "2000 level",
+      "undergraduate in graduate class"
+    ]
+  },
+  {
+    "id": "grading-points",
+    "title": "University Grading (Office of the Provost)",
+    "section": "I. Grades and Symbols › Grade points",
+    "text": "A+ | 4.00\nA | 4.00: Superior Attainment at Undergraduate and Graduate/Professional levels\nA- | 3.75\nB+ | 3.25\nB | 3.00: Meritorious Attainment for Undergraduate; Adequate Attainment for Graduate/Professional\nB- | 2.75\nC+ | 2.25\nC | 2.00: Adequate Attainment for Undergraduate; Minimal Attainment for Graduate/Professional\nC- | 1.75\nD+ | 1.25\nD | 1.00: Minimal Attainment for Undergraduate\nD- | 0.75\nF | 0.00: Failure",
+    "url": "https://www.provost.pitt.edu/university-grading",
+    "checked": "2026-12-25",
+    "period": "Effective May 1, 2024 · updated August 24, 2026",
+    "links": [
+      {
+        "label": "University Grading (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/University-Grading-UPDATE-08-26-UA.pdf"
+      }
+    ],
+    "keywords": [
+      "grade points",
+      "gpa scale",
+      "gpa calculation",
+      "how is gpa calculated",
+      "letter grade",
+      "quality points",
+      "worth",
+      "pass a class",
+      "passing grade",
+      "pass",
+      "what grade do i need",
+      "failing grade"
+    ]
+  },
+  {
+    "id": "grading-s-nc",
+    "title": "University Grading (Office of the Provost)",
+    "section": "II. Grading Bases and Student Options › S/NC Grade Option",
+    "text": "Under this option, a student who does satisfactory work (a grade of C or better for undergraduate level and B or better for graduate level) in a course receives the grade of S. If the student’s work is not satisfactory … the grade of NC (No Credit) is given. Courses for which an S is received are counted toward graduation but are not computed in the GPA. Courses in which an NC is received are counted toward neither graduation nor the GPA.",
+    "url": "https://www.provost.pitt.edu/university-grading",
+    "checked": "2026-12-25",
+    "period": "Effective May 1, 2024 · updated August 24, 2026",
+    "links": [
+      {
+        "label": "University Grading (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/University-Grading-UPDATE-08-26-UA.pdf"
+      }
+    ],
+    "keywords": [
+      "pass fail",
+      "pass/fail",
+      "pass a class",
+      "s/nc",
+      "s nc",
+      "satisfactory no credit",
+      "take a class pass fail",
+      "affect gpa"
+    ]
+  },
+  {
+    "id": "grading-basis-deadline",
+    "title": "University Grading (Office of the Provost)",
+    "section": "II. Grading Bases and Student Options › Deadline to change grade basis or audit",
+    "text": "Any student who chooses to change their grade basis or to audit a class must submit their request to the academic center offering the course by the deadlines established by that academic center and no later than the point when one fourth (25%) of the term or session has been completed. Examples include the following.\nTerm/Session\nStudent Deadline\nFall and Spring Terms\nClass day 20 of the term",
+    "url": "https://www.provost.pitt.edu/university-grading",
+    "checked": "2026-12-25",
+    "period": "Effective May 1, 2024 · updated August 24, 2026",
+    "links": [
+      {
+        "label": "University Grading (PDF)",
+        "url": "https://www.provost.pitt.edu/sites/default/files/assets/University-Grading-UPDATE-08-26-UA.pdf"
+      }
+    ],
+    "keywords": [
+      "pass fail",
+      "pass/fail",
+      "s/nc",
+      "grade option deadline",
+      "audit deadline",
+      "change grade basis",
+      "class day 20"
+    ]
+  },
+  {
+    "id": "registrar-enrollment-appointments",
+    "title": "Enrollment",
+    "section": "Enrollment Resources & Information › Enrollment Appointments",
+    "text": "The enrollment appointment is the day and time when a student can begin enrolling. … Students can view their enrollment appointment date and time in Enrollment > Enrollment Dates in CX or Student Center in PeopleSoft Classic.\nEnrollment appointments are assigned according to credits earned and not by student classification. … Enrollment appointments are not assigned for the summer term; students can begin enrolling on the first day of the summer term open enrollment period.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "registration",
+      "register",
+      "register for classes",
+      "registration date",
+      "sign up for classes",
+      "schedule classes",
+      "enrollment appointment",
+      "when can i register"
+    ]
+  },
+  {
+    "id": "registrar-holds",
+    "title": "Enrollment",
+    "section": "Enroll in Five Steps › Step 1: Clear Holds and Find Enrollment Appointment",
+    "text": "Academic Advising Holds (ADV) are automatically placed by the Office of the University Registrar each term for students and must be lifted by a student's advisor or departmental administrator before enrollment can take place. Contact your advisor or departmental administrator directly for assistance with advising hold removals.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "hold",
+      "holds",
+      "advising hold",
+      "remove a hold",
+      "registration hold",
+      "can't register",
+      "blocked from enrolling"
+    ]
+  },
+  {
+    "id": "registrar-advisement-report",
+    "title": "Enrollment",
+    "section": "Enrollment Resources & Information › Academic Record/Advisement Report",
+    "text": "The Academic Advisement Report (AAR) is an interactive graduation audit tool that helps students, and their advisors see their progress towards graduation. The AAR showing courses that a student has taken, and which are still required.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "advisement report",
+      "aar",
+      "degree progress",
+      "degree audit",
+      "what classes do i have left",
+      "remaining requirements",
+      "on track"
+    ]
+  },
+  {
+    "id": "registrar-auditing",
+    "title": "Enrollment",
+    "section": "Enrollment Resources & Information › Grading Options & Course Auditing",
+    "text": "Auditing a course results in no quality points, credit hours toward graduation, or GPA impact. … To audit a course, students must enroll in the course, pay tuition for the course, and visit the Dean’s Office of the school offering the course to fill out a Grade Option/Audit Request Form.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": "Effective Spring 2026",
+    "links": [
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "audit",
+      "audit a class",
+      "audit a course",
+      "sit in on a class"
+    ]
+  },
+  {
+    "id": "registrar-permission-numbers",
+    "title": "Enrollment",
+    "section": "Enrollment Resources & Information › Permission Numbers",
+    "text": "You may be blocked from enrolling in a course due to required course requisites, special permissions, and career levels (undergraduate vs. graduate).\nTo override these, students must obtain permission numbers from the departments offering the courses. … Permission Numbers should never be used to add a student into a course that is closed and has an active waitlist.",
+    "url": "https://www.registrar.pitt.edu/enrollment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "permission number",
+      "permission numbers",
+      "full class",
+      "closed class",
+      "override",
+      "blocked",
+      "prerequisite override"
+    ]
+  },
+  {
+    "id": "waitlist-how-it-works",
+    "title": "Waitlist Frequently Asked Questions",
+    "section": "How does the waitlist process work?",
+    "text": "When seats become available in a closed class section, the class remains closed until a process runs that automatically enrolls students from the waitlist. … If a student does not meet the criteria to enroll in the class, the process will select the next student on the waitlist according to their position number. … The process will run hourly from the first day of registration until 11:59 p.m. on the last day to add or drop classes.",
+    "url": "https://www.registrar.pitt.edu/enrollment/waitlist-frequently-asked-questions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "waitlist",
+      "wait list",
+      "waiting list",
+      "full class",
+      "closed class",
+      "get off the waitlist"
+    ]
+  },
+  {
+    "id": "waitlist-join",
+    "title": "Waitlist Frequently Asked Questions",
+    "section": "Joining a waitlist: dates and limits",
+    "text": "Students cannot get on a waitlist until their enrollment appointment or open enrollment has begun.\nThe last day to get on a waitlist for a class will be 11:59 p.m., the day before the add/drop deadline. … Students can waitlist for up to 8 units at a time within a term.",
+    "url": "https://www.registrar.pitt.edu/enrollment/waitlist-frequently-asked-questions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "waitlist",
+      "wait list",
+      "waiting list",
+      "join the waitlist",
+      "get on a waitlist",
+      "full class",
+      "waitlist deadline",
+      "waitlist limit",
+      "8 credits"
+    ]
+  },
+  {
+    "id": "waitlist-position",
+    "title": "Waitlist Frequently Asked Questions",
+    "section": "How can I see my current waitlist position if I've waitlisted for a class?",
+    "text": "In PeopleSoft/Highpoint CX, access Enrollment and select the View Waitlist menu item.\nYou will be able to see all of your waitlisted classes and your current waitlist position.",
+    "url": "https://www.registrar.pitt.edu/enrollment/waitlist-frequently-asked-questions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "waitlist",
+      "waitlist position",
+      "waitlist number",
+      "where am i on the waitlist"
+    ]
+  },
+  {
+    "id": "waitlist-passed-over",
+    "title": "Waitlist Frequently Asked Questions",
+    "section": "What will prevent students from being enrolled in a class while on the waitlist?",
+    "text": "Students will not be enrolled from the waitlist if any of the following occur:\nAdding the waitlisted class will exceed the maximum number of units for which students can be enrolled.\nThe waitlisted class presents a time scheduling conflict with another class in which they are already enrolled.\nStudent is still enrolled in another section of that class.",
+    "url": "https://www.registrar.pitt.edu/enrollment/waitlist-frequently-asked-questions",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "waitlist",
+      "skipped on the waitlist",
+      "passed over",
+      "not enrolled from waitlist",
+      "time conflict"
+    ]
+  },
+  {
+    "id": "registrar-repeat-faq-attempts",
+    "title": "Course Repeat Academic Regulation — Frequently Asked Questions",
+    "section": "What Counts as an Attempt",
+    "text": "A withdrawal (W grade) counts as an attempt under the academic regulation. … An audit (N grade) does not count as an attempt. … A Resignation (R grade) does not count as an attempt. … An Incomplete (I grade) or Unfinished (G grade) counts as an attempt, even if it has not yet lapsed to a final grade.",
+    "url": "https://www.registrar.pitt.edu/course-repeat-academic-regulation-frequently-asked-questions",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025 · applies to Fall 2026 and Spring 2027",
+    "links": [
+      {
+        "label": "Course Repeat regulation (Office of the Provost)",
+        "url": "https://www.provost.pitt.edu/course-repeat"
+      }
+    ],
+    "keywords": [
+      "withdrawal attempt",
+      "w counts",
+      "audit",
+      "n grade",
+      "r grade",
+      "incomplete",
+      "attempt",
+      "three-attempt maximum"
+    ]
+  },
+  {
+    "id": "registrar-repeat-faq-gpa",
+    "title": "Course Repeat Academic Regulation — Frequently Asked Questions",
+    "section": "Grades and GPA",
+    "text": "The grade from your most recent attempt is used in GPA calculations. Your prior attempt grades are excluded from GPA but remain on your transcript. … If you retake a course and earn a lower grade, that lower grade replaces the prior one in your GPA.",
+    "url": "https://www.registrar.pitt.edu/course-repeat-academic-regulation-frequently-asked-questions",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025 · applies to Fall 2026 and Spring 2027",
+    "links": [
+      {
+        "label": "Course Repeat regulation (Office of the Provost)",
+        "url": "https://www.provost.pitt.edu/course-repeat"
+      }
+    ],
+    "keywords": [
+      "retake",
+      "retake a class",
+      "repeat a class",
+      "replace a grade",
+      "failed a class",
+      "fail a class",
+      "failing",
+      "fail",
+      "gpa after repeating",
+      "grade replacement"
+    ]
+  },
+  {
+    "id": "registrar-repeat-faq-elsewhere",
+    "title": "Course Repeat Academic Regulation — Frequently Asked Questions",
+    "section": "What Counts as an Attempt › Equivalent courses at another campus or institution",
+    "text": "Attempts at any University of Pittsburgh campus count toward your total. … Under the academic regulation, courses repeated at another institution cannot be accepted as grade replacement at Pitt regardless.",
+    "url": "https://www.registrar.pitt.edu/course-repeat-academic-regulation-frequently-asked-questions",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025 · applies to Fall 2026 and Spring 2027",
+    "links": [
+      {
+        "label": "Course Repeat regulation (Office of the Provost)",
+        "url": "https://www.provost.pitt.edu/course-repeat"
+      }
+    ],
+    "keywords": [
+      "retake elsewhere",
+      "retake at community college",
+      "repeat at another school",
+      "ccac"
+    ]
+  },
+  {
+    "id": "registrar-transfer-current-students",
+    "title": "Transfer & Advanced Standing Support",
+    "section": "Current Students",
+    "text": "If you are a current student at the University of Pittsburgh wishing to take a course at another institution, you should contact your Dean's Office prior to registering for it. Your advisor and Dean's Office can help you determine any limitations and whether the external course will fulfill your specific degree requirements.",
+    "url": "https://www.registrar.pitt.edu/transfer-credit-and-advanced-standing-support",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "transfer credits",
+      "transfer credit",
+      "community college",
+      "ccac",
+      "class at another college",
+      "summer class elsewhere",
+      "equivalency"
+    ]
+  },
+  {
+    "id": "exams-conflict-who",
+    "title": "Final Exams",
+    "section": "Final Exam Conflict Accommodation Guidelines & Procedures › Who qualifies?",
+    "text": "Students who have either two final exams scheduled at the same time, or three or more final exams within a rolling 24-hour period, and who submit the accommodation request by the Monitored Withdrawal Deadline for the term. … If no instructor voluntarily offers an alternative time, the instructor of the course in the middle time slot of the conflict is required to schedule one.",
+    "url": "https://www.registrar.pitt.edu/final-exams",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "final exam conflict",
+      "exam conflict",
+      "three finals",
+      "three finals in one day",
+      "two finals at the same time",
+      "back to back finals",
+      "reschedule a final"
+    ]
+  },
+  {
+    "id": "exams-conflict-how",
+    "title": "Final Exams",
+    "section": "Final Exam Conflict Accommodation Guidelines & Procedures › How to initiate the process",
+    "text": "Download and complete the Final Exam Conflict Accommodation Form and take it to each affected instructor to request a change in exam time. … Return the fully signed form to the Office of the University Registrar by the Monitored Withdrawal Deadline for the term.",
+    "url": "https://www.registrar.pitt.edu/final-exams",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "final exam conflict",
+      "exam conflict",
+      "conflict form",
+      "reschedule a final",
+      "move a final"
+    ]
+  },
+  {
+    "id": "exams-schedule",
+    "title": "Final Exams",
+    "section": "General Frequently Asked Questions › When are final exams held?",
+    "text": "Final exams are held during the final week of the term for both graduate and undergraduate courses. For the undergraduate final exam schedule, refer to your Schedule in PeopleSoft HighPoint Campus Experience (CX) under\nSchedule > Class Exams. Final exam dates and times are often posted 8–9 weeks after the start of a term.",
+    "url": "https://www.registrar.pitt.edu/final-exams",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "final exam schedule",
+      "finals schedule",
+      "when is my final",
+      "exam time",
+      "finals week"
+    ]
+  },
+  {
+    "id": "registrar-transcripts",
+    "title": "Transcripts & Verification",
+    "section": "Order Transcripts & Enrollment Verification",
+    "text": "Current and former students can order transcripts and enrollment verifications online. Currently enrolled students can also view, print or download their academic record/unofficial transcript within PeopleSoft classic or HighPoint CX.",
+    "url": "https://www.registrar.pitt.edu/transcripts-verification",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "transcript",
+      "transcripts",
+      "official transcript",
+      "unofficial transcript",
+      "order a transcript",
+      "enrollment verification",
+      "proof of enrollment"
+    ]
+  },
+  {
+    "id": "registrar-honors",
+    "title": "Degree Conferral (Graduation) and Diplomas",
+    "section": "Applying for Graduation › Graduation with Honors",
+    "text": "To be eligible, a student must complete at least 60 letter-graded credits at the University of Pittsburgh. All degree-related coursework completed at the University is calculated in the grade point average (GPA), and GPAs are not rounded up. Receipt of University honors is based on having obtained the following grade point average at graduation:\nSumma Cum Laude: 3.75\nMagna Cum Laude: 3.50\nCum Laude: 3.25",
+    "url": "https://www.registrar.pitt.edu/graduation-diplomas",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "honors",
+      "graduate with honors",
+      "latin honors",
+      "cum laude",
+      "magna",
+      "summa",
+      "gpa for honors"
+    ]
+  },
+  {
+    "id": "registrar-cross-registration",
+    "title": "PCHE Cross Registration",
+    "section": "Cross Registration Eligibility Requirements",
+    "text": "Must be an undergraduate or graduate student enrolled full-time at the University of Pittsburgh before the addition of a PCHE course. … Only one cross registration course may be requested per term. … The Fall cross registration period is from July 1st until the close of business on the Friday before the first day of the semester at Pitt. The Spring cross registration period is from December 1st until the close of business on the Friday before the first day of the semester at Pitt.",
+    "url": "https://www.registrar.pitt.edu/enrollment/pche-cross-registration",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "cross register",
+      "cross registration",
+      "cmu",
+      "carnegie mellon",
+      "pche",
+      "duquesne",
+      "class at another school"
+    ]
+  },
+  {
+    "id": "resign-how",
+    "title": "Tuition Adjustments (Student Payment Center)",
+    "section": "Resignation › After add/drop and before 60% of the term",
+    "text": "If you wish to resign from all of your courses after the add/drop deadline up to the 60% date, you must do so through the Student Appeals Office. … By calling the Resignation Hotline at 412-624-7585, twenty-four hours a day, including weekends and holidays. … or By sending an email to resignation@cfo.pitt.edu. … You may be responsible for paying a percentage of your term tuition and fee charges … You will be issued \"R\" grades on your transcript, denoting resignation. \"R\" grades do not count toward your degree or grade point average.",
+    "url": "https://payments.pitt.edu/tuition-fees/tuition-adjustments",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "AC 67 Termination of Registration",
+        "url": "https://www.policy.pitt.edu/ac-67-termination-registration-formerly-09-05-08"
+      }
+    ],
+    "keywords": [
+      "resign",
+      "resignation",
+      "drop all classes",
+      "drop all my classes",
+      "leave school",
+      "leave of absence",
+      "time off",
+      "withdraw from the term",
+      "semester off",
+      "refund",
+      "r grade"
+    ]
+  },
+  {
+    "id": "resign-after-60",
+    "title": "Tuition Adjustments (Student Payment Center)",
+    "section": "Resignation › After the resignation period (60% of the term) has passed",
+    "text": "Students must withdraw from their classes through the appropriate Dean's Office.\nThere will be no financial adjustment for withdrawing, meaning you will be responsible for paying 100% of your term tuition and fees.",
+    "url": "https://payments.pitt.edu/tuition-fees/tuition-adjustments",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "AC 67 Termination of Registration",
+        "url": "https://www.policy.pitt.edu/ac-67-termination-registration-formerly-09-05-08"
+      }
+    ],
+    "keywords": [
+      "resign",
+      "resignation",
+      "drop all classes",
+      "drop all my classes",
+      "leave school",
+      "leave of absence",
+      "time off",
+      "withdraw from the term",
+      "semester off",
+      "refund",
+      "late resignation",
+      "after 60%"
+    ]
+  },
+  {
+    "id": "resign-before-add-drop",
+    "title": "Tuition Adjustments (Student Payment Center)",
+    "section": "Resignation › Before the end of the add/drop period",
+    "text": "If you wish to drop all of your courses before the official end of the add/drop period, you should do so through Self Service or in the Office of the Registrar, G-1 Thackeray Hall. You must do this even if you are only registered for one course or one credit.\nYou will not be responsible for term tuition and fees and the courses will not be recorded on your transcript.",
+    "url": "https://payments.pitt.edu/tuition-fees/tuition-adjustments",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "AC 67 Termination of Registration",
+        "url": "https://www.policy.pitt.edu/ac-67-termination-registration-formerly-09-05-08"
+      }
+    ],
+    "keywords": [
+      "resign",
+      "resignation",
+      "drop all classes",
+      "drop all my classes",
+      "leave school",
+      "leave of absence",
+      "time off",
+      "withdraw from the term",
+      "semester off",
+      "refund",
+      "cancel enrollment"
+    ]
+  },
+  {
+    "id": "resign-deadline-fall-2026",
+    "title": "Tuition Adjustments (Student Payment Center)",
+    "section": "Resignation › Fall 2026 deadlines",
+    "text": "Fall 2026\nAdd drop deadline: September 4, 2026\n60% date (resignation deadline): October 23, 2026",
+    "url": "https://payments.pitt.edu/tuition-fees/tuition-adjustments",
+    "checked": "2026-12-25",
+    "period": "Fall 2026",
+    "links": [
+      {
+        "label": "AC 67 Termination of Registration",
+        "url": "https://www.policy.pitt.edu/ac-67-termination-registration-formerly-09-05-08"
+      }
+    ],
+    "keywords": [
+      "resign",
+      "resignation deadline",
+      "resignation",
+      "60% date"
+    ]
+  },
+  {
+    "id": "faq-struggling",
+    "title": "Student Academic FAQs (Undergraduate Studies)",
+    "section": "What should I do if I start to struggle in a class?",
+    "text": "Any time, you can reach out to studentsuccess@pitt.edu, make an academic coaching appointment in Navigate Student (Pathways), or visit the Student Success Hub (217 Langley Hall) to talk with someone about this. You can also consult the tutoring resources the University has to offer.",
+    "url": "https://www.undergradstudies.pitt.edu/student-success/student-academic-faqs",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Tutoring",
+        "url": "https://www.tutor.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "struggling",
+      "struggle",
+      "failing",
+      "fail a class",
+      "failing a class",
+      "falling behind",
+      "academic coaching",
+      "help with a class"
+    ]
+  },
+  {
+    "id": "faq-miss-class",
+    "title": "Student Academic FAQs (Undergraduate Studies)",
+    "section": "What if I need to miss class?",
+    "text": "Communicate with your instructor as soon as possible. For most instructors, email is the best method of contact to let them know about this. Your instructor (and likely teaching assistant(s)) will list their contact information on the syllabus.",
+    "url": "https://www.undergradstudies.pitt.edu/student-success/student-academic-faqs",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "miss class",
+      "absent",
+      "absence",
+      "sick",
+      "skip class",
+      "attendance"
+    ]
+  },
+  {
+    "id": "registrar-repeat-faq-transcript",
+    "title": "Course Repeat Academic Regulation — Frequently Asked Questions",
+    "section": "Grades and GPA › Will old grades show on my transcript?",
+    "text": "All attempts remain on your transcript. Prior attempts will be marked with a repeat designator indicating they have been excluded from GPA. The University does not remove course history from transcripts.",
+    "url": "https://www.registrar.pitt.edu/course-repeat-academic-regulation-frequently-asked-questions",
+    "checked": "2026-12-25",
+    "period": "Effective Fall 2025 · applies to Fall 2026 and Spring 2027",
+    "links": [
+      {
+        "label": "Course Repeat regulation (Office of the Provost)",
+        "url": "https://www.provost.pitt.edu/course-repeat"
+      }
+    ],
+    "keywords": [
+      "retake",
+      "retake a class",
+      "retaking",
+      "repeat a class",
+      "replace a grade",
+      "old grade",
+      "transcript",
+      "final transcript",
+      "show on transcript"
+    ]
+  },
+  {
+    "id": "jobs-find",
+    "title": "Finding Student Employment (Human Resources)",
+    "section": "Searching for a Job › How to Search for a Job",
+    "text": "All Pitt student employment opportunities are listed on Talent Center, the University's online employment system. … To get started, visit join.pitt.edu.\nSelect \"Students\" from the Find Positions drop-down menu and login via Pitt Passport to access Talent Center. … Ensure you are registered for at least three (3) credits during the academic term you wish to begin work.",
+    "url": "https://www.hr.pitt.edu/students/student-employment/finding-student-employment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Talent Center",
+        "url": "https://www.join.pitt.edu/"
+      },
+      {
+        "label": "Student Employment Manual",
+        "url": "https://www.hr.pitt.edu/students/student-employment/student-employment-manual"
+      }
+    ],
+    "keywords": [
+      "student jobs",
+      "student job",
+      "jobs",
+      "job",
+      "campus job",
+      "on-campus job",
+      "work on campus",
+      "student employment",
+      "student worker",
+      "part-time job",
+      "find a job",
+      "finding jobs",
+      "apply for a job"
+    ]
+  },
+  {
+    "id": "jobs-work-study",
+    "title": "Finding Student Employment (Human Resources)",
+    "section": "Searching for a Job › Opportunity Types",
+    "text": "They range from field-specific roles such as research and marketing to more general roles like store associates and office assistants.\nFederal Work-Study Positions\nThese roles are specifically reserved for students who have been deemed eligible for the Federal Work-Study program.",
+    "url": "https://www.hr.pitt.edu/students/student-employment/finding-student-employment",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Student Employment Manual",
+        "url": "https://www.hr.pitt.edu/students/student-employment/student-employment-manual"
+      }
+    ],
+    "keywords": [
+      "student jobs",
+      "student job",
+      "jobs",
+      "job",
+      "campus job",
+      "on-campus job",
+      "work on campus",
+      "student employment",
+      "student worker",
+      "part-time job",
+      "work study",
+      "work-study",
+      "federal work study",
+      "fws",
+      "kinds of jobs"
+    ]
+  },
+  {
+    "id": "jobs-hours-pay",
+    "title": "Student Employment FAQs (Human Resources)",
+    "section": "How many hours can I work? / What are students paid?",
+    "text": "During the academic year (fall and spring terms), students are allowed to work a maximum of 25 hours per week, except for International Students who are limited by their visa requirements to 20 hours per week. During breaks and the summer term, students may work a maximum of 40 hours per week. … Each department will determine the hourly pay rate for their student workers. The University's minimum wage is $10.00 per hour for student workers.",
+    "url": "https://www.hr.pitt.edu/students/student-employment/student-employment-faqs",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Talent Center",
+        "url": "https://www.join.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "student jobs",
+      "student job",
+      "jobs",
+      "job",
+      "campus job",
+      "on-campus job",
+      "work on campus",
+      "student employment",
+      "student worker",
+      "part-time job",
+      "hours",
+      "pay",
+      "paid",
+      "wage",
+      "how much",
+      "international student job"
+    ]
+  },
+  {
+    "id": "jobs-off-campus",
+    "title": "Student Employment FAQs (Human Resources)",
+    "section": "How do I apply for an off-campus job?",
+    "text": "Off-campus job postings are not listed in Talent Center. For more information about off-campus jobs, please visit the Career Center website.",
+    "url": "https://www.hr.pitt.edu/students/student-employment/student-employment-faqs",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Career Center",
+        "url": "https://careercentral.pitt.edu/"
+      }
+    ],
+    "keywords": [
+      "off-campus job",
+      "off campus",
+      "jobs",
+      "part-time job",
+      "find a job",
+      "career"
+    ]
+  },
+  {
+    "id": "success-contact",
+    "title": "Student Success",
+    "section": "Contact Our Team › General Inquiries",
+    "text": "SCI’s Student Success team is dedicated to helping students elevate their Pitt experience. … General Inquiries\nPlease contact askscisuccess@pitt.edu.",
+    "url": "https://www.sci.pitt.edu/student-resources/student-success",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "student success",
+      "who can help me",
+      "student support",
+      "contact sci",
+      "general question",
+      "student resources"
+    ]
+  },
+  {
+    "id": "sci-gen-ed-categories",
+    "title": "SCI General Education Requirements",
+    "section": "Requirement categories, each with its approved course list",
+    "text": "Please click on a General Education Requirement below to see the courses that satisfy the requirement. … Diversity … Expression: Technical/Business/Research Writing … Expression: Communication … Expression: Introductory Composition … Ethical and Policy … Global and Cross Cultural Awareness … Humanistic … Non-Sequenced Science … Sequenced Science … Social and Behavior Science … Quantitative: Mathematics … Quantitative: Statistics",
+    "url": "https://courses.sci.pitt.edu/courses/ger",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "gen ed",
+      "gen eds",
+      "geneds",
+      "general education",
+      "general education requirements",
+      "ger",
+      "gers",
+      "which classes count",
+      "easy gen ed"
+    ]
+  },
+  {
+    "id": "sci-office-contact",
+    "title": "School of Computing and Information",
+    "section": "Contact information",
+    "text": "Information Sciences Building, Fifth Floor 135 N. Bellefield Avenue Pittsburgh, PA 15260 412-383-4396",
+    "url": "https://www.sci.pitt.edu/",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "sci building",
+      "where is sci",
+      "sci office",
+      "sci address",
+      "location",
+      "phone number",
+      "information sciences building",
+      "contact sci"
+    ]
+  },
+  {
+    "id": "pitt-disability-services",
+    "title": "Disability Resources & Services",
+    "section": "Get Started With DRS",
+    "text": "Disability Resources & Services (DRS) is the designated department by the University of Pittsburgh to determine reasonable accommodations and services … To establish disability and request accommodations, students must self-disclose their disability with Disability Resources & Services (DRS). Students, not parents, are responsible for initiating contact and maintaining eligibility for DRS services.",
+    "url": "https://www.wellbeing.pitt.edu/disability-access/disability-resources-services",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Get started with DRS",
+        "url": "https://www.wellbeing.pitt.edu/disability-access/disability-resources-services/get-started-drs"
+      }
+    ],
+    "keywords": [
+      "disability",
+      "accommodation",
+      "accommodations",
+      "disability accommodations",
+      "extra time",
+      "drs",
+      "adhd",
+      "testing accommodations"
+    ]
+  },
+  {
+    "id": "pitt-help-desk",
+    "title": "Technology Help Desk (Pitt Digital)",
+    "section": "Technology Help Desk",
+    "text": "The Technology Help Desk is your central point of contact for all Pitt Digital services. Get fast and friendly technical support how and when you want it—including holidays—via phone, live chat, online form, email, or drop-in.",
+    "url": "https://services.pitt.edu/TDClient/33/Portal/Requests/Service/96/Technology-Help-Desk",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [],
+    "keywords": [
+      "help desk",
+      "tech support",
+      "it",
+      "password",
+      "account",
+      "computing account",
+      "login",
+      "wifi",
+      "pitt digital",
+      "software",
+      "lab access"
+    ]
+  },
+  {
+    "id": "pitt-counseling",
+    "title": "University Counseling Center",
+    "section": "Supporting a diverse student body",
+    "text": "The mission of the University Counseling Center (UCC) is to create an inclusive space and provide high quality services that support the emotional well-being of Pitt’s diverse student body.",
+    "url": "https://www.studentaffairs.pitt.edu/counseling",
+    "checked": "2026-12-25",
+    "period": null,
+    "links": [
+      {
+        "label": "Get Help Now",
+        "url": "https://www.studentaffairs.pitt.edu/counseling/get-help-now"
+      },
+      {
+        "label": "Our Services",
+        "url": "https://www.studentaffairs.pitt.edu/counseling/services"
+      }
+    ],
+    "keywords": [
+      "counseling",
+      "counselor",
+      "therapy",
+      "therapist",
+      "mental health",
+      "stress",
+      "burnout",
+      "anxiety",
+      "overwhelmed",
+      "crisis"
+    ]
+  },
+  {
+    "id": "calendar-spring-2027-registration",
+    "title": "Academic Calendar 2026-2027",
+    "section": "October–November 2026 · PDF page 3 › Registration for spring",
+    "text": "Event: Spring Term Enrollment Appointments Begin (Veteran Students) | Begins: 10/23/2026 Friday | Ends: 10/23/2026 Friday | Campus: All Campuses\nEvent: Spring Term Enrollment Appointments Begin (Non-Veteran Students) | Begins: 10/26/2026 Monday | Ends: 10/26/2026 Monday | Campus: All Campuses\nEvent: Last Day for Spring Term Enrollment Appointments | Begins: 11/6/2026 Friday | Ends: 11/6/2026 Friday | Campus: All Campuses\nEvent: Spring Term Open Enrollment Begins | Begins: 11/7/2026 Saturday | Ends: 11/7/2026 Saturday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=3",
+    "checked": "2026-12-25",
+    "period": "Spring 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "registration",
+      "register",
+      "register for classes",
+      "registration opens",
+      "enrollment appointments",
+      "open enrollment",
+      "sign up for classes",
+      "schedule classes",
+      "spring registration"
+    ]
+  },
+  {
+    "id": "calendar-summer-2027-registration",
+    "title": "Academic Calendar 2026-2027",
+    "section": "February 2027 · PDF page 5 › Registration for summer",
+    "text": "Event: Summer Term Open Enrollment Begins (Veteran Students) | Begins: 2/12/2027 Friday | Ends: 2/12/2027 Friday | Campus: All Campuses\nEvent: Summer Term Open Enrollment Begins (Non-Veteran Students) | Begins: 2/15/2027 Monday | Ends: 2/15/2027 Monday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
+    "checked": "2026-12-25",
+    "period": "Summer 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "registration",
+      "register",
+      "register for classes",
+      "registration opens",
+      "enrollment appointments",
+      "open enrollment",
+      "sign up for classes",
+      "schedule classes",
+      "summer registration",
+      "summer classes"
+    ]
+  },
+  {
+    "id": "calendar-fall-2027-registration",
+    "title": "Academic Calendar 2026-2027",
+    "section": "March–April 2027 · PDF page 5–6 › Registration for fall",
+    "text": "Event: Fall Term Enrollment Appointments Begin (Veteran Students) | Begins: 3/19/2027 Friday | Ends: 3/19/2027 Friday | Campus: All Campuses\nEvent: Fall Term Enrollment Appointments Begin (Non-Veteran Students) | Begins: 3/22/2027 Monday | Ends: 3/22/2027 Monday | Campus: All Campuses\nEvent: Last Day for Fall Term Enrollment Appointments | Begins: 4/2/2027 Friday | Ends: 4/2/2027 Friday | Campus: All Campuses\nEvent: Fall Term Open Enrollment Period Begins | Begins: 4/3/2027 Saturday | Ends: 4/3/2027 Saturday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
+    "checked": "2026-12-25",
+    "period": "Fall 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "registration",
+      "register",
+      "register for classes",
+      "registration opens",
+      "enrollment appointments",
+      "open enrollment",
+      "sign up for classes",
+      "schedule classes",
+      "fall registration"
+    ]
+  },
+  {
+    "id": "calendar-fall-2026-breaks",
+    "title": "Academic Calendar 2026-2027",
+    "section": "October–December 2026 · PDF page 3–4 › Breaks",
+    "text": "Event: Fall Break for Students | Begins: 10/9/2026 Friday | Ends: 10/11/2026 Sunday | Campus: All Campuses\nEvent: Thanksgiving Recess for Students (No Classes), All Schools | Begins: 11/22/2026 Sunday | Ends: 11/29/2026 Sunday | Campus: All Campuses\nEvent: Winter Recess for Students (No Classes), All Schools | Begins: 12/13/2026 Sunday | Ends: 1/10/2027 Sunday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=3",
+    "checked": "2026-12-25",
+    "period": "Fall 2026",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "fall break",
+      "thanksgiving break",
+      "winter break",
+      "break",
+      "holiday",
+      "no classes"
+    ]
+  },
+  {
+    "id": "calendar-spring-2027-breaks",
+    "title": "Academic Calendar 2026-2027",
+    "section": "January–March 2027 · PDF page 5 › Breaks",
+    "text": "Event: Dr. Martin Luther King’s Birthday Observance (University Closed) | Begins: 1/18/2027 Monday | Ends: 1/18/2027 Monday | Campus: All Campuses\nEvent: Spring Recess for Students (No Classes) | Begins: 3/7/2027 Sunday | Ends: 3/14/2027 Sunday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
+    "checked": "2026-12-25",
+    "period": "Spring 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "spring break",
+      "break",
+      "mlk day",
+      "holiday",
+      "no classes"
+    ]
+  },
+  {
+    "id": "calendar-spring-2027-exam-conflict",
+    "title": "Academic Calendar 2026-2027",
+    "section": "March 2027 · PDF page 5 › Final exam conflict form",
+    "text": "Event: Final Exam Conflict Form Submission Deadline | Begins: 3/15/2027 Monday | Ends: 3/15/2027 Monday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=5",
+    "checked": "2026-12-25",
+    "period": "Spring 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "final exam conflict",
+      "exam conflict",
+      "conflict form",
+      "finals"
+    ]
+  },
+  {
+    "id": "calendar-spring-2027-grades",
+    "title": "Academic Calendar 2026-2027",
+    "section": "May 2027 · PDF page 6 › Grades due",
+    "text": "Event: Spring Term Grades Must Be Approved by Instructors by 11:59 p.m. | Begins: 5/4/2027 Tuesday | Ends: 5/4/2027 Tuesday | Campus: Pittsburgh Campus",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=6",
+    "checked": "2026-12-25",
+    "period": "Spring 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "grades posted",
+      "final grades",
+      "grades due",
+      "when do grades come out"
+    ]
+  },
+  {
+    "id": "calendar-summer-2027-term",
+    "title": "Academic Calendar 2026-2027",
+    "section": "May–August 2027 · PDF page 6–8 › Full summer term",
+    "text": "Event: Summer Term Enrollment Period Ends and Classes Begin | Begins: 5/10/2027 Monday | Ends: 5/10/2027 Monday | Campus: All Campuses\nEvent: Summer Term Add/Drop Period Ends | Begins: 5/21/2027 Friday | Ends: 5/21/2027 Friday | Campus: All Campuses\nEvent: Summer Term and 12-WEEK Session Deadline for Students to Submit Monitored Withdrawal Forms to Dean’s Office | Begins: 7/9/2027 Friday | Ends: 7/9/2027 Friday | Campus: All Campuses\nEvent: Summer Term Ends: Final Examinations Scheduled During Last Class Meeting | Begins: 8/14/2027 Saturday | Ends: 8/14/2027 Saturday | Campus: All Campuses",
+    "url": "https://www.registrar.pitt.edu/sites/default/files/assets/PDF/Academic%20Calendar%202026-2027_Apple.pdf#page=6",
+    "checked": "2026-12-25",
+    "period": "Summer 2027",
+    "links": [
+      {
+        "label": "Registrar Calendars",
+        "url": "https://www.registrar.pitt.edu/calendars"
+      },
+      {
+        "label": "Enrollment Calendar",
+        "url": "https://www.registrar.pitt.edu/calendars/enrollment-calendar"
+      }
+    ],
+    "keywords": [
+      "summer classes",
+      "summer term",
+      "add drop deadline",
+      "withdraw"
     ]
   }
 ]

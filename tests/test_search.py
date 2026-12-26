@@ -1,7 +1,10 @@
+import asyncio
 import json
 
-from evaluation.run import cases
-from pitt.answer import request_body
+import pytest
+
+from evaluation.run import ROOT, cases
+from pitt.answer import answer, request_body
 from pitt.search import get_index
 
 
@@ -40,3 +43,18 @@ def test_all_examples_fit_and_skip_unrelated_requests():
                 len(json.dumps(request_body(question, passages), ensure_ascii=False).encode())
                 <= 6000
             )
+
+
+COVERAGE = json.loads((ROOT / "coverage.json").read_text())
+
+
+@pytest.mark.parametrize("case", COVERAGE, ids=lambda case: case["question"])
+def test_student_questions_reach_the_right_page(monkeypatch, case):
+    """Names starting with @ are pages the app points to, outside the searched passages."""
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    question = case["question"]
+    result = asyncio.run(answer(question, get_index().search(question)))
+    shown = [source.id for source in result.sources]
+    assert {key.removeprefix("@") for key in case["required"]} <= set(shown)
+    if not case["required"]:
+        assert result.mode == "no_match"

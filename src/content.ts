@@ -30,20 +30,25 @@ export const EXAMPLES = [
 export const HINTS = [
   "When can I withdraw?",
   "Who can take CS 1550?",
+  "Are there student jobs?",
   "Where can I get tutoring?",
+  "Does retaking a class replace the grade?",
   "How do I declare CS?",
 ] as const
 
 export const CAN_ANSWER = [
-  "CS major requirements and the capstone",
-  "Prerequisites and course descriptions",
-  "Withdrawals, appeals and repeated courses",
-  "Forms, advising and tutoring",
+  "CS major, minor and capstone rules",
+  "Prerequisites and course pairings",
+  "Registration, withdrawals and retakes",
+  "Grades and academic standing",
+  "Transfers, double majors, graduation",
+  "Campus jobs, clubs and who to contact",
 ] as const
 
 export const CANNOT_ANSWER = [
   "Open seats, class times or instructors",
   "Your grades or student record",
+  "Scholarships, financial aid or housing",
   "Other majors, graduate programs or campuses",
 ] as const
 

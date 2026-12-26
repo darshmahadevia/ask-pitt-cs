@@ -7,10 +7,13 @@ from pydantic import TypeAdapter
 from rank_bm25 import BM25Okapi
 
 from .models import Passage
+from .pointers import LIVE
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 COURSE = re.compile(r"\b(cs|cmpinf|math|infsci|stat|coe)[ -]?(\d{3,4})\b", re.I)
-LIVE = re.compile(r"\b(seats?|waitlist|open spots?|enrollment counts?)\b", re.I)
+TOGETHER = re.compile(
+    r"\b(?:together|concurrent(?:ly)?|(?:at )?the same (?:time|term|semester))\b", re.I
+)
 MIN_SCORE = 2.0
 RELATIVE_FLOOR = 0.28
 STOP = set(
@@ -20,6 +23,12 @@ did do does for from get got have help how i if in into is it me my need of on o
 so take that the there this to was what when where which who why will with would you your s t m
 """.split()
 )
+
+
+def tidy(question: str) -> str:
+    """Join the words students split in different ways."""
+    question = re.sub(r"\b(pre|co)[ -]req", r"\1req", question, flags=re.I)
+    return re.sub(r"\bwait(?:ing)?[ -]list", "waitlist", question, flags=re.I)
 
 
 def normalize_codes(text: str) -> str:
@@ -52,6 +61,8 @@ class Index:
         self.bm25 = BM25Okapi(corpus)
 
     def search(self, question: str) -> list[Passage]:
+        if self.enhanced:
+            question = tidy(question)
         tokens = list(dict.fromkeys(terms(question, self.enhanced)))
         if not tokens:
             return []
@@ -76,6 +87,10 @@ class Index:
             "prerequisites",
             "prereqs",
             "prereq",
+            "coreq",
+            "coreqs",
+            "corequisite",
+            "corequisites",
             "credits",
             "credit",
             "cover",
@@ -85,18 +100,23 @@ class Index:
         }
         if not codes and len(words) >= 3 and all(len(words & doc) < 2 for doc in self.corpus):
             return []
-        if codes and (not words or lookup):
+        # "Do AP credits count for CMPINF 0401?" is about the exam, not the course.
+        if words & {"ap", "clep"}:
+            lookup = set()
+        if codes and (not words or lookup or (len(direct) > 1 and TOGETHER.search(question))):
             return [self.passages[i] for i in direct[:5]]
 
         # A term match should select the right event, not crowd out the form or policy.
         term = re.search(r"\b(fall|spring|summer)\s+20\d\d\b", question, re.I)
-        topics = words - {"cs", "sci", "term", "full", "spring", "fall", "summer"}
+        topics = words - {
+            *("cs", "sci", "pitt", "student", "students"),
+            *("term", "full", "spring", "fall", "summer"),
+        }
         topics = {t for t in topics if not t.isdecimal()}
         candidates = [
             i
             for i in ranked
             if scores[i] >= MIN_SCORE
-            and self.passages[i].id != "registrar-repeat-faq-withdrawal"  # Pending sign-off.
             and (not codes or i not in self.course_rows)
             and (topics or words) & self.corpus[i]
             and not (

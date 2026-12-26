@@ -81,7 +81,7 @@ export function App() {
                 Pitt CS answers <span>you can check.</span>
               </p>
               <p className="lede">
-                Ask about deadlines, prerequisites, forms and degree rules. Every answer links to the Pitt page
+                Ask about deadlines, prerequisites, forms and degree rules. Every answer links to the page
                 behind it.
               </p>
             </div>

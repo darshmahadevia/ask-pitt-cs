@@ -3,6 +3,8 @@ from urllib.parse import urlparse
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+STUDENT_SITE = "pittcs.wiki"
+
 
 class Question(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
@@ -34,15 +36,23 @@ class Source(BaseModel):
 
     @field_validator("url")
     @classmethod
-    def pitt_only(cls, value: str) -> str:
+    def known_site(cls, value: str) -> str:
         url = urlparse(value)
-        if url.scheme != "https" or not (url.hostname or "").endswith(".pitt.edu"):
-            raise ValueError("Only official Pitt sources may be indexed")
+        host = url.hostname or ""
+        if url.scheme != "https" or not (host.endswith(".pitt.edu") or host == STUDENT_SITE):
+            raise ValueError("Only official Pitt sources and the student wiki may be shown")
         return value
 
 
 class Passage(Source):
     keywords: list[str]
+
+    @field_validator("url")
+    @classmethod
+    def pitt_only(cls, value: str) -> str:
+        if not (urlparse(value).hostname or "").endswith(".pitt.edu"):
+            raise ValueError("Only official Pitt sources may be indexed")
+        return value
 
 
 class Claim(BaseModel):

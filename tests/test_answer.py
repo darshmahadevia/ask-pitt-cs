@@ -7,7 +7,16 @@ from unittest.mock import AsyncMock
 import httpx
 import pytest
 
-from pitt.answer import MODELS, answer, facts, fingerprint, saved_answers
+from pitt.answer import (
+    MAX_BYTES,
+    MODELS,
+    answer,
+    facts,
+    fingerprint,
+    request_body,
+    saved_answers,
+    within_budget,
+)
 from pitt.models import Passage
 from pitt.search import get_index
 
@@ -218,3 +227,83 @@ def test_a_changed_passage_retires_its_saved_answer(monkeypatch):
         p.model_copy(update={"text": p.text + " Updated."}) for p in get_index().search(question)
     ]
     assert asyncio.run(answer(question, changed)).mode == "sources"
+
+
+def without_a_model(monkeypatch, question):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    return asyncio.run(answer(question, get_index().search(question)))
+
+
+@pytest.mark.parametrize(
+    ("question", "opening"),
+    [
+        ("can i take CS 0449 and CS 0447 together", "Yes, their rules allow it."),
+        ("Can I take CS 0445 and CS 1501 at the same time?", "Not normally."),
+        ("CS 1501 and CS 0447 in the same semester?", "Neither course is listed"),
+    ],
+)
+def test_two_courses_in_one_term_follow_the_published_rules(monkeypatch, question, opening):
+    result = without_a_model(monkeypatch, question)
+    assert result.mode == "partial"
+    assert result.claims[0].text.startswith(opening)
+    assert len(result.sources) == 2
+
+
+def test_the_student_wiki_is_labelled_and_never_indexed(monkeypatch):
+    for question in ("course prerequisite graph", "What are the easiest CS electives?"):
+        source = without_a_model(monkeypatch, question).sources[0]
+        assert source.url.startswith("https://pittcs.wiki/")
+        assert "not an official Pitt page" in source.title
+    assert all(".pitt.edu/" in p.url for p in get_index().passages)
+    with pytest.raises(ValueError, match="official"):
+        Passage(**{**get_index().passages[0].model_dump(), "url": "https://pittcs.wiki/"})
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Does CS 1501 cover graph algorithms?",
+        "How hard is it to transfer into CS?",
+        "How do I contact my TA?",
+        "How do I join the waitlist for CS 1501?",
+    ],
+)
+def test_pointers_leave_other_questions_to_the_passages(question):
+    from pitt.pointers import pointer
+
+    assert pointer(question) is None
+
+
+def test_long_evidence_drops_whole_passages_from_the_end(source):
+    passages = [source.model_copy(update={"id": f"p{i}", "text": "x" * 1500}) for i in range(5)]
+    kept = within_budget("When?", passages)
+    assert kept == passages[: len(kept)]
+    assert 0 < len(kept) < 5
+    assert len(json.dumps(request_body("When?", kept)).encode()) <= MAX_BYTES
+
+
+def test_only_the_first_five_points_are_kept(monkeypatch, source):
+    claims = [{"text": f"Point {'abcdefg'[i]}.", "source_ids": ["dates"]} for i in range(7)]
+    result = generate(monkeypatch, source, claims)
+    assert [c.text for c in result.claims] == [c["text"] for c in claims[:5]]
+
+
+@pytest.mark.parametrize(
+    ("question", "cited"),
+    [
+        ("what grade do i need to pass a class", "grading-points"),
+        ("How much do I need to pass CS 1501?", "grading-points"),
+        ("Is a D a passing grade?", "grading-points"),
+        (
+            "would doing my internship in summer, would i have to take capstone before it or after",
+            "cs-major-capstone",
+        ),
+        ("What is academic probation in SCI?", "standing-notice"),
+        ("How do I take a class pass/fail?", None),
+        ("How do I apply for internship credit?", None),
+    ],
+)
+def test_reviewed_answers_match_rewordings_but_not_other_questions(monkeypatch, question, cited):
+    result = without_a_model(monkeypatch, question)
+    assert result.mode == ("answer" if cited else "sources")
+    assert not cited or cited in {p.id for p in result.sources}

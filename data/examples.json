@@ -116,5 +116,131 @@
       "provost-course-repeat-attempts": "99dec5a10806",
       "registrar-monitored-withdrawal": "eb2521fa9dfb"
     }
+  },
+  {
+    "question": "What grade do I need to pass a class?",
+    "pattern": "\\b(?:grade|gpa|score|percent|percentage|much)\\b.*\\bto pass\\b|\\bpassing grade\\b|\\bis an? [cd][+-]? (?:a )?pass",
+    "mode": "answer",
+    "claims": [
+      {
+        "text": "Only an F counts as failing, but plan on a C or better in CS classes.",
+        "source_ids": [
+          "grading-points",
+          "cs-1501"
+        ]
+      },
+      {
+        "text": "Pitt calls a D minimal attainment for undergraduates.",
+        "source_ids": [
+          "grading-points"
+        ]
+      },
+      {
+        "text": "SCI’s listings ask for a C in prerequisites, such as every course required before CS 1501.",
+        "source_ids": [
+          "cs-1501"
+        ]
+      },
+      {
+        "text": "If you take a class S/NC, you need a C or better to earn an S. Anything lower is NC, which earns no credit toward graduation.",
+        "source_ids": [
+          "grading-s-nc"
+        ]
+      }
+    ],
+    "evidence": {
+      "grading-points": "5bdb38e2bf29",
+      "cs-1501": "e386f88cf80d",
+      "grading-s-nc": "893128ca08d0"
+    }
+  },
+  {
+    "question": "If I do my internship in the summer, do I take the capstone before or after it?",
+    "pattern": "^(?=.*\\binternships?\\b)(?=.*\\bcapstone\\b).*\\b(?:before|after|summer|separate|still)\\b",
+    "mode": "answer",
+    "claims": [
+      {
+        "text": "You may not need a separate capstone. An approved three-credit academic internship can satisfy it.",
+        "source_ids": [
+          "cs-major-capstone"
+        ]
+      },
+      {
+        "text": "For a summer internship, enroll in CS 1900 that fall, or that summer with departmental permission.",
+        "source_ids": [
+          "internship-cs1900-enrollment"
+        ]
+      },
+      {
+        "text": "Before the internship, you need 60+ credits, plus the 400-level CS courses and CS 1501 with a C or better.",
+        "source_ids": [
+          "internship-undergrad-eligibility"
+        ]
+      },
+      {
+        "text": "Apply before you start working. Approval can take up to a month.",
+        "source_ids": [
+          "internship-undergrad-eligibility",
+          "internship-approval-process"
+        ]
+      },
+      {
+        "text": "If you take a different capstone, finish it before you graduate.",
+        "source_ids": [
+          "cs-major-capstone"
+        ]
+      }
+    ],
+    "evidence": {
+      "cs-major-capstone": "f49cdac3a37f",
+      "internship-cs1900-enrollment": "ebd35838c4d9",
+      "internship-undergrad-eligibility": "30d12e533694",
+      "internship-approval-process": "1e77d503c4fa"
+    }
+  },
+  {
+    "question": "What is academic probation?",
+    "pattern": "\\bacademic probation\\b|\\bon probation\\b",
+    "mode": "answer",
+    "claims": [
+      {
+        "text": "Pitt’s Academic Probation regulation is discontinued. The current levels include Academic Review and Academic Notice.",
+        "source_ids": [
+          "standing-probation-renamed",
+          "standing-review",
+          "standing-notice"
+        ]
+      },
+      {
+        "text": "A term GPA below 2.0 puts you on Academic Review, but you stay in good standing.",
+        "source_ids": [
+          "standing-review"
+        ]
+      },
+      {
+        "text": "After one review, a cumulative GPA below 2.0 puts you on Academic Notice, which means you are no longer in good standing.",
+        "source_ids": [
+          "standing-notice"
+        ]
+      },
+      {
+        "text": "On Academic Notice, you meet with the Dean’s Office and get an academic improvement plan.",
+        "source_ids": [
+          "standing-notice"
+        ]
+      },
+      {
+        "text": "Another term GPA below 2.0 while on notice can lead to Academic Leave for up to one calendar year.",
+        "source_ids": [
+          "standing-leave"
+        ]
+      }
+    ],
+    "evidence": {
+      "standing-probation-renamed": "02761a3c822d",
+      "standing-review": "827a20ee6503",
+      "standing-notice": "250407e43b1a",
+      "standing-leave": "c7e437e198c0"
+    }
   }
 ]
