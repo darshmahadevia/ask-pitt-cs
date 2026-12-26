@@ -5,7 +5,7 @@
 
 Ask a question about studying computer science at the University of Pittsburgh. Get a short answer, then open any citation to read the exact passage on which it relies. No sign-in or saved chat history.
 
-[![Ask Pitt CS homepage with a question box and five example questions on a blue gradient](docs/ask-pitt-cs.png)](https://ask-pitt-cs.vercel.app)
+[![Ask Pitt CS homepage with a question box and five example questions on deep blue that dissolves into white pixels](docs/ask-pitt-cs.png)](https://ask-pitt-cs.vercel.app)
 
 ## One question, two rules
 

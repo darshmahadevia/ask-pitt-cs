@@ -39,6 +39,14 @@ export function CopyIcon() {
   )
 }
 
+export function QuestionIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
+      <path strokeLinecap="round" d="M5.25 5.5a2.75 2.75 0 1 1 4.1 2.4C8.5 8.4 8 8.9 8 9.75M8 12.75h.01" />
+    </svg>
+  )
+}
+
 export function CheckIcon() {
   return (
     <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">

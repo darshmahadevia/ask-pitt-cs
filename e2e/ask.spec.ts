@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, type Page, test } from "@playwright/test"
-import { EXAMPLES } from "../src/content"
+import { CAN_ANSWER, CANNOT_ANSWER, EXAMPLES } from "../src/content"
 import { answers, mockAsk } from "./fixtures"
 
 const QUESTION = EXAMPLES[0].question
@@ -34,6 +34,30 @@ test("an example is asked in full as soon as it is chosen", async ({ page }) => 
   await expect(answerHeadings(page)).toBeAttached()
   await expect(questionBox(page)).toHaveValue("")
   expect(sent).toEqual([{ question: QUESTION }])
+})
+
+test("the question mark says what can be asked, fits the screen and gives focus back", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/")
+  const button = page.getByRole("button", { name: "What you can ask" })
+  const panel = page.getByRole("dialog", { name: "What you can ask" })
+  await expect(panel).toBeHidden()
+
+  for (const size of [page.viewportSize(), { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    if (size) await page.setViewportSize(size)
+    await button.click()
+    await expect(panel.getByRole("listitem")).toHaveCount(CAN_ANSWER.length + CANNOT_ANSWER.length)
+    await expect(panel).toHaveCSS("opacity", "1")
+    await expect(panel).toBeInViewport({ ratio: 1 })
+    await expectAccessible(page, "help")
+    await page.keyboard.press("Escape")
+    await expect(panel).toBeHidden()
+    await expect(button).toBeFocused()
+  }
+
+  await askQuestion(page, answers.answer)
+  await expect(answerHeadings(page)).toBeAttached()
+  await expect(button).toHaveCount(0)
 })
 
 test("citations open their own passage, stay open and take focus", async ({ page }) => {
@@ -263,6 +287,22 @@ test("reduced motion keeps fades but nothing travels, grows or loops", async ({ 
   expect(seen.filter((name) => !["opacity", "visibility", "background-color", "color"].includes(name))).toEqual([])
 })
 
+test("the first screen's background moves, and holds still with reduced motion", async ({ page }) => {
+  const painted = () => page.locator(".horizon canvas").evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL())
+  await page.goto("/")
+  const first = await painted()
+  await expect.poll(painted).not.toBe(first)
+
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.reload()
+  // Words that change size as their font arrives may move where the light begins.
+  await page.evaluate(() => document.fonts.ready.then(() => new Promise(requestAnimationFrame)))
+  await page.waitForTimeout(100)
+  const still = await painted()
+  await page.waitForTimeout(500)
+  expect(await painted()).toBe(still)
+})
+
 test("citations and controls are at least 44px to touch", async ({ page }) => {
   await askQuestion(page, answers.answer)
   const citation = page.locator(".citation button").first()
@@ -291,7 +331,7 @@ for (const fonts of ["site", "fallback"] as const) {
       for (const scale of [100, 125, 150, 200]) {
         const problems = await page.evaluate((percent) => {
           document.documentElement.style.fontSize = `${percent}%`
-          const text = [...document.querySelectorAll("h1, h2, .pitch, .lede, .examples button, .scope li, .privacy")]
+          const text = [...document.querySelectorAll("h1, h2, .pitch, .examples button, footer p, .privacy")]
           return {
             sideways: document.documentElement.scrollWidth > innerWidth,
             clipped: text.filter((element) => element.scrollWidth > element.clientWidth + 1).map((e) => e.textContent),
@@ -331,7 +371,7 @@ test("starting over works even while an answer is on its way", async ({ page }) 
   release()
   await answered
   await questionBox(page).fill("Another question")
-  await expect(asked(page)).toHaveText(["What it knows"])
+  await expect(asked(page)).toHaveCount(0)
 
   await askButton(page).click()
   await expect(asked(page)).toHaveText(["Another question"])

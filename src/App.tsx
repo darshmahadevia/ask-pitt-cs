@@ -1,7 +1,8 @@
 import { useRef, useState } from "react"
-import { Coverage } from "./components/Coverage"
 import { Examples } from "./components/Examples"
+import { Help } from "./components/Help"
 import { NewChatIcon } from "./components/Icons"
+import { PixelHorizon } from "./components/PixelHorizon"
 import { QuestionForm } from "./components/QuestionForm"
 import { Thread } from "./components/Thread"
 import { FAILURE_MESSAGES, MODE_TITLES } from "./content"
@@ -63,26 +64,25 @@ export function App() {
             )}
           </h1>
           <p className="tagline">Unofficial student project</p>
-          {chatting && (
+          {chatting ? (
             <button type="button" className="new-chat" onClick={startOver}>
               <NewChatIcon />
               <span>New chat</span>
             </button>
+          ) : (
+            <Help />
           )}
         </div>
       </header>
       <main>
         <div className="stage">
+          {!chatting && <PixelHorizon />}
           {chatting ? (
             <Thread turns={turns} onRetry={retry} onAsk={ask} />
           ) : (
             <div className="opening">
               <p className="pitch">
-                Pitt CS answers <span>you can check.</span>
-              </p>
-              <p className="lede">
-                Ask about deadlines, prerequisites, forms and degree rules. Every answer links to the page
-                behind it.
+                <span className="pitt">Pitt</span> CS answers <span className="promise">you can check.</span>
               </p>
             </div>
           )}
@@ -96,7 +96,6 @@ export function App() {
           />
           {!chatting && <Examples onAsk={ask} />}
         </div>
-        {!chatting && <Coverage />}
       </main>
       {!chatting && (
         <footer>

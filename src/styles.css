@@ -2,14 +2,14 @@
 @import "@fontsource-variable/hanken-grotesk/wght.css";
 @import "@fontsource-variable/source-serif-4/wght.css";
 
-/* Gold always means evidence: the ask that looks for it, the citation, and the passage it opens. */
+/* Gold always means evidence: the ask that looks for it, the citation, and the passage it opens. The
+   one exception is Pitt's name in the headline. */
 :root {
   color-scheme: only light;
 
   --blue: #003594;
   --on-blue: #ffffff;
   --on-blue-quiet: #dbe5fb;
-  --on-blue-soft: #a9c4ff;
   --gold: #ffb81c;
   --gold-bright: #ffcb57;
   --on-gold: #0a1a3f;
@@ -22,9 +22,8 @@
   --line: #cfd8ea;
   --link: #003594;
 
-  /* The first screen runs from deep blue behind the words to light at the foot, where the page begins. */
+  /* The first screen runs from this to Pitt blue, then dissolves into the white of the page. */
   --sky-high: #001f63;
-  --sky-low: #1246b0;
 
   /* One sans speaks for the site and the student. The serif is kept for the words of Pitt's own
      pages, so a quotation always looks like one. */
@@ -152,7 +151,6 @@ a {
 }
 
 .page,
-.scope,
 footer p {
   width: 100%;
   max-width: calc(var(--column) + 2 * var(--gutter));
@@ -165,6 +163,8 @@ footer p {
 .ask-button,
 .examples button,
 .new-chat,
+.help-button,
+.help-close,
 .retry,
 .copy,
 .useful-links a,
@@ -180,6 +180,8 @@ footer p {
 
 .examples button:active,
 .new-chat:active,
+.help-button:active,
+.help-close:active,
 .retry:active,
 .copy:active,
 .useful-links a:active,
@@ -267,6 +269,72 @@ footer p {
   font-weight: 600;
 }
 
+/* What can be asked, behind a question mark in the corner of the first screen. */
+
+.help-button,
+.help-close {
+  display: grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: 50%;
+}
+
+.help-button {
+  grid-area: 1 / 2 / 3;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.help-button .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke-width: 2;
+}
+
+.help-button[aria-expanded="true"] {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.help {
+  width: min(34rem, 100vw - 1.5rem);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: var(--radius-surface);
+  background: var(--paper);
+  box-shadow: 0 1rem 3rem rgb(0 16 56 / 0.35);
+  color: var(--ink);
+  font-size: var(--text-small);
+  transform-origin: var(--transform-origin);
+  transition: opacity var(--duration-exit) ease-out;
+}
+
+.help:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+.help-title {
+  padding-inline-end: 2.5rem;
+  font: 700 var(--text-title) / 1.2 var(--sans);
+  letter-spacing: -0.02em;
+}
+
+.help-intro {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+  color: var(--ink-quiet);
+  text-wrap: pretty;
+}
+
+.help-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  color: var(--ink-quiet);
+}
+
 /* The first screen */
 
 main {
@@ -279,43 +347,20 @@ main {
   --dawn: clamp(6rem, 20svh, 12rem);
   container: stage / inline-size;
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-height: 100svh;
   padding-block: calc(4rem + env(safe-area-inset-top)) var(--dawn);
-  /* Pitt blue, then daylight, then the white of the page. The two lights build up on a curve, because
-     evenly spaced ones would leave a visible edge where each begins. */
-  background:
-    linear-gradient(
-      to top,
-      rgb(255 255 255 / 100%) 0,
-      rgb(255 255 255 / 86%) calc(var(--dawn) * 1.2 * 0.12),
-      rgb(255 255 255 / 64%) calc(var(--dawn) * 1.2 * 0.25),
-      rgb(255 255 255 / 41%) calc(var(--dawn) * 1.2 * 0.4),
-      rgb(255 255 255 / 22%) calc(var(--dawn) * 1.2 * 0.55),
-      rgb(255 255 255 / 9%) calc(var(--dawn) * 1.2 * 0.7),
-      rgb(255 255 255 / 2%) calc(var(--dawn) * 1.2 * 0.85),
-      rgb(255 255 255 / 0%) calc(var(--dawn) * 1.2 * 1)
-    ),
-    linear-gradient(
-      to top,
-      rgb(92 150 255 / 90%) 0,
-      rgb(92 150 255 / 88.6%) calc(var(--dawn) * 2.6 * 0.12),
-      rgb(92 150 255 / 81%) calc(var(--dawn) * 2.6 * 0.25),
-      rgb(92 150 255 / 65.7%) calc(var(--dawn) * 2.6 * 0.38),
-      rgb(92 150 255 / 45%) calc(var(--dawn) * 2.6 * 0.5),
-      rgb(92 150 255 / 24.3%) calc(var(--dawn) * 2.6 * 0.62),
-      rgb(92 150 255 / 9%) calc(var(--dawn) * 2.6 * 0.75),
-      rgb(92 150 255 / 1.35%) calc(var(--dawn) * 2.6 * 0.88),
-      rgb(92 150 255 / 0%) calc(var(--dawn) * 2.6 * 1)
-    ),
-    linear-gradient(in oklab, var(--sky-high), var(--blue) 60%, var(--sky-low));
+  /* A plain ground for words. PixelHorizon.tsx dissolves its foot into the white of the page. */
+  background: linear-gradient(in oklab, var(--sky-high), var(--blue));
   color: var(--on-blue);
 }
 
 [data-chatting] .stage {
   container: none;
+  isolation: auto;
   flex: 1;
   justify-content: start;
   min-height: 0;
@@ -324,8 +369,22 @@ main {
   color: inherit;
 }
 
+/* Drawn at one pixel per pixel shown, and enlarged. */
+.horizon {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.horizon canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
 .opening {
-  padding: clamp(1rem, 4svh, 3rem) var(--gutter) clamp(1.5rem, 4svh, 2.5rem);
+  padding: clamp(1rem, 4svh, 3rem) var(--gutter) clamp(1.75rem, 5svh, 3.25rem);
   text-align: center;
 }
 
@@ -334,18 +393,12 @@ main {
   letter-spacing: -0.04em;
 }
 
-.pitch span {
+.pitch .promise {
   display: block;
-  color: var(--on-blue-soft);
 }
 
-.lede {
-  max-width: 36rem;
-  margin: 1.125rem auto 0;
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  line-height: 1.5;
-  color: var(--on-blue-quiet);
-  text-wrap: balance;
+.pitt {
+  color: var(--gold);
 }
 
 /* The question box. It sits in the middle of the first screen, then at the foot of the thread. */
@@ -546,32 +599,23 @@ main {
 }
 
 .stage > .examples button {
-  background: rgb(0 22 82 / 0.3);
-  box-shadow: none;
+  background: rgb(0 22 82 / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
   color: var(--on-blue);
 }
 
-.scope {
-  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
-}
-
-.scope h2 {
-  font: 700 clamp(1.625rem, 1.5rem + 0.6vw, 2rem) / 1.15 var(--sans);
-  letter-spacing: -0.03em;
-}
-
-.scope-lists {
+.coverage {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 2rem 3rem;
-  margin-top: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.25rem 1.75rem;
+  margin-top: 1.25rem;
 }
 
-.scope h3 {
+.coverage h3 {
   font-weight: 650;
 }
 
-.scope li {
+.coverage li {
   display: flex;
   gap: 0.625rem;
   overflow-wrap: anywhere;
@@ -580,12 +624,12 @@ main {
   color: var(--ink-quiet);
 }
 
-.scope .icon {
+.coverage .icon {
   margin-top: 0.1875rem;
   color: var(--link);
 }
 
-.scope .out .icon {
+.coverage .out .icon {
   color: var(--ink-quiet);
 }
 
@@ -1228,6 +1272,16 @@ footer {
     animation-delay: calc(var(--duration-glide) * 0.75);
   }
 
+  .help {
+    transition:
+      opacity var(--duration-exit) ease-out,
+      transform var(--duration-exit) var(--ease-out);
+  }
+
+  .help:is([data-starting-style], [data-ending-style]) {
+    transform: scale(0.96);
+  }
+
   .turn + .turn .bubble {
     transition: opacity 300ms ease-out;
 
@@ -1387,11 +1441,16 @@ footer {
   }
 
   .stage > .examples button:hover {
-    background: rgb(0 22 82 / 0.7);
+    background: rgb(0 22 82 / 0.85);
   }
 
-  .new-chat:hover {
+  .new-chat:hover,
+  .help-button:hover {
     background: rgb(255 255 255 / 0.22);
+  }
+
+  .help-close:hover {
+    background: var(--paper-shade);
   }
 
   .original a:hover {
@@ -1426,6 +1485,8 @@ footer {
   .ask-button,
   .examples button,
   .new-chat,
+  .help-button,
+  .help-close,
   .retry,
   .copy,
   .useful-links a,
@@ -1445,6 +1506,8 @@ footer {
   .ask-button,
   .examples button,
   .new-chat,
+  .help-button,
+  .help,
   .bubble,
   .retry,
   .original a {
