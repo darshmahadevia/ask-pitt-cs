@@ -36,7 +36,9 @@ On the [first run](evaluation/first-run.json), Ask Pitt CS found all required pa
 
 Search missed “credit value” for CS 1550 because it recognized only “credits.” After the fix, the [retest](evaluation/retest.json) scored 14/14 on the same questions.
 
-This small test measures search alone. A model once said a C was required to pass a class. The citation check passed because the grade appeared in the source. [Read the evaluation and known failures](evaluation/README.md).
+This small test measures search alone. A model once said a C was required to pass a class. The citation check passed because the grade appeared in the source.
+
+I then graded full answers. On 100 student-style questions, the live version got 56 fully right. Most misses came from search not finding a page or the citation check blocking a right answer. After fixing both, search found every needed page for **85%** of answerable held-back questions, up from **70%**. With one small local model answering for both versions, fully correct answers rose from **29 to 48** of 100, and from 11 to 16 of 30 held-back questions. AI models wrote the questions and graded the answers. [Read the evaluation and known failures](evaluation/README.md).
 
 ## Run locally
 

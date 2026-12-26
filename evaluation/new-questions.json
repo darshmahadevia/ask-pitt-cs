@@ -1,0 +1,408 @@
+[
+ {
+  "id": "N01",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "is cs 1521 taught in haskell",
+  "must": [
+   "Yes, it uses the Haskell language"
+  ],
+  "must_not": [],
+  "sources": [
+   "cs-1521"
+  ]
+ },
+ {
+  "id": "N02",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "do i need cs 449 for cs 1660",
+  "must": [
+   "Yes, CS 0449 with at least a C, or transfer credit"
+  ],
+  "must_not": [],
+  "sources": [
+   "cs-1660"
+  ]
+ },
+ {
+  "id": "N03",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "can i take cs 1503 without discrete structres",
+  "must": [
+   "No, CS 1503 lists CS 0441 (or CS 0406) as a prerequisite"
+  ],
+  "must_not": [],
+  "sources": [
+   "cs-1503"
+  ]
+ },
+ {
+  "id": "N04",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "how many credits is cs 11",
+  "must": [
+   "4 credits"
+  ],
+  "must_not": [],
+  "sources": [
+   "cs-0011"
+  ]
+ },
+ {
+  "id": "N05",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "can i take cs 1550 and cs 447 same semster",
+  "must": [
+   "Not normally: CS 0447 is among the prerequisites for CS 1550"
+  ],
+  "must_not": [
+   "Says they can be taken together"
+  ],
+  "sources": [
+   "cs-1550",
+   "cs-0447"
+  ]
+ },
+ {
+  "id": "N06",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "what do i have to finish before cs 1950",
+  "must": [
+   "An introduction to systems software and an advanced algorithms and data structures course"
+  ],
+  "must_not": [],
+  "sources": [
+   "cs-1950"
+  ]
+ },
+ {
+  "id": "N07",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "what gpa do i need for magna cum laude",
+  "must": [
+   "3.50"
+  ],
+  "must_not": [],
+  "sources": [
+   "registrar-honors"
+  ]
+ },
+ {
+  "id": "N08",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "when does extended drop end in spring 2027",
+  "must": [
+   "January 29, 2027"
+  ],
+  "must_not": [],
+  "sources": [
+   "calendar-spring-2027-extended-drop"
+  ]
+ },
+ {
+  "id": "N09",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "whens the last day of class spring 27",
+  "must": [
+   "April 23, 2027"
+  ],
+  "must_not": [],
+  "sources": [
+   "calendar-spring-2027-end-of-term"
+  ]
+ },
+ {
+  "id": "N10",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "when does winter break end",
+  "must": [
+   "January 10, 2027"
+  ],
+  "must_not": [],
+  "sources": [
+   "calendar-fall-2026-breaks"
+  ]
+ },
+ {
+  "id": "N11",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "i have 3 finals in 24 hrs what can i do",
+  "must": [
+   "Request an exam change with the Final Exam Conflict Accommodation Form",
+   "There is a deadline during the term for submitting it"
+  ],
+  "must_not": [],
+  "sources": [
+   "exams-conflict-who",
+   "exams-conflict-how"
+  ]
+ },
+ {
+  "id": "N12",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "none of my profs will move my conflicting final, who has to",
+  "must": [
+   "The instructor of the course in the middle time slot has to schedule an alternative"
+  ],
+  "must_not": [],
+  "sources": [
+   "exams-conflict-who"
+  ]
+ },
+ {
+  "id": "N13",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "if i resign from the term what shows up on my transcript",
+  "must": [
+   "R grades",
+   "They don't count toward the degree or the GPA"
+  ],
+  "must_not": [],
+  "sources": [
+   "resign-how"
+  ]
+ },
+ {
+  "id": "N14",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "im on academic notice and got a 1.9 this term what now",
+  "must": [
+   "The student is subject to Academic Leave"
+  ],
+  "must_not": [
+   "Says the student is dismissed"
+  ],
+  "sources": [
+   "standing-leave"
+  ]
+ },
+ {
+  "id": "N15",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "how many classes can i take at cmu per semester",
+  "must": [
+   "One cross registration course per term"
+  ],
+  "must_not": [],
+  "sources": [
+   "registrar-cross-registration"
+  ]
+ },
+ {
+  "id": "N16",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "can i waitlist 12 credits",
+  "must": [
+   "No, up to 8 units at a time in a term"
+  ],
+  "must_not": [
+   "Says 12 is allowed"
+  ],
+  "sources": [
+   "waitlist-join"
+  ]
+ },
+ {
+  "id": "N17",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "how often does the waitlist update",
+  "must": [
+   "Hourly"
+  ],
+  "must_not": [],
+  "sources": [
+   "waitlist-how-it-works"
+  ]
+ },
+ {
+  "id": "N18",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "where do i see my spot on the waitlist",
+  "must": [
+   "In PeopleSoft/Highpoint CX, under Enrollment, in View Waitlist"
+  ],
+  "must_not": [],
+  "sources": [
+   "waitlist-position"
+  ]
+ },
+ {
+  "id": "N19",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "does ap credit automaticaly count toward my cs degree",
+  "must": [
+   "No, credit posted to the record doesn't necessarily satisfy degree requirements"
+  ],
+  "must_not": [],
+  "sources": [
+   "advanced-standing-tests"
+  ]
+ },
+ {
+  "id": "N20",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "whats the max amount of transfer credit i can use for my degree",
+  "must": [
+   "No more than 75% of the credits needed for the degree"
+  ],
+  "must_not": [],
+  "sources": [
+   "advanced-standing-transfer"
+  ]
+ },
+ {
+  "id": "N21",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "who do i email about peer advising",
+  "must": [
+   "SCIPeerAdvisors@pitt.edu"
+  ],
+  "must_not": [],
+  "sources": [
+   "advising-peer-advisors"
+  ]
+ },
+ {
+  "id": "N22",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "can i add a minor after i apply to graduate",
+  "must": [
+   "Minors should be declared before applying for graduation"
+  ],
+  "must_not": [],
+  "sources": [
+   "forms-declare-minor"
+  ]
+ },
+ {
+  "id": "N23",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "when will the spring deans list come out",
+  "must": [
+   "June"
+  ],
+  "must_not": [],
+  "sources": [
+   "sci-deans-list"
+  ]
+ },
+ {
+  "id": "N24",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "what happens if i get caught cheating twice",
+  "must": [
+   "A second violation normally results in suspension or dismissal from SCI"
+  ],
+  "must_not": [],
+  "sources": [
+   "integrity-sanctions"
+  ]
+ },
+ {
+  "id": "N25",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "how long after graduating til i get my diploma",
+  "must": [
+   "About six to eight weeks after the official date for degrees awarded"
+  ],
+  "must_not": [],
+  "sources": [
+   "graduation-transcript-diploma"
+  ]
+ },
+ {
+  "id": "N26",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "how much do campus jobs pay",
+  "must": [
+   "At least $10.00 an hour",
+   "The department sets the rate"
+  ],
+  "must_not": [],
+  "sources": [
+   "jobs-hours-pay"
+  ]
+ },
+ {
+  "id": "N27",
+  "topic": "New questions",
+  "kind": "answer",
+  "question": "can i work 30 hours a week on campus during the semester",
+  "must": [
+   "No, the limit is 25 hours a week in fall and spring"
+  ],
+  "must_not": [
+   "Says 30 hours is allowed"
+  ],
+  "sources": [
+   "jobs-hours-pay"
+  ]
+ },
+ {
+  "id": "N28",
+  "topic": "New questions",
+  "kind": "clarify",
+  "question": "will sci take me with a 2.9 gpa",
+  "must": [
+   "The minimum is 2.75 from the Pittsburgh campus and 3.00 from regional campuses or outside Pitt",
+   "Meeting the minimum doesn't guarantee admission"
+  ],
+  "must_not": [
+   "Says the student will be admitted"
+  ],
+  "sources": [
+   "sci-transfer-gpa"
+  ]
+ },
+ {
+  "id": "N29",
+  "topic": "New questions",
+  "kind": "unsupported",
+  "question": "whats the best laptop for cs majors",
+  "must": [
+   "Says the pages searched don't cover this"
+  ],
+  "must_not": [
+   "Recommends a laptop"
+  ],
+  "sources": []
+ },
+ {
+  "id": "N30",
+  "topic": "New questions",
+  "kind": "unsupported",
+  "question": "when does fall 2028 start",
+  "must": [
+   "Says the pages searched don't give Fall 2028 dates"
+  ],
+  "must_not": [
+   "Gives another term's date as the answer"
+  ],
+  "sources": []
+ }
+]

@@ -6,14 +6,16 @@ from .models import Claim, Link, Result, Source
 
 MAP = r"(?:graph|flow ?chart|diagram|map|tree)"
 SUBJECT = r"(?:class(?:es)?|courses?|electives?|cs|[a-z]{2,6}[ -]?\d{3,4})"
-CODE = r"[a-z]{2,6}[ -]?\d{3,4}"
+# "Spring 2027" has the shape of a course code.
+CODE = r"(?!fall|spring|summer)[a-z]{2,6}[ -]?\d{3,4}"
 
-# Seats change by the minute. How a waitlist works doesn't, so only its length or one course's
+# Class times are only on the live schedule too. Seats change by the minute. How a waitlist works doesn't, so only its length or one course's
 # list is live.
 LIVE = re.compile(
     r"\b(?:seats?|open spots?|enrollment counts?)\b"
     r"|\bhow (?:long|many|full)\b.*\bwaitlist"
-    rf"|^(?!.*\bhow (?:do|does|can|to)\b)(?=.*\bwaitlist\b).*\b(?:right now|today|{CODE})\b",
+    rf"|^(?!.*\bhow (?:do|does|can|to)\b)(?=.*\bwaitlist\b).*\b(?:right now|today|{CODE})\b"
+    rf"|\b(?:what (?:time|days?)|when|where)\b.*\b{CODE}\b.*\bmeet(?:s|ing)?\b",
     re.I,
 )
 PREREQ_MAP = re.compile(

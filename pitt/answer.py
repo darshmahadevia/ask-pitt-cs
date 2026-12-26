@@ -12,7 +12,7 @@ from pydantic import ValidationError
 
 from .models import Claim, Generated, Passage, Result
 from .pointers import pointer
-from .search import COURSE, DATA, TOGETHER, get_index, normalize_codes, tidy
+from .search import COURSE, DATA, TOGETHER, get_index, normalize_codes, target_course, tidy
 
 # Groq counts its free daily limit per model. The second one steps in when the first is out of
 # quota, unreachable or writes something its sources don't support.
@@ -27,14 +27,50 @@ draws on, not only the main one. Write dates like March 19, 2027. Preserve exact
 qualifications including credits, approvals, grade minimums, times and forms.
 Use plain text, no URLs or inline citations. Use partial and explain what is missing
 if some details are unknown. If sources disagree, use conflict and attribute each rule.
-If nothing answers the question, use insufficient with no claims. Never guess a date
-without a term or assume a fact about a student's record. Only Pitt staff approve requests, so
+If a rule answers the question but the outcome depends on the student, state the rule and what it
+depends on. If you repeat a number or grade from the question, put the rule's own beside it.
+Leave out dates only the question gives.
+Say only, must or always only where a passage does. If nothing answers the question, use
+insufficient with no claims. Never guess a date without a term or assume a fact about a student's
+record. Only Pitt staff approve requests, so
 list the conditions and never say that one will be approved."""
+
+
+# Points that models got wrong with these passages in front of them.
+CAUTIONS = {
+    "standing-notice": "Leaving Academic Notice takes a cumulative GPA, so a term GPA alone is "
+    "never enough.",
+    "standing-dismissal": "Reinstatement follows Academic Leave. Academic Dismissal is final.",
+    "registrar-extended-drop": "Eligible full-time undergraduates can still drop in the week after "
+    "add/drop, so give that date with its conditions as well as the add/drop date.",
+    "appeals-late-withdrawal": "After the withdrawal deadline, a late withdrawal appeal is still "
+    "possible. Never say the student has to stay enrolled.",
+    "registrar-incomplete-plan": "The student finishes the work by the date the instructor sets. "
+    "Say that first. The instructor only posts the grade.",
+    "integrity-sanctions": "The normal sanction is not the only possible one.",
+    "grading-basis-deadline": "Say first that the academic center offering the course sets the "
+    "deadline. Then give class day 20 as the latest it can be, never as the deadline itself.",
+    "resign-after-60": "This is about leaving every class. Never apply it to withdrawing from one.",
+    "appeals-late-withdrawal-single-course": "The end of the term is not a withdrawal deadline. "
+    "Never give a last day for this appeal.",
+    "internship-cs1900-deadlines": "Add/drop is the approval deadline for fall and spring only. "
+    "Summer has its own dates. Add that approval must also come before the internship begins.",
+    "registrar-repeat-faq-elsewhere": "The earlier grade leaves the GPA only when the course is "
+    "repeated at Pitt. Never say so about a course taken at another institution.",
+    "forms-secondary-field-of-study": "A minor is one of several ways to meet this. Name the others.",
+    "calendar-spring-2027-exam-conflict": "If the exams page gives another deadline for the "
+    "conflict form, use conflict and give both dates.",
+}
 
 
 def guidance(passages: list[Passage]) -> str:
     """Identify limitations of the retrieved documents, independent of user wording."""
-    first = passages[0]
+    return " ".join(
+        [main_guidance(passages[0]), *(CAUTIONS.get(p.id, "") for p in passages)]
+    ).strip()
+
+
+def main_guidance(first: Passage) -> str:
     if first.id.startswith("cs-major-"):
         return (
             "Different degree requirements are compatible, not conflicting. Use separate "
@@ -71,7 +107,10 @@ def guidance(passages: list[Passage]) -> str:
     if first.id.startswith(
         ("provost-course-repeat", "registrar-repeat-", "forms-withdrawal-counts")
     ):
-        return "Quote the effective term from the evidence. Do not repeat the year in the question."
+        return (
+            "Give only the term a rule took effect, such as effective Fall 2025, and never the later "
+            "terms it applies to. Do not repeat the year in the question."
+        )
     return "Keep each condition with its rule. Include exact credit counts if relevant."
 
 
@@ -81,6 +120,11 @@ def facts(text: str) -> set[str]:
     text = re.sub(
         r"\b(1[0-2]|0?[1-9])/(\d{1,2})/(\d{4})\b",
         lambda m: f"{month_name[int(m[1])]} {int(m[2])}, {m[3]}",
+        text,
+    )
+    text = re.sub(
+        r"(?<![\d/])(1[0-2]|0?[1-9])/(3[01]|[12]\d|0?[1-9])(?![\d/])",
+        lambda m: f"{month_name[int(m[1])]} {int(m[2])}",
         text,
     )
     text = re.sub(r"\b(\d+)(?:[:.]00)?\s*([ap])\.?m\.?", r"\1\2m", text, flags=re.I)
@@ -103,7 +147,23 @@ def facts(text: str) -> set[str]:
     return set(dates + codes + grades + numbers)
 
 
-def checked_result(generated: Generated, passages: list[Passage]) -> Result:
+def plain(text: str) -> str:
+    """Models put narrow spaces and special hyphens inside codes like CS 1900."""
+    return re.sub("[\u2010\u2011]", "-", re.sub("[\u00a0\u2009\u202f]", " ", text))
+
+
+def evidence_text(p: Passage) -> str:
+    return f"{p.title} {p.section} {p.period or ''} {p.text}"
+
+
+def repeatable(question: str) -> set[str]:
+    """Grades and small numbers a student gave about themselves. Dates, years, times and course
+    codes still need a source."""
+    found = facts(question) | facts(question.upper())
+    return {f for f in found if re.fullmatch(r"[A-DF][+-]?|\d{1,2}(?:\.\d+)?", f)}
+
+
+def checked_result(generated: Generated, passages: list[Passage], question: str = "") -> Result:
     by_id = {p.id: p for p in passages}
     if generated.mode == "insufficient":
         return Result(mode="no_match", reason="insufficient")
@@ -112,7 +172,10 @@ def checked_result(generated: Generated, passages: list[Passage]) -> Result:
     # The direct answer comes first, so a long list loses only its least useful points.
     generated.claims = generated.claims[:MOST_CLAIMS]
     cited: dict[str, Passage] = {}
+    said = repeatable(plain(question))
+    used = {key for claim in generated.claims for key in claim.source_ids}
     for claim in generated.claims:
+        claim.text = plain(claim.text)
         if not claim.source_ids or not claim.text.strip() or re.search(r"https?://", claim.text):
             raise ValueError("Invalid claim")
         evidence = []
@@ -121,14 +184,24 @@ def checked_result(generated: Generated, passages: list[Passage]) -> Result:
                 raise ValueError("Unknown citation")
             p = by_id[key]
             cited[key] = p
-            evidence.append(f"{p.title} {p.section} {p.period or ''} {p.text}")
+            evidence.append(evidence_text(p))
         support = " ".join(evidence)
+        stated, known = facts(claim.text), facts(support)
+        # The detail may come from a passage that only another sentence of this answer cites.
+        if missing := stated - known - said:
+            for key in sorted(used & by_id.keys() - set(claim.source_ids)):
+                if missing <= facts(evidence_text(by_id[key])):
+                    claim.source_ids.append(key)
+                    known |= facts(evidence_text(by_id[key]))
+                    break
         if (
             re.search(r"\b(free|no cost|no charge)\b", claim.text, re.I)
             and "free" not in support.lower()
         ):
             raise ValueError("Unsupported cost claim")
-        if not facts(claim.text) <= facts(support):
+        # Repeating the student's own number is fine next to the rule's number, not instead of it.
+        repeated = stated - known
+        if not repeated <= said or (repeated and not (stated & known) - said):
             raise ValueError("Unsupported detail")
     if any("Catalog comparison unavailable" in p.section for p in cited.values()):
         verdict = r"\byou (?:do not |don't |can(?:not|'t)? |are |meet |qualify |lack |satisfy )"
@@ -233,14 +306,79 @@ def requirements(passage: Passage) -> str:
     return clause[1].removeprefix("PREQ: ") if clause else ""
 
 
-def listed_rule(passage: Passage) -> Claim | None:
-    if not (rule := requirements(passage)):
+CODE = r"(?:cs|cmpinf|math|infsci|stat|coe)[ -]?\d{3,4}"
+ELIGIBILITY = re.compile(
+    r"\bmeet\b(?=.*\b(?:require\w*|rules?)\b)|\b(?:qualify|eligible|allowed|can i (?:take|enroll)|prereq\w*|coreq\w*)\b"
+    rf"|\b{CODE} (?:require|need)|\bneed\b.*\b(?:for|before|to take) {CODE}\b",
+    re.I,
+)
+UNCONFIRMED = "The catalog comparison is unavailable, so I can’t confirm individual eligibility."
+
+
+def listed_rules(course: Passage) -> list[Claim]:
+    before, _, alongside = requirements(course).partition("CREQ:")
+    return [
+        Claim(
+            text=f"SCI’s rule for what to take {when} {course_name(course)}: {rule}.",
+            source_ids=[course.id],
+        )
+        for when, part in (("before", before), ("before or alongside", alongside))
+        if (rule := part.strip(" ;"))
+    ]
+
+
+def names(rule: str, code: str) -> bool:
+    """Whether a rule lists a course. Rules shorten codes, as in "CS (0441 and 0445)"."""
+    return code[-4:] in rule
+
+
+def course_rule(question: str, passages: list[Passage]) -> Result | None:
+    """The published rule for the course a question wants to get into, with what it settles."""
+    target = target_course(question)
+    course = next((p for p in passages if normalize_codes(course_name(p)) == target), None)
+    if not course:
         return None
-    return Claim(
-        text=f"SCI lists this rule for {course_name(passage)}: {rule}. "
-        "The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
-        source_ids=[passage.id],
-    )
+    name, rule = course_name(course), requirements(course)
+    if not rule:
+        if not re.search(r"\b(?:prereq|coreq)", question, re.I):
+            return None
+        text = f"SCI’s listing for {name} doesn’t state a prerequisite. That doesn’t confirm there is none."
+        return Result(
+            mode="partial", claims=[Claim(text=text, source_ids=[course.id])], sources=[course]
+        )
+    claims = []
+    others = {normalize_codes(m[0]).lower(): m[0] for m in COURSE.finditer(question)}
+    others.pop(target, None)
+    if len(others) == 1 and re.search(r"\b(?:require\w*|need)\b", question, re.I):
+        code, written = next(iter(others.items()))
+        if not names(rule, code):
+            shown = re.sub(r"([a-z]+)(\d+)", lambda m: f"{m[1].upper()} {m[2]}", code)
+            claims.append(
+                Claim(
+                    text=f"No, SCI doesn’t list {shown} as a requirement for {name}.",
+                    source_ids=[course.id],
+                )
+            )
+    low = re.search(r"(?<![\w/])(?:C-|C minus|D[+-]?|F)(?![\w/+-])", question)
+    if (
+        low
+        and any(names(rule, code) for code in others)
+        and re.search(r"min(?:imum)? grade:? ?(?:of )?'?C", rule, re.I)
+    ):
+        grade = low[0].replace(" minus", "-")
+        claims.append(
+            Claim(
+                text=f"The listed minimum is a C, so a {grade} doesn’t meet it.",
+                source_ids=[course.id],
+            )
+        )
+    if "CREQ:" in rule:
+        claims += listed_rules(course)
+        claims.append(Claim(text=UNCONFIRMED, source_ids=[course.id]))
+    else:
+        text = f"SCI lists this rule for {name}: {rule}. {UNCONFIRMED}"
+        claims.append(Claim(text=text, source_ids=[course.id]))
+    return Result(mode="partial", claims=claims, sources=[course])
 
 
 def taken_together(question: str, passages: list[Passage]) -> Result | None:
@@ -269,23 +407,8 @@ def taken_together(question: str, passages: list[Passage]) -> Result | None:
     if not verdict:
         verdict = "Neither course is listed as a requirement for the other."
     claims = [Claim(text=verdict, source_ids=ids)]
-    for course in pair:
-        before, _, alongside = requirements(course).partition("CREQ:")
-        for when, rule in (("before", before), ("before or alongside", alongside)):
-            if rule := rule.strip(" ;"):
-                claims.append(
-                    Claim(
-                        text=f"SCI’s rule for what to take {when} {course_name(course)}: {rule}.",
-                        source_ids=[course.id],
-                    )
-                )
-    claims.append(
-        Claim(
-            text="The catalog comparison is unavailable, so I can’t confirm individual "
-            "eligibility.",
-            source_ids=ids,
-        )
-    )
+    claims += [claim for course in pair for claim in listed_rules(course)]
+    claims.append(Claim(text=UNCONFIRMED, source_ids=ids))
     return Result(mode="partial", claims=claims, sources=pair)
 
 
@@ -293,25 +416,18 @@ async def answer(question: str, passages: list[Passage]) -> Result:
     question = tidy(question)
     if found := pointer(question):
         return found
-    if not passages:
-        return Result(mode="no_match", reason="insufficient")
     if saved := saved_answer(question, passages):
         return saved
+    if not passages:
+        return Result(mode="no_match", reason="insufficient")
     fallback = Result(mode="sources", sources=passages, reason="unavailable")
 
     # Keep disjunctions, transfer rules and grade cutoffs intact. The official listing
     # can state the requirement but cannot decide individual eligibility.
     if TOGETHER.search(question) and (pair := taken_together(question, passages)):
         return pair
-    target = passages[0]
-    if "Catalog comparison unavailable" in target.section and re.search(
-        r"\b(?:meet|qualify|eligible|allowed|can i (?:take|enroll)|prereq\w*)\b", question, re.I
-    ):
-        rule = listed_rule(target)
-        if not rule:
-            fallback.reason = "insufficient"
-            return fallback
-        return Result(mode="partial", claims=[rule], sources=[target])
+    if ELIGIBILITY.search(question) and (listed := course_rule(question, passages)):
+        return listed
     key = os.getenv("GROQ_API_KEY")
     if not key:
         return fallback
@@ -331,7 +447,7 @@ async def answer(question: str, passages: list[Passage]) -> Result:
                     continue
                 response.raise_for_status()
                 content = response.json()["choices"][0]["message"]["content"]
-                return checked_result(Generated.model_validate_json(content), evidence)
+                return checked_result(Generated.model_validate_json(content), evidence, question)
             except httpx.HTTPError:
                 fallback.reason = "unavailable"
             except (ValidationError, ValueError, TypeError, KeyError, IndexError):

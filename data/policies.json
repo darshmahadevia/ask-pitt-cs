@@ -249,7 +249,9 @@
       "contract work",
       "technical supervisor",
       "faculty sponsor",
-      "credit-bearing"
+      "credit-bearing",
+      "will it count",
+      "what kind of internship counts"
     ]
   },
   {
@@ -796,7 +798,9 @@
       "appeal",
       "extenuating circumstances",
       "full-term withdrawal",
-      "documentation"
+      "documentation",
+      "still withdraw",
+      "too late to withdraw"
     ]
   },
   {
@@ -815,7 +819,8 @@
       "individual course",
       "exceptional circumstances",
       "bad grade",
-      "valid justification"
+      "valid justification",
+      "still withdraw"
     ]
   },
   {
@@ -862,7 +867,9 @@
       "credit limit",
       "19 credits",
       "21 credits",
-      "success plan"
+      "success plan",
+      "most credits",
+      "maximum credits"
     ]
   },
   {
@@ -935,7 +942,9 @@
       "15 credits",
       "transfer students",
       "credits at pitt",
-      "internal transfer"
+      "internal transfer",
+      "credits taken at sci",
+      "how many credits have to be taken at sci"
     ]
   },
   {
@@ -987,7 +996,10 @@
       "drop after add/drop",
       "full-time",
       "advisor",
-      "without penalty"
+      "without penalty",
+      "without a w",
+      "after add/drop is over",
+      "below full time"
     ]
   },
   {
@@ -1082,7 +1094,9 @@
       "semester",
       "one semester",
       "max credits",
-      "maximum credits"
+      "maximum credits",
+      "below full time",
+      "drop to 9 credits"
     ]
   },
   {
@@ -1143,7 +1157,9 @@
       "how many times",
       "times can i take",
       "first time",
-      "maximum attempts"
+      "maximum attempts",
+      "fourth time",
+      "4th time"
     ]
   },
   {
@@ -1363,7 +1379,9 @@
       "add/drop",
       "add drop deadline",
       "drop deadline",
-      "enrollment period"
+      "enrollment period",
+      "waitlist deadline",
+      "last day to join a waitlist"
     ]
   },
   {
@@ -1388,7 +1406,8 @@
       "fall 2026",
       "extended drop",
       "third week",
-      "drop deadline"
+      "drop deadline",
+      "last day to drop without a w"
     ]
   },
   {
@@ -1415,7 +1434,8 @@
       "monitored withdrawal",
       "withdraw",
       "last day to withdraw",
-      "october 23"
+      "october 23",
+      "final exam conflict form deadline"
     ]
   },
   {
@@ -1470,7 +1490,9 @@
       "add/drop",
       "add drop deadline",
       "drop deadline",
-      "enrollment period"
+      "enrollment period",
+      "waitlist deadline",
+      "last day to join a waitlist"
     ]
   },
   {
@@ -1495,7 +1517,8 @@
       "spring 2027",
       "extended drop",
       "third week",
-      "drop deadline"
+      "drop deadline",
+      "last day to drop without a w"
     ]
   },
   {
@@ -1522,7 +1545,8 @@
       "monitored withdrawal",
       "withdraw",
       "last day to withdraw",
-      "march 19"
+      "march 19",
+      "final exam conflict form deadline"
     ]
   },
   {
@@ -1976,7 +2000,7 @@
     "id": "sci-transfer-deadlines",
     "title": "Undergraduate Admissions",
     "section": "Deadlines › Transfer and Second Bachelor's Deadlines",
-    "text": "Fall\nDomestic students: Rolling\nInternational students: April 1\nEarly deadline: March 1\nLate deadline, international students: May 1*\nLate deadline, domestic students: June 15\nSpring\nNo spring entry\nAll students: October 1\nSummer\nNo summer entry\nAll students: February 1 … International students applying for transfer within the University may follow the domestic deadlines.",
+    "text": "Fall … Early deadline: March 1\nLate deadline, international students: May 1*\nLate deadline, domestic students: June 15\nSpring … All students: October 1\nSummer … All students: February 1 … * All international external transfer, reinstatement, and second bachelor’s applicants. International students applying for transfer within the University may follow the domestic deadlines.",
     "url": "https://www.sci.pitt.edu/admissions/undergraduate-admissions",
     "checked": "2026-12-25",
     "period": null,
@@ -2195,7 +2219,10 @@
       "academic review",
       "academic warning",
       "warning",
-      "term gpa below 2.0"
+      "term gpa below 2.0",
+      "term gpa",
+      "cumulative gpa is fine",
+      "in trouble"
     ]
   },
   {
@@ -2432,7 +2459,9 @@
       "completion plan",
       "due date",
       "sign",
-      "agreement"
+      "agreement",
+      "how long do i have",
+      "graduating with an incomplete"
     ]
   },
   {
@@ -2635,7 +2664,10 @@
       "degree audit",
       "what classes do i have left",
       "remaining requirements",
-      "on track"
+      "on track",
+      "can i graduate",
+      "ready to graduate",
+      "when can i graduate"
     ]
   },
   {
@@ -2977,7 +3009,8 @@
       "withdraw from the term",
       "semester off",
       "refund",
-      "r grade"
+      "r grade",
+      "after the add/drop deadline"
     ]
   },
   {
@@ -3006,7 +3039,8 @@
       "semester off",
       "refund",
       "late resignation",
-      "after 60%"
+      "after 60%",
+      "after the 60% date"
     ]
   },
   {
@@ -3034,7 +3068,10 @@
       "withdraw from the term",
       "semester off",
       "refund",
-      "cancel enrollment"
+      "cancel enrollment",
+      "do i have to pay",
+      "tuition",
+      "before add/drop ends"
     ]
   },
   {

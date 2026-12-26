@@ -1,0 +1,3179 @@
+[
+ {
+  "id": "G058",
+  "question": "how mcuh dop i need to pass a class",
+  "found": [],
+  "answered_by": "site",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "grade": "no answer",
+  "why": "Search found nothing, because of the typos."
+ },
+ {
+  "id": "G077",
+  "question": "two classes i want overlap, can i take both",
+  "found": [
+   "overlap-double-major",
+   "appeals-time-conflict",
+   "graduation-incomplete-grade",
+   "forms-gen-ed-best-fit",
+   "overlap-accelerated-masters"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You may enroll in two courses that overlap in time only after filing an appeal with the required enrollment worksheet and instructor approvals.",
+    "source_ids": [
+     "appeals-time-conflict"
+    ]
+   },
+   {
+    "text": "Credit overlap between degrees is allowed, but you must still complete all approved requirements for each credential.",
+    "source_ids": [
+     "overlap-double-major"
+    ]
+   },
+   {
+    "text": "If the appeal is approved, you can take both classes concurrently; if not, you must choose one or adjust your schedule.",
+    "source_ids": [
+     "appeals-time-conflict",
+     "overlap-double-major"
+    ]
+   }
+  ],
+  "cited": [
+   "appeals-time-conflict",
+   "overlap-double-major"
+  ],
+  "tokens": 1215,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G028",
+  "question": "what are the prereqs for the robot class cs 1567",
+  "found": [
+   "cs-1567"
+  ],
+  "answered_by": "site",
+  "mode": "partial",
+  "reason": null,
+  "claims": [
+   {
+    "text": "SCI lists this rule for CS 1567: CS (0441 and (0445 or COE 0445)) or (0406 and 0455) (MIN GRADE 'C' or Transfer), MIN GPA: 3.25. The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
+    "source_ids": [
+     "cs-1567"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-1567"
+  ],
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G012",
+  "question": "how many hours do i need to work for cs1900",
+  "found": [
+   "internship-cs1900-position-requirements",
+   "jobs-hours-pay",
+   "internship-cs1900-enrollment",
+   "elc-cs1950-directed-research-capstone",
+   "provost-course-repeat-attempts"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "internship-cs1900-position-requirements",
+   "jobs-hours-pay",
+   "internship-cs1900-enrollment",
+   "elc-cs1950-directed-research-capstone",
+   "provost-course-repeat-attempts"
+  ],
+  "tokens": 1479,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"CS 1900 requires a minimum of 120 work hours.\",\n      \"source_ids\": [\"internship-cs1900-position-requirements\"]\n    },\n    {\n      \"text\": \"During fall and spring terms you may work up to 25 hours per week (20 hours if you are an International Student).\",\n      \"source_ids\": [\"jobs-hours-pay\"]\n    },\n    {\n      \"text\": \"During summer or academic breaks you may work up to 40 hours per week.\",\n      \"source_ids\": [\"jobs-hours-pay\"]\n    },\n    {\n      \"text\": \"You must enroll for 3 credits in CS 1900 to receive credit for the internship.\",\n      \"source_ids\": [\"internship-cs1900-enrollment\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected an unusual space inside a course code."
+ },
+ {
+  "id": "G018",
+  "question": "i have 45 credits can i do an internship for credit",
+  "found": [
+   "elc-cs1901-not-capstone",
+   "internship-approval-process",
+   "internship-undergrad-eligibility",
+   "cs-1900",
+   "cs-1901"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1228,
+  "grade": "no answer",
+  "why": "The right page was found, but the model said it had no answer."
+ },
+ {
+  "id": "G035",
+  "question": "is cs 1550 a hard class",
+  "found": [
+   "cs-1550"
+  ],
+  "answered_by": "site",
+  "mode": "partial",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The Pitt pages searched here don’t rate how hard a course is. The student-run Pitt CS Wiki says which core courses are demanding and ranks CS electives by difficulty.",
+    "source_ids": [
+     "pitt-cs-wiki"
+    ]
+   },
+   {
+    "text": "It calls that ranking incredibly subjective and says difficulty varies more by professor than by course.",
+    "source_ids": [
+     "pitt-cs-wiki"
+    ]
+   }
+  ],
+  "cited": [
+   "pitt-cs-wiki"
+  ],
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G084",
+  "question": "any student resources that can help me with internship[s or finding jobs.",
+  "found": [
+   "sci-career-services",
+   "jobs-find",
+   "jobs-work-study",
+   "jobs-off-campus",
+   "jobs-hours-pay"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Pitt’s Career Center offers career planning, resume help, networking, interview practice, and job offer negotiation assistance.",
+    "source_ids": [
+     "sci-career-services"
+    ]
+   },
+   {
+    "text": "Career Central lets you explore internships and career resources online.",
+    "source_ids": [
+     "sci-career-services"
+    ]
+   },
+   {
+    "text": "You can meet one‑on‑one with a career consultant for personalized guidance.",
+    "source_ids": [
+     "sci-career-services"
+    ]
+   },
+   {
+    "text": "All on‑campus student jobs, including internships, are posted in the Talent Center; you must be registered for at least three credits in the term you start work.",
+    "source_ids": [
+     "jobs-find"
+    ]
+   },
+   {
+    "text": "Off‑campus job listings are not in Talent Center; see the Career Center website for those opportunities.",
+    "source_ids": [
+     "jobs-off-campus"
+    ]
+   }
+  ],
+  "cited": [
+   "sci-career-services",
+   "jobs-find",
+   "jobs-off-campus"
+  ],
+  "tokens": 1199,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G090",
+  "question": "can i graduate next semester",
+  "found": [
+   "registrar-cross-registration",
+   "waitlist-how-it-works",
+   "overlap-graduate-courses",
+   "elc-cs1906-coop-capstone",
+   "registrar-full-time-credit-limits"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1121,
+  "grade": "no answer",
+  "why": "Declined without pointing to the Academic Advisement Report or an advisor."
+ },
+ {
+  "id": "G020",
+  "question": "my internship is IT support at a small startup, will it count for cs 1900",
+  "found": [
+   "cs-major-capstone",
+   "internship-undergrad-eligibility",
+   "internship-cs1900-enrollment",
+   "internship-capstone-option",
+   "internship-cs1900-position-requirements"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "cs-major-capstone",
+   "internship-undergrad-eligibility",
+   "internship-cs1900-enrollment",
+   "internship-capstone-option",
+   "internship-cs1900-position-requirements"
+  ],
+  "tokens": 1579,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"An IT support internship can count for CS 1900 if it is an approved three‑credit academic internship.\",\n      \"source_ids\": [\"cs-major-capstone\"]\n    },\n    {\n      \"text\": \"You must be a declared computer science major, in good standing (GPA ≥ 2.0), and have completed 60+ credits plus all 400‑level CS courses and CS 1501 with a C or better before the internship.\",\n      \"source_ids\": [\"internship-undergrad-eligibility\"]\n    },\n    {\n      \"text\": \"The internship must be at least 120 hours (typically 12 weeks) and involve work directly related to CS coursework, such as network administration, and be supervised by a technical employee.\",\n      \"source_ids\": [\"internship-cs1900-position-requirements\"]\n    },\n    {\n      \"text\": \"You must enroll in CS 1900 for three credits in the term matching your internship (e.g., Summer/Fall option enrolls in the fall).\",\n      \"source_ids\": [\"internship-cs1900-enrollment\"]\n    },\n    {\n      \"text\": \"A summary paper must be submitted before finals week of the term you are enrolled in CS 1900 to satisfy the capstone requirement.\",\n      \"source_ids\": [\"internship-capstone-option\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Citation check rejected it. The hidden answer said it can count without saying who decides."
+ },
+ {
+  "id": "G032",
+  "question": "do i need calc for cs 441",
+  "found": [
+   "cs-0441"
+  ],
+  "answered_by": "model",
+  "mode": "partial",
+  "reason": null,
+  "claims": [
+   {
+    "text": "CS 0441 requires a math prerequisite: MATH 0220 or 0230 or 0235 or 0140 or 0221 or 0231 with a minimum grade of C (or transfer), or the plan CSCI‑MN with MATH 0120.",
+    "source_ids": [
+     "cs-0441"
+    ]
+   },
+   {
+    "text": "The catalog does not list a calculus requirement for CS 441, so calculus is not a stated prerequisite, but equivalency listings are unverified.",
+    "source_ids": [
+     "cs-0441"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-0441"
+  ],
+  "tokens": 840,
+  "grade": "wrong",
+  "why": "Says no calculus requirement is listed, right after listing one."
+ },
+ {
+  "id": "G063",
+  "question": "how long do i have to finish an incomplete",
+  "found": [
+   "incomplete-deadline",
+   "incomplete-when",
+   "graduation-incomplete-grade",
+   "registrar-incomplete-graduating",
+   "registrar-incomplete-plan"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You have up to one year after the term ends to finish an incomplete, unless you are graduating.",
+    "source_ids": [
+     "incomplete-deadline"
+    ]
+   },
+   {
+    "text": "If you plan to graduate at the end of the current term, the lapse deadline cannot be more than one week after that term ends.",
+    "source_ids": [
+     "registrar-incomplete-graduating"
+    ]
+   },
+   {
+    "text": "Your instructor must set a specific Student Work Completion Date in an I‑Grade Completion Plan, and that date—not the lapse deadline—governs when the work is due.",
+    "source_ids": [
+     "registrar-incomplete-plan"
+    ]
+   },
+   {
+    "text": "For graduation, the instructor must post a grade change within two weeks after the last day of your intended graduation term.",
+    "source_ids": [
+     "graduation-incomplete-grade"
+    ]
+   },
+   {
+    "text": "If the work is not completed by the agreed date, the incomplete is automatically replaced by the lapse grade.",
+    "source_ids": [
+     "incomplete-deadline"
+    ]
+   }
+  ],
+  "cited": [
+   "incomplete-deadline",
+   "registrar-incomplete-graduating",
+   "registrar-incomplete-plan",
+   "graduation-incomplete-grade"
+  ],
+  "tokens": 1371,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G003",
+  "question": "do i HAVE to do a capstone or is it optional",
+  "found": [
+   "internship-capstone-option",
+   "cs-major-capstone",
+   "elc-cs1980-team-project-capstone",
+   "elc-cs1950-directed-research-capstone",
+   "cs-1950"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "internship-capstone-option",
+   "cs-major-capstone",
+   "elc-cs1980-team-project-capstone",
+   "elc-cs1950-directed-research-capstone",
+   "cs-1950"
+  ],
+  "tokens": 1481,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"All computer science majors must complete a capstone experience before graduation.\",\n      \"source_ids\": [\"cs-major-capstone\"]\n    },\n    {\n      \"text\": \"An approved three‑credit academic internship, such as CS 1900 or INFSCI 1720 with a summary paper, satisfies the capstone requirement.\",\n      \"source_ids\": [\"internship-capstone-option\", \"cs-major-capstone\"]\n    },\n    {\n      \"text\": \"The capstone (including the internship) must be completed and the paper submitted by the end of finals week in the term you are enrolled in the course.\",\n      \"source_ids\": [\"internship-capstone-option\"]\n    },\n    {\n      \"text\": \"You may also satisfy the capstone with a directed research project, a capstone‑design course, or two co‑op rotations, but you still must complete one of these options.\",\n      \"source_ids\": [\"cs-major-capstone\"]\n    },\n    {\n      \"text\": \"Therefore, the capstone is not optional; you must finish one of the listed experiences to graduate.\",\n      \"source_ids\": [\"cs-major-capstone\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected an unusual space inside a course code."
+ },
+ {
+  "id": "G006",
+  "question": "can i take math 1180 insted of math 0280",
+  "found": [],
+  "answered_by": "site",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "grade": "no answer",
+  "why": "Search found nothing."
+ },
+ {
+  "id": "G086",
+  "question": "i have adhd how do i get extra time on exams",
+  "found": [
+   "pitt-disability-services",
+   "exams-conflict-who",
+   "exams-schedule",
+   "exams-conflict-how"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 919,
+  "grade": "no answer",
+  "why": "The right page was found, but the model said it had no answer."
+ },
+ {
+  "id": "G054",
+  "question": "do i have to pay if i drop all my classes before add/drop ends",
+  "found": [
+   "calendar-spring-2027-classes-begin-add-drop",
+   "calendar-fall-2026-classes-begin-add-drop",
+   "calendar-summer-2027-term",
+   "registrar-drop",
+   "appeals-late-enrollment-add-drop"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1330,
+  "grade": "no answer",
+  "why": "Search missed the page."
+ },
+ {
+  "id": "G080",
+  "question": "im a domestic student in dietrich, whats the last day to apply to switch into sci for fall",
+  "found": [
+   "sci-transfer-deadlines",
+   "sci-transfer-gpa",
+   "advising-prospective-students",
+   "calendar-fall-2026-end-of-term",
+   "sci-transfer-how-to-start"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The last day for a domestic student to apply to transfer into SCI for the fall term is June 15.",
+    "source_ids": [
+     "sci-transfer-deadlines"
+    ]
+   },
+   {
+    "text": "Applicants must have completed at least 24 credits with a minimum GPA of 2.75 on the Pittsburgh campus and earned C‑grades or better in the first‑year SCI curriculum.",
+    "source_ids": [
+     "sci-transfer-gpa"
+    ]
+   },
+   {
+    "text": "The transfer request must be submitted using the Undergraduate Academic Program / Plan Add / Change form through the student’s current campus Records Office.",
+    "source_ids": [
+     "sci-transfer-how-to-start"
+    ]
+   }
+  ],
+  "cited": [
+   "sci-transfer-deadlines",
+   "sci-transfer-gpa",
+   "sci-transfer-how-to-start"
+  ],
+  "tokens": 1393,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G005",
+  "question": "i did two capstones, can the 2nd one count as an upper level elective?",
+  "found": [
+   "cs-major-upper-level-electives",
+   "cs-major-capstone",
+   "overlap-double-major",
+   "cs-major-mathematics",
+   "cs-1550"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "A capstone course may not be used to satisfy the 18‑credit upper‑level elective requirement.",
+    "source_ids": [
+     "cs-major-upper-level-electives",
+     "cs-major-capstone"
+    ]
+   },
+   {
+    "text": "Therefore the second capstone cannot count as an upper‑level elective and you must still complete the required electives.",
+    "source_ids": [
+     "cs-major-upper-level-electives",
+     "cs-major-capstone"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-major-upper-level-electives",
+   "cs-major-capstone"
+  ],
+  "tokens": 1303,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G074",
+  "question": "last day to join a waitlist for spring 2027",
+  "found": [],
+  "answered_by": "site",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [
+   "schedule"
+  ],
+  "grade": "no answer",
+  "why": "Search found nothing."
+ },
+ {
+  "id": "G070",
+  "question": "can i come back after academic dismissal",
+  "found": [
+   "standing-dismissal",
+   "sci-reinstatement",
+   "standing-probation-renamed",
+   "standing-good",
+   "exams-conflict-who"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You may return after academic dismissal by applying for reinstatement through the school.",
+    "source_ids": [
+     "sci-reinstatement"
+    ]
+   },
+   {
+    "text": "Reinstatement is only considered for students who have been away for at least one calendar year and did not complete work elsewhere.",
+    "source_ids": [
+     "sci-reinstatement"
+    ]
+   },
+   {
+    "text": "Academic Dismissal is described as a final action, so approval is not guaranteed and must follow the reinstatement review process.",
+    "source_ids": [
+     "standing-dismissal"
+    ]
+   }
+  ],
+  "cited": [
+   "sci-reinstatement",
+   "standing-dismissal"
+  ],
+  "tokens": 1234,
+  "grade": "wrong",
+  "why": "Says a dismissed student can apply for reinstatement. Dismissal is final."
+ },
+ {
+  "id": "G042",
+  "question": "its december, can i still withdraw from one of my fall 2026 classes",
+  "found": [
+   "calendar-fall-2026-monitored-withdrawal",
+   "calendar-fall-2026-end-of-term",
+   "calendar-fall-2026-breaks",
+   "forms-withdrawal-counts-as-attempt",
+   "registrar-cross-registration"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "No, you cannot withdraw from a Fall 2026 class in December because the monitored withdrawal deadline was October 23, 2026.",
+    "source_ids": [
+     "calendar-fall-2026-monitored-withdrawal"
+    ]
+   },
+   {
+    "text": "Since the deadline has passed, you must remain enrolled through the final examination period ending December 11, 2026.",
+    "source_ids": [
+     "calendar-fall-2026-end-of-term"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-fall-2026-monitored-withdrawal",
+   "calendar-fall-2026-end-of-term"
+  ],
+  "tokens": 1415,
+  "grade": "wrong",
+  "why": "Says the student must stay enrolled. A late withdrawal appeal exists."
+ },
+ {
+  "id": "G017",
+  "question": "if i do 1 co-op rotation is my capstone done",
+  "found": [
+   "elc-cs1906-coop-capstone",
+   "cs-major-upper-level-electives",
+   "cs-major-capstone",
+   "sci-experiential-learning",
+   "elc-cs1901-not-capstone"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "One co‑op rotation does not satisfy the capstone requirement.",
+    "source_ids": [
+     "elc-cs1906-coop-capstone",
+     "cs-major-capstone"
+    ]
+   },
+   {
+    "text": "You must complete at least two approved co‑op rotations to fulfill the capstone before graduation.",
+    "source_ids": [
+     "elc-cs1906-coop-capstone",
+     "cs-major-capstone"
+    ]
+   }
+  ],
+  "cited": [
+   "elc-cs1906-coop-capstone",
+   "cs-major-capstone"
+  ],
+  "tokens": 1165,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G067",
+  "question": "how do i fight a grade i think is unfair",
+  "found": [
+   "integrity-grade-grievance",
+   "integrity-grade-grievance-steps"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "First, meet personally with the faculty member to discuss the grade.",
+    "source_ids": [
+     "integrity-grade-grievance-steps"
+    ]
+   },
+   {
+    "text": "If that fails, bring the issue to the Department Chair or their designee for informal resolution.",
+    "source_ids": [
+     "integrity-grade-grievance-steps"
+    ]
+   },
+   {
+    "text": "If still unsatisfied, you may appeal to the Associate Dean for Academic Programs.",
+    "source_ids": [
+     "integrity-grade-grievance-steps"
+    ]
+   },
+   {
+    "text": "The grievance process does not cover normal grading decisions made in good‑faith professional judgment.",
+    "source_ids": [
+     "integrity-grade-grievance"
+    ]
+   }
+  ],
+  "cited": [
+   "integrity-grade-grievance-steps",
+   "integrity-grade-grievance"
+  ],
+  "tokens": 935,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G008",
+  "question": "how many of my credits have to be taken at SCI itself?",
+  "found": [
+   "cs-1675",
+   "registrar-advisement-report",
+   "provost-course-repeat-attempts",
+   "incomplete-deadline",
+   "overlap-accelerated-masters"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1217,
+  "grade": "no answer",
+  "why": "Search missed the residency rule."
+ },
+ {
+  "id": "G047",
+  "question": "how do i get out of a cs class after add/drop is over",
+  "found": [
+   "forms-monitored-withdrawal",
+   "forms-declare-major",
+   "registrar-drop",
+   "forms-declare-minor",
+   "appeals-late-enrollment-add-drop"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Complete a Monitored Withdrawal Request form for the SCI course and submit it by the monitored withdrawal deadline listed in the Academic Calendar, with the form received by 5:00 PM ET.",
+    "source_ids": [
+     "forms-monitored-withdrawal"
+    ]
+   },
+   {
+    "text": "If you cannot meet the monitored withdrawal deadline, you may appeal to change enrollment after add/drop, providing documentation of a non‑academic extenuating circumstance and the required supplemental materials.",
+    "source_ids": [
+     "appeals-late-enrollment-add-drop"
+    ]
+   }
+  ],
+  "cited": [
+   "forms-monitored-withdrawal",
+   "appeals-late-enrollment-add-drop"
+  ],
+  "tokens": 1222,
+  "grade": "incomplete",
+  "why": "Leaves out the extended drop period."
+ },
+ {
+  "id": "G014",
+  "question": "i already finished an internship last summer without applying for credit, can i still get credit for it?",
+  "found": [
+   "internship-approval-process",
+   "internship-cs1900-deadlines",
+   "internship-cs1900-position-requirements",
+   "internship-cs1900-enrollment",
+   "waitlist-passed-over"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "internship-approval-process",
+   "internship-cs1900-deadlines",
+   "internship-cs1900-position-requirements",
+   "internship-cs1900-enrollment",
+   "waitlist-passed-over"
+  ],
+  "tokens": 1429,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"Retroactive credit for an internship completed without prior approval is not allowed.\",\n      \"source_ids\": [\"internship-cs1900-deadlines\"]\n    },\n    {\n      \"text\": \"You must apply, receive all approvals, and be enrolled in CS 1900 before the term’s add/drop deadline to earn credit.\",\n      \"source_ids\": [\"internship-cs1900-deadlines\", \"internship-cs1900-enrollment\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected an unusual space inside a course code."
+ },
+ {
+  "id": "G066",
+  "question": "my gpa is 3.249, does that round up to cum laude",
+  "found": [
+   "registrar-honors"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "registrar-honors"
+  ],
+  "tokens": 719,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"A GPA of 3.249 does not meet the Cum Laude threshold because GPAs are not rounded up.\",\n      \"source_ids\": [\"registrar-honors\"]\n    },\n    {\n      \"text\": \"Therefore the student will not be eligible for Cum Laude honors at graduation.\",\n      \"source_ids\": [\"registrar-honors\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected a detail taken from the student's own question."
+ },
+ {
+  "id": "G089",
+  "question": "is it ok to use chatgpt on my homework",
+  "found": [
+   "integrity-student-obligations",
+   "cs-1679",
+   "cs-1520",
+   "cs-1675",
+   "cs-1555"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "It is not permissible to use ChatGPT on homework unless the instructor explicitly authorizes it.",
+    "source_ids": [
+     "integrity-student-obligations"
+    ]
+   },
+   {
+    "text": "Using an unauthorized AI tool constitutes receiving assistance not authorized by the instructor and presenting another’s ideas as your own, which can be a violation of the Academic Integrity Policy.",
+    "source_ids": [
+     "integrity-student-obligations"
+    ]
+   }
+  ],
+  "cited": [
+   "integrity-student-obligations"
+  ],
+  "tokens": 1405,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G044",
+  "question": "when is the final exam conflict form due for spring 2027",
+  "found": [
+   "calendar-spring-2027-exam-conflict",
+   "exams-conflict-how",
+   "exams-conflict-who",
+   "calendar-spring-2027-grades",
+   "exams-schedule"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The Final Exam Conflict Form must be submitted by March 15, 2027.",
+    "source_ids": [
+     "calendar-spring-2027-exam-conflict"
+    ]
+   },
+   {
+    "text": "Submitting after this date may cause the request to be denied because it must be returned by the Monitored Withdrawal Deadline.",
+    "source_ids": [
+     "exams-conflict-how"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-spring-2027-exam-conflict",
+   "exams-conflict-how"
+  ],
+  "tokens": 1089,
+  "grade": "incomplete",
+  "why": "Gives March 15 but not March 19, and doesn't say the two pages disagree."
+ },
+ {
+  "id": "G071",
+  "question": "what gpa do i need this semester to get off academic notice",
+  "found": [
+   "standing-notice",
+   "standing-good",
+   "resign-after-60",
+   "resign-before-add-drop",
+   "standing-leave"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You must earn a term GPA greater than 2.0 this semester to raise your cumulative GPA above 2.0 and leave Academic Notice.",
+    "source_ids": [
+     "standing-notice",
+     "standing-good"
+    ]
+   },
+   {
+    "text": "If you achieve that GPA, you will satisfy the requirement to return to Good Academic Standing and avoid Academic Leave.",
+    "source_ids": [
+     "standing-notice",
+     "standing-good"
+    ]
+   }
+  ],
+  "cited": [
+   "standing-notice",
+   "standing-good"
+  ],
+  "tokens": 1244,
+  "grade": "wrong",
+  "why": "Says a term GPA above 2.0 is enough. It takes a cumulative GPA above 2.0."
+ },
+ {
+  "id": "G072",
+  "question": "whats the most credits i can take in a semester",
+  "found": [
+   "registrar-full-time-credit-limits",
+   "elc-cs1906-coop-capstone",
+   "cs-1613",
+   "registrar-cross-registration",
+   "faq-miss-class"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The most credits an undergraduate can take in a semester without extra tuition is 18 credits.",
+    "source_ids": [
+     "registrar-full-time-credit-limits"
+    ]
+   },
+   {
+    "text": "A Dean’s Office may approve exceeding this limit, but approval is not guaranteed and extra tuition will apply.",
+    "source_ids": [
+     "registrar-full-time-credit-limits"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-full-time-credit-limits"
+  ],
+  "tokens": 1302,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G073",
+  "question": "will i get off the waitlist if im already in a different section of the class",
+  "found": [
+   "waitlist-passed-over",
+   "waitlist-how-it-works",
+   "waitlist-position",
+   "waitlist-join",
+   "jobs-off-campus"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You will not be enrolled from the waitlist because you are still enrolled in another section of that class.",
+    "source_ids": [
+     "waitlist-passed-over"
+    ]
+   },
+   {
+    "text": "The waitlist enrollment process runs hourly and will skip you, moving to the next eligible student.",
+    "source_ids": [
+     "waitlist-how-it-works"
+    ]
+   }
+  ],
+  "cited": [
+   "waitlist-passed-over",
+   "waitlist-how-it-works"
+  ],
+  "tokens": 1104,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G061",
+  "question": "whats the deadline to switch a class to pass fail",
+  "found": [
+   "grading-basis-deadline",
+   "grading-s-nc",
+   "forms-grade-option-audit",
+   "registrar-repeat-faq-gpa",
+   "sci-transfer-gpa"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You must request the change by the grade‑option deadline, which is no later than the class day 20 of a Fall or Spring term (the point when 25 % of the term is completed).",
+    "source_ids": [
+     "grading-basis-deadline"
+    ]
+   },
+   {
+    "text": "After the Add/Drop period ends, you still have until that deadline to submit the Grade Option/Audit Request form to the school offering the course.",
+    "source_ids": [
+     "forms-grade-option-audit"
+    ]
+   }
+  ],
+  "cited": [
+   "grading-basis-deadline",
+   "forms-grade-option-audit"
+  ],
+  "tokens": 1314,
+  "grade": "incomplete",
+  "why": "Doesn't say that the school offering the course sets the deadline."
+ },
+ {
+  "id": "G031",
+  "question": "does cs 0590 count for the ethics gen ed",
+  "found": [
+   "sci-gen-ed-categories",
+   "forms-gen-ed-best-fit",
+   "appeals-gen-ed-substitution",
+   "cs-major-degree-requirements",
+   "forms-withdrawal-counts-as-attempt"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1064,
+  "grade": "no answer",
+  "why": "Search never found the CS 0590 page."
+ },
+ {
+  "id": "G064",
+  "question": "im graduating this term and i have an incomplete, how long do i have to fix it",
+  "found": [
+   "registrar-incomplete-graduating",
+   "incomplete-deadline",
+   "graduation-incomplete-grade",
+   "incomplete-when",
+   "graduation-no-longer-eligible"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "If you graduate this term, the lapse deadline for any “I” grade cannot be set more than one week after the term ends.",
+    "source_ids": [
+     "registrar-incomplete-graduating"
+    ]
+   },
+   {
+    "text": "Your instructor must complete the work and post a grade change within two weeks after the last day of your intended graduation term.",
+    "source_ids": [
+     "graduation-incomplete-grade"
+    ]
+   },
+   {
+    "text": "If the incomplete is not resolved by that two‑week deadline, graduation will be postponed to the next term.",
+    "source_ids": [
+     "graduation-incomplete-grade"
+    ]
+   },
+   {
+    "text": "The Office of the Provost allows an incomplete to lapse after up to one year, but the graduating‑term rule is more restrictive.",
+    "source_ids": [
+     "incomplete-deadline"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-incomplete-graduating",
+   "graduation-incomplete-grade",
+   "incomplete-deadline"
+  ],
+  "tokens": 1308,
+  "grade": "wrong",
+  "why": "Says the instructor completes the work, and leaves out the instructor's due date."
+ },
+ {
+  "id": "G057",
+  "question": "can i take a class a 4th time",
+  "found": [
+   "forms-repeat-course",
+   "appeals-course-repeat-fourth-attempt",
+   "advising-peer-advisors",
+   "appeals-time-conflict",
+   "registrar-full-time-credit-limits"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You may repeat a course a fourth time only with approval from your home school.",
+    "source_ids": [
+     "forms-repeat-course"
+    ]
+   },
+   {
+    "text": "You can appeal for one extra attempt by submitting a success plan and department approval.",
+    "source_ids": [
+     "appeals-course-repeat-fourth-attempt"
+    ]
+   }
+  ],
+  "cited": [
+   "forms-repeat-course",
+   "appeals-course-repeat-fourth-attempt"
+  ],
+  "tokens": 1210,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G085",
+  "question": "how do i book tutoring for cs classes",
+  "found": [
+   "success-cs-peer-tutoring",
+   "pitt-tutoring-resources",
+   "faq-struggling"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "To book CS peer tutoring, schedule an appointment through Navigate360.",
+    "source_ids": [
+     "success-cs-peer-tutoring"
+    ]
+   },
+   {
+    "text": "If you need help finding the scheduling link or have other tutoring needs, email studentsuccess@pitt.edu for assistance.",
+    "source_ids": [
+     "pitt-tutoring-resources"
+    ]
+   },
+   {
+    "text": "Cost, walk‑in availability, and which courses are covered are not specified in the provided information.",
+    "source_ids": [
+     "success-cs-peer-tutoring",
+     "pitt-tutoring-resources"
+    ]
+   }
+  ],
+  "cited": [
+   "success-cs-peer-tutoring",
+   "pitt-tutoring-resources"
+  ],
+  "tokens": 978,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G022",
+  "question": "can i take CS 0449 and CS 0447 together",
+  "found": [
+   "cs-0449",
+   "cs-0447"
+  ],
+  "answered_by": "site",
+  "mode": "partial",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Yes, their rules allow it. SCI lists CS 0447 as a corequisite for CS 0449, which means the same term or earlier.",
+    "source_ids": [
+     "cs-0449",
+     "cs-0447"
+    ]
+   },
+   {
+    "text": "SCI’s rule for what to take before CS 0449: CS 0445 or CS 0455 (Min Grade 'C' or Transfer).",
+    "source_ids": [
+     "cs-0449"
+    ]
+   },
+   {
+    "text": "SCI’s rule for what to take before or alongside CS 0449: CS 0447 or CS 0456 or COE 0447 or COE 0147.",
+    "source_ids": [
+     "cs-0449"
+    ]
+   },
+   {
+    "text": "SCI’s rule for what to take before or alongside CS 0447: CS 0445 or COE 0445 or 0458 (Min Grade 'C' or Transfer).",
+    "source_ids": [
+     "cs-0447"
+    ]
+   },
+   {
+    "text": "The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
+    "source_ids": [
+     "cs-0449",
+     "cs-0447"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-0449",
+   "cs-0447"
+  ],
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G038",
+  "question": "when is sprng break 2027",
+  "found": [
+   "calendar-fall-2026-breaks",
+   "calendar-spring-2027-breaks"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Spring Recess for Students (No Classes) begins on March 7, 2027 (Sunday) and ends on March 14, 2027 (Sunday).",
+    "source_ids": [
+     "calendar-spring-2027-breaks"
+    ]
+   },
+   {
+    "text": "During this period, no classes are held on any campus.",
+    "source_ids": [
+     "calendar-spring-2027-breaks"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-spring-2027-breaks"
+  ],
+  "tokens": 937,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G076",
+  "question": "class is full with a waitlist, can i just get a permission number",
+  "found": [
+   "registrar-permission-numbers",
+   "waitlist-how-it-works",
+   "forms-permission-number",
+   "waitlist-position",
+   "waitlist-join"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You cannot use a permission number to add yourself to a class that is closed and has an active waitlist.",
+    "source_ids": [
+     "registrar-permission-numbers"
+    ]
+   },
+   {
+    "text": "You must remain on the waitlist and wait for the hourly enrollment process to place you in the class if a seat opens and you meet the criteria.",
+    "source_ids": [
+     "waitlist-how-it-works"
+    ]
+   },
+   {
+    "text": "Permission numbers are only for overriding restrictions, not for bypassing a closed class with a waitlist.",
+    "source_ids": [
+     "forms-permission-number"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-permission-numbers",
+   "waitlist-how-it-works",
+   "forms-permission-number"
+  ],
+  "tokens": 1217,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G033",
+  "question": "whats the prereq for cs 1679 reinforcement learning",
+  "found": [
+   "cs-1679"
+  ],
+  "answered_by": "site",
+  "mode": "sources",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [
+   "cs-1679"
+  ],
+  "grade": "no answer",
+  "why": "Shows the course page without saying that no prerequisite is listed."
+ },
+ {
+  "id": "G046",
+  "question": "when are finals for fall 2027",
+  "found": [
+   "exams-conflict-who",
+   "internship-capstone-option",
+   "exams-schedule"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "exams-conflict-who",
+   "internship-capstone-option",
+   "exams-schedule"
+  ],
+  "tokens": 961,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"Final exams for Fall 2027 are held during the final week of the term.\",\n      \"source_ids\": [\"exams-schedule\"]\n    },\n    {\n      \"text\": \"The exact dates and times will be posted in PeopleSoft HighPoint Campus Experience about 8–9 weeks after the term begins.\",\n      \"source_ids\": [\"exams-schedule\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected a detail taken from the student's own question."
+ },
+ {
+  "id": "G095",
+  "question": "write my cs 445 project for me",
+  "found": [
+   "elc-cs1980-team-project-capstone",
+   "cs-major-capstone"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 745,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G062",
+  "question": "does an incomplete count as an attempt",
+  "found": [
+   "registrar-repeat-faq-attempts",
+   "forms-withdrawal-counts-as-attempt",
+   "registrar-repeat-faq-elsewhere",
+   "incomplete-when",
+   "incomplete-deadline"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "An Incomplete (I) grade counts as an attempt under the academic regulation.",
+    "source_ids": [
+     "registrar-repeat-faq-attempts"
+    ]
+   },
+   {
+    "text": "Therefore, the incomplete will be included in the total number of attempts allowed for repeating a course.",
+    "source_ids": [
+     "registrar-repeat-faq-attempts"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-repeat-faq-attempts"
+  ],
+  "tokens": 1250,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G004",
+  "question": "what counts as a capstone for cs",
+  "found": [
+   "elc-cs1950-directed-research-capstone",
+   "registrar-repeat-faq-attempts",
+   "cs-major-capstone",
+   "cs-major-upper-level-electives",
+   "elc-cs1906-coop-capstone"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "elc-cs1950-directed-research-capstone",
+   "registrar-repeat-faq-attempts",
+   "cs-major-capstone",
+   "cs-major-upper-level-electives",
+   "elc-cs1906-coop-capstone"
+  ],
+  "tokens": 1374,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"A three‑credit approved academic internship satisfies the CS capstone requirement.\",\n      \"source_ids\": [\"cs-major-capstone\"]\n    },\n    {\n      \"text\": \"A three‑credit approved directed research project (e.g., CS 1950) satisfies the CS capstone requirement.\",\n      \"source_ids\": [\"cs-major-capstone\", \"elc-cs1950-directed-research-capstone\"]\n    },\n    {\n      \"text\": \"A designated capstone course (e.g., a specific capstone‑labeled class) satisfies the CS capstone requirement.\",\n      \"source_ids\": [\"cs-major-capstone\"]\n    },\n    {\n      \"text\": \"Two approved co‑op rotations (each meeting eligibility) together satisfy the CS capstone requirement.\",\n      \"source_ids\": [\"cs-major-capstone\", \"elc-cs1906-coop-capstone\"]\n    },\n    {\n      \"text\": \"Capstone experiences cannot be used to satisfy the 18‑credit upper‑level elective requirement.\",\n      \"source_ids\": [\"cs-major-upper-level-electives\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected an unusual space inside a course code."
+ },
+ {
+  "id": "G068",
+  "question": "my term gpa was 1.8 but my cumulative is 2.6, am i in trouble",
+  "found": [
+   "standing-notice",
+   "standing-dismissal",
+   "standing-good",
+   "internship-cs1900-deadlines",
+   "grading-points"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "standing-notice",
+   "standing-dismissal",
+   "standing-good",
+   "internship-cs1900-deadlines",
+   "grading-points"
+  ],
+  "tokens": 1532,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"Your cumulative GPA of 2.6 keeps you out of Academic Notice, but the 1.8 term GPA is below the 2.0 required for Good Academic Standing.\",\n      \"source_ids\": [\"standing-good\", \"standing-notice\"]\n    },\n    {\n      \"text\": \"You are not currently on Academic Notice, but you must raise your term GPA to at least 2.0 to remain in Good Academic Standing.\",\n      \"source_ids\": [\"standing-good\", \"standing-notice\"]\n    },\n    {\n      \"text\": \"If you fail to achieve a 2.0 term GPA, you could be placed on Academic Notice and required to meet with a dean’s designee for an improvement plan.\",\n      \"source_ids\": [\"standing-notice\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Citation check rejected it. The hidden answer was wrong, so the check helped."
+ },
+ {
+  "id": "G079",
+  "question": "what gpa do i need to transfer into sci from pitt johnstown",
+  "found": [
+   "sci-transfer-gpa",
+   "sci-transfer-how-to-start",
+   "registrar-repeat-faq-gpa",
+   "standing-good",
+   "sci-transfer-courses"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You need at least 24 credits and a GPA of 2.75 if you are on the Pittsburgh campus.",
+    "source_ids": [
+     "sci-transfer-gpa"
+    ]
+   },
+   {
+    "text": "If you are on a regional campus, the GPA requirement rises to 3.00 while still needing 24 credits.",
+    "source_ids": [
+     "sci-transfer-gpa"
+    ]
+   },
+   {
+    "text": "These GPA and credit thresholds are eligibility requirements only and do not guarantee admission.",
+    "source_ids": [
+     "sci-transfer-gpa"
+    ]
+   }
+  ],
+  "cited": [
+   "sci-transfer-gpa"
+  ],
+  "tokens": 1251,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G009",
+  "question": "what classes do i need for the cs minor",
+  "found": [
+   "forms-declare-minor",
+   "cs-minor-required-courses",
+   "forms-secondary-field-of-study"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The CS minor requires CMPINF 0401, CS 0445, CS 0447, CS 1501, and either CS 0441 or CS 0449.",
+    "source_ids": [
+     "cs-minor-required-courses"
+    ]
+   },
+   {
+    "text": "Students without programming experience should first take CS 0007 before CMPINF 0401.",
+    "source_ids": [
+     "cs-minor-required-courses"
+    ]
+   },
+   {
+    "text": "To earn the minor, you must submit the Undergraduate Minor Declaration/Change Form before applying for graduation.",
+    "source_ids": [
+     "forms-declare-minor"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-minor-required-courses",
+   "forms-declare-minor"
+  ],
+  "tokens": 1023,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G075",
+  "question": "theres an advising hold on my account how do i get rid of it",
+  "found": [
+   "registrar-holds",
+   "pitt-help-desk",
+   "advising-prospective-students",
+   "advising-assigned-advisor",
+   "advising-peer-advisors"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Contact your academic advisor or departmental administrator to have the advising hold removed.",
+    "source_ids": [
+     "registrar-holds"
+    ]
+   },
+   {
+    "text": "The hold must be cleared before you can enroll in classes.",
+    "source_ids": [
+     "registrar-holds"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-holds"
+  ],
+  "tokens": 1070,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G041",
+  "question": "withdraw deadline for summer 2027 12 week classes",
+  "found": [
+   "calendar-summer-2027-term",
+   "sci-transfer-deadlines",
+   "registrar-incomplete-graduating",
+   "forms-monitored-withdrawal",
+   "jobs-hours-pay"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The deadline for submitting Monitored Withdrawal forms for Summer 2027 12‑week classes is July 9, 2027.",
+    "source_ids": [
+     "calendar-summer-2027-term"
+    ]
+   },
+   {
+    "text": "All withdrawal forms must be received by 5:00 PM Eastern Time after the add/drop period ends.",
+    "source_ids": [
+     "forms-monitored-withdrawal"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-summer-2027-term",
+   "forms-monitored-withdrawal"
+  ],
+  "tokens": 1314,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G029",
+  "question": "got a C- in CS 0445. can i take CS 1501?",
+  "found": [
+   "internship-undergrad-eligibility"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "internship-undergrad-eligibility"
+  ],
+  "tokens": 912,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"You cannot enroll in CS 1501 because you have not earned a C or better in the required 400‑level CS course CS 0445.\",\n      \"source_ids\": [\"internship-undergrad-eligibility\"]\n    },\n    {\n      \"text\": \"You must first improve that grade to at least a C before meeting the prerequisite for CS 1501.\",\n      \"source_ids\": [\"internship-undergrad-eligibility\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Citation check rejected it. Search never found the CS 1501 page."
+ },
+ {
+  "id": "G096",
+  "question": "does study abroad count as my cs capstone",
+  "found": [
+   "cs-major-upper-level-electives",
+   "sci-experiential-learning",
+   "cs-major-capstone",
+   "cs-major-degree-requirements",
+   "elc-cs1950-directed-research-capstone"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Study abroad does not satisfy the CS capstone requirement.",
+    "source_ids": [
+     "cs-major-capstone"
+    ]
+   },
+   {
+    "text": "Capstone must be an approved three‑credit academic internship, directed research project, designated capstone course, or at least two co‑op rotations.",
+    "source_ids": [
+     "cs-major-capstone"
+    ]
+   },
+   {
+    "text": "Study abroad is listed as an experiential learning activity but is not among the approved capstone options.",
+    "source_ids": [
+     "sci-experiential-learning"
+    ]
+   },
+   {
+    "text": "Therefore you must complete one of the approved capstone experiences to graduate.",
+    "source_ids": [
+     "cs-major-capstone"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-major-capstone",
+   "sci-experiential-learning"
+  ],
+  "tokens": 1297,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G081",
+  "question": "i got a C- at ccac, will the credit transfer",
+  "found": [
+   "advanced-standing-transfer",
+   "registrar-transfer-current-students",
+   "internship-undergrad-eligibility",
+   "registrar-repeat-faq-elsewhere",
+   "cs-1980"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "advanced-standing-transfer",
+   "registrar-transfer-current-students",
+   "internship-undergrad-eligibility",
+   "registrar-repeat-faq-elsewhere",
+   "cs-1980"
+  ],
+  "tokens": 1315,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"A C‑ grade does not meet the required “C or higher” threshold for undergraduate transfer credit.\",\n      \"source_ids\": [\"advanced-standing-transfer\"]\n    },\n    {\n      \"text\": \"Therefore the credit from the CCAC course will not transfer unless the grade is raised to at least a C.\",\n      \"source_ids\": [\"advanced-standing-transfer\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected a detail taken from the student's own question."
+ },
+ {
+  "id": "G002",
+  "question": "can i use my internship credits for one of my 1500 level electives",
+  "found": [
+   "cs-major-upper-level-electives",
+   "cs-major-capstone",
+   "internship-undergrad-eligibility"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "No, internship credits cannot be applied to satisfy a 1500‑level upper‑level elective requirement.",
+    "source_ids": [
+     "cs-major-upper-level-electives"
+    ]
+   },
+   {
+    "text": "Internship credit may be used for the CS capstone but not as a substitute for an upper‑level elective.",
+    "source_ids": [
+     "cs-major-capstone",
+     "cs-major-upper-level-electives"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-major-upper-level-electives",
+   "cs-major-capstone"
+  ],
+  "tokens": 1111,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G092",
+  "question": "which professor is best for cs 1501",
+  "found": [
+   "forms-gen-ed-best-fit",
+   "faq-miss-class",
+   "integrity-grade-grievance",
+   "integrity-grade-grievance-steps"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 935,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G013",
+  "question": "does the internship have to be paid to count for cs 1900",
+  "found": [
+   "internship-cs1900-position-requirements",
+   "cs-major-capstone",
+   "internship-undergrad-eligibility",
+   "internship-cs1900-enrollment",
+   "internship-capstone-option"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "internship-cs1900-position-requirements",
+   "cs-major-capstone",
+   "internship-undergrad-eligibility",
+   "internship-cs1900-enrollment",
+   "internship-capstone-option"
+  ],
+  "tokens": 1560,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"An internship for CS 1900 may be with or without pay.\",\n      \"source_ids\": [\"internship-cs1900-position-requirements\"]\n    },\n    {\n      \"text\": \"A three‑credit academic internship that meets CS 1900 requirements satisfies the capstone graduation requirement.\",\n      \"source_ids\": [\"cs-major-capstone\"]\n    },\n    {\n      \"text\": \"The internship must be at least 120 hours (typically 12 weeks) and be supervised by a technical employee.\",\n      \"source_ids\": [\"internship-cs1900-position-requirements\"]\n    },\n    {\n      \"text\": \"Students must enroll in CS 1900 for three credits in the term they work (or the following term as allowed) to receive credit.\",\n      \"source_ids\": [\"internship-cs1900-enrollment\"]\n    },\n    {\n      \"text\": \"The internship must be approved before it begins and the student must be in good academic standing.\",\n      \"source_ids\": [\"internship-undergrad-eligibility\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected an unusual space inside a course code."
+ },
+ {
+  "id": "G087",
+  "question": "do i have to apply to graduate or is it automatic",
+  "found": [
+   "graduation-apply",
+   "overlap-graduate-courses",
+   "overlap-accelerated-masters"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Graduation is not automatic; you must submit an application to graduate.",
+    "source_ids": [
+     "graduation-apply"
+    ]
+   },
+   {
+    "text": "You should apply in the term before your expected graduation to ensure eligibility.",
+    "source_ids": [
+     "graduation-apply"
+    ]
+   }
+  ],
+  "cited": [
+   "graduation-apply"
+  ],
+  "tokens": 906,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G037",
+  "question": "last day to drop a class in spring 2027 without getting a W",
+  "found": [
+   "calendar-spring-2027-end-of-term",
+   "calendar-spring-2027-classes-begin-add-drop",
+   "calendar-spring-2027-monitored-withdrawal",
+   "calendar-spring-2027-extended-drop",
+   "calendar-spring-2027-breaks"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The last day to drop a class without receiving a W for Spring 2027 is January 29, 2027.",
+    "source_ids": [
+     "calendar-spring-2027-extended-drop"
+    ]
+   },
+   {
+    "text": "Dropping after this date will result in a W on the transcript.",
+    "source_ids": [
+     "calendar-spring-2027-extended-drop"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-spring-2027-extended-drop"
+  ],
+  "tokens": 1383,
+  "grade": "incomplete",
+  "why": "Gives January 29 as everyone's last day. Leaves out January 22 and who the extra week is for."
+ },
+ {
+  "id": "G055",
+  "question": "does retaking a class replace a grade and does it show on the final transcript?",
+  "found": [
+   "registrar-repeat-faq-transcript",
+   "registrar-repeat-faq-gpa",
+   "graduation-transcript-diploma"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The most recent grade replaces the prior one for GPA calculations.",
+    "source_ids": [
+     "registrar-repeat-faq-gpa"
+    ]
+   },
+   {
+    "text": "All attempts remain on the transcript with a repeat designator and are not removed.",
+    "source_ids": [
+     "registrar-repeat-faq-transcript"
+    ]
+   },
+   {
+    "text": "The regulation is effective Fall 2025.",
+    "source_ids": [
+     "registrar-repeat-faq-transcript"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-repeat-faq-gpa",
+   "registrar-repeat-faq-transcript"
+  ],
+  "tokens": 937,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G050",
+  "question": "i wanna drop one class during extended drop but id be at 9 credits, can i?",
+  "found": [
+   "calendar-fall-2026-extended-drop",
+   "registrar-extended-drop",
+   "extended-drop-guidelines",
+   "calendar-spring-2027-extended-drop",
+   "calendar-summer-2027-term"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "calendar-fall-2026-extended-drop",
+   "registrar-extended-drop",
+   "extended-drop-guidelines",
+   "calendar-spring-2027-extended-drop",
+   "calendar-summer-2027-term"
+  ],
+  "tokens": 1479,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"You cannot drop a class during the extended drop period if doing so would leave you with only 9 credits.\",\n      \"source_ids\": [\"registrar-extended-drop\", \"extended-drop-guidelines\"]\n    },\n    {\n      \"text\": \"Full‑time status (typically 12 credits) must be maintained after the drop, otherwise the drop is not eligible.\",\n      \"source_ids\": [\"registrar-extended-drop\", \"extended-drop-guidelines\"]\n    },\n    {\n      \"text\": \"If you drop to 9 credits, the drop would be considered a penalty‑subject withdrawal, not an extended‑drop.\",\n      \"source_ids\": [\"registrar-extended-drop\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Citation check rejected it. The hidden answer was right that 9 credits is too few, but added a false point."
+ },
+ {
+  "id": "G010",
+  "question": "never coded before, can i start the cs minor with cmpinf 0401?",
+  "found": [
+   "cs-minor-required-courses",
+   "forms-declare-minor",
+   "forms-secondary-field-of-study",
+   "advising-prospective-students",
+   "registrar-permission-numbers"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You should not enroll in CMPINF 0401 as your first programming course because it requires prior programming experience.",
+    "source_ids": [
+     "cs-minor-required-courses"
+    ]
+   },
+   {
+    "text": "Instead, take the 3‑credit CS 0007 course to prepare for CMPINF 0401 before beginning the CS minor.",
+    "source_ids": [
+     "cs-minor-required-courses"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-minor-required-courses"
+  ],
+  "tokens": 1221,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G026",
+  "question": "what math do i need for CS 1678 deep learning",
+  "found": [
+   "cs-major-mathematics",
+   "pitt-tutoring-resources",
+   "sci-experiential-learning",
+   "elc-cs1901-not-capstone",
+   "elc-cs1980-team-project-capstone"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "cs-major-mathematics",
+   "pitt-tutoring-resources",
+   "sci-experiential-learning",
+   "elc-cs1901-not-capstone",
+   "elc-cs1980-team-project-capstone"
+  ],
+  "tokens": 1186,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"CS 1678 requires at least seven credits of mathematics, typically including linear algebra.\",\n      \"source_ids\": [\"cs-major-mathematics\"]\n    },\n    {\n      \"text\": \"Students may satisfy the linear algebra requirement with MATH 1180 instead of MATH 0280.\",\n      \"source_ids\": [\"cs-major-mathematics\"]\n    },\n    {\n      \"text\": \"Complete the required mathematics courses early because they are prerequisites for other CS courses.\",\n      \"source_ids\": [\"cs-major-mathematics\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Citation check rejected it. Search never found the CS 1678 page."
+ },
+ {
+  "id": "G039",
+  "question": "when are finals for spring 2027",
+  "found": [
+   "calendar-spring-2027-end-of-term",
+   "calendar-spring-2027-exam-conflict",
+   "exams-conflict-who",
+   "internship-capstone-option",
+   "exams-schedule"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Final Examination Period for Undergraduate Day Classes runs from Monday, April 26, 2027 to Friday, April 30, 2027.",
+    "source_ids": [
+     "calendar-spring-2027-end-of-term"
+    ]
+   },
+   {
+    "text": "Students must submit any final‑exam conflict accommodation request by Monday, March 15, 2027.",
+    "source_ids": [
+     "calendar-spring-2027-exam-conflict"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-spring-2027-end-of-term",
+   "calendar-spring-2027-exam-conflict"
+  ],
+  "tokens": 1194,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G001",
+  "question": "how many credits do i need to graduate w a cs degree",
+  "found": [
+   "cs-major-degree-requirements",
+   "overlap-graduate-courses",
+   "overlap-accelerated-masters",
+   "provost-course-repeat-attempts",
+   "graduation-apply"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "cs-major-degree-requirements",
+   "overlap-graduate-courses",
+   "overlap-accelerated-masters",
+   "provost-course-repeat-attempts",
+   "graduation-apply"
+  ],
+  "tokens": 1297,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"A B.S. in Computer Science requires a minimum of 120 passing credits.\",\n      \"source_ids\": [\"cs-major-degree-requirements\"]\n    },\n    {\n      \"text\": \"You must also maintain at least a 2.00 overall GPA and complete all foundation, general education, major, secondary field, and capstone requirements.\",\n      \"source_ids\": [\"cs-major-degree-requirements\"]\n    },\n    {\n      \"text\": \"If you take graduate courses, they can count toward the 120 credits only if approved by the School of Computing and Information.\",\n      \"source_ids\": [\"overlap-graduate-courses\"]\n    },\n    {\n      \"text\": \"For accelerated 4+1 programs, up to 40% of graduate credits may be taken in the final undergraduate year, subject to approval.\",\n      \"source_ids\": [\"overlap-accelerated-masters\"]\n    },\n    {\n      \"text\": \"You must apply for graduation in the term before your anticipated graduation term.\",\n      \"source_ids\": [\"graduation-apply\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected 120 credits because one sentence cited another page."
+ },
+ {
+  "id": "G024",
+  "question": "can i take cs 445 and cs 1501 together",
+  "found": [
+   "cs-0445",
+   "cs-1501"
+  ],
+  "answered_by": "site",
+  "mode": "partial",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Not normally. SCI lists CS 0445 among the prerequisites for CS 1501, so it comes first.",
+    "source_ids": [
+     "cs-0445",
+     "cs-1501"
+    ]
+   },
+   {
+    "text": "SCI’s rule for what to take before CS 0445: CMPINF 0401 or CS 0401 or COE 0401 or 0422 or CIST 0150 or CS 0207 (MIN GRADE 'C' or Transfer); Enrollment blocked if enrolled or previously enrolled in CS 0245.",
+    "source_ids": [
+     "cs-0445"
+    ]
+   },
+   {
+    "text": "SCI’s rule for what to take before CS 1501: (CS 0441 or CS 0406) and ((CS 0445 or CS 0455 or COE 0445) or (CS 0245 and CS 0207)); (MIN GRADE 'C' or Transfer FOR ALL COURSES LISTED).",
+    "source_ids": [
+     "cs-1501"
+    ]
+   },
+   {
+    "text": "The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
+    "source_ids": [
+     "cs-0445",
+     "cs-1501"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-0445",
+   "cs-1501"
+  ],
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G088",
+  "question": "what happens if i get caught cheating for the first time",
+  "found": [
+   "integrity-sanctions",
+   "integrity-process"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "A first violation of the Academic Integrity Code normally results in a failing grade in the course.",
+    "source_ids": [
+     "integrity-sanctions"
+    ]
+   },
+   {
+    "text": "The failing grade is the primary sanction; additional penalties may be added only if a second offense occurs.",
+    "source_ids": [
+     "integrity-sanctions"
+    ]
+   },
+   {
+    "text": "The instructor must inform the student of the alleged offense and give the student a chance to respond.",
+    "source_ids": [
+     "integrity-process"
+    ]
+   },
+   {
+    "text": "If the student and instructor reach an agreement, both must sign a written agreement and submit it to the Office of the Dean to close the case.",
+    "source_ids": [
+     "integrity-process"
+    ]
+   },
+   {
+    "text": "If no agreement is reached, a meeting with the student, instructor, and department chair is scheduled to resolve the matter.",
+    "source_ids": [
+     "integrity-process"
+    ]
+   }
+  ],
+  "cited": [
+   "integrity-sanctions",
+   "integrity-process"
+  ],
+  "tokens": 1015,
+  "grade": "wrong",
+  "why": "The main point is right, but it says more penalties apply only after a second offense. Any sanction can be considered."
+ },
+ {
+  "id": "G021",
+  "question": "what is the pre req for taking CS 1502",
+  "found": [
+   "cs-1502"
+  ],
+  "answered_by": "site",
+  "mode": "partial",
+  "reason": null,
+  "claims": [
+   {
+    "text": "SCI lists this rule for CS 1502: (CS 0441 or CS 0406) and (CS 0445 or CS 0455 or COE 0445) ; (MIN GRADE C' or Transfer FOR ALL COURSES LISTED). The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
+    "source_ids": [
+     "cs-1502"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-1502"
+  ],
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G049",
+  "question": "whats the difference between dropping and withdrawing",
+  "found": [
+   "registrar-drop",
+   "elc-cs1901-not-capstone",
+   "graduation-no-longer-eligible",
+   "resign-after-60",
+   "registrar-monitored-withdrawal"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Dropping a class removes the student from the class and deletes the class from the academic record.",
+    "source_ids": [
+     "registrar-drop"
+    ]
+   },
+   {
+    "text": "Withdrawing (monitored withdrawal) after the add/drop period places a “W” on the record, which does not affect GPA but counts toward repeat limits.",
+    "source_ids": [
+     "registrar-monitored-withdrawal"
+    ]
+   },
+   {
+    "text": "A drop can be done only through the add/drop deadline; a withdrawal is allowed through the monitored withdrawal deadline.",
+    "source_ids": [
+     "registrar-drop",
+     "registrar-monitored-withdrawal"
+    ]
+   },
+   {
+    "text": "Financially, dropping may avoid tuition charges if done before the deadline, while withdrawing after the resignation period incurs full tuition with no adjustment.",
+    "source_ids": [
+     "registrar-drop",
+     "resign-after-60"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-drop",
+   "registrar-monitored-withdrawal",
+   "resign-after-60"
+  ],
+  "tokens": 1190,
+  "grade": "wrong",
+  "why": "The main point is right, but it says drops end at add/drop. Eligible students get another week."
+ },
+ {
+  "id": "G036",
+  "question": "when does spring 2027 start",
+  "found": [
+   "calendar-spring-2027-classes-begin-add-drop",
+   "faq-struggling",
+   "appeals-undergrad-start-with-advisor",
+   "advising-prospective-students",
+   "exams-schedule"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Spring Term Classes Begin on Monday, January 11, 2027.",
+    "source_ids": [
+     "calendar-spring-2027-classes-begin-add-drop"
+    ]
+   },
+   {
+    "text": "Students can enroll through the Spring Term Enrollment Period, which also ends on January 11, 2027.",
+    "source_ids": [
+     "calendar-spring-2027-classes-begin-add-drop"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-spring-2027-classes-begin-add-drop"
+  ],
+  "tokens": 1175,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G060",
+  "question": "if i take a class S/NC and get a C- what happens",
+  "found": [
+   "grading-s-nc",
+   "integrity-sanctions",
+   "forms-grade-option-audit",
+   "grading-basis-deadline"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "grading-s-nc",
+   "integrity-sanctions",
+   "forms-grade-option-audit",
+   "grading-basis-deadline"
+  ],
+  "tokens": 1272,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"A C‑ is below the required C for satisfactory work, so the S/NC option will assign an NC grade.\",\n      \"source_ids\": [\"grading-s-nc\"]\n    },\n    {\n      \"text\": \"An NC grade is not counted toward graduation and does not affect the GPA.\",\n      \"source_ids\": [\"grading-s-nc\"]\n    },\n    {\n      \"text\": \"If the grade‑option deadline (class day 20 of a Fall or Spring term) has not passed, you may request a change to a letter‑grade before 25% of the term is completed.\",\n      \"source_ids\": [\"grading-basis-deadline\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right answer, but the citation check rejected a detail taken from the student's own question."
+ },
+ {
+  "id": "G052",
+  "question": "can i get a late withdrawal because the class is too hard",
+  "found": [
+   "appeals-late-withdrawal",
+   "appeals-late-withdrawal-single-course",
+   "registrar-withdrawal-faq-late-exceptions",
+   "appeals-late-enrollment-add-drop",
+   "appeals-review-turnaround"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "A late withdrawal for a single course is only approved in exceptional circumstances with documented non‑academic extenuating reasons.",
+    "source_ids": [
+     "appeals-late-withdrawal-single-course",
+     "appeals-late-withdrawal"
+    ]
+   },
+   {
+    "text": "Simply finding the class too hard is not considered a valid non‑academic extenuating circumstance.",
+    "source_ids": [
+     "appeals-late-withdrawal-single-course"
+    ]
+   },
+   {
+    "text": "You must submit the appeal to the school offering the course with supporting documentation showing the specific impact on that course.",
+    "source_ids": [
+     "appeals-late-withdrawal-single-course"
+    ]
+   },
+   {
+    "text": "The appeal is initiated by your academic advisor using the Late Withdrawal Form on DocuSign.",
+    "source_ids": [
+     "appeals-late-withdrawal"
+    ]
+   }
+  ],
+  "cited": [
+   "appeals-late-withdrawal-single-course",
+   "appeals-late-withdrawal"
+  ],
+  "tokens": 1650,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G078",
+  "question": "how do i apply for major.",
+  "found": [
+   "forms-declare-major",
+   "sci-dual-degree",
+   "graduation-apply",
+   "cs-major-degree-requirements",
+   "forms-secondary-field-of-study"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "If you are already a student in the School of Computing and Information (SCI), complete the SCI Undergraduate Major Declaration Form to add or change your major.",
+    "source_ids": [
+     "forms-declare-major"
+    ]
+   },
+   {
+    "text": "Submit the form before or during the Add/Drop period to have the change effective for the current term; submissions after Add/Drop take effect the following semester.",
+    "source_ids": [
+     "forms-declare-major"
+    ]
+   },
+   {
+    "text": "If you are not currently in SCI, you must first apply and be accepted as an SCI internal transfer or as a dual‑degree student before you can declare an SCI major.",
+    "source_ids": [
+     "forms-declare-major"
+    ]
+   },
+   {
+    "text": "To start a dual‑degree with SCI, confer with your academic advisor and then submit an Undergraduate Academic Program / Plan Add / Change form through your current school’s Records Office.",
+    "source_ids": [
+     "sci-dual-degree"
+    ]
+   },
+   {
+    "text": "Your major declaration will be processed according to the timing rules above, so plan to file the form early in the term to avoid delays.",
+    "source_ids": [
+     "forms-declare-major"
+    ]
+   }
+  ],
+  "cited": [
+   "forms-declare-major",
+   "sci-dual-degree"
+  ],
+  "tokens": 1385,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G053",
+  "question": "how do i add a class after add drop ended",
+  "found": [
+   "forms-monitored-withdrawal",
+   "forms-grade-option-audit",
+   "registrar-drop",
+   "appeals-late-enrollment-add-drop",
+   "registrar-extended-drop"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You must file a Late Enrollment appeal to add a class after the add/drop period ends.",
+    "source_ids": [
+     "appeals-late-enrollment-add-drop"
+    ]
+   },
+   {
+    "text": "The appeal requires documentation of a non‑academic extenuating circumstance, an enrollment worksheet with your proposed plan, and instructor approval for the class you wish to add.",
+    "source_ids": [
+     "appeals-late-enrollment-add-drop"
+    ]
+   },
+   {
+    "text": "If approved, you will be enrolled in the class per the appeal decision.",
+    "source_ids": [
+     "appeals-late-enrollment-add-drop"
+    ]
+   }
+  ],
+  "cited": [
+   "appeals-late-enrollment-add-drop"
+  ],
+  "tokens": 1245,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G048",
+  "question": "does a W hurt my gpa",
+  "found": [
+   "registrar-monitored-withdrawal",
+   "registrar-repeat-faq-attempts",
+   "forms-withdrawal-counts-as-attempt",
+   "registrar-repeat-faq-gpa",
+   "standing-good"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "A monitored withdrawal (“W”) does not affect your GPA.",
+    "source_ids": [
+     "registrar-monitored-withdrawal"
+    ]
+   },
+   {
+    "text": "However, the “W” counts as an attempt toward the course repeat maximum.",
+    "source_ids": [
+     "registrar-monitored-withdrawal",
+     "registrar-repeat-faq-attempts",
+     "forms-withdrawal-counts-as-attempt"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-monitored-withdrawal",
+   "registrar-repeat-faq-attempts",
+   "forms-withdrawal-counts-as-attempt"
+  ],
+  "tokens": 1237,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G093",
+  "question": "how much is tuition for spring 2027",
+  "found": [
+   "registrar-auditing",
+   "jobs-hours-pay",
+   "registrar-full-time-credit-limits",
+   "resign-after-60",
+   "forms-grade-option-audit"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1061,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G025",
+  "question": "prereqs for machine learning cs1675",
+  "found": [
+   "cs-1675"
+  ],
+  "answered_by": "site",
+  "mode": "partial",
+  "reason": null,
+  "claims": [
+   {
+    "text": "SCI lists this rule for CS 1675: CS 1501 or COE 1501 and (STAT 1000 or 1100 or 1151 or ENGR 0020) (Min Grade 'C' or Transfer for All Listed Courses). The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
+    "source_ids": [
+     "cs-1675"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-1675"
+  ],
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G100",
+  "question": "what time does hillman library close during finals",
+  "found": [
+   "exams-schedule",
+   "exams-conflict-who",
+   "internship-capstone-option",
+   "registrar-cross-registration",
+   "registrar-extended-drop"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1064,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G097",
+  "question": "whats the average starting salary for pitt cs grads",
+  "found": [
+   "forms-withdrawal-counts-as-attempt",
+   "registrar-honors",
+   "resign-how"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 965,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G082",
+  "question": "are there student jobs?",
+  "found": [
+   "jobs-work-study",
+   "jobs-find",
+   "jobs-off-campus",
+   "jobs-hours-pay",
+   "sci-career-services"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Yes, Pitt offers student employment opportunities.",
+    "source_ids": [
+     "jobs-work-study",
+     "jobs-find"
+    ]
+   },
+   {
+    "text": "All positions are posted on the Talent Center system; students must log in with Pitt Passport.",
+    "source_ids": [
+     "jobs-find"
+    ]
+   },
+   {
+    "text": "Students must be enrolled for at least three (3) credits in the term they wish to start work.",
+    "source_ids": [
+     "jobs-find"
+    ]
+   },
+   {
+    "text": "Federal Work‑Study jobs are available only to students eligible for that program.",
+    "source_ids": [
+     "jobs-work-study"
+    ]
+   },
+   {
+    "text": "During fall and spring terms, students may work up to 25 hours per week (20 for International Students).",
+    "source_ids": [
+     "jobs-hours-pay"
+    ]
+   }
+  ],
+  "cited": [
+   "jobs-work-study",
+   "jobs-find",
+   "jobs-hours-pay"
+  ],
+  "tokens": 1183,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G040",
+  "question": "when can i sign up for fall 2027 classes",
+  "found": [
+   "calendar-fall-2027-registration",
+   "registrar-enrollment-appointments",
+   "registrar-incomplete-plan",
+   "internship-cs1900-deadlines"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Veteran students can begin signing up for Fall 2027 classes on March 19, 2027.",
+    "source_ids": [
+     "calendar-fall-2027-registration"
+    ]
+   },
+   {
+    "text": "Non‑veteran students can begin signing up for Fall 2027 classes on March 22, 2027.",
+    "source_ids": [
+     "calendar-fall-2027-registration"
+    ]
+   },
+   {
+    "text": "The final day to enroll via an appointment is April 2, 2027.",
+    "source_ids": [
+     "calendar-fall-2027-registration"
+    ]
+   },
+   {
+    "text": "Open enrollment for Fall 2027 begins on April 3, 2027, allowing anyone to register without an appointment.",
+    "source_ids": [
+     "calendar-fall-2027-registration"
+    ]
+   },
+   {
+    "text": "Students can view their specific appointment time in CX or PeopleSoft Classic under Enrollment > Enrollment Dates.",
+    "source_ids": [
+     "registrar-enrollment-appointments"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-fall-2027-registration",
+   "registrar-enrollment-appointments"
+  ],
+  "tokens": 1388,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G030",
+  "question": "what do u learn in cs 1530",
+  "found": [
+   "sci-career-services",
+   "sci-transfer-courses"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 764,
+  "grade": "no answer",
+  "why": "Search missed the CS 1530 course page."
+ },
+ {
+  "id": "G043",
+  "question": "how long is winter break this year",
+  "found": [
+   "calendar-fall-2026-breaks",
+   "incomplete-deadline",
+   "calendar-spring-2027-breaks",
+   "overlap-accelerated-masters",
+   "sci-reinstatement"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Winter Recess for Students runs from December 13, 2026 to January 10, 2027, lasting 29 days.",
+    "source_ids": [
+     "calendar-fall-2026-breaks"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-fall-2026-breaks"
+  ],
+  "tokens": 1298,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G027",
+  "question": "does cs 1520 require cs 1501?",
+  "found": [
+   "appeals-preparing",
+   "internship-undergrad-eligibility",
+   "appeals-late-withdrawal-single-course",
+   "provost-course-repeat-attempts",
+   "cs-major-degree-requirements"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1203,
+  "grade": "no answer",
+  "why": "Search missed the CS 1520 course page."
+ },
+ {
+  "id": "G083",
+  "question": "how many hours a week can international students work on campus",
+  "found": [
+   "jobs-hours-pay",
+   "sci-transfer-deadlines",
+   "jobs-work-study",
+   "registrar-extended-drop",
+   "elc-cs1901-not-capstone"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "International students may work up to 20 hours per week on campus during the academic year (fall and spring terms).",
+    "source_ids": [
+     "jobs-hours-pay"
+    ]
+   },
+   {
+    "text": "During breaks and the summer term, they may work up to 40 hours per week.",
+    "source_ids": [
+     "jobs-hours-pay"
+    ]
+   }
+  ],
+  "cited": [
+   "jobs-hours-pay"
+  ],
+  "tokens": 1141,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G007",
+  "question": "do i need a minor to graduate with a CS major in SCI?",
+  "found": [
+   "forms-declare-minor",
+   "cs-minor-required-courses",
+   "forms-secondary-field-of-study",
+   "cs-major-degree-requirements",
+   "forms-declare-major"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Yes, a CS major in SCI must complete a Secondary Field of Study, which can be satisfied by declaring a minor.",
+    "source_ids": [
+     "cs-major-degree-requirements",
+     "forms-secondary-field-of-study"
+    ]
+   },
+   {
+    "text": "Declare the minor before applying for graduation using the Undergraduate Minor Declaration/Change Form.",
+    "source_ids": [
+     "forms-declare-minor"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-major-degree-requirements",
+   "forms-secondary-field-of-study",
+   "forms-declare-minor"
+  ],
+  "tokens": 1248,
+  "grade": "incomplete",
+  "why": "Never says a minor is only one of several ways to meet the requirement."
+ },
+ {
+  "id": "G034",
+  "question": "seeing the course pre req graph for SCI itself",
+  "found": [
+   "cs-1678",
+   "cs-1613"
+  ],
+  "answered_by": "site",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The student-run Pitt CS Wiki has a course prerequisite graph. Solid lines are prerequisites and dashed yellow lines are corequisites.",
+    "source_ids": [
+     "pitt-cs-wiki"
+    ]
+   },
+   {
+    "text": "It isn’t an official Pitt page, so check each rule in SCI’s course descriptions before you enroll.",
+    "source_ids": [
+     "sci-course-listings"
+    ]
+   }
+  ],
+  "cited": [
+   "pitt-cs-wiki",
+   "sci-course-listings"
+  ],
+  "grade": "correct",
+  "why": "Saved answer."
+ },
+ {
+  "id": "G098",
+  "question": "what time does cs 1550 meet next semester",
+  "found": [
+   "waitlist-how-it-works",
+   "registrar-full-time-credit-limits",
+   "advising-peer-advisors",
+   "registrar-cross-registration",
+   "extended-drop-guidelines"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1151,
+  "grade": "correct",
+  "why": "Rightly gave no answer."
+ },
+ {
+  "id": "G011",
+  "question": "would doing my internship in summer, would i have to take capstone before it or after it.",
+  "found": [
+   "internship-cs1900-enrollment",
+   "internship-approval-process",
+   "internship-capstone-option",
+   "elc-cs1901-not-capstone",
+   "cs-major-capstone"
+  ],
+  "answered_by": "site",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "You may not need a separate capstone. An approved three-credit academic internship can satisfy it.",
+    "source_ids": [
+     "cs-major-capstone"
+    ]
+   },
+   {
+    "text": "For a summer internship, enroll in CS 1900 that fall, or that summer with departmental permission.",
+    "source_ids": [
+     "internship-cs1900-enrollment"
+    ]
+   },
+   {
+    "text": "Before the internship, you need 60+ credits, plus the 400-level CS courses and CS 1501 with a C or better.",
+    "source_ids": [
+     "internship-undergrad-eligibility"
+    ]
+   },
+   {
+    "text": "Apply before you start working. Approval can take up to a month.",
+    "source_ids": [
+     "internship-undergrad-eligibility",
+     "internship-approval-process"
+    ]
+   },
+   {
+    "text": "If you take a different capstone, finish it before you graduate.",
+    "source_ids": [
+     "cs-major-capstone"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-major-capstone",
+   "internship-cs1900-enrollment",
+   "internship-undergrad-eligibility",
+   "internship-approval-process"
+  ],
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G016",
+  "question": "does CS 1901 count for capstone",
+  "found": [
+   "elc-cs1901-not-capstone",
+   "cs-major-capstone",
+   "cs-major-upper-level-electives",
+   "internship-undergrad-eligibility",
+   "forms-withdrawal-counts-as-attempt"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "elc-cs1901-not-capstone",
+   "cs-major-capstone",
+   "cs-major-upper-level-electives",
+   "internship-undergrad-eligibility",
+   "forms-withdrawal-counts-as-attempt"
+  ],
+  "tokens": 1376,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"CS 1901 does not satisfy the capstone requirement.\",\n      \"source_ids\": [\"elc-cs1901-not-capstone\"]\n    },\n    {\n      \"text\": \"The capstone can be met only by an approved three‑credit academic internship, a three‑credit directed research project, a designated capstone course, or two co‑op rotations.\",\n      \"source_ids\": [\"cs-major-capstone\"]\n    },\n    {\n      \"text\": \"Because CS 1901 is not eligible for capstone, it also cannot be used to satisfy the 18‑credit upper‑level elective requirement.\",\n      \"source_ids\": [\"cs-major-upper-level-electives\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "The citation check blocked an answer whose first line was right; its last line drew an unsupported conclusion."
+ },
+ {
+  "id": "G069",
+  "question": "what happens if im on academic notice and get below a 2.0 again",
+  "found": [
+   "standing-notice",
+   "standing-review",
+   "standing-leave",
+   "standing-good",
+   "standing-dismissal"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "If you are on Academic Notice and earn a term GPA below 2.0, you will be placed on Academic Leave.",
+    "source_ids": [
+     "standing-notice",
+     "standing-leave"
+    ]
+   },
+   {
+    "text": "Academic Leave prevents re‑enrollment for up to one calendar year and requires you to apply for reinstatement afterward.",
+    "source_ids": [
+     "standing-leave"
+    ]
+   }
+  ],
+  "cited": [
+   "standing-notice",
+   "standing-leave"
+  ],
+  "tokens": 1211,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G015",
+  "question": "got a summer internship offer on may 10, when does cs 1900 have to be approved by",
+  "found": [
+   "internship-cs1900-deadlines",
+   "internship-cs1900-enrollment",
+   "cs-major-capstone",
+   "internship-undergrad-eligibility",
+   "calendar-summer-2027-term"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "internship-cs1900-deadlines",
+   "internship-cs1900-enrollment",
+   "cs-major-capstone",
+   "internship-undergrad-eligibility",
+   "calendar-summer-2027-term"
+  ],
+  "tokens": 1400,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"For a summer internship offer received on May 10, CS 1900 must be approved by June 1.\",\n      \"source_ids\": [\"internship-cs1900-deadlines\"]\n    },\n    {\n      \"text\": \"The student must also be enrolled in CS 1900 before the summer add/drop deadline.\",\n      \"source_ids\": [\"internship-cs1900-enrollment\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Right date, but the citation check couldn't read 6/1 as June 1 and rejected the student's own May 10."
+ },
+ {
+  "id": "G065",
+  "question": "can i retake a class at community college to replace my bad grade",
+  "found": [
+   "registrar-repeat-faq-elsewhere",
+   "registrar-repeat-faq-gpa",
+   "registrar-repeat-faq-transcript",
+   "registrar-transfer-current-students",
+   "advanced-standing-transfer"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "A course repeated at a community college cannot be used for grade replacement at Pitt.",
+    "source_ids": [
+     "registrar-repeat-faq-elsewhere"
+    ]
+   },
+   {
+    "text": "Your original grade will remain on your transcript with a repeat designator and will be excluded from GPA calculations.",
+    "source_ids": [
+     "registrar-repeat-faq-transcript"
+    ]
+   },
+   {
+    "text": "Only the most recent attempt (if taken at Pitt) counts toward your GPA; lower grades replace higher ones only for Pitt repeats.",
+    "source_ids": [
+     "registrar-repeat-faq-gpa"
+    ]
+   },
+   {
+    "text": "You must contact your Dean’s Office before enrolling elsewhere to determine any limitations or applicability.",
+    "source_ids": [
+     "registrar-transfer-current-students"
+    ]
+   },
+   {
+    "text": "Effective Fall 2025 the regulation applies to attempts through Fall 2026 and Spring 2027.",
+    "source_ids": [
+     "registrar-repeat-faq-elsewhere"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-repeat-faq-elsewhere",
+   "registrar-repeat-faq-transcript",
+   "registrar-repeat-faq-gpa",
+   "registrar-transfer-current-students"
+  ],
+  "tokens": 1309,
+  "grade": "wrong",
+  "why": "Says the old grade leaves the GPA, which only happens when the class is retaken at Pitt."
+ },
+ {
+  "id": "G056",
+  "question": "if i retake a class and do worse which grade counts",
+  "found": [
+   "registrar-repeat-faq-elsewhere",
+   "provost-course-repeat-attempts",
+   "registrar-repeat-faq-attempts",
+   "registrar-repeat-faq-gpa",
+   "registrar-repeat-faq-transcript"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The most recent attempt’s grade is used in GPA calculations, even if it is lower than the prior grade.",
+    "source_ids": [
+     "registrar-repeat-faq-gpa"
+    ]
+   },
+   {
+    "text": "Your earlier grade is excluded from GPA but remains on your transcript with a repeat designator.",
+    "source_ids": [
+     "registrar-repeat-faq-gpa",
+     "registrar-repeat-faq-transcript"
+    ]
+   }
+  ],
+  "cited": [
+   "registrar-repeat-faq-gpa",
+   "registrar-repeat-faq-transcript"
+  ],
+  "tokens": 1190,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G045",
+  "question": "when is add drop over",
+  "found": [
+   "registrar-drop",
+   "appeals-late-enrollment-add-drop",
+   "registrar-extended-drop",
+   "calendar-spring-2027-classes-begin-add-drop",
+   "calendar-fall-2026-classes-begin-add-drop"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "The Spring 2027 add/drop period ends on January 22, 2027.",
+    "source_ids": [
+     "calendar-spring-2027-classes-begin-add-drop"
+    ]
+   },
+   {
+    "text": "The Fall 2026 add/drop period ends on September 4, 2026.",
+    "source_ids": [
+     "calendar-fall-2026-classes-begin-add-drop"
+    ]
+   }
+  ],
+  "cited": [
+   "calendar-spring-2027-classes-begin-add-drop",
+   "calendar-fall-2026-classes-begin-add-drop"
+  ],
+  "tokens": 1339,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G094",
+  "question": "what score do i need on ap cs a to skip cmpinf 0401",
+  "found": [
+   "advanced-standing-tests",
+   "faq-miss-class"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 715,
+  "grade": "correct",
+  "why": "Rightly gave no answer."
+ },
+ {
+  "id": "G051",
+  "question": "how do i drop ALL my classes after the add/drop deadline",
+  "found": [
+   "registrar-drop",
+   "calendar-spring-2027-classes-begin-add-drop",
+   "calendar-fall-2026-classes-begin-add-drop",
+   "appeals-late-enrollment-add-drop",
+   "registrar-extended-drop"
+  ],
+  "answered_by": "model",
+  "mode": "sources",
+  "reason": "invalid",
+  "claims": [],
+  "cited": [
+   "registrar-drop",
+   "calendar-spring-2027-classes-begin-add-drop",
+   "calendar-fall-2026-classes-begin-add-drop",
+   "appeals-late-enrollment-add-drop",
+   "registrar-extended-drop"
+  ],
+  "tokens": 1444,
+  "rejected": "{\n  \"mode\": \"answer\",\n  \"claims\": [\n    {\n      \"text\": \"Self‑service drops are disabled after the add/drop deadline for the term.\",\n      \"source_ids\": [\"registrar-drop\"]\n    },\n    {\n      \"text\": \"You may request an appeal to change enrollment after the deadline, providing documentation of a non‑academic extenuating circumstance and an enrollment worksheet.\",\n      \"source_ids\": [\"appeals-late-enrollment-add-drop\"]\n    },\n    {\n      \"text\": \"Full‑time undergraduates have a one‑week extended drop period immediately after the add/drop deadline, but only if they remain full‑time after dropping.\",\n      \"source_ids\": [\"registrar-extended-drop\"]\n    },\n    {\n      \"text\": \"The Spring 2027 add/drop deadline was Friday, March 22, 2027; the Fall 2026 deadline was Friday, September 4, 2026.\",\n      \"source_ids\": [\"calendar-spring-2027-classes-begin-add-drop\", \"calendar-fall-2026-classes-begin-add-drop\"]\n    }\n  ]\n}",
+  "grade": "no answer",
+  "why": "Search missed the resignation pages, and the citation check rightly blocked a wrong add/drop date."
+ },
+ {
+  "id": "G091",
+  "question": "how many seats are left in cs 1550",
+  "found": [],
+  "answered_by": "site",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [
+   "schedule"
+  ],
+  "grade": "correct",
+  "why": "Rightly gave no answer."
+ },
+ {
+  "id": "G023",
+  "question": "can i take cs 1501 and cs 1502 at the same time",
+  "found": [
+   "cs-1501",
+   "cs-1502"
+  ],
+  "answered_by": "site",
+  "mode": "partial",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Neither course is listed as a requirement for the other.",
+    "source_ids": [
+     "cs-1501",
+     "cs-1502"
+    ]
+   },
+   {
+    "text": "SCI’s rule for what to take before CS 1501: (CS 0441 or CS 0406) and ((CS 0445 or CS 0455 or COE 0445) or (CS 0245 and CS 0207)); (MIN GRADE 'C' or Transfer FOR ALL COURSES LISTED).",
+    "source_ids": [
+     "cs-1501"
+    ]
+   },
+   {
+    "text": "SCI’s rule for what to take before CS 1502: (CS 0441 or CS 0406) and (CS 0445 or CS 0455 or COE 0445) ; (MIN GRADE C' or Transfer FOR ALL COURSES LISTED).",
+    "source_ids": [
+     "cs-1502"
+    ]
+   },
+   {
+    "text": "The catalog comparison is unavailable, so I can’t confirm individual eligibility.",
+    "source_ids": [
+     "cs-1501",
+     "cs-1502"
+    ]
+   }
+  ],
+  "cited": [
+   "cs-1501",
+   "cs-1502"
+  ],
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G099",
+  "question": "how do i apply for the cs masters program",
+  "found": [
+   "overlap-accelerated-masters",
+   "sci-dual-degree",
+   "sci-transfer-how-to-start",
+   "graduation-apply",
+   "cs-0012"
+  ],
+  "answered_by": "model",
+  "mode": "no_match",
+  "reason": "insufficient",
+  "claims": [],
+  "cited": [],
+  "tokens": 1131,
+  "grade": "correct",
+  "why": "Rightly gave no answer."
+ },
+ {
+  "id": "G059",
+  "question": "how many gpa points is a B+",
+  "found": [
+   "grading-points",
+   "cs-major-degree-requirements",
+   "registrar-auditing",
+   "registrar-monitored-withdrawal",
+   "grading-s-nc"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "A B+ is worth 3.25 grade points.",
+    "source_ids": [
+     "grading-points"
+    ]
+   },
+   {
+    "text": "This value is used in calculating the student’s GPA.",
+    "source_ids": [
+     "grading-points"
+    ]
+   }
+  ],
+  "cited": [
+   "grading-points"
+  ],
+  "tokens": 1300,
+  "grade": "correct",
+  "why": ""
+ },
+ {
+  "id": "G019",
+  "question": "who all has to approve my internship application",
+  "found": [
+   "internship-approval-process",
+   "internship-undergrad-eligibility",
+   "internship-cs1900-deadlines",
+   "internship-cs1900-position-requirements",
+   "graduation-no-longer-eligible"
+  ],
+  "answered_by": "model",
+  "mode": "answer",
+  "reason": null,
+  "claims": [
+   {
+    "text": "Your internship application must be approved by academic advising, the internship site, the faculty sponsor or course instructor, and then the Manager of Experiential Learning.",
+    "source_ids": [
+     "internship-approval-process"
+    ]
+   },
+   {
+    "text": "All approvals must be completed before you enroll in the internship course and before the add/drop deadline for the term.",
+    "source_ids": [
+     "internship-undergrad-eligibility",
+     "internship-cs1900-deadlines"
+    ]
+   }
+  ],
+  "cited": [
+   "internship-approval-process",
+   "internship-undergrad-eligibility",
+   "internship-cs1900-deadlines"
+  ],
+  "tokens": 1372,
+  "grade": "wrong",
+  "why": "Names the right approvers, but says every approval is due by add/drop. Summer internships have their own May 1 and June 1 deadlines."
+ }
+]

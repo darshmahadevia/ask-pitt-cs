@@ -11,13 +11,14 @@ from pitt.answer import (
     MAX_BYTES,
     MODELS,
     answer,
+    checked_result,
     facts,
     fingerprint,
     request_body,
     saved_answers,
     within_budget,
 )
-from pitt.models import Passage
+from pitt.models import Claim, Generated, Passage
 from pitt.search import get_index
 
 
@@ -124,9 +125,6 @@ def test_conflict_requires_multiple_passages(monkeypatch, source):
 
 
 def test_two_requirements_from_one_page_do_not_imply_pages_disagree(source):
-    from pitt.answer import checked_result
-    from pitt.models import Claim, Generated
-
     second = source.model_copy(update={"id": "other", "section": "Other conditions"})
     result = checked_result(
         Generated(
@@ -307,3 +305,90 @@ def test_reviewed_answers_match_rewordings_but_not_other_questions(monkeypatch, 
     result = without_a_model(monkeypatch, question)
     assert result.mode == ("answer" if cited else "sources")
     assert not cited or cited in {p.id for p in result.sources}
+
+
+def test_unusual_spaces_and_hyphens_do_not_reject_a_right_answer(monkeypatch, source):
+    text = "CS\u202f0445 needs a C by March\u00a019."
+    result = generate(monkeypatch, source, [{"text": text, "source_ids": ["dates"]}])
+    assert result.claims[0].text == "CS 0445 needs a C by March 19."
+
+
+@pytest.mark.parametrize(
+    ("question", "text", "kept"),
+    [
+        ("does 3.249 round up", "No, 3.249 is under the 3.25 needed for Cum Laude.", True),
+        ("does 3.249 round up", "Yes, 3.249 is enough.", False),
+        ("is it March 2", "Yes, it is March 2, and Cum Laude needs 3.25.", False),
+        ("my gpa is great", "No, 3.249 is under the 3.25 needed for Cum Laude.", False),
+    ],
+)
+def test_a_students_own_number_needs_the_rules_number_beside_it(question, text, kept):
+    honors = [p for p in get_index().passages if p.id == "registrar-honors"]
+    draft = Generated(mode="answer", claims=[Claim(text=text, source_ids=["registrar-honors"])])
+    if kept:
+        assert checked_result(draft, honors, question).claims
+    else:
+        with pytest.raises(ValueError, match="Unsupported"):
+            checked_result(draft, honors, question)
+
+
+def test_a_detail_from_another_cited_passage_gets_its_citation(source):
+    other = source.model_copy(update={"id": "other", "text": "You need 120 credits."})
+    draft = Generated(
+        mode="answer",
+        claims=[
+            Claim(text="You need 120 credits.", source_ids=["other"]),
+            Claim(text="The 120 credits need a C by March 19.", source_ids=["dates"]),
+        ],
+    )
+    assert checked_result(draft, [source, other]).claims[1].source_ids == ["dates", "other"]
+    draft.claims = [Claim(text="The 120 credits need a C.", source_ids=["dates"])]
+    with pytest.raises(ValueError, match="Unsupported"):
+        checked_result(draft, [source, other])
+
+
+@pytest.mark.parametrize(
+    ("question", "opening"),
+    [
+        ("does cs 1520 require cs 1501?", "No, SCI doesn’t list CS 1501"),
+        ("does cs 1621 require cs 0445?", "SCI lists this rule for CS 1621"),
+        ("got a C- in CS 0445. can i take CS 1501?", "The listed minimum is a C, so a C- doesn’t"),
+        ("got a C- in CS 0134. can i take CS 1501?", "SCI lists this rule for CS 1501"),
+        ("whats the prereq for cs 1679", "SCI’s listing for CS 1679 doesn’t state a prerequisite"),
+        ("can i take cs 0441", "SCI’s rule for what to take before or alongside CS 0441"),
+    ],
+)
+def test_course_rules_answer_what_they_settle(monkeypatch, question, opening):
+    result = without_a_model(monkeypatch, question)
+    assert result.mode == "partial"
+    assert result.claims[0].text.startswith(opening)
+
+
+def test_short_dates_on_a_page_support_the_written_out_date():
+    page = next(p for p in get_index().passages if p.id == "internship-cs1900-deadlines")
+    result = checked_result(
+        Generated(
+            mode="answer",
+            claims=[Claim(text="CS 1900 must be approved by June 1.", source_ids=[page.id])],
+        ),
+        [page],
+    )
+    assert result.mode == "answer"
+    with pytest.raises(ValueError):
+        checked_result(
+            Generated(
+                mode="answer",
+                claims=[Claim(text="CS 1900 must be approved by June 2.", source_ids=[page.id])],
+            ),
+            [page],
+        )
+
+
+def test_class_times_point_to_the_live_schedule():
+    for question in ("what time does cs 1550 meet next semester", "where does CS 1501 meet"):
+        result = asyncio.run(answer(question, get_index().search(question)))
+        assert result.mode == "no_match"
+        assert result.sources[0].url == "https://courses.sci.pitt.edu/"
+    question = "Do I meet the requirements for CS 1501?"
+    result = asyncio.run(answer(question, get_index().search(question)))
+    assert result.mode == "partial" and "CS 1501" in result.claims[0].text

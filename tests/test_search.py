@@ -5,7 +5,7 @@ import pytest
 
 from evaluation.run import ROOT, cases
 from pitt.answer import answer, request_body
-from pitt.search import get_index
+from pitt.search import get_index, tidy
 
 
 def ids(question):
@@ -58,3 +58,45 @@ def test_student_questions_reach_the_right_page(monkeypatch, case):
     assert {key.removeprefix("@") for key in case["required"]} <= set(shown)
     if not case["required"]:
         assert result.mode == "no_match"
+
+
+@pytest.mark.parametrize(
+    ("typed", "meant"),
+    [
+        ("how mcuh to pass", "how much to pass"),
+        ("sprng break", "spring break"),
+        ("intership captsone withdrawl", "internship capstone withdrawal"),
+        ("pre req for the wait list", "prereq for the waitlist"),
+        ("best dorm for cs grads, seats or parking", "best dorm for cs grads, seats or parking"),
+    ],
+)
+def test_small_typos_become_words_pitt_uses(typed, meant):
+    assert tidy(typed) == meant
+
+
+@pytest.mark.parametrize(
+    ("question", "needed"),
+    [
+        ("what do u learn in cs 1530", "cs-1530"),
+        ("does cs 0590 count for the ethics gen ed", "cs-0590"),
+        ("can i take math 1180 instead of math 0280", "cs-major-mathematics"),
+        ("last day to join a waitlist for spring 2027", "waitlist-join"),
+        ("how do i drop ALL my classes after the add/drop deadline", "resign-how"),
+        ("can i graduate next semester", "registrar-advisement-report"),
+    ],
+)
+def test_questions_the_graded_run_missed_reach_their_page(question, needed):
+    assert needed in ids(question)
+
+
+def test_fall_transfer_deadlines_leave_out_first_year_dates():
+    text = next(p.text for p in get_index().passages if p.id == "sci-transfer-deadlines")
+    assert "June 15" in text
+    assert "Rolling" not in text
+
+
+def test_reinstatement_is_not_offered_after_dismissal():
+    found = ids("can i come back after academic dismissal")
+    assert found[0] == "standing-dismissal"
+    assert "sci-reinstatement" not in found
+    assert "sci-reinstatement" in ids("how do i come back to pitt after a year off")

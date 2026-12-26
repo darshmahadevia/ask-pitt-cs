@@ -1,4 +1,27 @@
-# Retrieval evaluation
+# Evaluation
+
+## Graded answers
+
+[graded-questions.md](graded-questions.md) lists 100 questions in student wording with the points a right answer must make, checked against the cited Pitt pages. An answer is **correct** only if it makes every point and says nothing false. [new-questions.json](new-questions.json) holds 30 more, written before the fixes and left untested until the code was frozen.
+
+The first run used the live code and Groq's `openai/gpt-oss-120b`, the site's backup model. It got **56 of 100** correct, with 30 unanswered, 9 wrong and 5 incomplete, as graded by Claude ([answers and grades](graded-gpt-oss-120b.json)). Most unanswered questions had one of two causes. Search missed the right page, or the citation check rejected a right answer over an odd space, a detail from the student's own question, or a date written as 6/1.
+
+After the fixes, the old and new code were compared on one model, `qwen3.5:4b` running locally, because Groq's free limit would have needed more than a day per run.
+
+| Same model, before and after | Old code | New code |
+| --- | --- | --- |
+| Fully correct, 100 questions used for the fixes | 29 | 48 |
+| Fully correct, 30 questions held back | 11 | 16 |
+| Every needed page found, 82 answerable of the 100 | 60 (73%) | 79 (96%) |
+| Every needed page found, 27 answerable of the 30 | 19 (70%) | 23 (85%) |
+
+Compare the columns, not these scores with the 56. A 4-billion-parameter model writes weaker answers than the site's models, so this measures the effect of the code and not the accuracy of the live site. There is no full after-run on the site's own models yet. On the 30 held-back questions alone, the gain in correct answers (7 better, 2 worse) is too small a sample to be sure of. The search figures don't depend on a model.
+
+Answers from both versions were shuffled and graded without showing which version wrote them. GPT-6.3 Astra graded first, then Claude reviewed every grade and changed 42 of 143, mostly where a harmless wording difference had been marked wrong. Astra's own totals rose from 14 to 31 of 100 and from 7 to 12 of 30. Both are kept in [before](before-qwen3.5-4b.json) and [after](after-qwen3.5-4b.json) as `strict_grade` and `grade`. The questions, expected answers and grades were made by AI models and have not been checked by a person or by Pitt.
+
+The comparison also caught a new mistake: “what time does cs 1550 meet” returned a prerequisite rule. It now links to the live class schedule. That fix came after the runs, so the numbers don't include it.
+
+## Search
 
 The [30 questions](questions.csv) were committed at `fbff32e` before tuning. Ten are development cases, including the five clickable examples. The remaining 20 include 14 answerable questions, three cases requiring clarification or uncertainty, and three unsupported requests. The expected passages in [required.json](required.json) follow the CSV order within each split. They were labeled against the completed snapshot before scoring.
 
@@ -33,6 +56,6 @@ Later that day the withdrawal question failed the citation check in 8 of 10 dire
 
 During development the model inferred free tutoring from the wording of a question, treated two compatible requirements as a conflict, and dropped alternatives from a prerequisite. The final version separates tutoring from general advising, checks unsupported cost claims, requires different source pages for conflicts and uses the published prerequisite clause for individual eligibility requests. These safeguards do not verify every possible claim. The live checks are a smoke test of five known examples and model responses may vary.
 
-After the collection grew, a small spot check found an error that the automatic check can’t catch. Asked “what grade do i need to pass a class”, `openai/gpt-oss-120b` said that a C is required. Pitt’s table labels only F a failure. Every detail in the answer appeared in the cited passages, so it passed. That question now has a reviewed answer. Measuring how often this happens needs answers graded by a person.
+After the collection grew, a small spot check found an error that the automatic check can’t catch. Asked “what grade do i need to pass a class”, `openai/gpt-oss-120b` said that a C is required. Pitt’s table labels only F a failure. Every detail in the answer appeared in the cited passages, so it passed. That question now has a reviewed answer. The graded answers above measure how often this happens.
 
 [coverage.json](coverage.json) lists 43 questions and the passages they should reach. `tests/test_search.py` runs them without a model. They were written alongside the new passages, so treat them as regression tests.
