@@ -38,11 +38,11 @@ flowchart TD
   Check2 -->|"rejected or empty"| Sources
 ```
 
-1. **Search.** [search.py](pitt/search.py) ranks 206 stored passages with BM25, a keyword-scoring method. It stems word endings, fixes single-letter typos, treats `cs445` and `CS 0445` alike and filters by term. Up to five passages go on; live seat or schedule questions return Pitt's schedule link instead.
+1. **Search.** [search.py](pitt/search.py) ranks 206 stored passages with BM25, a keyword-scoring method. It stems word endings, fixes single-letter typos, treats `445`, `cs445` and `CS 0445` alike and filters by term. Up to five passages go on; live seat or schedule questions return Pitt's schedule link instead.
 2. **Write.** [answer.py](pitt/answer.py) sends the question, Pittsburgh's date and the passages to Groq. The model returns up to three claims with source IDs. A second model tries if the first fails, times out (10 seconds each) or is rejected.
-3. **Check.** Uncited claims are dropped. Drafts fail if they cite an unknown source or state a date, time, grade, amount, course code or web address absent from the cited text. A claim may name the course or term you asked about. It may repeat another detail of yours only beside Pitt's own detail of that kind, as in "3.249 is below 3.25". If neither passes, the app shows the excerpts.
+3. **Check.** Uncited claims are dropped. Drafts fail if they cite an unknown source or state a date, time, grade, amount, course code or web address absent from the cited text. A claim may name the course or term you asked about. It may repeat another detail of yours only beside Pitt's own detail of that kind, as in "3.249 is below 3.25", but never an email or web address. If neither passes, the app shows the excerpts.
 
-The check compares details, not meaning. A model can drop a condition, turn a maximum into a promise, misjudge a grade or tie a course you named to the wrong rule without being caught. The live site has said that a C- meets a minimum of C, so read the cited rule before you rely on an answer.
+The check compares details, not meaning, and a number without a unit only has to appear somewhere in the cited text. A model can drop a condition, turn a maximum into a promise, misjudge a grade or tie a course you named to the wrong rule without being caught. The live site has said that a C- meets a minimum of C, so read the cited rule before you rely on an answer.
 
 ## Engineering decisions
 
