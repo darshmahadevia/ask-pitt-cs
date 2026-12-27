@@ -26,6 +26,8 @@
 
 **Since this run.** On December 27 a few live checks found two mistakes on eligibility questions. The site told a student they lacked courses they simply hadn't mentioned, and it said a C- meets a minimum of C. New prompt wording didn't fix them reliably, so the prompt from this run was restored. The page now adds a fixed note under each course rule, and the CS 1501 example asks for the rule instead of a verdict. Both mistakes can still happen.
 
+Search and the citation check were also fixed after an audit on December 27. The questions haven't been asked again, so every score on this page belongs to the earlier code. Replaying the saved drafts of the run above through the new check accepts 4 of the 6 it had rejected and still accepts all 113 others. The 4 (G007, G023, G074 and N14) were blocked for right details worded differently, such as "120 credits" for "120 passing credits", or for naming the course or term the student asked about. The first run's drafts now pass 37 times out of 44: 15 correct, 4 incomplete and 18 wrong.
+
 **What still goes wrong.** 16 answers are wrong. Most drop a condition or change the strength of a rule. G063 says a student has a year to finish an incomplete, when a year is the maximum. G058 still says a C is needed to pass any class. G086 applies the exam conflict deadline to disability accommodations. The citation check can't catch these, because every detail does appear in the cited passage. Most incomplete answers leave out a second requirement, which is the cost of shorter answers.
 
 **Grading.** [graded-questions.md](graded-questions.md) lists 100 questions with the points a right answer must make, and [new-questions.json](new-questions.json) holds 30 more. An answer is correct only if it makes every point and says nothing false. Opus 5.6 and Gemini Helium graded separately, without knowing which version wrote an answer or what the other decided. They gave the same grade on 106 of the 118 answers and notices. Where they differ, the lower grade counts. The Before column applies that rule to the same two graders' earlier ratings, so it differs from that run's own report, which settled disagreements case by case.
@@ -66,7 +68,7 @@ python -m evaluation.graded_run qwen3.5:4b-q4_K_M graded-questions.json mine
 python -m evaluation.graded_run qwen3.5:4b-q4_K_M new-questions.json mine
 ```
 
-The run took 10 minutes on the M4. Answers are written to `evaluation/mine-qwen3.5:4b-q4_K_M.json` and still need grading. [run.json](local-2026-12-26-simplified/run.json) records the settings, commit and file hashes behind the published results.
+Search and the prompt use December 26, 2026 as today's date, so runs on different days see the same calendar. The run took 10 minutes on the M4. Answers are written to `evaluation/mine-qwen3.5:4b-q4_K_M.json` and still need grading. [run.json](local-2026-12-26-simplified/run.json) records the settings, commit and file hashes behind the published results.
 
 ### Replay saved drafts
 

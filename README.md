@@ -40,9 +40,9 @@ flowchart TD
 
 1. **Search.** [search.py](pitt/search.py) ranks 206 stored passages with BM25, a keyword-scoring method. It stems word endings, fixes single-letter typos, treats `cs445` and `CS 0445` alike and filters by term. Up to five passages go on; live seat or schedule questions return Pitt's schedule link instead.
 2. **Write.** [answer.py](pitt/answer.py) sends the question, Pittsburgh's date and the passages to Groq. The model returns up to three claims with source IDs. A second model tries if the first fails, times out (10 seconds each) or is rejected.
-3. **Check.** Uncited claims are dropped. Drafts fail if they contain a URL, cite an unknown source or state a date, grade, number or course code absent from the cited text, unless repeated from the question beside a matching source detail. If neither passes, the app shows the excerpts.
+3. **Check.** Uncited claims are dropped. Drafts fail if they cite an unknown source or state a date, time, grade, amount, course code or web address absent from the cited text. A claim may name the course or term you asked about. It may repeat another detail of yours only beside Pitt's own detail of that kind, as in "3.249 is below 3.25". If neither passes, the app shows the excerpts.
 
-The check compares details, not meaning. A model can drop a condition, turn a maximum into a promise or misjudge a grade without being caught. The live site has said that a C- meets a minimum of C, so read the cited rule before you rely on an answer.
+The check compares details, not meaning. A model can drop a condition, turn a maximum into a promise, misjudge a grade or tie a course you named to the wrong rule without being caught. The live site has said that a C- meets a minimum of C, so read the cited rule before you rely on an answer.
 
 ## Engineering decisions
 
@@ -64,7 +64,7 @@ Prerequisites come from SCI listings alone, with no catalog comparison. The mode
 
 On 130 student-style questions before and after simplifying search, prompt and citation check, fully right answers rose from **46 to 79**, incomplete ones from 11 to 23 and wrong ones from 12 to 16. Questions without a written answer fell from 61 to 12.
 
-Read these numbers with care. They use a small local model (`qwen3.5:4b`), so they compare two versions of the code and don't measure the live site's Groq models. AI models wrote the questions and graded the answers, no person has checked the grades, and the questions were used during development. [Method, grades and known failures](evaluation/README.md).
+Read these numbers with care. They use a small local model (`qwen3.5:4b`), so they compare two versions of the code and don't measure the live site's Groq models. AI models wrote the questions and graded the answers, no person has checked the grades, and the questions were used during development. Search and the citation check have been fixed since and haven't been graded again. [Method, grades and known failures](evaluation/README.md).
 
 ## Run locally
 
@@ -128,7 +128,7 @@ python scripts/refresh_courses.py
 git diff -- data
 ```
 
-`check_policies.py` flags changed text and lists PDF and catalog sources for manual review; compare each item before editing `policies.json`. `refresh_courses.py` stops on missing courses, lost fields or changed requirements; rerun with `--reviewed-changes` after checking intentional changes (structural errors stay blocked). The unverified 2026-27 catalog link on `cs-1501` expires on refresh starting August 2027. Rerun the checks afterward.
+`check_policies.py` flags changed text and lists PDF and catalog sources for manual review; compare each item before editing `policies.json`. `refresh_courses.py` stops on missing courses, lost fields or changed requirements and credits; rerun with `--reviewed-changes` after checking intentional changes (structural errors stay blocked). The unverified 2026-27 catalog link on `cs-1501` expires on refresh starting August 2027. Rerun the checks afterward.
 </details>
 
 <details>
