@@ -4,6 +4,7 @@ import httpx
 import pytest
 
 from api.ask import app
+from pitt.models import Link
 
 
 def post(body):
@@ -46,7 +47,9 @@ def test_no_key_returns_sources_without_search_metadata(monkeypatch):
 
 
 def test_live_seats_are_out_of_scope():
-    assert post({"question": "Are there seats in CS 1501 right now?"}).json()["mode"] == "no_match"
+    result = post({"question": "Are there seats in CS 1501 right now?"}).json()
+    assert result["mode"] == "no_match"
+    assert result["sources"][0]["url"] == "https://courses.sci.pitt.edu/"
 
 
 def test_eligibility_preserves_all_published_alternatives(monkeypatch):
@@ -64,7 +67,5 @@ def test_eligibility_preserves_all_published_alternatives(monkeypatch):
     "url", ["https://", "https://bad host", "https://x:bad/", "https://user@www.pitt.edu/"]
 )
 def test_invalid_links_are_rejected(url):
-    from pitt.models import Link
-
     with pytest.raises(ValueError):
         Link(label="site", url=url)

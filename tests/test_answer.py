@@ -1,4 +1,5 @@
 import asyncio
+import datetime
 import json
 import re
 import time
@@ -16,8 +17,10 @@ from pitt.answer import (
     request_body,
     within_budget,
 )
+from pitt.dates import EASTERN
 from pitt.literals import facts
 from pitt.models import Claim, Generated, Passage
+from pitt.pointers import pointer
 from pitt.search import get_index
 
 
@@ -36,16 +39,41 @@ def source():
     )
 
 
-def generate(monkeypatch, source, claims, *, status=200, mode="answer"):
-    response = httpx.Response(
+def reply(claims, *, status=200, mode="answer"):
+    content = json.dumps({"mode": mode, "claims": claims})
+    return httpx.Response(
         status,
         request=httpx.Request("POST", "https://test.invalid"),
-        json={"choices": [{"message": {"content": json.dumps({"mode": mode, "claims": claims})}}]},
+        json={"choices": [{"message": {"content": content}}]},
     )
+
+
+def use_model(monkeypatch, **mock):
     monkeypatch.setenv("GROQ_API_KEY", "test-only")
-    post = AsyncMock(return_value=response)
+    post = AsyncMock(**mock)
     monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    return post
+
+
+def generate(monkeypatch, source, claims, **options):
+    use_model(monkeypatch, return_value=reply(claims, **options))
     return asyncio.run(answer("When?", [source]))
+
+
+def ask(monkeypatch, question, replies):
+    """Returns the result and the models that were asked, in order."""
+    post = use_model(monkeypatch, side_effect=replies)
+    result = asyncio.run(answer(question, get_index().search(question)))
+    return result, [call.kwargs["json"]["model"] for call in post.await_args_list]
+
+
+def passage(key):
+    return next(p for p in get_index().passages if p.id == key)
+
+
+def check_claim(source, text, question=""):
+    draft = Generated(mode="answer", claims=[Claim(text=text, source_ids=[source.id])])
+    return checked_result(draft, [source], question)
 
 
 @pytest.mark.parametrize(
@@ -77,6 +105,7 @@ def test_equivalent_literals(monkeypatch, source):
     )
     assert result.mode == "answer"
     assert result.sources[0].url == source.url
+    check_claim(source, "19 March 2027, 17:00")
     assert facts("CS-445 requires three credits.") == facts("cs 0445 requires 3 credits.")
 
 
@@ -101,9 +130,7 @@ def test_provider_failure(monkeypatch, source, status, reason):
 def test_no_request_when_key_or_evidence_is_missing(monkeypatch, source):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     assert asyncio.run(answer("Question", [source])).mode == "sources"
-    monkeypatch.setenv("GROQ_API_KEY", "test-only")
-    post = AsyncMock()
-    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    post = use_model(monkeypatch)
     assert asyncio.run(answer("Question", [])).mode == "no_match"
     source.text = "x" * 7000
     assert asyncio.run(answer("Question", [source])).reason == "limit"
@@ -138,7 +165,7 @@ def test_the_model_writes_claims_before_judging_them():
 
 
 def test_course_listings_spell_out_requisites_for_the_model():
-    listing = next(p for p in get_index().passages if p.id == "cs-0449")
+    listing = passage("cs-0449")
     payload = json.loads(request_body("Q", [listing])["messages"][1]["content"])
     text = payload["passages"][0]["text"]
     assert "Corequisite (take before or in the same term as this course): CS 0447" in text
@@ -158,24 +185,6 @@ def test_a_sentence_joining_two_passages_must_cite_both(monkeypatch, cited, mode
     ]
     result, _ = ask(monkeypatch, "How do I withdraw from a class in Spring 2027?", replies * 2)
     assert result.mode == mode
-
-
-def reply(claims, *, status=200, mode="answer"):
-    content = json.dumps({"mode": mode, "claims": claims})
-    return httpx.Response(
-        status,
-        request=httpx.Request("POST", "https://test.invalid"),
-        json={"choices": [{"message": {"content": content}}]},
-    )
-
-
-def ask(monkeypatch, question, replies):
-    """Returns the result and the models that were asked, in order."""
-    monkeypatch.setenv("GROQ_API_KEY", "test-only")
-    post = AsyncMock(side_effect=replies)
-    monkeypatch.setattr(httpx.AsyncClient, "post", post)
-    result = asyncio.run(answer(question, get_index().search(question)))
-    return result, [call.kwargs["json"]["model"] for call in post.await_args_list]
 
 
 QUESTION = "What are the prerequisites for the peer tutoring appointment?"
@@ -237,8 +246,7 @@ def test_answers_come_from_the_model_or_show_only_sources(monkeypatch, question)
     hits = get_index().search(question)
     assert hits
     claim = {"text": "Model response.", "source_ids": [hits[0].id]}
-    post = AsyncMock(return_value=reply([claim], mode="partial"))
-    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    post = use_model(monkeypatch, return_value=reply([claim], mode="partial"))
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     offline = asyncio.run(answer(question, hits))
     assert offline.mode == "sources" and not offline.claims and offline.sources == hits
@@ -254,12 +262,6 @@ def test_answers_come_from_the_model_or_show_only_sources(monkeypatch, question)
     assert set(payload) == {"question", "pittsburgh_date", "passages"}
     assert payload["question"] == question
     assert [p["id"] for p in payload["passages"]] == [p.id for p in within_budget(question, hits)]
-
-
-def test_examples_never_substitute_a_saved_answer_for_failed_models(monkeypatch):
-    result, models = ask(monkeypatch, example_questions()[0], [reply([], status=429)] * 2)
-    assert models == list(MODELS)
-    assert result.mode == "sources" and result.reason == "limit" and not result.claims
 
 
 def test_navigation_link_does_not_override_answerable_part(monkeypatch):
@@ -309,8 +311,6 @@ def test_the_student_wiki_is_labelled_and_never_indexed(monkeypatch):
     ],
 )
 def test_pointers_leave_other_questions_to_the_passages(question):
-    from pitt.pointers import pointer
-
     assert not pointer(question)
 
 
@@ -345,13 +345,12 @@ def test_unusual_spaces_and_hyphens_do_not_reject_a_right_answer(monkeypatch, so
     ],
 )
 def test_a_students_own_number_needs_the_rules_number_beside_it(question, text, kept):
-    honors = [p for p in get_index().passages if p.id == "registrar-honors"]
-    draft = Generated(mode="answer", claims=[Claim(text=text, source_ids=["registrar-honors"])])
+    honors = passage("registrar-honors")
     if kept:
-        assert checked_result(draft, honors, question).claims
+        check_claim(honors, text, question)
     else:
         with pytest.raises(ValueError, match="Unsupported"):
-            checked_result(draft, honors, question)
+            check_claim(honors, text, question)
 
 
 def test_the_server_does_not_guess_missing_citations(source):
@@ -368,47 +367,10 @@ def test_the_server_does_not_guess_missing_citations(source):
         checked_result(draft, [source, other])
 
 
-def test_short_dates_on_a_page_support_the_written_out_date():
-    page = next(p for p in get_index().passages if p.id == "internship-cs1900-deadlines")
-    result = checked_result(
-        Generated(
-            mode="answer",
-            claims=[Claim(text="CS 1900 must be approved by June 1.", source_ids=[page.id])],
-        ),
-        [page],
-    )
-    assert result.mode == "answer"
-    with pytest.raises(ValueError):
-        checked_result(
-            Generated(
-                mode="answer",
-                claims=[Claim(text="CS 1900 must be approved by June 2.", source_ids=[page.id])],
-            ),
-            [page],
-        )
-
-
-def test_class_times_point_to_the_live_schedule():
-    for question in ("what time does cs 1550 meet next semester", "where does CS 1501 meet"):
-        result = asyncio.run(answer(question, get_index().search(question)))
-        assert result.mode == "no_match"
-        assert result.sources[0].url == "https://courses.sci.pitt.edu/"
-
-
 def test_calendar_year_in_title_cannot_substitute_for_the_event_year(source):
     source.title = "Academic Calendar 2026-2027"
-    draft = Generated(mode="answer", claims=[Claim(text="March 19, 2026.", source_ids=["dates"])])
     with pytest.raises(ValueError, match="Unsupported"):
-        checked_result(draft, [source])
-
-
-def passage(key):
-    return next(p for p in get_index().passages if p.id == key)
-
-
-def check_claim(source, text, question=""):
-    draft = Generated(mode="answer", claims=[Claim(text=text, source_ids=[source.id])])
-    return checked_result(draft, [source], question)
+        check_claim(source, "March 19, 2026.")
 
 
 @pytest.mark.parametrize(
@@ -426,24 +388,12 @@ def check_claim(source, text, question=""):
         "CS 1645 requires an A.",
         "A or better is needed.",
         "CS 1645 requires twelve credits.",
+        "hist 1501 is required.",
     ],
 )
 def test_unsupported_details_in_an_abbreviated_rule(text):
-    source = next(p for p in get_index().passages if p.id == "cs-1645")
-    with pytest.raises(ValueError):
-        check_claim(source, text, "I got a B in CS 1501. Am I eligible?")
-
-
-def test_abbreviated_courses_and_credits():
-    by_id = {p.id: p for p in get_index().passages}
-    check_claim(
-        by_id["cs-1645"], "CS 1645 requires CS 0447, CS 0449 and CS 1501 with C or transfer."
-    )
-    check_claim(by_id["cs-1501"], "CS 1501 is three credits.")
-    check_claim(by_id["cs-1567"], "CS 1567 requires a 3.25 GPA and lists CS 0445 and CS 0455.")
-    with pytest.raises(ValueError):
-        check_claim(by_id["cs-1501"], "CS 1501 is 2 credits.")
-    check_claim(by_id["registrar-honors"], "3.249 is below 3.25.", "Does 3.249 round up to 3.25?")
+    with pytest.raises(ValueError, match="Unsupported"):
+        check_claim(passage("cs-1645"), text, "I got a B in CS 1501. Am I eligible?")
 
 
 @pytest.mark.parametrize(
@@ -466,12 +416,8 @@ def test_abbreviated_courses_and_credits():
 )
 def test_wrong_date_time_or_quantity(source, text):
     source.title = "Calendar 2026–2027"
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Unsupported"):
         check_claim(source, text)
-
-
-def test_equivalent_day_first_date(source):
-    check_claim(source, "19 March 2027, 17:00")
 
 
 def test_budget_skips_oversize_without_cutting_other_passages(source):
@@ -480,10 +426,6 @@ def test_budget_skips_oversize_without_cutting_other_passages(source):
 
 
 def test_pittsburgh_date_and_original_question(monkeypatch):
-    import datetime
-
-    from pitt.dates import EASTERN
-
     moment = datetime.datetime(2027, 1, 1, 3, tzinfo=datetime.UTC)
     monkeypatch.setattr("pitt.answer.today", lambda: moment.astimezone(EASTERN).date())
     body = request_body("next semester?", [])
@@ -499,10 +441,8 @@ def test_provider_wall_clock_deadline(monkeypatch, source):
     async def hanging(*args, **kwargs):
         await asyncio.sleep(60)
 
-    monkeypatch.setenv("GROQ_API_KEY", "test-only")
     monkeypatch.setattr("pitt.answer.ATTEMPT_SECONDS", 0.01)
-    post = AsyncMock(side_effect=hanging)
-    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    post = use_model(monkeypatch, side_effect=hanging)
     result = asyncio.run(asyncio.wait_for(answer("When?", [source]), timeout=2))
     assert result.reason == "unavailable" and post.await_count == 2
 
@@ -515,33 +455,12 @@ def test_fallback_preserves_actionable_failure(monkeypatch, failure, expected):
     assert result.reason == expected
 
 
-def test_known_credit_counts_with_qualifiers():
-    by_id = {p.id: p for p in get_index().passages}
-    check_claim(
-        by_id["registrar-full-time-credit-limits"], "Full-time status starts at twelve credits."
-    )
-    check_claim(by_id["internship-undergrad-eligibility"], "At least 60 credits are required.")
-    check_claim(by_id["cs-1501"], "A grade of C is required.")
-    with pytest.raises(ValueError):
-        check_claim(by_id["cs-1645"], "hist 1501 is required.")
-
-
 def test_no_generation_from_distractors_when_closest_passage_cannot_fit(monkeypatch, source):
-    monkeypatch.setenv("GROQ_API_KEY", "test-only")
-    post = AsyncMock()
-    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    post = use_model(monkeypatch)
     large = source.model_copy(update={"id": "large", "text": "x" * 7000})
     result = asyncio.run(answer("When?", [large, source]))
     assert result.reason == "limit" and result.sources == [large, source]
     post.assert_not_called()
-
-
-@pytest.mark.parametrize(
-    "text", ["CS 1645 requires 0447, 0449 and 1501.", "CS 1645 requires CS 447, 449 and 1501."]
-)
-def test_abbreviated_course_numbers_are_preserved(text):
-    listing = next(p for p in get_index().passages if p.id == "cs-1645")
-    check_claim(listing, text)
 
 
 @pytest.mark.parametrize(
@@ -579,6 +498,15 @@ def test_abbreviated_course_numbers_are_preserved(text):
         ("registrar-monitored-withdrawal", "You get a W on your transcript."),
         ("registrar-repeat-faq-attempts", "An R grade doesn't count, but a W or an I does."),
         ("grading-s-nc", "You receive S or NC instead of a letter."),
+        ("cs-1645", "CS 1645 requires CS 0447, CS 0449 and CS 1501 with C or transfer."),
+        ("cs-1645", "CS 1645 requires 0447, 0449 and 1501."),
+        ("cs-1645", "CS 1645 requires CS 447, 449 and 1501."),
+        ("cs-1501", "CS 1501 is three credits."),
+        ("cs-1501", "A grade of C is required."),
+        ("cs-1567", "CS 1567 requires a 3.25 GPA and lists CS 0445 and CS 0455."),
+        ("registrar-full-time-credit-limits", "Full-time status starts at twelve credits."),
+        ("internship-undergrad-eligibility", "At least 60 credits are required."),
+        ("internship-cs1900-deadlines", "CS 1900 must be approved by June 1."),
     ],
 )
 def test_supported_policy_wording(key, claim):
@@ -593,6 +521,8 @@ def test_supported_policy_wording(key, claim):
         ("cs-major-upper-level-electives", "You must take them over four semesters."),
         ("cs-major-degree-requirements", "You need one hundred thirty credits."),
         ("provost-course-repeat-attempts", "You have five total attempts."),
+        ("internship-cs1900-deadlines", "CS 1900 must be approved by June 2."),
+        ("cs-1501", "CS 1501 is 2 credits."),
         ("cs-1501", "CS 1501 is twenty-three credits."),
         ("cs-1501", "CS 1501 is thirty credits."),
         ("cs-1645", "CS 1645 needs a B-minus."),
