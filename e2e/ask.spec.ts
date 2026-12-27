@@ -249,6 +249,8 @@ test("with wide margins, evidence opens beside its citation and the answer stays
   const lines = page.locator(".lead, .dates, .points li, .reply-actions")
   const places = () => lines.evaluateAll((all) => all.map((line) => Math.round(line.getBoundingClientRect().top + scrollY)))
   await expect(page.locator(".next")).toHaveCSS("opacity", "1")
+  // The passages' font is here before any of them opens, so none rewraps as it does.
+  await expect.poll(() => page.evaluate(() => document.fonts.check('1em "Source Serif 4 Variable"'))).toBe(true)
   const before = await places()
   const citations = await page.locator(".citation button").all()
   for (const citation of citations) await citation.click()

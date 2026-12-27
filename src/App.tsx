@@ -22,6 +22,8 @@ export function App() {
   function ask(question: string) {
     if (pending) return
     focusUnlessTouch()
+    // Pitt's words are set in it. Arriving after a citation opens, it would rewrap them and cut off the last line.
+    document.fonts.load('1em "Source Serif 4 Variable"').catch(() => {})
     void answer({ id: nextId, question }, (commit) => {
       const update = () => {
         setDraft("")
