@@ -51,9 +51,7 @@ def score(rows, expected, indexes):
             **row,
             "required": needed,
             "retrieved": ids,
-            "complete": {label: set(needed) <= set(found) for label, found in ids.items()}
-            if needed
-            else {},
+            "complete": {k: set(needed) <= set(v) for k, v in ids.items()} if needed else {},
         }
 
 
