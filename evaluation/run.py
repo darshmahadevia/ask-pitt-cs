@@ -1,18 +1,38 @@
-"""Score frozen retrieval cases locally. Use --live only for an explicit model audit."""
+"""Score frozen retrieval cases locally, without a model."""
 
 import argparse
-import asyncio
 import csv
 import json
-import os
-import time
+import re
 from collections import Counter
 from pathlib import Path
 
-from pitt.answer import answer, within_budget
-from pitt.search import Index, PlainIndex, load_passages
+from rank_bm25 import BM25Okapi
+
+from pitt.answer import within_budget
+from pitt.models import Passage
+from pitt.search import LIMIT, STOP, Index, load_passages
 
 ROOT = Path(__file__).parent
+
+
+class PlainIndex:
+    """Unmodified BM25."""
+
+    def __init__(self, passages: list[Passage]):
+        self.passages = passages
+        self.bm25 = BM25Okapi(
+            [self.split(f"{p.title} {p.section} {p.text} {p.period or ''}") for p in passages]
+        )
+
+    @staticmethod
+    def split(text: str) -> list[str]:
+        return [w for w in re.findall(r"[a-z]+\d{4}|\d+|[a-z]+", text.lower()) if w not in STOP]
+
+    def search(self, question: str) -> list[Passage]:
+        scores = self.bm25.get_scores(list(dict.fromkeys(self.split(question))))
+        ranked = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
+        return [self.passages[i] for i in ranked[:LIMIT] if scores[i] > 0]
 
 
 def cases(split: str):
@@ -34,20 +54,6 @@ def score(rows, expected, indexes):
         }
 
 
-async def audit(results, index):
-    if not os.getenv("GROQ_API_KEY"):
-        raise SystemExit("Set GROQ_API_KEY to audit live answers.")
-    for n, row in enumerate(results):
-        if n:
-            await asyncio.sleep(15)
-        question = row["question"]
-        start = time.perf_counter()
-        result = await answer(question, index.search(question))
-        row["seconds"] = round(time.perf_counter() - start, 3)
-        row["response"] = result.model_dump(exclude={"sources"})
-        print(n + 1, result.mode, row["seconds"], flush=True)
-
-
 def require_complete(results):
     missing = [
         row["question"]
@@ -61,7 +67,6 @@ def require_complete(results):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=["tune", "test"], default="test")
-    parser.add_argument("--live", action="store_true", help="Send benchmark questions to Groq")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     passages = load_passages()
@@ -71,8 +76,6 @@ def main():
         raise ValueError(f"Missing evidence in the index: {unknown}")
     indexes = {"plain": PlainIndex(passages), "enhanced": Index(passages)}
     results = list(score(cases(args.split), expected, indexes))
-    if args.live:
-        asyncio.run(audit(results, indexes["enhanced"]))
     for row in results:
         marks = " ".join(f"{k}={'hit' if v else 'miss'}" for k, v in row["complete"].items())
         print(row["question"], marks, row["retrieved"]["enhanced"])

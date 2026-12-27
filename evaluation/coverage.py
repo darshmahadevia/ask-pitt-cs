@@ -25,23 +25,6 @@ def questions(name):
     ]
 
 
-def historical(cases, results):
-    by_id = {r["id"]: r for r in results}
-    if len(by_id) != len(results):
-        raise ValueError("Duplicate evaluation ID")
-    found = cited = combined = 0
-    for case in cases:
-        row = by_id[case["id"]]
-        if row["question"] != case["question"]:
-            raise ValueError(f"Question changed: {case['id']}")
-        needed = set(case["sources"])
-        hits, sources = set(row["found"]), set(row["cited"])
-        found += needed <= hits
-        cited += needed <= sources
-        combined += needed <= hits | sources
-    return found, cited, combined
-
-
 def model_input(cases):
     """Which cases lose a needed passage, and how many of the passages sent were needed."""
     missed, sent, needed = {}, 0, 0

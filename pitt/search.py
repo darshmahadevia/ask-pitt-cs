@@ -120,25 +120,6 @@ def term_words(question: str) -> set[str]:
     return set(terms(" ".join(match[0] for match in TERM.finditer(question))))
 
 
-class PlainIndex:
-    """Unmodified BM25, kept as the baseline for the evaluation."""
-
-    def __init__(self, passages: list[Passage]):
-        self.passages = passages
-        self.bm25 = BM25Okapi(
-            [self.split(f"{p.title} {p.section} {p.text} {p.period or ''}") for p in passages]
-        )
-
-    @staticmethod
-    def split(text: str) -> list[str]:
-        return [w for w in re.findall(r"[a-z]+\d{4}|\d+|[a-z]+", text.lower()) if w not in STOP]
-
-    def search(self, question: str) -> list[Passage]:
-        scores = self.bm25.get_scores(list(dict.fromkeys(self.split(question))))
-        ranked = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
-        return [self.passages[i] for i in ranked[:LIMIT] if scores[i] > 0]
-
-
 class Index:
     def __init__(self, passages: list[Passage]):
         self.passages = passages

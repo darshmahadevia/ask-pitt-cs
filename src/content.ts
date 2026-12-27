@@ -65,7 +65,7 @@ export const MODE_TITLES: Record<Mode, string> = {
 const SOURCES_ONLY_DEFAULT = "These Pitt passages match your question best, closest first."
 
 /** Why the reader is seeing passages in place of a written answer. */
-export const SOURCES_ONLY_NOTES: Record<Reason, string> = {
+const SOURCES_ONLY_NOTES: Record<Reason, string> = {
   unavailable: `Written answers are unavailable right now. ${SOURCES_ONLY_DEFAULT}`,
   limit: `This question ran into a limit on written answers. ${SOURCES_ONLY_DEFAULT}`,
   invalid: `The written answer didn't match its sources, so it isn't shown. ${SOURCES_ONLY_DEFAULT}`,
