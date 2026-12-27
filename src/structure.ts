@@ -7,14 +7,14 @@ const SHORTEST_SENTENCE = 12
 
 /**
  * One idea per line, so an answer can be scanned. Each sentence keeps every citation of its claim.
- * Abbreviations such as "p.m." and single letters never end a sentence.
+ * Abbreviations such as "p.m." and "Prof.", and single letters, never end a sentence.
  */
 export function splitClaims(claims: Claim[]): Claim[] {
   return claims.flatMap((claim) => sentences(claim.text).map((text) => ({ ...claim, text })))
 }
 
 function sentences(text: string): string[] {
-  const pieces = text.trim().split(/([\p{Ll}\p{N})”]{2}[.!?])\s+(?=\p{Lu})/u)
+  const pieces = text.trim().split(/([\p{Ll}\p{N})”]{2}(?:[!?]|(?<!\b(?:Prof|Dept|Mrs))\.))\s+(?=\p{Lu})/u)
   const found: string[] = []
   let opening = ""
   // The split alternates between the body of a sentence and the few characters that end it.
@@ -51,7 +51,7 @@ export function parseCourseRule(text: string): CourseRule | null {
 }
 
 function describeGrade([, letter, transfer, everyCourse]: RegExpExecArray): string {
-  return `A grade of ${letter} or better${transfer ? ", or transfer credit" : ""}${everyCourse ? ", in every course listed" : ""}`
+  return `A grade of ${letter?.toUpperCase()} or better${transfer ? ", or transfer credit" : ""}${everyCourse ? ", in every course listed" : ""}`
 }
 
 function parseRequirement(text: string): Requirement | null {
@@ -82,7 +82,10 @@ function parseRequirement(text: string): Requirement | null {
     const token = tokens[position] ?? ""
     if (token === "(" || token === "[") {
       position += 1
+      const outer = subject
       const inside = group()
+      // In "(CS 0441 or MATH 0220) and 0445", the last number has no certain subject.
+      subject = outer
       if (tokens[position] !== (token === "(" ? ")" : "]")) return null
       position += 1
       return inside
@@ -102,16 +105,23 @@ function parseRequirement(text: string): Requirement | null {
   return position === tokens.length ? requirement : null
 }
 
-/** Show the listing's own rule beside an explanation, regardless of how the model phrases it. */
-export function citedCourseRule(claim: Claim, sources: Source[]): { course: string; rule: string } | null {
-  if (claim.source_ids.length !== 1 || !/\b(?:prereq|coreq|eligib|requirement|requires|enrollment)/i.test(claim.text)) {
-    return null
-  }
-  const listing = sources.find(({ id }) => id === claim.source_ids[0])
-  if (!listing) return null
-  const course = /^[A-Z]{2,8} \d{4}\b/.exec(listing.title)?.[0]
-  const rule = /^Course Requirements:[ \t]*(.+)$/m.exec(listing.text)?.[1]
-  return course && rule ? { course, rule } : null
+export type PublishedRule = { course: string; rule: string; sourceId: string }
+
+/** The rule of each cited listing whose requirements the answer talks about, by keyword or by course. */
+export function citedCourseRules(claims: Claim[], sources: Source[]): PublishedRule[] {
+  return sources.flatMap(({ id, title, text }) => {
+    const course = /^[A-Z]{2,8} \d{4}\b/.exec(title)?.[0]
+    const rule = /^Course Requirements:[ \t]*(.+)$/m.exec(text)?.[1]
+    if (!course || !rule) return []
+    const listed = rule.match(/\d{4}/g) ?? []
+    const explained = claims.some(
+      (claim) =>
+        claim.source_ids.includes(id) &&
+        (/\b(?:prereq|coreq|eligib|requirement|requires|enrollment)/i.test(claim.text) ||
+          listed.some((number) => claim.text.includes(number))),
+    )
+    return explained ? [{ course, rule, sourceId: id }] : []
+  })
 }
 
 export type CalendarEvent = { name: string; begins: Date; ends: Date; campus: string; sourceId: string }
@@ -119,7 +129,16 @@ export type CalendarEvent = { name: string; begins: Date; ends: Date; campus: st
 const EVENT =
   /^Event: (.+) \| Begins: (\d+)\/(\d+)\/(\d{4}) \w+ \| Ends: (\d+)\/(\d+)\/(\d{4}) \w+ \| Campus: (.+)$/gm
 
-const monthAndDay = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: "UTC" })
+const monthName = new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" })
+
+/** "March 19, 2027", "Mar. 19", "19 March 2027" or "3/19/2027", capturing any year. */
+function written(date: Date): RegExp {
+  const name = monthName.format(date)
+  const month = `(?:${name}|${name.slice(0, 3)}\\.?)`
+  const day = date.getUTCDate()
+  const forms = `${month} ${day}|${day} ${month}|${date.getUTCMonth() + 1}/${day}`
+  return new RegExp(`(?<![\\d/])(?:${forms})(?!\\d)(?:(?:,? |/)(\\d{4})\\b)?`, "gi")
+}
 
 /** The rows of Pitt's academic calendar that a passage holds. */
 export function calendarEvents({ id, text }: Source): CalendarEvent[] {
@@ -141,13 +160,29 @@ export function mentionedEvents(claims: Claim[], sources: Source[]): CalendarEve
     const events = calendarEvents(source)
     return events.filter(({ begins, ends }) =>
       [begins, ends].some((date) => {
-        const pattern = new RegExp(`\\b${monthAndDay.format(date)}\\b(?:,? (\\d{4})\\b)?`, "gi")
-        if (![...said.matchAll(pattern)].some(([, year]) => !year || Number(year) === date.getUTCFullYear())) {
+        if (![...said.matchAll(written(date))].some(([, year]) => !year || Number(year) === date.getUTCFullYear())) {
           return false
         }
         // Multiple calendar rows may share a date. Don't pick an unrelated one.
         return events.filter((row) => +row.begins === +date || +row.ends === +date).length === 1
       }),
+    )
+  })
+}
+
+/** The start of each telling word, so "withdraw" meets "Withdrawal" but not another deadline. */
+const topics = (text: string) =>
+  new Set(text.toLowerCase().match(/\b(?!deadline|student|submi)[a-z]{7,}/g)?.map((word) => word.slice(0, 6)))
+
+/** The calendar passage for the event and term a question names, when it is one of the two closest matches. */
+export function datedSource(question: string, sources: Source[]): Source | undefined {
+  const asked = topics(question)
+  return sources.slice(0, 2).find((source) => {
+    const names = calendarEvents(source).map(({ name }) => name)
+    return (
+      source.period &&
+      question.toLowerCase().includes(source.period.toLowerCase()) &&
+      [...topics(names.join(" "))].some((topic) => asked.has(topic))
     )
   })
 }

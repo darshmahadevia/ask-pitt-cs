@@ -16,6 +16,7 @@ export function App() {
   const [introduced, setIntroduced] = useState(false)
   const { turns, active, nextId, answer, reset } = useThread()
   const questionRef = useRef<HTMLTextAreaElement>(null)
+  const mainRef = useRef<HTMLElement>(null)
   const chatting = turns.length > 0
   const pending = active?.status === "loading"
 
@@ -46,12 +47,15 @@ export function App() {
         commit()
       }),
     )
-    focusUnlessTouch()
+    // The button that was pressed is about to go, and focus with it.
+    if (!focusUnlessTouch()) mainRef.current?.focus({ preventScroll: true })
   }
 
   /** On phones this would raise the keyboard over the page. */
   function focusUnlessTouch() {
-    if (matchMedia("(pointer: fine)").matches) questionRef.current?.focus({ preventScroll: true })
+    const precise = matchMedia("(pointer: fine)").matches
+    if (precise) questionRef.current?.focus({ preventScroll: true })
+    return precise
   }
 
   return (
@@ -78,7 +82,7 @@ export function App() {
           )}
         </div>
       </header>
-      <main>
+      <main ref={mainRef} tabIndex={-1}>
         <div className="stage">
           {!chatting && <PixelHorizon />}
           {chatting ? (

@@ -1,8 +1,8 @@
 import { memo, useState } from "react"
-import type { Answer, Source } from "../api"
+import type { Answer } from "../api"
 import { ADVISING_URL, MODE_TITLES, sourcesOnlyNote } from "../content"
 import { followIntoView } from "../motion"
-import { calendarEvents, plainText, usefulLinks } from "../structure"
+import { calendarEvents, datedSource, plainText, usefulLinks } from "../structure"
 import { CopyButton } from "./CopyButton"
 import { ExternalLink } from "./ExternalLink"
 import { Findings } from "./Findings"
@@ -102,11 +102,4 @@ function initiallyOpen(question: string, { mode, claims, sources }: Answer): str
   if (mode === "sources") return [datedSource(question, sources) ?? sources[0]].flatMap((source) => source?.id ?? [])
   if (mode === "conflict") return [...new Set(claims.flatMap((claim) => claim.source_ids))]
   return []
-}
-
-/** The calendar entry for the term a question names, when it is one of the two closest matches. */
-function datedSource(question: string, sources: Source[]): Source | undefined {
-  return sources
-    .slice(0, 2)
-    .find(({ period }) => period && question.toLowerCase().includes(period.toLowerCase()))
 }

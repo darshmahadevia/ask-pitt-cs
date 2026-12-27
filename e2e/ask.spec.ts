@@ -292,6 +292,24 @@ test("empty and overlong questions are explained before sending", async ({ page 
   await expect(questionBox(page)).not.toHaveAttribute("aria-invalid", "true")
 })
 
+test("a missing question is forgotten once an example is asked", async ({ page }) => {
+  await mockAsk(page, answers.answer)
+  await page.goto("/")
+  await askButton(page).click()
+  await expect(page.getByText("Type a question first.")).toBeVisible()
+  await examples(page).first().click()
+  await expect(answerHeadings(page)).toBeAttached()
+  await expect(page.getByText("Type a question first.")).toHaveCount(0)
+})
+
+test("starting over keeps focus on the page", async ({ page }) => {
+  await askQuestion(page, answers.answer)
+  await page.getByRole("button", { name: "New chat" }).click()
+  await expect(examples(page)).toHaveCount(EXAMPLES.length)
+  const focused = await page.evaluate(() => document.activeElement?.tagName)
+  expect(focused).toBe((await page.evaluate(() => matchMedia("(pointer: fine)").matches)) ? "TEXTAREA" : "MAIN")
+})
+
 test("reduced motion keeps fades but nothing travels, grows or loops", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.addInitScript(() => {
@@ -325,6 +343,23 @@ test("the first screen's background moves, and holds still with reduced motion",
   const still = await painted()
   await page.waitForTimeout(500)
   expect(await painted()).toBe(still)
+})
+
+test("neighboring citations never take each other's taps", async ({ page }) => {
+  const [claim] = answers.answer.claims
+  const both = { ...claim, source_ids: ["major-capstone", "major-electives"] }
+  await askQuestion(page, { ...answers.answer, claims: [both] })
+  const [first, second] = [page.locator(".citation button").first(), page.locator(".citation button").last()]
+  await second.scrollIntoViewIfNeeded()
+  const boxes = [(await first.boundingBox())!, (await second.boundingBox())!] as const
+  test.skip(boxes[0].y !== boxes[1].y, "The citations wrapped onto two lines.")
+  const middle = (boxes[0].x + boxes[0].width + boxes[1].x) / 2
+  const owners = await page.evaluate(
+    ([x, y]) => [-2, 2].map((dx) => document.elementFromPoint(x! + dx, y!)?.getAttribute("aria-label")),
+    [middle, boxes[0].y + boxes[0].height / 2],
+  )
+  expect(owners[0]).not.toMatch(/^Source 2/)
+  expect(owners[1]).not.toMatch(/^Source 1/)
 })
 
 test("citations and controls are at least 44px to touch", async ({ page }) => {

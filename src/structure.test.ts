@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { expect, test } from "vitest"
 import type { Source } from "./api"
-import { citedCourseRule, mentionedEvents, parseCourseRule, plainText, type Requirement, splitClaims, usefulLinks } from "./structure"
+import { citedCourseRules, datedSource, mentionedEvents, parseCourseRule, plainText, type Requirement, splitClaims, usefulLinks } from "./structure"
 
 const listings: Source[] = JSON.parse(readFileSync("data/courses.json", "utf8"))
 
@@ -38,6 +38,7 @@ test.each([
   "Yes. A withdrawal counts as an attempt.",
   "Submit it by 5:00 p.m. Eastern Time.",
   "You need a grade of C. MATH 0480 also counts.",
+  "Contact Prof. Smith or Dr. Jones for help.",
 ])("%s stays whole", (text) => {
   expect(splitClaims([claim(text)])).toHaveLength(1)
 })
@@ -55,7 +56,7 @@ test("published rules keep their logic", () => {
     "(CS 0447 and (STAT 1000 or STAT 1100 or MATH 1153))",
     null,
   ])
-  expect(read("CS 1501 (Min Grade 'C')")).toEqual(["CS 1501", "A grade of C or better"])
+  expect(read("CS 1501 (min grade 'c')")).toEqual(["CS 1501", "A grade of C or better"])
 })
 
 test.each([
@@ -65,6 +66,7 @@ test.each([
   "CS 0445 or CS 0455; CREQ: CS 0447",
   "CS 0445 (MIN GRADE 'C' or Transfer), MIN GPA: 3.25",
   "(CS 0445 and CS 0449",
+  "(CS 0441 or MATH 0220) and 0445",
   "",
 ])("a rule that can't be read with certainty is left alone: %s", (text) => {
   expect(parseCourseRule(text)).toBeNull()
@@ -84,10 +86,19 @@ test("every rule in the collection keeps all of its course numbers, or is left a
 test("a checklist uses the cited listing, never a rule invented in the answer", () => {
   const listing = source({ title: "CS 1502 FORMAL METHODS", text: "Course Requirements: PREQ: CS 0441" })
   const answer = claim("CS 1502 requires CS 9999.", "one")
-  expect(citedCourseRule(answer, [listing])).toEqual({ course: "CS 1502", rule: "PREQ: CS 0441" })
-  expect(citedCourseRule(answer, [source({ id: "other" })])).toBeNull()
-  expect(citedCourseRule(claim("CS 1502 is three credits.", "one"), [listing])).toBeNull()
-  expect(citedCourseRule(claim("Both courses have prerequisites.", "one", "two"), [listing])).toBeNull()
+  expect(citedCourseRules([answer], [listing])).toEqual([{ course: "CS 1502", rule: "PREQ: CS 0441", sourceId: "one" }])
+  expect(citedCourseRules([answer], [{ ...listing, id: "other" }])).toEqual([])
+  expect(citedCourseRules([claim("CS 1502 is three credits.", "one")], [listing])).toEqual([])
+})
+
+test("a course rule shows however the answer words it, once for each course", () => {
+  const first = source({ title: "CS 1502 FORMAL METHODS", text: "Course Requirements: PREQ: CS 0441" })
+  const second = source({ id: "two", title: "CS 1555 DATABASES", text: "Course Requirements: PREQ: CS 1501" })
+  const courses = (...claims: Parameters<typeof citedCourseRules>[0]) =>
+    citedCourseRules(claims, [first, second]).map(({ course }) => course)
+  expect(courses(claim("You need CS 0441 first.", "one"))).toEqual(["CS 1502"])
+  expect(courses(claim("CS 1502 is three credits.", "one"), claim("Take CS 0441 before it.", "one"))).toEqual(["CS 1502"])
+  expect(courses(claim("Both courses have prerequisites.", "one", "two"))).toEqual(["CS 1502", "CS 1555"])
 })
 
 test("only calendar dates the answer mentions stand out", () => {
@@ -103,6 +114,23 @@ test("only calendar dates the answer mentions stand out", () => {
   ])
   expect(mentionedEvents([claim("It is January 21.", "one")], [calendar])).toEqual([])
   expect(mentionedEvents([claim("It is January 11.", "other")], [calendar])).toEqual([])
+})
+
+test.each(["Mar. 19, 2027", "3/19/2027", "19 March 2027", "March 19"])("%s finds its calendar row", (date) => {
+  const text = "Event: Withdrawal | Begins: 3/19/2027 Friday | Ends: 3/19/2027 Friday | Campus: All Campuses"
+  expect(mentionedEvents([claim(`Submit by ${date}.`, "one")], [source({ text })])).toHaveLength(1)
+  expect(mentionedEvents([claim("Submit by 3/19/2026 or 13/19.", "one")], [source({ text })])).toEqual([])
+})
+
+test("without an answer, only the calendar row a question is about stands out", () => {
+  const withdrawal = source({
+    period: "Spring 2027",
+    text: "Event: Deadline for Students to Submit Monitored Withdrawal Forms | Begins: 3/19/2027 Friday | Ends: 3/19/2027 Friday | Campus: All Campuses",
+  })
+  const sources = [source({ id: "form" }), withdrawal]
+  expect(datedSource("How do I withdraw in Spring 2027?", sources)).toBe(withdrawal)
+  expect(datedSource("When is my withdrawal deadline?", sources)).toBeUndefined()
+  expect(datedSource("When is the deadline for students to submit a graduation application in Spring 2027?", sources)).toBeUndefined()
 })
 
 test("useful links lead with something to do and never repeat", () => {

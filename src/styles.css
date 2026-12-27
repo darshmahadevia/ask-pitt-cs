@@ -832,6 +832,15 @@ footer {
   inset: calc((1.8125rem - var(--touch-target)) / 2) -0.625rem;
 }
 
+/* Neighbors share the room between them, so a tap never lands on the wrong one. */
+.citation:has(+ .citation) .marker::after {
+  inset-inline-end: -0.3125rem;
+}
+
+.citation + .citation .marker::after {
+  inset-inline-start: -0.3125rem;
+}
+
 .citation .marker[data-current] {
   color: var(--paper);
 
@@ -1419,7 +1428,7 @@ footer {
   }
 
   [data-chatting] .ask {
-    padding-inline: 0.625rem;
+    padding-inline: max(0.625rem, env(safe-area-inset-left)) max(0.625rem, env(safe-area-inset-right));
   }
 
   .response {
@@ -1558,5 +1567,14 @@ footer {
 
   .ask-box:has(textarea:focus-visible) {
     outline: 3px solid;
+  }
+
+  /* The highlighter's color is gone here, so a line marks what was cited. */
+  .citation .marker[data-current] {
+    border-width: 3px;
+  }
+
+  .source[data-cited] .mark {
+    text-decoration: underline;
   }
 }

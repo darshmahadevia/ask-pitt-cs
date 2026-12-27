@@ -1,6 +1,6 @@
 import type { Claim } from "../api"
 import { keepTogether, widenSpaces } from "../format"
-import { citedCourseRule, mentionedEvents, splitClaims } from "../structure"
+import { citedCourseRules, mentionedEvents, splitClaims } from "../structure"
 import { Citations, type CitationsProps } from "./Citations"
 import { CourseRequirement } from "./CourseRequirement"
 import { KeyDates } from "./KeyDates"
@@ -13,17 +13,16 @@ type FindingsProps = Omit<CitationsProps, "claim"> & {
 export function Findings({ claims, ...evidence }: FindingsProps) {
   const [lead, ...points] = splitClaims(claims)
   if (!lead) return null
-  const rule = citedCourseRule(lead, evidence.sources)
   return (
     <div className="findings">
       <p className="lead">
         <Statement claim={lead} {...evidence} />
       </p>
-      {rule && (
-        <CourseRequirement {...rule}>
-          <Citations claim={lead} {...evidence} />
+      {citedCourseRules(claims, evidence.sources).map(({ course, rule, sourceId }) => (
+        <CourseRequirement key={sourceId} course={course} rule={rule}>
+          <Citations claim={{ text: rule, source_ids: [sourceId] }} {...evidence} />
         </CourseRequirement>
-      )}
+      ))}
       <KeyDates events={mentionedEvents(claims, evidence.sources)} />
       <Points claims={points} {...evidence} />
     </div>

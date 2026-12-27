@@ -1,7 +1,7 @@
 import { Button } from "@ui-sdk/react/button"
 import { Field, FieldError, FieldLabel } from "@ui-sdk/react/field"
 import { Textarea } from "@ui-sdk/react/textarea"
-import { type Ref, type RefObject, type SubmitEvent, useLayoutEffect, useRef, useState } from "react"
+import { type Ref, type RefObject, type SubmitEvent, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { MAX_QUESTION_LENGTH, questionLength } from "../api"
 import { GROQ_DATA_URL, HINTS } from "../content"
 import { ExternalLink } from "./ExternalLink"
@@ -23,6 +23,8 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending, cha
   const [submitted, setSubmitted] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
   useReportedHeight(formRef, chatting)
+  // Asking an example or starting over also empties the box, and that isn't a mistake to point out.
+  useEffect(() => setSubmitted(false), [pending, chatting])
   const question = draft.trim()
   const length = questionLength(question)
   // A question that runs long is pointed out while writing. A missing one, only after asking.
