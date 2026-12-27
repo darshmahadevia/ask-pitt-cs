@@ -3,7 +3,6 @@
 import asyncio
 import json
 import os
-import re
 
 import httpx
 from pydantic import ValidationError
@@ -12,6 +11,8 @@ from .dates import today
 from .literals import unsupported
 from .models import FallbackReason, Generated, Passage, Result
 from .pointers import pointer
+from .search import tidy
+from .text import plain
 
 # Groq counts its free daily limit per model. The second one steps in when the first is out of
 # quota, unreachable or writes something its sources don't support.
@@ -26,11 +27,6 @@ Use only the passages that bear on the question and ignore the rest. Keep the st
 Compare what the student says with the rule, but never promise approval.
 Write plain text. List the id of every passage a sentence draws on in source_ids.
 If no passage helps, return no claims. Then set mode: answer if the claims settle the question, partial if they settle only part of it, conflict if two pages give different answers."""
-
-
-def plain(text: str) -> str:
-    """Models put narrow spaces and special hyphens inside codes like CS 1900."""
-    return re.sub("[\u2010\u2011]", "-", re.sub("[\u00a0\u2009\u202f]", " ", text))
 
 
 def evidence_text(p: Passage) -> str:
@@ -50,6 +46,7 @@ def checked_result(generated: Generated, passages: list[Passage], question: str 
     if not claims:
         return excerpts(question, passages, "insufficient")
     cited: dict[str, Passage] = {}
+    question = tidy(question)
     for claim in claims:
         claim.text = plain(claim.text)
         claim.source_ids = list(dict.fromkeys(claim.source_ids))
@@ -58,7 +55,7 @@ def checked_result(generated: Generated, passages: list[Passage], question: str 
         evidence = {key: by_id[key] for key in claim.source_ids}
         cited |= evidence
         texts = [evidence_text(p) for p in evidence.values()]
-        if details := unsupported(claim.text, texts, plain(question)):
+        if details := unsupported(claim.text, texts, question):
             raise ValueError(f"Unsupported detail {sorted(details)}")
     mode = generated.mode
     if mode == "conflict" and len({p.url for p in cited.values()}) < 2:
@@ -115,7 +112,7 @@ def within_budget(question: str, passages: list[Passage]) -> list[Passage]:
 
 
 def excerpts(question: str, passages: list[Passage], reason: FallbackReason) -> Result:
-    links = pointer(question)
+    links = pointer(tidy(question))
     if not passages or (links and reason == "insufficient"):
         return Result(mode="no_match", reason="insufficient", sources=links)
     # No model judged these passages, so a link can't replace them.

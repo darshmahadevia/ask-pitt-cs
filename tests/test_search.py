@@ -80,6 +80,17 @@ def test_student_questions_reach_the_right_page(monkeypatch, case):
         ("changed remote class on string matching", "changed remote class on string matching"),
         ("cs07, cs 8 and 2 more", "cs 0007, cs 0008 and 2 more"),
         ("best dorm for cs grads, seats or parking", "best dorm for cs grads, seats or parking"),
+        ("older funding, whole chance", "older funding, whole chance"),
+        ("CS\u00a01501 or 1550", "CS 1501 or CS 1550"),
+        ("who teaches 1501", "who teaches CS 1501"),
+        ("MATH 0220, HIST 1501, 1500 level", "MATH 0220, HIST 1501, 1500 level"),
+        ("120 credits in 2027, room 401 or 402", "120 credits in 2027, room 401 or 402"),
+        ("a CS 7 class", "a CS 0007 class"),
+        (
+            "a CS 7-credit load, CS 4 upper-level electives",
+            "a CS 7-credit load, CS 4 upper-level electives",
+        ),
+        ("CS 12-week session, CS 8 or 12 credits", "CS 12-week session, CS 8 or 12 credits"),
     ],
 )
 def test_small_typos_become_words_pitt_uses(typed, meant):
@@ -231,13 +242,22 @@ def test_prerequisite_in_a_policy_does_not_make_it_a_course_listing():
         "Is CS 1501 full?",
         "What time is CS 1501?",
         "What time does the Spring 2027 section of CS 1501 meet?",
+        "Can you tell me if there are seats left in CS 1501?",
+        "How do I check if CS 1550 has open seats?",
+        "How can I find out if there are any seats left in CS 1501?",
+        "When will seats be available in CS 1501?",
+        "Is CS 1501 open right now?",
+        "Who is the prof for CS 1501?",
+        "Who will be teaching 1501?",
+        "Who teaches CS 7?",
+        "When does CS\u00a01501 meet?",
     ],
 )
 def test_live_requests_point_to_the_schedule(question):
     from pitt.pointers import pointer
 
     assert not ids(question)
-    assert [s.id for s in pointer(question)] == ["schedule"]
+    assert [s.id for s in pointer(tidy(question))] == ["schedule"]
 
 
 @pytest.mark.parametrize(
@@ -255,6 +275,19 @@ def test_live_requests_point_to_the_schedule(question):
             "registrar-permission-numbers",
         ),
         ("What happens if there are no open spots left in a class?", "waitlist-how-it-works"),
+        (
+            "When is the deadline to join the wait list for CS 1501 if it is full?",
+            "waitlist-join",
+        ),
+        (
+            "What time is CS 1900 approval due for summer internships?",
+            "internship-cs1900-deadlines",
+        ),
+        ("How long can I stay on the waitlist?", "waitlist-how-it-works"),
+        ("prereqs for 1501", "cs-1501"),
+        ("I took CS 0445 and 0447 and got C's, can I take 1550?", "cs-1550"),
+        ("Can I take a CS 3-credit internship?", "internship-cs1900-enrollment"),
+        ("Can I transfer older credits?", "advanced-standing-transfer"),
     ],
 )
 def test_answerable_questions_are_not_taken_for_live_ones(question, needed):
@@ -267,7 +300,6 @@ def test_answerable_questions_are_not_taken_for_live_ones(question, needed):
         ("When is Thanksgiving break?", "2026-11-01", "Thanksgiving", None),
         ("When is the winter recess?", "2026-12-27", "Winter Recess", "Thanksgiving"),
         ("When does the winter recess end in 2027?", "2026-12-27", "Winter Recess", "Thanksgiving"),
-        ("When is the summer withdrawal deadline?", "2027-07-20", "Summer Term Ends", "7/9/2027"),
         ("When is the summer 2027 withdrawal deadline?", "2027-07-20", "7/9/2027", None),
         ("When is the summer 12-week withdrawal deadline?", "2026-12-27", "7/9/2027", None),
         ("When can I withdraw in sping 27?", "2027-04-01", "3/19/2027", None),
@@ -278,6 +310,23 @@ def test_past_events_leave_a_shared_passage(question, as_of, shown, hidden):
     text = "\n".join(p.text for p in hits)
     assert shown in text
     assert not hidden or hidden not in text
+
+
+@pytest.mark.parametrize(
+    ("question", "as_of"),
+    [
+        ("When is Thanksgiving break?", "2026-12-27"),
+        ("When is Thanksgiving break in 2027?", "2026-12-27"),
+        ("When is MLK day?", "2027-02-01"),
+        ("When is the summer withdrawal deadline?", "2027-07-20"),
+    ],
+)
+def test_other_events_do_not_stand_in_for_a_past_one(question, as_of):
+    assert not [
+        p.id
+        for p in get_index().search(question, as_of=date.fromisoformat(as_of))
+        if p.id.startswith("calendar-")
+    ]
 
 
 def test_an_faq_edition_is_not_a_term():

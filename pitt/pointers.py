@@ -1,4 +1,7 @@
-"""Questions the reviewed passages can't settle, and the page to open instead."""
+"""Questions the reviewed passages can't settle, and the page to open instead.
+
+Every function here expects a question that has been through search.tidy.
+"""
 
 import re
 
@@ -9,24 +12,34 @@ SUBJECT = r"(?:class(?:es)?|courses?|electives?|cs|[a-z]{2,6}[ -]?\d{3,4})"
 # Known subjects only. "In 2027" also has the shape of a course code.
 SUBJECTS = "cs|cmpinf|math|infsci|stat|coe|ece|cist|biosc|engr"
 CODE = rf"(?:{SUBJECTS})[ -]?\d{{3,4}}"
-WAITLIST = r"wait(?:ing)?[ -]?list"
 
 # Keep waitlist policies searchable even when they mention seats or credit limits.
 LIVE = re.compile(
-    rf"\b(?:seats?|open spots?|enrollment counts?)\b.*\b(?:{CODE}|right now|today|available|left|remaining)\b"
-    rf"|\b(?:{CODE}|available|open)\b.*\b(?:seats?|open spots?|enrollment counts?)\b"
-    rf"|\bhow (?:long|full|many (?:students|people))\b.*\b{WAITLIST}"
-    rf"|\b{WAITLIST} (?:for|in) {CODE}\b.*\b(?:like|today|right now|full|long)\b"
+    rf"\b(?:seats?|enrollment counts?)\b.*\b(?:{CODE}|right now|today|available|left|remaining)\b"
+    rf"|\b(?:{CODE}|available|open)\b.*\b(?:seats?|enrollment counts?)\b"
+    rf"|\bhow (?:long|full|many (?:students|people))\b.*\bwaitlist"
+    rf"|\bwaitlist (?:for|in) {CODE}\b.*\b(?:like|today|right now|full|long)\b"
     # "When does CS 1501 meet", but not "when I finish CS 0445, do I meet the rule".
     r"|\b(?:what (?:time|days?|room)|when|where)(?:['’]s| is| are| does| do| will)\b"
     rf".*\b{CODE}(?: \w+)? (?:meet(?:s|ing)?(?! (?:the|a|all|its|my|pre\w*|req\w*)\b)|starts?)\b"
-    rf"|\bwhat (?:time|room) (?:is|are) (?:my )?{CODE}\b"
-    rf"|\bis {CODE} (?:already |still )?(?:full|closed)\b"
-    rf"|\bwho(?:['’]s| is| will)? (?:teach\w*|(?:the )?(?:professor|instructor) (?:for|of|in)) {CODE}\b",
+    # "What time is CS 1501 this spring", but not "what time is CS 1900 approval due".
+    rf"|\bwhat (?:time|room) (?:is|are) (?:my )?{CODE}(?=\W*$| (?:this|next|in|on|today|fall|spring|summer)\b)"
+    rf"|\bis {CODE} (?:already |still )?(?:full|closed|open)\b(?! to\b)"
+    rf"|\bwho(?:['’]s| is| will| will be)? (?:teach\w*|(?:the )?(?:prof|professor|instructor) (?:for|of|in)) {CODE}\b",
     re.I,
 )
-# Asking what happens in a situation, not whether it is so today.
-SUPPOSED = re.compile(r"\b(?:if|when)\b.*\b(?:seats?|spots?)\b", re.I)
+# "Do you know if seats are left" asks about today.
+INDIRECT = re.compile(
+    r"\b(know|tell me|see|check|find out|sure|wonder(?:ing)?) (?:if|when)\b", re.I
+)
+# "If no seats are left" describes a situation. "When are seats available" doesn't.
+SUPPOSED = re.compile(
+    r"\b(?:if|when(?!['’]s| (?:is|are|do|does|will|can)\b))\b.*\b(?:seats?|full|closed)\b", re.I
+)
+# Rules about waitlists, even when they mention a course, seats or credit limits.
+WAITLIST_RULE = re.compile(
+    r"\b(?:process|works?|credits?|units?|limits?|automatically|deadline|join|stay)\b", re.I
+)
 PREREQ_MAP = re.compile(
     rf"\bpre[ -]?req\w*.{{0,40}}\b{MAP}\b"
     rf"|\b(?:courses?|class|curriculum|major|cs) {MAP}\b"
@@ -97,14 +110,9 @@ WIKI_TEACHING = Source(
 
 
 def live_query(question: str) -> bool:
-    if SUPPOSED.search(question) or (
-        re.search(rf"\b{WAITLIST}", question, re.I)
-        and re.search(
-            r"\b(?:process|works?|credits?|units?|limits?|automatically)\b", question, re.I
-        )
-    ):
-        return False
-    return bool(LIVE.search(question))
+    question = INDIRECT.sub(r"\1", question)
+    rule = "waitlist" in question.lower() and WAITLIST_RULE.search(question)
+    return not rule and not SUPPOSED.search(question) and bool(LIVE.search(question))
 
 
 def pointer(question: str) -> list[Source]:

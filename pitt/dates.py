@@ -5,14 +5,20 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 from .models import Passage
+from .text import STEM, STOP
 
 EASTERN = ZoneInfo("America/New_York")
 TERM = re.compile(r"\b(fall|spring|summer)\s+(20\d\d)\b", re.I)
 # A two-digit year starts with 2 or 3, so "summer 12-week" and "spring 18 credits" aren't years.
+# Neither is an amount, as in "a fall 21-credit load".
 SHORT_TERM = re.compile(
-    r"\b(fall|spring|summer|fa|sp|su)(?:[\s-]+(?:term\s+)?)?['’]?(?:20(\d\d)|([23]\d))\b", re.I
+    r"\b(fall|spring|summer|fa|sp|su)(?:[\s-]+(?:term\s+)?)?['’]?(?:20(\d\d)|([23]\d))\b"
+    r"(?![ -]+(?:credit|unit|hour|day|week|month)s?\b)",
+    re.I,
 )
 SEASONS = {"fa": "Fall", "sp": "Spring", "su": "Summer"}
+# Students and the calendar name the same events differently.
+EVENT_WORDS = {"recess": "break", "start": "begin", "mlk": "martin luther king"}
 
 
 def today() -> date:
@@ -21,6 +27,14 @@ def today() -> date:
 
 def expand_terms(text: str) -> str:
     return SHORT_TERM.sub(lambda m: f"{SEASONS[m[1][:2].lower()]} 20{m[2] or m[3]}", text)
+
+
+HOLIDAY = re.compile(r"\b(?:thanksgiving|mlk|martin luther king|winter (?:break|recess))\b", re.I)
+
+
+def event_words(text: str) -> set[str]:
+    found = re.findall(r"[a-z]+", text.lower())
+    return {STEM(w) for word in found for w in EVENT_WORDS.get(word, word).split()} - STOP
 
 
 def in_scope(passage: Passage, question: str, as_of: date) -> Passage | None:
@@ -34,18 +48,29 @@ def in_scope(passage: Passage, question: str, as_of: date) -> Passage | None:
     seasons = set(re.findall(r"\b(?:fall|spring|summer)\b", question.lower()))
     if seasons and season not in seasons:
         return None
+    holiday = event_words(" ".join(HOLIDAY.findall(question)))
+    if holiday and not any(holiday <= event_words(row) for row in passage.text.splitlines()):
+        return None
     years = set(re.findall(r"\b20\d\d\b", question))
     if year in years:
         return passage
     # No specific term. Avoid presenting an arbitrary deadline, or a past event
     # as the next one. A named season can still retrieve a dated example.
-    if not (seasons or years or re.search(r"\b(?:winter|thanksgiving|mlk)\b", question, re.I)):
+    if not (seasons or years or holiday):
         return None
     # One passage can hold events months apart, such as Thanksgiving and winter recess.
-    rows = []
+    rows, dropped = [], []
     for row in passage.text.splitlines():
         if end := re.search(r"Ends: (\d+)/(\d+)/(\d{4})", row):
             month, day, ends = map(int, end.groups())
-            if str(ends) in years if years else date(ends, month, day) >= as_of:
-                rows.append(row)
-    return passage.model_copy(update={"text": "\n".join(rows)}) if rows else None
+            fits = str(ends) in years if years else date(ends, month, day) >= as_of
+            (rows if fits else dropped).append(row)
+    # When the closest event is gone, the rest would answer a question nobody asked.
+    asked = event_words(question)
+    closest, gone = (
+        max((len(asked & event_words(row.split("|")[0])) for row in group), default=0)
+        for group in (rows, dropped)
+    )
+    if not rows or gone > closest:
+        return None
+    return passage.model_copy(update={"text": "\n".join(rows)})

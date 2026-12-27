@@ -4,27 +4,29 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 
-import snowballstemmer
 from pydantic import TypeAdapter
 from rank_bm25 import BM25Okapi
 
 from .dates import TERM, expand_terms, in_scope, today
 from .models import Passage
-from .pointers import SUBJECTS, WAITLIST, live_query
+from .pointers import SUBJECTS, live_query
+from .text import STEM, STOP, UNITS, plain
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 COURSE = re.compile(rf"\b({SUBJECTS})[ -]?(\d{{3,4}})\b", re.I)
 # "CS 0447, 0449 and 1501". Years and amounts, as in "CS 1501 and 12 credits", aren't courses.
-UNITS = (
-    r"(?:credits?|units?|attempts?|rotations?|courses?|class(?:es)?|electives?|times?|days?"
-    r"|weeks?|hours?|months?|years?|terms?|semesters?)"
-)
 LISTED = re.compile(
-    r"\b(?!(?:and|or)\b)([A-Z]{2,8})([ -]?\d{3,4})(\s*(?:,|/|&)\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)"
-    rf"(?!20\d\d)(\d{{3,4}})\b(?![ -]+{UNITS}\b)",
-    re.I,
+    rf"\b((?i:{SUBJECTS})|[A-Z]{{2,8}})([ -]?\d{{3,4}})"
+    r"(\s*(?:,|/|&)\s*(?:(?i:and|or)\s+)?|\s+(?i:and|or)\s+)"
+    rf"(?!20\d\d)(\d{{3,4}})\b(?![ -]+(?i:{UNITS}|level)\b)"
 )
-STEM = snowballstemmer.stemmer("english").stemWord
+# A number before one of these is an amount, as in "120 credits", "CS 3 or 4 credits" and "CS 12-week".
+AMOUNT = (
+    r"(?:(?: ?- ?| (?:to|or) )\d+)?[ -]+(?:(?:more|extra|additional|upper)[ -]+)*"
+    r"(?:(?:credit|unit|hour|day|week|month|year|semester|term|attempt)s?|times|classes|courses|electives|level)\b"
+)
+SHORT_CODE = re.compile(rf"\b(cs) ?(\d\d?)\b(?!{AMOUNT})", re.I)
+BARE_CODE = re.compile(rf"(?:\b([a-z]+) )?(?<![\w$.,-])(\d{{3,4}})\b(?!{AMOUNT}|[%.,:-]\d)", re.I)
 LIMIT = 5
 MIN_SCORE = 2.0
 # Passages far below the best match distract the model, so they are left out.
@@ -35,19 +37,12 @@ TERM_WEIGHT = 0.75
 # Everyday words the passages may not use, so they are never "corrected" into Pitt's words.
 COMMON = set(
     """
-anyone back began best better cheap cost death dining dorm dorms during easy enough every food free game good
-hard here intro just keep know last late like live long lunch make many meal more most much never next
-only open other over parking people profs ranking really remote same scared seeing grads semester should some
-someone soon spend spots still string such sure tell than them then they think this time today together tonight
-trips very want week well while without work worst write year
-""".split()
-)
-STOP = set(
-    """
-a about after am an and any are as at be before both by can class classes could course courses
-did do does for from get got have help how i if in into is it me my need of on or please right should
-so take that the there this to was what when where which who why will with would you your
-id im ive many much whats whens
+along anyone back began best better boring cause chance chances chart cheap chose cost death depend dining dorm dorms
+during easy enough every expensive food free funding game good graders hard heard here intro just keep know last
+late lawyer like live long lunch make many meal more most movie much never next older only open other over
+parking people profs ranking really remote same scared seeing grads semester should some someone soon spend spots
+still string such sure tell than thank them then they think this time today together tonight tough trips unable
+very want week well while whole without work worst write year
 """.split()
 )
 
@@ -60,15 +55,36 @@ def repeat_subjects(text: str) -> str:
 
 
 def tidy(question: str) -> str:
-    """Join the words students split in different ways and fix small typos."""
-    question = re.sub(r"\b(pre|co)[ -]?req(?:uisite)?s?\b", r"\1requisite", question, flags=re.I)
-    question = re.sub(rf"\b{WAITLIST}", "waitlist", question, flags=re.I)
-    question = re.sub(r"\bopen spot", "open seat", question, flags=re.I)
-    # "CS 7" and "cs07" are CS 0007.
+    """One spelling for routing, search and the citation check: join the words students split in
+    different ways, fix small typos and write course numbers in full."""
     question = re.sub(
-        rf"\bcs ?(\d\d?)\b(?! {UNITS}\b)", lambda m: f"cs {m[1]:0>4}", question, flags=re.I
+        r"\b(pre|co)[ -]?req(?:uisite)?s?\b", r"\1requisite", plain(question), flags=re.I
     )
-    return repeat_subjects(spelled(question))
+    question = re.sub(r"\bwait(?:ing)?[ -]?list", "waitlist", question, flags=re.I)
+    question = re.sub(r"\bopen spot", "open seat", question, flags=re.I)
+    return name_courses(repeat_subjects(spelled(question)))
+
+
+def name_courses(question: str) -> str:
+    """Write "CS 7" as "CS 0007" and "1501" as "CS 1501" when SCI lists that course."""
+
+    def short(m: re.Match) -> str:
+        return f"{m[1]} {m[2]:0>4}" if m[2].zfill(4) in listed_numbers() else m[0]
+
+    def bare(m: re.Match) -> str:
+        before = (m[1] or "").lower()
+        # In "hist 1501" the word before is a subject this collection doesn't cover.
+        other = before and (re.fullmatch(SUBJECTS, before) or STEM(before) not in known_stems())
+        if other or m[2].zfill(4) not in listed_numbers():
+            return m[0]
+        return f"{m[1]} CS {m[2]}" if m[1] else f"CS {m[2]}"
+
+    return BARE_CODE.sub(bare, SHORT_CODE.sub(short, question))
+
+
+@lru_cache(maxsize=1)
+def listed_numbers() -> set[str]:
+    return {m[1] for p in load_passages() if (m := re.match(r"CS (\d{4})\b", p.title))}
 
 
 def one_edit_apart(word: str, other: str) -> bool:
@@ -179,9 +195,10 @@ class Index:
 
     def search(self, question: str, *, as_of: date | None = None) -> list[Passage]:
         """Listings of the courses a question names, then the policies that match it best."""
+        question = tidy(question)
         if live_query(question):
             return []
-        question = expand_terms(tidy(question))
+        question = expand_terms(question)
         asked = {word: None for word in terms(question) if word not in SUBJECT}
         topic = asked.keys() - term_words(question) or asked.keys()
         codes = [word for word in asked if re.fullmatch(r"[a-z]+\d{4}", word)]
