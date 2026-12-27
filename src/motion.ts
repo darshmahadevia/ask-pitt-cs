@@ -3,8 +3,8 @@ import { flushSync } from "react-dom"
 const reducesMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /**
- * Swaps the first screen and the thread. The question box glides to its new place while everything else
- * fades, as set out in styles.css. Without support, or with reduced motion, the change is immediate.
+ * Swaps the first screen and the thread. The sky lifts away or comes back down while the question box glides to
+ * its new place, as set out in styles.css. Without support, or with reduced motion, the change is immediate.
  * Resolves once everything has settled.
  */
 export function glide(update: () => void): Promise<void> {
@@ -65,7 +65,10 @@ export function followIntoView(element: Element) {
 
   function step(now: number) {
     if (signal.aborted) return
-    const { top, bottom } = element.getBoundingClientRect()
+    const { top, bottom: end } = element.getBoundingClientRect()
+    // In the margin, what opened can reach further down than the words it belongs to.
+    const parts = [...element.querySelectorAll(".evidence-panel")]
+    const bottom = Math.max(end, ...parts.map((part) => part.getBoundingClientRect().bottom))
     const alignTop = top < ceiling || bottom - top > floor - ceiling
     const gap = alignTop ? top - ceiling : Math.max(0, bottom - floor)
     const settled = Math.abs(gap) < 1

@@ -6,26 +6,11 @@ export const EVALUATION_URL =
 export const ADVISING_URL = "https://www.sci.pitt.edu/student-resources/academic-advising"
 
 export const EXAMPLES = [
-  {
-    label: "Internship as capstone",
-    question: "Can my internship count as both my capstone and an upper-level CS elective?",
-  },
-  {
-    label: "CS tutoring",
-    question: "How do I book CS peer tutoring?",
-  },
-  {
-    label: "How to withdraw",
-    question: "When and how do I withdraw from a full-term CS class in Spring 2027?",
-  },
-  {
-    label: "CS 1501 prereqs",
-    question: "What are the prerequisites for CS 1501?",
-  },
-  {
-    label: "Do W grades count?",
-    question: "Does a withdrawal in Fall 2026 count as a course attempt?",
-  },
+  "Can my internship count as both my capstone and an upper-level CS elective?",
+  "How do I book CS peer tutoring?",
+  "When and how do I withdraw from a full-term CS class in Spring 2027?",
+  "What are the prerequisites for CS 1501?",
+  "Does a withdrawal in Fall 2026 count as a course attempt?",
 ] as const
 
 /** Shown in turn inside the empty box, to suggest what is worth asking. */
@@ -58,18 +43,27 @@ export const MODE_TITLES: Record<Mode, string> = {
   answer: "Answer",
   partial: "Partial answer",
   conflict: "Pages disagree",
-  sources: "Sources only",
+  sources: "Closest sources",
   no_match: "No match",
 }
 
-const SOURCES_ONLY_DEFAULT = "These are the closest Pitt passages found. Some may not be related."
+/** How far Pitt's pages settle a question, as lit windows. Pages that disagree each get their own. */
+export const MODE_WINDOWS: Record<Mode, readonly number[]> = {
+  answer: [1],
+  partial: [0.5],
+  conflict: [1, 1],
+  sources: [0.25],
+  no_match: [0],
+}
+
+const SOURCES_ONLY_DEFAULT = "These may not settle your question."
 
 /** Why the reader is seeing passages in place of a written answer. */
 const SOURCES_ONLY_NOTES: Record<Reason, string> = {
-  unavailable: `Written answers are unavailable right now. ${SOURCES_ONLY_DEFAULT}`,
-  limit: `This question ran into a limit on written answers. ${SOURCES_ONLY_DEFAULT}`,
-  invalid: `The written answer didn't match its sources, so it isn't shown. ${SOURCES_ONLY_DEFAULT}`,
-  insufficient: "These Pitt passages are related, but they may not settle your question.",
+  unavailable: "Written answers are unavailable right now.",
+  limit: "Written answers have reached their limit for now.",
+  invalid: "The written answer didn't match these, so it isn't shown.",
+  insufficient: SOURCES_ONLY_DEFAULT,
 }
 
 export function sourcesOnlyNote(reason: Reason | null): string {
@@ -77,9 +71,9 @@ export function sourcesOnlyNote(reason: Reason | null): string {
 }
 
 export const FAILURE_MESSAGES: Record<Failure, string> = {
-  offline: "You're offline. Reconnect, then try again.",
-  timeout: "The search took too long to respond. Try again.",
-  busy: "Too many questions came from your network at once. Wait a minute, then try again.",
-  rejected: "The question couldn't be read. Reword it, then ask again.",
-  server: "The search isn't responding. Try again in a moment.",
+  offline: "You're offline.",
+  timeout: "That took too long.",
+  busy: "Too many questions from your network. Wait a minute.",
+  rejected: "That question couldn't be read. Try rewording it.",
+  server: "The search isn't responding.",
 }

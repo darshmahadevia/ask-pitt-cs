@@ -1,7 +1,22 @@
 import { readFileSync } from "node:fs"
 import { expect, test } from "vitest"
 import type { Source } from "./api"
-import { citedCourseRules, datedSource, mentionedEvents, parseCourseRule, plainText, type Requirement, splitClaims, usefulLinks } from "./structure"
+import {
+  type CalendarEvent,
+  citedCourseRules,
+  datePhrases,
+  datedSource,
+  eventsBySentence,
+  groupPoints,
+  keyPhrases,
+  mentionedEvents,
+  parseCourseRule,
+  plainText,
+  type Requirement,
+  splitClaims,
+  splitVerdict,
+  usefulLinks,
+} from "./structure"
 
 const listings: Source[] = JSON.parse(readFileSync("data/courses.json", "utf8"))
 const policies: Source[] = JSON.parse(readFileSync("data/policies.json", "utf8"))
@@ -44,6 +59,48 @@ test.each([
   "It takes approx. Five days, etc. Spring is busier.",
 ])("%s stays whole", (text) => {
   expect(splitClaims([claim(text)])).toHaveLength(1)
+})
+
+test.each([
+  ["No. An approved internship can satisfy the capstone.", "No.", "An approved internship can satisfy the capstone."],
+  ["Yes, you can take both.", null, "Yes, you can take both."],
+  ["No retroactive credit will be given.", null, "No retroactive credit will be given."],
+  ["Yes.", null, "Yes."],
+])("only a verdict that stands alone is set apart: %s", (text, verdict, rest) => {
+  expect(splitVerdict(text)).toEqual([verdict, rest])
+})
+
+test("two or more instructions in a row are steps, and every point is kept in order", () => {
+  const texts = [
+    "A W doesn't affect your GPA.",
+    "Complete the request form.",
+    "Then submit it to the Dean's Office.",
+    "Forms are due by 5:00 p.m.",
+    "Email your advisor.",
+    "Withdraw is not the same as drop.",
+  ]
+  const groups = groupPoints(texts.map((text) => claim(text, "one")))
+  expect(groups.map(({ steps, points }) => [steps, points.length])).toEqual([
+    [false, 1],
+    [true, 2],
+    [false, 3],
+  ])
+  expect(groups.flatMap(({ points }) => points.map(({ text }) => text))).toEqual(texts)
+  expect(groupPoints([])).toEqual([])
+})
+
+test.each([
+  ["For offers obtained after May 1, the deadline is June 1.", ["For offers obtained after May 1"]],
+  ["Submit it by March 19, 2027 before 5:00 p.m. Eastern Time.", ["March 19, 2027", "5:00 p.m."]],
+  ["Students may work a maximum of 20 hours per week.", ["20 hours"]],
+  ["The minimum wage is $10.00 per hour.", ["$10.00"]],
+  ["You must keep a term GPA of 2.0 or above.", ["GPA of 2.0"]],
+  ["If you resign before the deadline, no grades or course history will appear.", ["If you resign before the deadline"]],
+  // The condition runs on, so no part of it is picked.
+  ["If you are a junior, a senior, or a graduate student, apply early.", []],
+  ["Difficulty is not a valid reason.", []],
+])("a point stresses its case, or its dates and amounts: %s", (text, phrases) => {
+  expect(keyPhrases(text).map(({ start, end }) => text.slice(start, end))).toEqual(phrases)
 })
 
 test("published rules keep their logic", () => {
@@ -147,15 +204,53 @@ test.each([
   expect(datedSource(question, [source({}), stored(id)])?.id).toBe(shown ? id : undefined)
 })
 
-test("useful links lead with something to do and never repeat", () => {
-  const links = ["Calendars", "Withdrawal Request Form", "Calendars", "Policy", "FAQ"].map((label) => ({
-    label,
-    url: `https://www.pitt.edu/${label}`,
-  }))
-  expect(usefulLinks([source({ links })]).map(({ label }) => label)).toEqual([
+test("useful links are only things to do, and name the form over the page that lists it", () => {
+  const links = (...labels: string[]) => [
+    source({ links: labels.map((label) => ({ label, url: `https://www.pitt.edu/${label}` })) }),
+  ]
+  const labels = (sources: Source[]) => usefulLinks(sources).map(({ label }) => label)
+  expect(labels(links("Calendars", "Undergraduate Forms", "Withdrawal Request Form", "Withdrawal Request Form"))).toEqual([
     "Withdrawal Request Form",
-    "Calendars",
   ])
+  expect(labels(links("Policy", "Undergraduate Forms"))).toEqual(["Undergraduate Forms"])
+  expect(labels(links("SCI class schedule (all current sections)", "Registrar Calendars"))).toEqual([])
+  expect(labels([stored("forms-monitored-withdrawal")])).toEqual([
+    "Withdraw from SCI courses (CMPINF, CS, INFSCI) form",
+    "University Monitored Withdrawal Request Form (all other Pitt courses)",
+  ])
+})
+
+const day = (text: string) => new Date(`${text}T00:00:00Z`)
+const recess: CalendarEvent = {
+  name: "Thanksgiving Recess",
+  begins: day("2026-11-22"),
+  ends: day("2026-11-29"),
+  campus: "All Campuses",
+  sourceId: "one",
+}
+
+test.each([
+  ["It runs from November 22 to November 29, 2026.", ["November 22 to November 29, 2026"], "begins ends"],
+  ["Break is November 22–29, 2026.", ["November 22–29, 2026"], "begins ends"],
+  ["Break is Nov. 22, 2026 through Nov. 29, 2026.", ["Nov. 22, 2026 through Nov. 29, 2026"], "begins ends"],
+  ["It starts November 22 and classes resume after November 29.", ["November 22", "November 29"], "begins ends"],
+  ["It starts November 22.", ["November 22"], "begins"],
+  ["It ends November 29, 2026.", ["November 29, 2026"], "ends"],
+  // Another year is another event.
+  ["It ran from November 22 to November 29, 2025.", [], ""],
+])("a sentence's own words give an event's dates: %s", (text, phrases, gives) => {
+  const found = datePhrases(text, recess)
+  expect(found.map(({ start, end }) => text.slice(start, end))).toEqual(phrases)
+  expect([...new Set(found.flatMap((phrase) => phrase.gives))].join(" ")).toBe(gives)
+})
+
+test("each event goes to the first sentence that gives its date and cites it", () => {
+  const [uncited, first, again] = [
+    claim("It starts November 22.", "two"),
+    claim("It starts November 22, 2026.", "one"),
+    claim("Leave by November 22.", "one"),
+  ]
+  expect([...eventsBySentence([uncited, first, again], [recess])]).toEqual([[first, [recess]]])
 })
 
 test("a different year and a date shared by two events do not highlight a row", () => {

@@ -10,6 +10,15 @@
   src: url("./assets/fraunces-pitt.woff2") format("woff2");
 }
 
+/* Source Serif at the size and weight its large dates and course codes use, cut down to plain Latin. The
+   whole family with its size axis is 12 times heavier. */
+@font-face {
+  font-family: "Record Display";
+  font-weight: 620;
+  font-display: swap;
+  src: url("./assets/source-serif-display.woff2") format("woff2");
+}
+
 /* Gold always means evidence: the ask that looks for it, the citation, and the passage it opens. The
    one exception is Pitt's name in the headline. */
 :root {
@@ -20,47 +29,61 @@
   --on-blue-quiet: #dbe5fb;
   --gold: #ffb81c;
   --gold-bright: #ffcb57;
+  --gold-press: #eda400;
   /* Behind words to read. */
   --highlight: #ffdc8a;
   --on-gold: #0a1a3f;
 
   --paper: #ffffff;
-  --paper-shade: #edf2fb;
-  --paper-press: #dfe7f7;
+  --paper-shade: #eef3fc;
+  --paper-press: #dce6f8;
   --ink: #0a1a3f;
   --ink-quiet: #4b5878;
-  --line: #cfd8ea;
+  /* As faint as small words can be and still pass 4.5 to 1 on white. */
+  --ink-faint: #69748e;
+  --line: #cbd6ea;
+  --edge: #7488b3;
   --link: #003594;
 
-  /* The first screen runs from this to Pitt blue, then dissolves into the white of the page. */
-  --sky-high: #001f63;
+  /* The night sky of the first screen runs from this to Pitt blue. */
+  --sky-high: #001c5a;
 
-  /* One sans speaks for the site and the student. The serif is kept for the words of Pitt's own
-     pages, so a quotation always looks like one. Fraunces is for one word, Pitt's name in the
-     headline. */
+  /* Two voices. The sans speaks for the site, the student and the written answer. The serif is kept for
+     what Pitt itself published: passages, and the dates and course codes read straight from them.
+     Fraunces is for one word, Pitt's name in the headline. */
   --sans: "Hanken Grotesk Variable", system-ui, sans-serif;
   --serif: "Source Serif 4 Variable", Georgia, serif;
+  --record: "Record Display", "Source Serif 4 Variable", Georgia, serif;
   --name: "Fraunces Pitt", Georgia, serif;
 
-  --text-small: 1rem;
-  --text-body: 1.125rem;
-  /* The size of the question box and of a question in the thread, so its words look the same in both. */
-  --text-question: clamp(1.125rem, 1.08rem + 0.2vw, 1.1875rem);
-  --text-lead: clamp(1.1875rem, 1.13rem + 0.25vw, 1.3125rem);
+  --text-fine: 0.875rem;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-ask: clamp(1.0625rem, 1.02rem + 0.25vw, 1.25rem);
+  --text-lead: clamp(1.1875rem, 1.15rem + 0.15vw, 1.25rem);
+  --text-lead-long: 1.0625rem;
   --text-title: clamp(1.375rem, 1.3rem + 0.3vw, 1.5625rem);
 
-  --radius: 0.625rem;
-  --radius-surface: 1rem;
+  --radius: 0.5rem;
+  --radius-box: 1rem;
+  --radius-card: 0.75rem;
+  --radius-message: 1.125rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  /* Everything to read or type in shares one centered column. */
-  --column: 48rem;
-  --page: calc(var(--column) + 2 * var(--gutter));
+  /* Everything to read in a thread shares one centered column. */
+  --column: 42rem;
+  --margins: max(var(--gutter), (100% - var(--column)) / 2);
   --touch-target: 2.75rem;
 
   /* What the bar and the question box cover at the edges of an open thread. QuestionForm.tsx keeps the
      second one up to date. */
   --bar: calc(4rem + env(safe-area-inset-top));
-  --composer: 8.5rem;
+  --composer: 6.25rem;
+
+  /* The picture's dither, as an edge that any solid color can dissolve through: eight pixels by eight. */
+  --dissolve: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h8v1H0zM0 1h2v1H0zM3 1h3v1H3zM7 1h1v1H7zM0 2h1v1H0zM2 2h3v1H2zM6 2h2v1H6zM1 3h1v1H1zM3 3h1v1H3zM5 3h1v1H5zM7 3h1v1H7zM0 4h1v1H0zM2 4h1v1H2zM4 4h1v1H4zM6 4h1v1H6zM5 5h1v1H5zM2 6h1v1H2zM6 6h1v1H6z'/%3E%3C/svg%3E");
+  --dissolve-size: 1.5rem;
+  /* The outline of the tower's windows. */
+  --lancet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 36' preserveAspectRatio='none'%3E%3Cpath d='M0 36V25A29 29 0 0 1 14 0A29 29 0 0 1 28 25V36z'/%3E%3C/svg%3E");
 
   /* Small things answer fast and leave faster than they arrive. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -70,7 +93,7 @@
   --duration-press: 160ms;
   --duration-exit: 200ms;
   --duration-enter: 320ms;
-  --duration-glide: 600ms;
+  --duration-glide: 640ms;
 }
 
 *,
@@ -106,14 +129,21 @@ h1,
 h2,
 h3,
 p,
-ul {
+ul,
+ol {
   margin: 0;
   padding: 0;
   font: inherit;
 }
 
-ul {
+ul,
+ol {
   list-style: none;
+}
+
+b,
+strong {
+  font-weight: 650;
 }
 
 button,
@@ -142,7 +172,7 @@ a {
 
 :focus-visible {
   outline: 3px solid var(--link);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .visually-hidden {
@@ -163,49 +193,98 @@ a {
   stroke-width: 1.75;
 }
 
-.page,
-footer p {
-  width: 100%;
-  max-width: var(--page);
-  margin-inline: auto;
-  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
-}
+/* Buttons. Primary looks for evidence, so it is gold, and there is one to a view. Secondary leads somewhere
+   and has an outline. Quiet is words alone until it is touched. On blue, each keeps its rank in light tones. */
 
-/* Controls answer the moment they are pressed. With reduced motion, only by color. */
+.button {
+  --fill: transparent;
+  --fill-hover: var(--paper-shade);
+  --fill-press: var(--paper-press);
+  --label: var(--link);
+  --outline: transparent;
 
-.ask-button,
-.examples button,
-.new-chat,
-.help-button,
-.help-close,
-.retry,
-.copy,
-.useful-links a,
-.original a,
-.citation .marker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--touch-target);
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius);
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--outline);
+  color: var(--label);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: start;
+  text-decoration: none;
   user-select: none;
   -webkit-user-select: none;
-  transition: background-color var(--duration-press) var(--ease-out);
-
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      transform var(--duration-press) var(--ease-out),
-      background-color var(--duration-press) ease,
-      color var(--duration-press) ease;
-
-    &:active {
-      transform: scale(var(--pressed, 0.97));
-    }
-  }
+  transition:
+    background-color var(--duration-press) ease,
+    color var(--duration-press) ease;
 }
 
-.ask-button,
-.citation .marker {
-  --pressed: 0.92;
+.button.primary {
+  --fill: var(--gold);
+  --fill-hover: var(--gold-bright);
+  --fill-press: var(--gold-press);
+  --label: var(--on-gold);
+
+  justify-content: center;
+  padding-inline: 1.25rem;
+  font-weight: 700;
 }
 
-.ask-button[data-disabled]:active {
-  transform: none;
+.button.secondary {
+  --outline: var(--edge);
+}
+
+:is(.masthead, .app:not([data-chatting]) .stage) .button:not(.primary) {
+  --fill-hover: rgb(255 255 255 / 0.12);
+  --fill-press: rgb(255 255 255 / 0.22);
+  --label: var(--on-blue);
+}
+
+.masthead .button.secondary {
+  --outline: rgb(255 255 255 / 0.45);
+}
+
+.button:active,
+.button[aria-expanded="true"] {
+  background: var(--fill-press);
+}
+
+.button:is(:disabled, [data-disabled]) {
+  --fill: var(--paper-press);
+  --fill-hover: var(--paper-press);
+  --fill-press: var(--paper-press);
+  --label: var(--ink-quiet);
+
+  cursor: not-allowed;
+}
+
+.button[data-busy] {
+  cursor: progress;
+}
+
+/* The two sit over each other and trade places. After "Icon swap" on transitions.dev. */
+.icon-swap {
+  display: grid;
+}
+
+.icon-swap .icon {
+  grid-area: 1 / 1;
+  transition: opacity var(--duration-exit) ease;
+}
+
+.copy .icon-swap .icon + .icon,
+.copy[data-state="copied"] .icon-swap .icon:first-child {
+  opacity: 0;
+}
+
+.copy[data-state="copied"] .icon-swap .icon + .icon {
+  opacity: 1;
 }
 
 /* The bar. It is laid out the same on both screens, so it holds still while the page changes. */
@@ -229,15 +308,33 @@ footer p {
   background: var(--blue);
 }
 
+/* What is left of the sky once a question is asked. The thread passes under it. */
+[data-chatting] .masthead::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--dissolve-size);
+  background: var(--blue);
+  mask: var(--dissolve) top left / var(--dissolve-size) var(--dissolve-size) repeat-x;
+  pointer-events: none;
+}
+
 .masthead .page {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-content: center;
   align-items: center;
   column-gap: 0.5rem;
-  max-width: calc(76rem + 2 * var(--gutter));
   min-height: var(--bar);
   padding-block: calc(0.375rem + env(safe-area-inset-top)) 0.375rem;
+}
+
+.masthead .page,
+.app:not([data-chatting]) .stage,
+footer {
+  --sides: max(var(--gutter), (100% - 80rem) / 2);
+
+  padding-inline: max(var(--sides), env(safe-area-inset-left)) max(var(--sides), env(safe-area-inset-right));
 }
 
 .masthead h1 {
@@ -248,6 +345,7 @@ footer p {
 
 .tagline {
   grid-area: 2 / 1;
+  justify-self: start;
   font-size: 0.8125rem;
   line-height: 1.3;
   color: var(--on-blue-quiet);
@@ -272,42 +370,21 @@ footer p {
 
 .new-chat {
   grid-area: 1 / 2 / 3;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: var(--touch-target);
-  padding-inline: 0.875rem 1.125rem;
-  border-radius: 1.375rem;
-  background: rgb(255 255 255 / 0.12);
-  font-size: var(--text-small);
-  font-weight: 600;
-}
-
-/* What can be asked, behind a question mark in the corner. */
-
-.help-button,
-.help-close {
-  display: grid;
-  place-items: center;
-  width: var(--touch-target);
-  height: var(--touch-target);
-  border-radius: 50%;
 }
 
 .help-button {
   grid-area: 1 / 3 / 3;
-  background: rgb(255 255 255 / 0.12);
+  justify-content: center;
+  min-width: var(--touch-target);
+  padding-inline: 0.625rem;
 }
 
-.help-button .icon {
-  width: 1.5rem;
-  height: 1.5rem;
-  stroke-width: 2;
+/* The words leave the button while a thread needs the bar. */
+[data-chatting] .help-words {
+  display: none;
 }
 
-.help-button[aria-expanded="true"] {
-  background: rgb(255 255 255 / 0.22);
-}
+/* What can be asked, behind a question mark in the corner. */
 
 .help {
   width: min(34rem, 100vw - 1.5rem);
@@ -316,7 +393,7 @@ footer p {
   overscroll-behavior: contain;
   padding: 1.5rem;
   border: 0;
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius);
   /* A shadow at the foot says there is more to scroll to. At the end, the white over it arrives. */
   background:
     linear-gradient(transparent, var(--paper) 70%) bottom / 100% 4rem no-repeat local,
@@ -324,7 +401,7 @@ footer p {
     var(--paper);
   box-shadow: 0 1rem 3rem rgb(0 16 56 / 0.35);
   color: var(--ink);
-  font-size: var(--text-small);
+  font-size: 1rem;
   transform-origin: var(--transform-origin);
   transition: opacity var(--duration-exit) ease-out;
 }
@@ -347,25 +424,60 @@ footer p {
   font-weight: 650;
 }
 
-.help-intro {
-  margin-top: 0.5rem;
+/* Stays in the corner while the rest scrolls. */
+.button.help-close {
+  --fill: var(--paper);
+  --label: var(--ink-quiet);
+
+  position: sticky;
+  top: -0.75rem;
+  z-index: 1;
+  float: right;
+  justify-content: center;
+  width: var(--touch-target);
+  margin: -0.75rem -0.75rem 0 0.5rem;
+  padding: 0;
+}
+
+.coverage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.25rem 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.coverage li {
+  display: flex;
+  gap: 0.625rem;
+  overflow-wrap: anywhere;
+  margin-top: 0.625rem;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+}
+
+.coverage .icon {
+  margin-top: 0.125rem;
+  color: var(--link);
+}
+
+.coverage .out .icon {
+  color: var(--ink-quiet);
+}
+
+.help-note {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.help-note p {
+  margin-top: 0.375rem;
   line-height: 1.5;
   color: var(--ink-quiet);
   text-wrap: pretty;
 }
 
-/* Stays in the corner while the rest scrolls. */
-.help-close {
-  position: sticky;
-  top: -0.75rem;
-  z-index: 1;
-  float: right;
-  margin: -0.75rem -0.75rem 0 0.5rem;
-  background: var(--paper);
-  color: var(--ink-quiet);
-}
-
-/* The first screen */
+/* The first screen. Words keep to the left and the tower stands in the space they leave. */
 
 main {
   flex: 1;
@@ -373,8 +485,11 @@ main {
   flex-direction: column;
 }
 
+main:focus-visible {
+  outline: 0;
+}
+
 .stage {
-  --dawn: clamp(6rem, 20svh, 12rem);
   container: stage / inline-size;
   position: relative;
   isolation: isolate;
@@ -382,8 +497,7 @@ main {
   flex-direction: column;
   justify-content: center;
   min-height: 100svh;
-  padding-block: calc(4rem + env(safe-area-inset-top)) var(--dawn);
-  /* A plain ground for words. PixelHorizon.tsx dissolves its foot into the white of the page. */
+  padding-block: calc(var(--bar) + 1.25rem) clamp(5.5rem, 17svh, 11rem);
   background: linear-gradient(in oklab, var(--sky-high), var(--blue));
   color: var(--on-blue);
 }
@@ -413,68 +527,59 @@ main {
   image-rendering: pixelated;
 }
 
-.opening {
-  padding: clamp(1rem, 4svh, 3rem) var(--gutter) clamp(1.75rem, 5svh, 3.25rem);
-  text-align: center;
-}
-
 /* With enlarged text the smallest size gives way, so the longest word still fits a narrow phone. */
 .pitch {
-  font: 650 clamp(min(1.75rem, 16cqi), min(11cqi, 9.5svh), 4.75rem) / 1.02 var(--sans);
-  letter-spacing: -0.04em;
+  margin-inline-start: -0.04em;
+  margin-bottom: clamp(1.25rem, 4svh, 2.5rem);
+  font: 650 clamp(min(1.75rem, 14cqi), min(13cqi, 10.5svh), 5.5rem) / 0.98 var(--sans);
+  letter-spacing: -0.045em;
 }
 
-.pitch .rest {
-  display: inline-block;
-}
-
-.pitch .line {
+.pitch > span {
   display: block;
+  width: fit-content;
 }
 
 .pitt {
-  display: inline-block;
   font: 900 1.06em / 1 var(--name);
   letter-spacing: -0.02em;
   color: var(--gold);
 }
 
-/* The question box. It sits in the middle of the first screen, then at the foot of the thread. */
+/* The question box. It sits under the headline on the first screen, then at the foot of the thread. */
 
-.ask {
-  width: 100%;
-  max-width: var(--page);
-  margin-inline: auto;
-  padding-inline: max(var(--gutter) - 0.375rem, env(safe-area-inset-left)) max(var(--gutter) - 0.375rem, env(safe-area-inset-right));
+.app:not([data-chatting]) .ask {
+  max-width: 41rem;
 }
 
 [data-chatting] .ask {
   position: sticky;
   bottom: 0;
   z-index: 2;
-  padding-block: 1.75rem max(0.75rem, env(safe-area-inset-bottom));
+  padding: 0.25rem max(var(--margins) - 0.25rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(var(--margins) - 0.25rem, env(safe-area-inset-left));
+  background: var(--paper);
 }
 
-/* Lets the thread fade out before it reaches the box. */
-.ask-fade {
+/* The thread fades out before it reaches the box. */
+[data-chatting] .ask::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(transparent, var(--paper) 1.75rem);
+  inset: auto 0 100%;
+  height: 1.5rem;
+  background: linear-gradient(transparent, var(--paper));
+  pointer-events: none;
 }
 
-/* Holds the box and what the student should know before using it. */
+/* A card that grows with the question, with a round button in its corner. In a thread it is one line tall. */
 .ask-tray {
   --ring: var(--gold);
   --tray-ink: var(--on-blue-quiet);
-  --tray-link: var(--on-blue);
   --problem: var(--gold-bright);
 }
 
 [data-chatting] .ask-tray {
   --ring: var(--link);
   --tray-ink: var(--ink-quiet);
-  --tray-link: var(--link);
   --problem: var(--ink);
 }
 
@@ -483,17 +588,29 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  border-radius: 1.75rem;
+  border-radius: var(--radius-box);
   background: var(--paper);
   color: var(--ink);
 }
 
+.app:not([data-chatting]) .ask-box {
+  box-shadow: 0 1rem 2.5rem rgb(0 12 48 / 0.35);
+}
+
 [data-chatting] .ask-box {
-  box-shadow: 0 0 0 1px var(--line);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 0.375rem 1.25rem rgb(0 31 99 / 0.08);
 }
 
 .ask-box:has(textarea:focus-visible) {
   box-shadow: 0 0 0 2px var(--ring);
+}
+
+.app:not([data-chatting]) .ask-box:has(textarea:focus-visible) {
+  box-shadow:
+    0 0 0 3px var(--ring),
+    0 1rem 2.5rem rgb(0 12 48 / 0.35);
 }
 
 .ask-field {
@@ -503,15 +620,15 @@ main {
 
 .ask-box textarea,
 .hint {
-  padding: 1.0625rem 0.5rem 1.0625rem 1.375rem;
-  font: 500 var(--text-question) / 1.4 var(--sans);
+  padding: calc((4rem - 1.4em) / 2) 0.5rem calc((4rem - 1.4em) / 2) 1.25rem;
+  font: 500 var(--text-ask) / 1.4 var(--sans);
   letter-spacing: -0.01em;
 }
 
 .ask-box textarea {
   display: block;
   width: 100%;
-  min-height: calc(1.4em + 2.125rem);
+  min-height: 4rem;
   max-height: 30svh;
   border: 0;
   outline: 0;
@@ -526,6 +643,30 @@ main {
   opacity: 1;
 }
 
+.app:not([data-chatting]) {
+  .ask-box {
+    cursor: text;
+  }
+
+  .ask-field {
+    grid-column: 1 / -1;
+  }
+
+  .ask-box textarea,
+  .hint {
+    padding: 1.125rem 1.25rem 0.25rem;
+  }
+
+  .ask-box textarea {
+    min-height: calc(1.4em + 1.375rem);
+  }
+
+  .ask-button {
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
 /* Suggestions written in the empty box, one after another. */
 .hint {
   position: absolute;
@@ -538,63 +679,33 @@ main {
   pointer-events: none;
 }
 
-.ask-button {
-  display: grid;
-  place-items: center;
-  width: 2.875rem;
-  height: 2.875rem;
-  margin: 0.4375rem;
+.button.ask-button {
+  width: 2.75rem;
+  margin: 0.625rem;
+  padding: 0;
   border-radius: 50%;
-  background: var(--paper-press);
-  color: var(--ink-quiet);
 }
 
+/* Up, the way the message goes. */
 .ask-button .icon {
-  width: 1.375rem;
-  height: 1.375rem;
   stroke-width: 2;
+  rotate: -90deg;
+  transition: opacity var(--duration-exit) ease;
 }
 
-/* Turns gold once there is something to look for. */
-.ask-button[data-ready] {
-  background: var(--gold);
-  color: var(--on-gold);
+/* While pages are searched a window takes the arrow's place. */
+.ask-button[data-busy] .icon {
+  opacity: 0;
 }
 
-.ask-button[data-disabled] {
-  cursor: progress;
+.ask-button .window {
+  position: absolute;
+  inset: 0;
+  margin: auto;
 }
 
-:is(.privacy, .ask-count, .ask-problem) {
-  padding-inline: 1.25rem;
-}
-
-.privacy {
-  padding-block: 0.625rem 0.5rem;
-  text-align: center;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--tray-ink);
-  text-wrap: balance;
-}
-
-/* Faint, so it can be read before typing without competing with the question. The panel says more. */
-.stage > .privacy {
-  margin-top: 0.75rem;
-  color: rgb(255 255 255 / 0.62);
-}
-
-.stage > .privacy a {
-  color: inherit;
-}
-
-[data-chatting] .privacy {
-  padding-block: 0.5rem 0.25rem;
-  font-size: 0.8125rem;
-}
-
-.privacy a {
-  color: var(--tray-link);
+.ask-button .glass {
+  fill: var(--paper);
 }
 
 .ask-status {
@@ -603,10 +714,18 @@ main {
   align-items: baseline;
 }
 
+.fallible {
+  padding-top: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--ink-faint);
+}
+
 .ask-count {
   padding-top: 0.5rem;
   margin-inline-start: auto;
-  font-size: 0.9375rem;
+  font-size: var(--text-small);
   color: var(--tray-ink);
   font-variant-numeric: tabular-nums;
 }
@@ -622,158 +741,202 @@ main {
   }
 }
 
-/* Example questions, as short labels that send the full question. */
-
-.examples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+/* Questions to ask with one press, folded under the box. The button lines up with the words in it. */
+.examples-button {
+  align-self: start;
+  margin: 0.75rem 0 0 0.375rem;
 }
 
-.examples button {
+/* With much larger text it takes the room its margin would. */
+@container stage (width < 14rem) {
+  .examples-button {
+    margin-inline-start: -0.875rem;
+  }
+}
+
+.examples-button .icon {
+  margin-top: 0;
+  color: inherit;
+}
+
+.examples-button[aria-expanded="true"] .chevron {
+  transform: scaleY(-1);
+  transition-duration: var(--duration-enter);
+}
+
+.examples-menu {
+  width: min(39rem, 100vw - 1.5rem);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--paper);
+  box-shadow: 0 1rem 3rem rgb(0 16 56 / 0.35);
+  color: var(--ink);
+  transform-origin: var(--transform-origin);
+  transition: opacity var(--duration-exit) ease-out;
+}
+
+.examples-menu:focus-visible {
+  outline: 0;
+}
+
+.examples-menu:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+.example {
   display: flex;
   align-items: center;
   min-height: var(--touch-target);
   padding: 0.5rem 0.875rem;
-  border-radius: 1.375rem;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--line);
-  color: var(--link);
-  font-size: 0.9375rem;
-  font-weight: 550;
-  line-height: 1.3;
-  text-align: start;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
 }
 
-.stage > .examples {
-  justify-content: center;
-  max-width: var(--page);
-  margin: 1.125rem auto 0;
-  padding-inline: calc(var(--gutter) - 0.375rem);
-}
-
-.stage > .examples button {
-  background: rgb(0 22 82 / 0.55);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
-  color: var(--on-blue);
-}
-
-.coverage {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: 1.25rem 1.75rem;
-  margin-top: 1.25rem;
-}
-
-.coverage li {
-  display: flex;
-  gap: 0.625rem;
-  overflow-wrap: anywhere;
-  margin-top: 0.625rem;
-  line-height: 1.45;
-  color: var(--ink-quiet);
-}
-
-.coverage .icon {
-  margin-top: 0.1875rem;
+.example[data-highlighted] {
+  background: var(--paper-press);
   color: var(--link);
 }
 
-.coverage .out .icon {
-  color: var(--ink-quiet);
-}
-
-.help-note {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-}
-
-.help-note p {
-  margin-top: 0.375rem;
-  line-height: 1.5;
-  color: var(--ink-quiet);
-  text-wrap: pretty;
+.example:focus-visible {
+  outline-offset: -3px;
 }
 
 footer {
   padding-block: 1.5rem calc(2.5rem + env(safe-area-inset-bottom));
-  font-size: var(--text-small);
+  font-size: 1rem;
   color: var(--ink-quiet);
 }
 
-/* The thread */
+/* The thread is a conversation: the student's messages on the right, and the replies on the left. */
 
 .thread {
+  container: thread / inline-size;
   flex: 1;
   width: 100%;
-  max-width: var(--page);
-  margin-inline: auto;
-  padding: 0 max(var(--gutter), env(safe-area-inset-right)) 1rem max(var(--gutter), env(safe-area-inset-left));
+  padding-bottom: 1.5rem;
   overflow-wrap: anywhere;
 }
 
 .turn {
-  padding-top: clamp(1.5rem, 4svh, 2.25rem);
+  padding-top: 1.5rem;
 }
 
-/* Leaves room for the newest question to rise to the top of the page, however short its answer. */
-.turn + .turn:last-child {
-  min-height: calc(100svh - var(--bar) - var(--composer) - 1rem);
+.turn:first-child {
+  padding-top: calc(var(--dissolve-size) + 1.25rem);
 }
 
 .turn + .turn {
-  margin-top: 1.5rem;
-  scroll-margin-top: -1rem;
+  margin-top: 1rem;
 }
 
-.bubble {
-  width: fit-content;
-  max-width: min(100%, 36rem);
-  margin-inline-start: auto;
-  padding: 0.6875rem 1.25rem;
-  border-radius: 1.5rem 1.5rem 0.375rem;
+/* Leaves room for the newest message to rise to the top of the page, however short its reply. */
+.turn + .turn:last-child {
+  min-height: calc(100svh - var(--bar) - var(--composer) - 2.5rem);
+}
+
+.question,
+.response {
+  padding-inline: max(var(--margins), env(safe-area-inset-left)) max(var(--margins), env(safe-area-inset-right));
+}
+
+.question {
+  display: flex;
+  justify-content: end;
+}
+
+.question h2 {
+  max-width: min(37rem, 88%);
+  padding: 0.625rem 1rem;
+  border-radius: var(--radius-message) var(--radius-message) 0.25rem;
   background: var(--paper-press);
-  font: 500 var(--text-question) / 1.4 var(--sans);
-  letter-spacing: -0.01em;
+  font: 500 var(--text-body) / 1.45 var(--sans);
+  color: var(--ink);
   text-wrap: pretty;
 }
 
-.response {
-  container: response / inline-size;
-  position: relative;
-  min-height: 3rem;
-  margin-top: 1.75rem;
+.turn:focus-visible {
+  outline-offset: -3px;
 }
 
-/* While pages are searched, the citations an answer will carry light up in turn. */
-.searching {
+.response {
+  position: relative;
+  /* As tall as the search note, so nothing jumps when a short answer takes its place. */
+  min-height: 6rem;
+  padding-top: 1.75rem;
+}
+
+/* Who is speaking, out in the margin. Without one, the side a message is on says enough. */
+.speaker {
+  display: none;
   position: absolute;
-  inset: 0 auto auto 0;
+  top: 1.5rem;
+  inset-inline-start: calc(var(--margins) - 3.25rem);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: var(--blue);
+}
+
+@container thread (width >= 52rem) {
+  .speaker {
+    display: block;
+  }
+}
+
+/* A window is lit as far as Pitt's pages settle the question. */
+.window {
+  flex: none;
+  width: 1.125rem;
+  height: 1.4375rem;
+  mask: var(--lancet) center / 100% 100%;
+  shape-rendering: crispEdges;
+}
+
+.glass {
+  fill: var(--paper-press);
+}
+
+.light {
+  fill: var(--gold);
+}
+
+.searching {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.375rem;
   color: var(--ink-quiet);
-  transition: opacity 140ms ease-out;
 }
 
-.searching .marker {
-  min-width: 1.125rem;
-  height: 1.4375rem;
-}
-
-.searching .marker::before {
-  background: var(--paper-press);
+.searching .window {
+  width: 1.5rem;
+  height: 1.875rem;
 }
 
 .searching span {
-  margin-inline-start: 0.625rem;
+  margin-inline-start: 0.5rem;
+  transition: opacity var(--duration-enter) ease;
+
+  @starting-style {
+    opacity: 0;
+  }
 }
 
-.searching[data-done] {
+/* With reduced motion the windows stay half lit. */
+.window[data-searching] .light:nth-of-type(n + 6) {
   opacity: 0;
-  visibility: hidden;
-  transition-property: opacity, visibility;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .section-title {
@@ -781,31 +944,52 @@ footer {
   color: var(--ink-quiet);
 }
 
-.result-section + .result-section {
-  margin-top: 1.25rem;
+.window + .section-title {
+  margin-inline-start: 0.375rem;
 }
 
 .section-head + .section-body {
-  margin-top: 0.375rem;
+  margin-top: 0.75rem;
 }
 
+/* What to ask next waits on the student's side, outlined until it is sent. */
 .next {
-  margin-top: 1.75rem;
+  margin-top: 2.25rem;
+}
+
+.next .examples {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.next .examples li {
+  display: flex;
+  justify-content: end;
+  max-width: 88%;
+}
+
+.next .examples .button {
+  --outline: var(--line);
+
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-message) var(--radius-message) 0.25rem;
 }
 
 /* Citations */
 
-/* A lancet window, lit in gold. */
+/* The tower's windows, lit in gold. */
 .marker {
   position: relative;
   isolation: isolate;
   display: inline-grid;
   place-items: end center;
-  min-width: 1.5rem;
-  height: 1.8125rem;
-  padding: 0 0.25rem 0.25rem;
+  min-width: 1.125rem;
+  height: 1.375rem;
+  padding: 0 0.1875rem 0.21875rem;
   color: var(--on-gold);
-  font: 700 0.9375rem / 1 var(--sans);
+  font: 700 0.75rem / 1 var(--sans);
   letter-spacing: 0;
 }
 
@@ -815,7 +999,7 @@ footer {
   inset: 0;
   z-index: -1;
   background: var(--gold);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 34' preserveAspectRatio='none'%3E%3Cpath d='M0 34V24A28 28 0 0 1 14 0A28 28 0 0 1 28 24V34z'/%3E%3C/svg%3E") center / 100% 100%;
+  mask: var(--lancet) center / 100% 100%;
   transition: background-color var(--duration-press) ease;
 }
 
@@ -825,14 +1009,22 @@ footer {
 
 .citation .marker {
   margin-inline: 0.125rem 0.25rem;
-  vertical-align: -0.1em;
+  /* Raised like a footnote, so the line reads past it. */
+  vertical-align: 0.02em;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color var(--duration-press) ease;
 }
 
 /* Reaches a full touch target without loosening the line. */
+.citation:has(+ .citation) .marker {
+  margin-inline-end: 0.5rem;
+}
+
 .citation .marker::after {
   content: "";
   position: absolute;
-  inset: calc((1.8125rem - var(--touch-target)) / 2) -0.625rem;
+  inset: calc((1.375rem - var(--touch-target)) / 2) -0.8125rem;
 }
 
 /* Neighbors share the room between them, so a tap never lands on the wrong one. */
@@ -852,7 +1044,12 @@ footer {
   }
 }
 
-/* What Pitt says, opened under the claim it supports. */
+.citation .marker:active::before {
+  background: var(--gold-press);
+}
+
+/* What Pitt says, opened under the claim it supports. After "Accordion" on transitions.dev, with the height
+   the SDK measures. */
 .evidence-panel {
   height: var(--collapsible-panel-height);
   overflow: hidden;
@@ -871,178 +1068,349 @@ footer {
 }
 
 .evidence {
-  margin-top: 0.75rem;
-  padding: 0.875rem 1.125rem 0.375rem;
-  border-radius: var(--radius-surface);
+  margin-block: 0.5rem 0.25rem;
+  padding: 0.875rem 1rem 0.625rem;
+  border-radius: var(--radius-card);
   background: var(--paper-shade);
+  color: var(--ink);
+  font-weight: 400;
 }
 
-.position .evidence {
-  background: var(--paper);
-}
-
-.evidence-source {
-  font-size: 0.9375rem;
+.unmatched {
+  margin-bottom: 0.375rem;
+  font-size: var(--text-fine);
   line-height: 1.4;
   color: var(--ink-quiet);
 }
 
-.evidence-source b {
-  font-weight: 650;
-  color: var(--ink);
+.passage {
+  max-width: 42rem;
+  font: 400 1rem / 1.55 var(--serif);
+  white-space: pre-line;
 }
 
 .evidence .passage {
   /* Room for the ends of a mark that fills its line. */
-  margin: 0.5rem -0.15em 0;
+  margin: 0 -0.15em;
   padding-inline: 0.15em;
 }
 
-.evidence .origin {
-  gap: 0 1.25rem;
-  margin-top: 0.25rem;
-  padding-bottom: 0;
-}
-
-.evidence .original a {
-  padding-inline: 0;
-  background: none;
+.passage[data-clamped] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
 }
 
 mark {
   padding: 0.0625em 0.15em;
   margin-inline: -0.15em;
-  border-radius: 0.1875em;
   background: var(--highlight);
   color: inherit;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
-.whole {
-  min-height: var(--touch-target);
-  color: var(--link);
-  font-size: 0.9375rem;
-  font-weight: 600;
+/* Where a passage comes from. Its name is the link, and the rest is one quiet line. */
+.origin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 1rem;
 }
 
-/* Answers. The direct answer leads, facts worth acting on sit on a tint, and the rest is a list. */
+/* Links in a reply are words with an arrow after the last one, padded to a full touch target. */
+.origin-link,
+.useful-link,
+.whole {
+  justify-self: start;
+  display: inline-block;
+  padding-block: 0.8125rem;
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: var(--link);
+  text-align: start;
+  text-decoration: none;
+}
+
+.whole {
+  position: relative;
+  min-width: var(--touch-target);
+  text-align: end;
+  font-weight: 500;
+  color: var(--ink-quiet);
+}
+
+:is(.origin-link, .useful-link) .icon {
+  width: 1rem;
+  height: 1rem;
+  /* Pulled over the last word's end, so the two never part. */
+  margin-inline: 0.125rem -1.125rem;
+  vertical-align: -0.1875rem;
+  color: var(--ink-quiet);
+}
+
+:is(.origin-link, .useful-link) {
+  padding-inline-end: 1.125rem;
+}
+
+.provenance {
+  grid-column: 1 / -1;
+  /* The links above keep a full touch target, and this line sits close to their words. */
+  margin-top: -0.625rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+}
+
+/* Answers. The direct answer leads in large type. What follows it takes the shape of what it is: a date, a
+   rule, steps, points or two pages side by side. */
 
 .lead {
-  max-width: 34em;
   font-size: var(--text-lead);
   font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+
+.lead.long {
+  font-size: var(--text-lead-long);
   line-height: 1.4;
-  letter-spacing: -0.014em;
-  text-wrap: pretty;
+  letter-spacing: -0.012em;
 }
 
-.points {
-  display: grid;
-  gap: 0.625rem;
-  max-width: 40em;
-}
-
-.points li {
-  position: relative;
-  padding-inline-start: 1.25rem;
-  text-wrap: pretty;
-}
-
-.points li::before {
-  content: "";
-  position: absolute;
-  inset: 0.65em auto auto 0.125rem;
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: var(--link);
+.verdict {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
 .findings > * + * {
   margin-top: 1rem;
 }
 
-.facts {
-  padding: 0.875rem 1.125rem;
-  border-radius: var(--radius-surface);
-  background: var(--paper-shade);
+/* A date is the one solid block of color, because it is the thing to act on. Dusk gathers along its foot. */
+.dates {
+  position: relative;
+  isolation: isolate;
+  padding: 1rem 1.25rem 1.75rem;
+  border-radius: var(--radius-card);
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.dates::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 1.25rem;
+  /* Drawn upside down, so the solid edge is at the foot. */
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: #2f66cf;
+  mask: var(--dissolve) top left / 1.25rem 1.25rem repeat-x;
+  transform: scaleY(-1);
+}
+
+.dates li + li {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+}
+
+.day {
+  display: block;
+}
+
+.day + .day {
+  margin-top: 0.75rem;
+}
+
+.weekday {
+  display: block;
+  font: 400 1.0625rem / 1.3 var(--serif);
+  color: var(--on-blue-quiet);
+}
+
+.date-when {
+  display: block;
+  margin-bottom: 0.375rem;
+  font: 620 clamp(1.875rem, 1.7rem + 0.9vw, 2.375rem) / 1.12 var(--record);
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+}
+
+/* The answer's own sentence, around its date. */
+.date.sentence {
+  font-size: var(--text-body);
+  font-weight: 500;
+  letter-spacing: 0;
+
+  .date-when {
+    margin-top: 0.125rem;
+  }
+
+  /* So its last word isn't left alone above the date. */
+  .date-lead-in {
+    display: block;
+    text-wrap: balance;
+  }
+}
+
+.date-name {
+  font-weight: 400;
+  font-size: var(--text-small);
+  line-height: 1.4;
+  color: var(--on-blue-quiet);
+}
+
+/* Pitt's words take most of the width of the block. */
+.dates .evidence-panel {
+  margin-inline: -0.625rem;
+}
+
+.dates :focus-visible {
+  outline-color: var(--gold);
+}
+
+.dates .marker[aria-expanded="true"] {
+  color: var(--ink);
+
+  &::before {
+    background: var(--paper);
+  }
+}
+
+.dates .evidence :focus-visible {
+  outline-color: var(--link);
+}
+
+/* A course rule is a ruled list. The word that joins its rows sits on the line between them. */
+.rule-intro {
+  font-weight: 650;
+}
+
+.rule {
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
 }
 
 .requirements li {
-  padding-block: 0.5rem;
+  position: relative;
+  padding: 0.875rem 1.125rem;
+  font-family: var(--serif);
+  line-height: 1.5;
+  color: var(--ink-quiet);
 }
 
 .requirements li + li {
   border-top: 1px solid var(--line);
 }
 
+/* Said once in words above the list, so it is left out for screen readers here. */
+.requirements[data-join] li + li::before {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0.75rem;
+  padding-inline: 0.5rem;
+  background: var(--paper);
+  font: 600 var(--text-small) / 1 var(--sans);
+  color: var(--ink-quiet);
+  transform: translateY(-50%);
+}
+
+.requirements[data-join="and"] li + li::before {
+  content: "and" / "";
+}
+
+.requirements[data-join="or"] li + li::before {
+  content: "or" / "";
+}
+
 .requirements b {
-  font-weight: 650;
+  font: 620 1.3125rem / 1.3 var(--record);
+  color: var(--ink);
 }
 
 .requirement-grade {
-  padding-top: 0.5rem;
+  padding: 0.75rem 1.125rem;
   border-top: 1px solid var(--line);
   font-size: var(--text-small);
-  color: var(--ink-quiet);
 }
 
 .quoted-rule {
-  margin-inline: 0;
+  margin: 0.75rem 0 0;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
   font: 400 1.0625rem / 1.55 var(--serif);
 }
 
-.dates {
-  display: grid;
-  gap: 1rem;
+.rule + .note,
+.quoted-rule + .note {
+  margin-top: 0.75rem;
 }
 
-.dates li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
+/* Things to know are a plain list, and one alone is a paragraph. */
+.points li {
+  position: relative;
+  text-wrap: pretty;
 }
 
-/* Drops below the date once there is no room to read beside it. */
-.dates li > div {
-  flex: 1 1 9rem;
-  min-width: 0;
+.points li + li {
+  margin-top: 0.5rem;
 }
 
-.date-tile {
-  flex: none;
-  display: grid;
-  place-content: center;
-  min-width: 3.75rem;
-  height: 3.75rem;
-  border-radius: var(--radius);
+.points:not(.steps) li:not(:only-child) {
+  padding-inline-start: 1.25rem;
+}
+
+.points:not(.steps) li:not(:only-child)::before {
+  content: "";
+  position: absolute;
+  inset: 0.8em auto auto 0.125rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  background: var(--edge);
+}
+
+/* Things to do are stops along a line, in order. They aren't numbered, because numbers mean sources. */
+.points.steps li {
+  margin-top: 0;
+  padding-block: 0 0.75rem;
+  padding-inline-start: 1.75rem;
+  font-weight: 550;
+}
+
+.points.steps li::before {
+  content: "";
+  position: absolute;
+  inset: 0.5em auto auto 0;
+  width: 0.625rem;
+  height: 0.625rem;
   background: var(--blue);
-  color: var(--on-blue);
-  font: 700 1.5rem / 1.05 var(--sans);
-  text-align: center;
-  font-variant-numeric: tabular-nums;
 }
 
-.date-tile span {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--on-blue-quiet);
+.points.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: calc(0.5em + 0.625rem) auto -0.5em 0.25rem;
+  width: 2px;
+  background: var(--line);
 }
 
-.date-when {
-  font-weight: 650;
-  line-height: 1.35;
+.points.steps li:last-child {
+  padding-bottom: 0;
 }
 
-.date-name {
-  margin-top: 0.125rem;
-  font-size: var(--text-small);
-  line-height: 1.4;
-  color: var(--ink-quiet);
-}
-
+/* Pages that disagree stand side by side, each claim over the words it comes from. */
 .positions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
@@ -1050,20 +1418,37 @@ mark {
 }
 
 .position {
-  padding: 1rem 1.125rem;
-  border-radius: var(--radius-surface);
-  background: var(--paper-shade);
+  padding: 0.875rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
 }
 
-.positions > .position {
-  margin-top: 0;
+.position .evidence {
+  margin: 0.875rem 0 0;
+  padding: 0.875rem 0 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+
+.position .passage {
+  margin-inline: 0;
 }
 
 .claim-source {
-  margin-bottom: 0.25rem;
   font-size: var(--text-small);
   font-weight: 650;
+  line-height: 1.4;
   color: var(--ink-quiet);
+}
+
+.stance {
+  margin-top: 0.375rem;
+  font-size: var(--text-lead-long);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
 }
 
 .note {
@@ -1074,90 +1459,109 @@ mark {
   text-wrap: pretty;
 }
 
-.findings + .note {
-  margin-top: 1rem;
+.caveat {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  color: var(--ink);
 }
 
 .lead + .note {
   margin-top: 0.5rem;
 }
 
+.note + .dates,
+.note + .sources,
+.dates + .sources {
+  margin-top: 1.25rem;
+}
+
+/* Something to fill in or book, as plain links. */
 .useful-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.125rem;
+  margin-top: 0.5rem;
 }
 
-.useful-links a,
-.original a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: var(--touch-target);
-  padding: 0.5rem 0.75rem 0.5rem 1rem;
-  border-radius: var(--radius);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.3;
-  text-decoration: none;
+.useful-link {
+  font-size: 1rem;
 }
 
-.useful-links a {
-  display: flex;
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-
-/* Who wrote the answer, and a way to take it along. */
-.answer-foot {
+/* What can be done with a reply, and who wrote it, said once for the thread. */
+.reply-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  column-gap: 1rem;
-  margin-top: 0.75rem;
-  font-size: 0.9375rem;
+  margin: 0.5rem -0.625rem 0;
+}
+
+.reply-actions .button {
+  gap: 0.25rem;
+  padding-inline: 0.625rem;
   color: var(--ink-quiet);
+  font-size: var(--text-fine);
+  font-weight: 500;
+}
+
+.reply-actions .icon {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .copy {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: var(--touch-target);
-  margin-inline: -0.75rem;
-  padding-inline: 0.75rem;
-  border-radius: var(--radius);
-  color: var(--ink-quiet);
-  font-size: 0.9375rem;
-  font-weight: 550;
+  min-width: var(--touch-target);
+  justify-content: center;
+}
+
+/* The icon says enough until there is a result to tell. */
+.copy[data-state="ready"] .copy-word {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.show-sources .chevron {
+  margin-top: 0;
+  color: inherit;
+}
+
+.show-sources[aria-expanded="true"] .chevron {
+  transform: scaleY(-1);
+}
+
+.sources-panel {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition:
+    height var(--duration-enter) var(--ease-travel),
+    opacity var(--duration-enter) var(--ease-out);
+}
+
+.sources-panel:is([data-starting-style], [data-ending-style]) {
+  height: 0;
+  opacity: 0;
+}
+
+.sources-panel[data-ending-style] {
+  transition-duration: var(--duration-exit);
+}
+
+.source-links li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.625rem;
+  align-items: start;
+}
+
+.source-links .marker {
+  margin-top: 0.625rem;
 }
 
 .retry {
-  min-height: var(--touch-target);
-  margin-top: 1rem;
-  padding-inline: 1.375rem;
-  border-radius: 1.375rem;
-  background: var(--link);
-  color: var(--paper);
-  font-size: var(--text-small);
-  font-weight: 650;
+  margin-top: 1.25rem;
 }
 
 /* Sources are a plain list. Only an open passage takes up room. */
 
 .sources {
-  border-block: 1px solid var(--line);
-}
-
-.note + .facts,
-:is(.note, .facts) + .sources {
-  margin-top: 1rem;
-}
-
-.source {
-  --number: 1.5rem;
-  --number-gap: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
 }
 
 .source + .source {
@@ -1167,32 +1571,27 @@ mark {
 .source-trigger {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  column-gap: var(--number-gap);
+  column-gap: 0.75rem;
   align-items: start;
   width: 100%;
-  padding-block: 0.8125rem;
+  padding: 0.75rem 1rem;
   text-align: start;
-}
-
-.source-trigger:focus-visible {
-  outline-offset: 2px;
-  border-radius: var(--radius);
 }
 
 .source-heading {
   display: grid;
-  gap: 0.125rem;
+  gap: 0.0625rem;
 }
 
 .source-section {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 650;
   line-height: 1.4;
 }
 
 .source-title {
-  font-size: 0.9375rem;
-  line-height: 1.4;
+  font-size: var(--text-fine);
+  line-height: 1.45;
   color: var(--ink-quiet);
 }
 
@@ -1259,37 +1658,22 @@ mark {
 }
 
 .source-body {
-  padding-bottom: 1rem;
+  padding: 0 1rem 0.75rem;
 }
 
-.passage {
-  max-width: 42rem;
-  font: 400 1.0625rem / 1.6 var(--serif);
-  white-space: pre-line;
-}
-
-.origin {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.375rem 1rem;
-  margin-top: 1rem;
-  padding-bottom: 0.5rem;
-}
-
-.provenance {
-  font-size: 0.9375rem;
-  color: var(--ink-quiet);
-}
-
-.original a {
-  background: var(--paper-shade);
+/* Keeps focus rings inside a panel that clips its edges. */
+:is(.source-panel, .sources-panel, .evidence-panel) :focus-visible {
+  outline-offset: -3px;
 }
 
 .related-links {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.5rem;
+  column-gap: 1.25rem;
+}
+
+.sources-panel .related-links {
+  margin-inline-start: 1.75rem;
 }
 
 .related-links a {
@@ -1297,31 +1681,123 @@ mark {
   align-items: center;
   min-height: var(--touch-target);
   padding-block: 0.375rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-fine);
   line-height: 1.35;
 }
 
-/* Once the search note has cleared, an answer fades in as one piece, then what to ask next. */
+/* An answer fades in as one piece, then what to ask next. */
 .result-content,
 .next {
-  transition: opacity 400ms ease-out;
+  transition: opacity var(--duration-enter) ease-out;
 
   @starting-style {
     opacity: 0;
   }
 }
 
-.result-content {
-  transition-delay: 120ms;
-}
-
 .next {
-  transition-delay: 350ms;
+  transition-delay: 250ms;
 }
 
-/* Motion. When the first question is asked, or a new chat begins, only the question box travels. The
-   page around it fades from one screen to the other, and the thread waits until the box has landed. */
+/* Motion. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Controls dip the moment they are pressed. After "Button press and hover" on transitions.dev. */
+  .button,
+  .citation .marker {
+    transition:
+      scale var(--duration-press) var(--ease-out),
+      background-color var(--duration-press) ease,
+      color var(--duration-press) ease;
+  }
+
+  .button:active:not([data-disabled], :disabled) {
+    scale: 0.97;
+  }
+
+  .citation .marker:active {
+    scale: 0.9;
+  }
+
+  .icon-swap .icon {
+    transition:
+      opacity var(--duration-exit) ease,
+      scale var(--duration-exit) var(--ease-out),
+      filter var(--duration-exit) ease;
+  }
+
+  .copy .icon-swap .icon + .icon,
+  .copy[data-state="copied"] .icon-swap .icon:first-child {
+    filter: blur(2px);
+    scale: 0.6;
+  }
+
+  .copy[data-state="copied"] .icon-swap .icon + .icon {
+    filter: none;
+    scale: 1;
+  }
+
+  /* A message rises from the box it was typed in. */
+  .turn + .turn .question h2 {
+    transition:
+      opacity var(--duration-enter) ease-out,
+      translate var(--duration-enter) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+
+  /* An answer rises the last few pixels into the place the search note held. */
+  .result-content {
+    transition:
+      opacity var(--duration-enter) ease-out,
+      translate var(--duration-enter) var(--ease-out);
+
+    @starting-style {
+      translate: 0 0.5rem;
+    }
+  }
+
+  .source-preview {
+    transition:
+      grid-template-rows var(--duration-enter) var(--ease-travel),
+      opacity var(--duration-exit) ease-out,
+      visibility var(--duration-exit);
+  }
+
+  :is(.help, .examples-menu) {
+    transition:
+      opacity var(--duration-exit) ease-out,
+      transform var(--duration-exit) var(--ease-out);
+  }
+
+  :is(.help, .examples-menu):is([data-starting-style], [data-ending-style]) {
+    transform: scale(0.96);
+  }
+
+  .hint {
+    animation: suggest 4.2s ease-in-out both;
+  }
+
+  /* Light rises from the sill of each window in turn, pixel by pixel. */
+  .window[data-searching] .light {
+    opacity: 0;
+    animation: search 2.1s linear infinite;
+  }
+
+  .searching .window:nth-child(2) .light {
+    translate: 0;
+    animation-duration: 2.1s;
+    animation-name: search-second;
+  }
+
+  .searching .window:nth-child(3) .light {
+    animation-name: search-third;
+  }
+
+  /* When the first question is asked the sky lifts away behind the bar, the question box travels down to the
+     foot of the page, and the thread fades in under them. A new chat plays it back. */
   .ask-box {
     view-transition-name: ask-box;
   }
@@ -1330,26 +1806,35 @@ mark {
     view-transition-name: thread;
   }
 
+  .masthead {
+    view-transition-name: bar;
+  }
+
+  .app:not([data-chatting]) .stage {
+    view-transition-name: sky;
+  }
+
   /* The page underneath stays clickable while the box moves. */
   ::view-transition {
     pointer-events: none;
   }
 
+  ::view-transition-group(sky) {
+    z-index: 1;
+  }
+
+  ::view-transition-group(bar) {
+    z-index: 2;
+  }
+
   /* The box stays solid the whole way. Only the words in it change, one after the other. */
   ::view-transition-group(ask-box) {
-    border-radius: 1.75rem;
+    z-index: 3;
+    border-radius: var(--radius-box);
     background: var(--paper);
     box-shadow: 0 0 0 1px var(--line);
     animation-duration: var(--duration-glide);
     animation-timing-function: var(--ease-glide);
-  }
-
-  :root:has(textarea:focus-visible)::view-transition-group(ask-box) {
-    box-shadow: 0 0 0 2px var(--link);
-  }
-
-  :root:has(.app:not([data-chatting]) textarea:focus-visible)::view-transition-group(ask-box) {
-    box-shadow: 0 0 0 2px var(--gold);
   }
 
   /* The moving box draws the outline itself, at whatever size it has on the way. */
@@ -1371,15 +1856,12 @@ mark {
     animation-delay: 160ms;
   }
 
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 400ms;
+  ::view-transition-old(sky) {
+    animation: lift var(--duration-glide) var(--ease-glide) both;
   }
 
-  /* On the way back the thread clears first, so its words never cross the headline. */
-  :root:not(:has([data-chatting]))::view-transition-old(root),
-  :root:not(:has([data-chatting]))::view-transition-new(root) {
-    animation-delay: 120ms;
+  ::view-transition-new(sky) {
+    animation: lift var(--duration-glide) var(--ease-glide) reverse both;
   }
 
   ::view-transition-old(thread) {
@@ -1388,58 +1870,13 @@ mark {
 
   ::view-transition-new(thread) {
     animation-duration: 300ms;
-    animation-delay: calc(var(--duration-glide) * 0.75);
+    animation-delay: calc(var(--duration-glide) * 0.6);
   }
+}
 
-  .help {
-    transition:
-      opacity var(--duration-exit) ease-out,
-      transform var(--duration-exit) var(--ease-out);
-  }
-
-  .help:is([data-starting-style], [data-ending-style]) {
-    transform: scale(0.96);
-  }
-
-  .turn + .turn .bubble {
-    transition: opacity 300ms ease-out;
-
-    @starting-style {
-      opacity: 0;
-    }
-  }
-
-  .source-preview {
-    transition:
-      grid-template-rows var(--duration-enter) var(--ease-travel),
-      opacity var(--duration-exit) ease-out,
-      visibility var(--duration-exit);
-  }
-
-  .searching:not([data-done]) .marker::before {
-    animation: search 1.5s ease-in-out infinite;
-  }
-
-  .searching .marker:nth-child(2)::before {
-    animation-delay: 0.2s;
-  }
-
-  .searching .marker:nth-child(3)::before {
-    animation-delay: 0.4s;
-  }
-
-  .hint {
-    animation: suggest 4.2s ease-in-out both;
-  }
-
-  /* On the first visit the words and the box arrive together, as Pitt's name settles into its place. */
-  [data-intro] :is(.pitch .rest, .ask, .stage > :is(.examples, .privacy)) {
-    animation: settle 600ms var(--ease-out) 950ms backwards;
-  }
-
-  /* The name is still large as it nears its place, so the words beside it wait until it has room. */
-  [data-intro] .pitch .rest {
-    animation-delay: 1180ms;
+@keyframes lift {
+  to {
+    transform: translateY(calc(-100% + 4rem));
   }
 }
 
@@ -1461,32 +1898,93 @@ mark {
   }
 }
 
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem);
-  }
-}
-
 @keyframes search {
-  30% {
-    background: var(--gold);
+  0%,
+  4% {
+    opacity: 0;
   }
 
+  5%,
   60% {
-    background: var(--paper-press);
+    opacity: 1;
+  }
+
+  66%,
+  100% {
+    opacity: 0;
   }
 }
 
-/* Measured in rem against their own region, so they give way to enlarged text as well as to narrow
-   screens. */
-@container response (width >= 36rem) {
-  .source-body {
-    padding-inline-start: calc(var(--number) + var(--number-gap));
+@keyframes search-second {
+  0%,
+  14% {
+    opacity: 0;
+  }
+
+  15%,
+  60% {
+    opacity: 1;
+  }
+
+  66%,
+  100% {
+    opacity: 0;
   }
 }
 
-/* Phones give the thread as much of the screen as they can. */
+@keyframes search-third {
+  0%,
+  24% {
+    opacity: 0;
+  }
+
+  25%,
+  60% {
+    opacity: 1;
+  }
+
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* With wide margins, evidence opens in them beside its citation, and the answer stays where it was. */
+@container thread (width >= 88rem) {
+  .cited:not(.position *) .evidence-panel {
+    float: right;
+    clear: right;
+    position: relative;
+    top: -1.875rem;
+    width: 19rem;
+    margin: 0 -22rem 1rem 0;
+  }
+
+  .dates .cited .evidence-panel {
+    margin-inline: 0 -23.25rem;
+  }
+
+  .cited:not(.position *) .evidence {
+    margin-top: 0;
+  }
+
+  .response {
+    display: flow-root;
+  }
+}
+
+/* Phones give the words as much of the screen as they can. */
+@media (width < 40rem) {
+  .stage {
+    justify-content: start;
+  }
+
+  .app:not([data-chatting]) .help-words {
+    display: none;
+  }
+
+}
+
 @media (width < 40rem) and (height >= 30rem) {
   :root {
     --bar: calc(3.5rem + env(safe-area-inset-top));
@@ -1497,29 +1995,12 @@ mark {
   }
 
   .response {
-    margin-top: 1.25rem;
-  }
-
-  .bubble {
-    max-width: 90%;
-  }
-
-  .useful-links a {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .useful-links li {
-    width: 100%;
+    padding-top: 1.5rem;
   }
 }
 
 /* A narrow bar drops the plus sign to keep the words. */
 @media (width < 26rem) {
-  .new-chat {
-    padding-inline: 0.875rem;
-  }
-
   .new-chat .icon {
     display: none;
   }
@@ -1566,36 +2047,29 @@ mark {
   [data-chatting] :is(.masthead, .ask) {
     position: relative;
   }
+
+  .app:not([data-chatting]) .stage {
+    padding-top: 5rem;
+  }
 }
 
 /* Touch screens keep a hover state after a tap, so only a real pointer gets one. */
 @media (hover: hover) and (pointer: fine) {
-  a:hover {
+  a:not(.button):hover {
     text-decoration-thickness: 2px;
   }
 
-  .ask-button[data-ready]:hover:not([data-disabled]),
-  .citation .marker[aria-expanded="false"]:hover::before {
-    background-color: var(--gold-bright);
+  .button:hover:not(:active, [aria-expanded="true"]) {
+    background: var(--fill-hover);
   }
 
-  .examples button:hover,
-  .help-close:hover,
-  .useful-links a:hover {
-    background: var(--paper-shade);
+  :is(.origin-link, .useful-link, .whole):hover {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
   }
 
-  .stage > .examples button:hover {
-    background: rgb(0 22 82 / 0.85);
-  }
-
-  .new-chat:hover,
-  .help-button:hover {
-    background: rgb(255 255 255 / 0.22);
-  }
-
-  .source .original a:hover {
-    background: var(--paper-press);
+  .citation .marker[aria-expanded="false"]:hover:not(:active)::before {
+    background: var(--gold-bright);
   }
 
   .source-trigger:hover .source-section {
@@ -1603,13 +2077,7 @@ mark {
     text-underline-offset: 0.2em;
   }
 
-  .whole:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .source-trigger:hover .chevron,
-  .copy:hover {
+  .source-trigger:hover .chevron {
     color: var(--link);
   }
 }
@@ -1620,7 +2088,7 @@ mark {
     transition: none;
   }
 
-  :is(.source-panel, .evidence-panel) {
+  :is(.source-panel, .sources-panel, .evidence-panel) {
     transition-property: opacity;
   }
 }
@@ -1628,15 +2096,16 @@ mark {
 @media (forced-colors: active) {
   .marker,
   .ask-box,
-  .ask-button,
-  .examples button,
-  .new-chat,
-  .help-button,
+  .button,
   .help,
-  .bubble,
-  .retry,
-  .original a {
+  .examples-menu,
+  .question h2,
+  .dates {
     border: 1px solid;
+  }
+
+  .window {
+    forced-color-adjust: none;
   }
 
   .ask-box:has(textarea:focus-visible) {

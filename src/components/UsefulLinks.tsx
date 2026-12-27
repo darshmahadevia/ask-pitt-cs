@@ -9,8 +9,8 @@ export function UsefulLinks({ links }: { links: SourceLink[] }) {
     <ul className="useful-links" aria-label="Useful links">
       {links.map(({ label, url }) => (
         <li key={url}>
-          <ExternalLink href={url}>
-            <span>{label}</span>
+          <ExternalLink href={url} className="useful-link">
+            {label}
             <NewTabIcon />
           </ExternalLink>
         </li>

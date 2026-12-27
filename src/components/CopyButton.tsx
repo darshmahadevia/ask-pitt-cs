@@ -22,9 +22,12 @@ export function CopyButton({ text }: { text: string }) {
   }
 
   return (
-    <button type="button" className="copy" onClick={copy}>
-      {state === "copied" ? <CheckIcon /> : <CopyIcon />}
-      <span aria-live="polite">{{ ready: "Copy answer", copied: "Copied", failed: "Couldn't copy" }[state]}</span>
+    <button type="button" className="button quiet copy" data-state={state} onClick={copy}>
+      <span className="icon-swap">
+        <CopyIcon />
+        <CheckIcon />
+      </span>
+      <span className="copy-word" aria-live="polite">{{ ready: "Copy", copied: "Copied", failed: "Couldn't copy" }[state]}</span>
     </button>
   )
 }

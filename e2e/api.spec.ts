@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { expect, type Page, test } from "@playwright/test"
+import { EXAMPLES } from "../src/content"
 
 const python = existsSync(".venv/bin/python") ? ".venv/bin/python" : "python"
 
@@ -21,13 +22,15 @@ for (const generated of [false, true]) {
     await useApi(page, ...(generated ? ["generated"] : []))
     const response = await page.goto("/")
     expect(response?.headers()["content-security-policy"]).toContain("frame-ancestors 'none'")
-    await page.getByRole("button", { name: /^How to withdraw/ }).click()
-    await expect(page.locator(".dates")).toContainText("Friday, March 19, 2027")
+    await page.getByRole("button", { name: "Examples", exact: true }).click()
+    await page.getByRole("menuitem", { name: EXAMPLES[2] }).click()
+    await expect(page.locator(".dates")).toContainText("March 19, 2027")
+    await expect(page.locator(".dates")).toContainText("Friday")
     if (generated) {
       await page.getByRole("button", { name: /^Source 1,/ }).first().click()
       await expect(page.getByRole("heading", { name: "Partial answer" })).toBeVisible()
     } else {
-      await expect(page.getByRole("heading", { name: "Sources only" })).toBeVisible()
+      await expect(page.getByRole("heading", { name: "Closest sources" })).toBeVisible()
     }
     await expect(page.locator(".passage", { hasText: "Begins: 3/19/2027" }).first()).toBeVisible()
     expect(violations).toEqual([])
@@ -39,7 +42,7 @@ test("without an answer, the closest passage opens instead of another event's da
   await page.goto("/")
   await page.getByRole("textbox", { name: "Your question" }).fill("How do I appeal a time conflict in Spring 2027?")
   await page.keyboard.press("Enter")
-  await expect(page.getByRole("heading", { name: "Sources only" })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Closest sources" })).toBeVisible()
   await expect(page.locator(".source-trigger").first()).toHaveAttribute("aria-expanded", "true")
   await expect(page.locator(".source-trigger").first()).toContainText("Course Time Conflict")
   await expect(page.locator(".dates")).toHaveCount(0)

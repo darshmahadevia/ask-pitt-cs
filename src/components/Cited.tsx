@@ -9,13 +9,18 @@ type CitedProps = {
   claim: Claim
   sources: Source[]
   className?: string
-  /** What to say in place of the claim's own words. */
+  /** Whether Pitt's words show from the start, under a line that already names the page. */
+  opened?: boolean
+  /** The claim's words, when some of them are set apart, or what to say in place of them. */
   children?: ReactNode
 }
 
-/** A statement and the lit windows after it. Each one opens what Pitt says right under the statement. */
-export function Cited({ claim, sources, className, children }: CitedProps) {
-  const [openIds, setOpenIds] = useState<string[]>([])
+/**
+ * A statement and the lit windows after it. Each one opens what Pitt says, under the statement or, where the
+ * page is wide enough, beside it in the margin.
+ */
+export function Cited({ claim, sources, className, opened, children }: CitedProps) {
+  const [openIds, setOpenIds] = useState<string[]>(opened ? claim.source_ids : [])
   const ref = useRef<HTMLDivElement>(null)
   const id = useId()
   const cited = sources.flatMap((source, index) =>
@@ -30,12 +35,13 @@ export function Cited({ claim, sources, className, children }: CitedProps) {
   }
 
   return (
-    <div ref={ref}>
+    <div ref={ref} className="cited">
       <p className={className}>
         {children ?? keepTogether(claim.text)}
-        {cited.map(({ source, number, panelId, open }) => (
+        {cited.map(({ source, number, panelId, open }, index) => (
           <span className="citation" key={source.id}>
-            {"\u00a0"}
+            {/* The first stays with the last word. The rest may go on to a new line. */}
+            {index === 0 && "\u00a0"}
             <button
               type="button"
               className="marker"
@@ -52,7 +58,7 @@ export function Cited({ claim, sources, className, children }: CitedProps) {
       {cited.map(({ source, panelId, open }) => (
         <Collapsible key={source.id} open={open}>
           <CollapsiblePanel className="evidence-panel" id={panelId}>
-            <Evidence claim={claim.text} source={source} />
+            <Evidence claim={claim.text} source={source} named={opened} />
           </CollapsiblePanel>
         </Collapsible>
       ))}

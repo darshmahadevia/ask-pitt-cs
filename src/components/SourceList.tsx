@@ -6,40 +6,28 @@ import {
   AccordionTrigger,
 } from "@ui-sdk/react/accordion"
 import type { Source } from "../api"
-import { keepTogether, originalLabel, passageText, placeInDocument, provenance } from "../format"
+import { keepTogether, passageText, pdfPage, placeInDocument, provenance, siteOf } from "../format"
 import { ExternalLink } from "./ExternalLink"
 import { ChevronIcon, NewTabIcon } from "./Icons"
 
 type SourceListProps = {
   sources: Source[]
-  openIds: string[]
-  onOpenIdsChange: (ids: string[]) => void
-  /** Shows the start of each closed passage, for when the passages are the answer. */
-  showPreviews: boolean
+  /** The passage to show from the start. */
+  openId?: string
 }
 
-export function SourceList({ sources, openIds, onOpenIdsChange, showPreviews }: SourceListProps) {
+/** Passages to read when there is no written answer. The rest show how they begin. */
+export function SourceList({ sources, openId }: SourceListProps) {
   return (
-    <Accordion className="sources" multiple hiddenUntilFound value={openIds} onValueChange={onOpenIdsChange}>
+    <Accordion className="sources" multiple hiddenUntilFound defaultValue={openId ? [openId] : []}>
       {sources.map((source, index) => (
-        <SourceItem
-          key={source.id}
-          source={source}
-          number={index + 1}
-          showPreview={showPreviews}
-        />
+        <SourceItem key={source.id} source={source} number={index + 1} />
       ))}
     </Accordion>
   )
 }
 
-type SourceItemProps = {
-  source: Source
-  number: number
-  showPreview: boolean
-}
-
-function SourceItem({ source, number, showPreview }: SourceItemProps) {
+function SourceItem({ source, number }: { source: Source; number: number }) {
   const { heading, location } = placeInDocument(source)
 
   return (
@@ -55,26 +43,22 @@ function SourceItem({ source, number, showPreview }: SourceItemProps) {
             <span className="source-title">{location}</span>
           </span>
           <ChevronIcon />
-          {showPreview && (
-            <span className="source-preview" aria-hidden="true">
-              <span>
-                <span>{passageText(source.text)}</span>
-              </span>
+          <span className="source-preview" aria-hidden="true">
+            <span>
+              <span>{passageText(source.text)}</span>
             </span>
-          )}
+          </span>
         </AccordionTrigger>
       </AccordionHeader>
       <AccordionPanel className="source-panel">
         <div className="source-body">
           <p className="passage">{passageText(source.text)}</p>
           <div className="origin">
-            <p className="original">
-              <ExternalLink href={source.url}>
-                {originalLabel(source.url)}
-                <NewTabIcon />
-              </ExternalLink>
-            </p>
-            <p className="provenance">{provenance(source)}</p>
+            <ExternalLink href={source.url} className="origin-link">
+              Open on {siteOf(source.url)}
+              <NewTabIcon />
+            </ExternalLink>
+            <p className="provenance">{[pdfPage(source.url), provenance(source)].filter(Boolean).join(" · ")}</p>
           </div>
           {source.links.length > 0 && (
             <ul className="related-links">

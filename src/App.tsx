@@ -1,13 +1,11 @@
 import { useRef, useState } from "react"
-import { Examples } from "./components/Examples"
-import { ExternalLink } from "./components/ExternalLink"
+import { ExampleMenu } from "./components/Examples"
 import { Help } from "./components/Help"
 import { NewChatIcon } from "./components/Icons"
-import { PittName } from "./components/PittName"
 import { PixelHorizon } from "./components/PixelHorizon"
 import { QuestionForm } from "./components/QuestionForm"
 import { Thread } from "./components/Thread"
-import { FAILURE_MESSAGES, GROQ_DATA_URL, MODE_TITLES } from "./content"
+import { FAILURE_MESSAGES, MODE_TITLES } from "./content"
 import { glide, scrollToTurn } from "./motion"
 import { type Turn, useThread } from "./useThread"
 
@@ -59,7 +57,7 @@ export function App() {
   }
 
   return (
-    <div className="app" data-chatting={chatting || undefined} data-intro={!introduced || undefined}>
+    <div className="app" data-chatting={chatting || undefined}>
       <header className="masthead">
         <div className="page">
           <h1>
@@ -73,7 +71,7 @@ export function App() {
           </h1>
           <p className="tagline">Unofficial student project</p>
           {chatting && (
-            <button type="button" className="new-chat" onClick={startOver}>
+            <button type="button" className="button secondary new-chat" onClick={startOver}>
               <NewChatIcon />
               <span>New chat</span>
             </button>
@@ -83,16 +81,16 @@ export function App() {
       </header>
       <main ref={mainRef} tabIndex={-1}>
         <div className="stage">
-          {!chatting && <PixelHorizon />}
+          {!chatting && <PixelHorizon arriving={!introduced} />}
           {chatting ? (
             <Thread turns={turns} pending={pending} onRetry={retry} onAsk={ask} />
           ) : (
-            <div className="opening">
-              <p className="pitch">
-                <PittName opening={!introduced} /> <span className="rest">CS answers</span>{" "}
-                <span className="rest line">you can check.</span>
-              </p>
-            </div>
+            <p className="pitch">
+              <span>
+                <span className="pitt">Pitt</span> CS answers
+              </span>{" "}
+              <span>you can check.</span>
+            </p>
           )}
           <QuestionForm
             ref={questionRef}
@@ -102,22 +100,12 @@ export function App() {
             pending={pending}
             chatting={chatting}
           />
-          {!chatting && (
-            <>
-              <Examples onAsk={ask} />
-              <p className="privacy">
-                Questions go to <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink> and aren't saved here. Leave
-                out personal details.
-              </p>
-            </>
-          )}
+          {!chatting && <ExampleMenu onAsk={ask} />}
         </div>
       </main>
       {!chatting && (
         <footer>
-          <p>
-            Not affiliated with the University of Pittsburgh. For approvals and exceptions, ask your advisor.
-          </p>
+          <p>For approvals and exceptions, ask your advisor.</p>
         </footer>
       )}
       <p role="status" className="visually-hidden">

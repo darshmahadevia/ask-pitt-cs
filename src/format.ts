@@ -9,10 +9,10 @@ const checkedDate = new Intl.DateTimeFormat("en-US", {
 
 const NO_BREAK_SPACE = "\u00a0"
 
-/** "2026–27 catalog, checked Dec 24, 2026", or "Undated, checked on Dec 24, 2026". */
+/** "2026–27 catalog, checked Dec 24, 2026", or "Checked Dec 24, 2026". */
 export function provenance({ period, checked }: Pick<Source, "period" | "checked">): string {
-  const day = checkedDate.format(new Date(checked))
-  return period ? `${period}, checked ${day}` : `Undated, checked on ${day}`
+  const day = checkedDate.format(new Date(checked)).replaceAll(" ", NO_BREAK_SPACE)
+  return period ? `${period}, checked ${day}` : `Checked ${day}`
 }
 
 /**
@@ -48,18 +48,24 @@ export function passageText(text: string, whole = text): string {
   return whole.startsWith("Event: ") ? text.replaceAll("\n", "\n\n").replaceAll(" | ", "\n") : text
 }
 
-/** Keeps course codes such as "CS 0445", and times such as "5:00 p.m.", on one line. */
+const MONTH_DAY =
+  /\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})\b/g
+
+/** Keeps course codes such as "CS 0445", days such as "March 19" and times such as "5:00 p.m." on one line. */
 export function keepTogether(text: string): string {
   return text
     .replace(/\b([A-Z]{2,8}) (\d{4})\b/g, `$1${NO_BREAK_SPACE}$2`)
+    .replace(MONTH_DAY, `$1${NO_BREAK_SPACE}$2`)
     .replace(/(\d) ([ap]\.?m\b)/gi, `$1${NO_BREAK_SPACE}$2`)
 }
 
-/** Names the destination, including the page when the link opens a PDF at one. */
-export function originalLabel(address: string): string {
-  const url = new URL(address)
-  const host = url.hostname.replace(/^www\./, "")
-  if (!url.pathname.toLowerCase().endsWith(".pdf")) return `Read the original on ${host}`
-  const page = /page=(\d+)/.exec(url.hash)?.[1]
-  return page ? `Open page ${page} of the PDF on ${host}` : `Open the PDF on ${host}`
+/** The site a link opens. */
+export const siteOf = (address: string) => new URL(address).hostname.replace(/^www\./, "")
+
+/** Says when a link opens a PDF, and the page when it opens at one. */
+export function pdfPage(address: string): string | null {
+  const { pathname, hash } = new URL(address)
+  if (!pathname.toLowerCase().endsWith(".pdf")) return null
+  const page = /page=(\d+)/.exec(hash)?.[1]
+  return page ? `PDF page ${page}` : "PDF"
 }

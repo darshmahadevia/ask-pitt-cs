@@ -1,11 +1,11 @@
 import { Button } from "@ui-sdk/react/button"
 import { Field, FieldError, FieldLabel } from "@ui-sdk/react/field"
 import { Textarea } from "@ui-sdk/react/textarea"
-import { type Ref, type RefObject, type SubmitEvent, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { type MouseEvent, type Ref, type RefObject, type SubmitEvent, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { MAX_QUESTION_LENGTH, questionLength } from "../api"
-import { GROQ_DATA_URL, HINTS } from "../content"
-import { ExternalLink } from "./ExternalLink"
-import { SendIcon } from "./Icons"
+import { HINTS } from "../content"
+import { ArrowIcon } from "./Icons"
+import { Window } from "./Window"
 
 const SHOW_COUNT_FROM = 400
 
@@ -50,11 +50,10 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending, cha
 
   return (
     <form ref={formRef} className="ask" onSubmit={handleSubmit} noValidate>
-      {chatting && <div className="ask-fade" />}
       <Field name="question" invalid={problem ? true : undefined}>
         <FieldLabel className="visually-hidden">Your question</FieldLabel>
         <div className="ask-tray">
-          <div className="ask-box">
+          <div className="ask-box" onClick={focusFromEdge}>
             <div className="ask-field">
               <Textarea
                 ref={ref}
@@ -70,13 +69,15 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending, cha
             </div>
             <Button
               type="submit"
-              className="ask-button"
+              className="button primary ask-button"
               aria-label="Ask"
+              data-busy={pending || undefined}
               data-ready={(length > 0 && length <= MAX_QUESTION_LENGTH) || undefined}
               disabled={pending}
               focusableWhenDisabled
             >
-              <SendIcon />
+              <ArrowIcon />
+              {pending && <Window />}
             </Button>
           </div>
           <div className="ask-status">
@@ -85,23 +86,22 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending, cha
                 {problem}
               </FieldError>
             )}
-            {length >= SHOW_COUNT_FROM && (
+            {length >= SHOW_COUNT_FROM && !problem && (
               <p className="ask-count">
                 {length} of {MAX_QUESTION_LENGTH} characters
               </p>
             )}
           </div>
-          {/* The first screen has its own, under the examples. */}
-          {chatting && (
-            <p className="privacy">
-              Each question stands alone and isn't saved. It goes to{" "}
-              <ExternalLink href={GROQ_DATA_URL}>Groq</ExternalLink>, so leave out personal details.
-            </p>
-          )}
         </div>
       </Field>
+      {chatting && <p className="fallible">AI can give wrong answers</p>}
     </form>
   )
+}
+
+/** The card looks like one big field, so a press anywhere on it starts the question. */
+function focusFromEdge({ target, currentTarget }: MouseEvent<HTMLElement>) {
+  if (target === currentTarget) currentTarget.querySelector("textarea")?.focus()
 }
 
 /** Tells the page how much of the thread the box covers, for scrolling and for room under an answer. */

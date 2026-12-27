@@ -13,7 +13,7 @@ type CourseRequirementProps = {
 
 /** The model may treat a course the student didn't mention as one they haven't taken. */
 const OwnRecord = () => (
-  <p className="note">This app only knows what you typed. A course you didn't mention may already count.</p>
+  <p className="note">A course you didn't mention may already count.</p>
 )
 
 /** A published prerequisite as a checklist, or in Pitt's own words when it can't be read for certain. */
@@ -23,10 +23,10 @@ export function CourseRequirement({ course, rule, sourceId, sources }: CourseReq
   if (!parsed) {
     return (
       <>
-        <Cited claim={claim} sources={sources}>
+        <Cited className="rule-intro" claim={claim} sources={sources}>
           SCI lists this rule for {keepTogether(course)}.
         </Cited>
-        <blockquote className="facts quoted-rule">{keepTogether(rule)}</blockquote>
+        <blockquote className="quoted-rule">{keepTogether(rule)}</blockquote>
         <OwnRecord />
       </>
     )
@@ -38,12 +38,12 @@ export function CourseRequirement({ course, rule, sourceId, sources }: CourseReq
   const rows = single ? [requirement] : requirement.of
   return (
     <>
-      <Cited claim={claim} sources={sources}>
+      <Cited className="rule-intro" claim={claim} sources={sources}>
         SCI lists {single ? "this" : either ? "any one of these" : "all of these"} as required for{" "}
         {keepTogether(course)}.
       </Cited>
-      <div className="facts">
-        <ul className="requirements">
+      <div className="rule">
+        <ul className="requirements" data-join={single ? undefined : requirement.join}>
           {rows.map((row, index) => (
             <li key={index}>
               <Courses requirement={row} />

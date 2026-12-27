@@ -1,9 +1,9 @@
 import { expect, test } from "vitest"
-import { calmTitle, keepTogether, originalLabel, passageText, placeInDocument, provenance } from "./format"
+import { calmTitle, keepTogether, passageText, pdfPage, placeInDocument, provenance, siteOf } from "./format"
 
-test("provenance states the period, or says the page is undated", () => {
-  expect(provenance({ period: "Spring 2027", checked: "2026-12-01" })).toBe("Spring 2027, checked Dec 1, 2026")
-  expect(provenance({ period: null, checked: "2026-12-01" })).toBe("Undated, checked on Dec 1, 2026")
+test("provenance states the period when the page has one", () => {
+  expect(provenance({ period: "Spring 2027", checked: "2026-12-01" })).toBe("Spring 2027, checked Dec\u00a01,\u00a02026")
+  expect(provenance({ period: null, checked: "2026-12-01" })).toBe("Checked Dec\u00a01,\u00a02026")
 })
 
 test("the closest heading leads and its parents join the document title", () => {
@@ -30,6 +30,10 @@ test("only calendar rows are split into lines", () => {
   expect(passageText("Choose A | B.")).toBe("Choose A | B.")
 })
 
+test("a day stays with its month, and a year may wrap", () => {
+  expect(keepTogether("Due March 19, 2027, not in March 2028.")).toBe("Due March\u00a019, 2027, not in March 2028.")
+})
+
 test("course codes stay on one line", () => {
   expect(keepTogether("Take CS 0445 or MATH 0480 in Fall 2026.")).toBe(
     "Take CS\u00a00445 or MATH\u00a00480 in Fall 2026.",
@@ -37,11 +41,12 @@ test("course codes stay on one line", () => {
 })
 
 test.each([
-  ["https://www.sci.pitt.edu/advising", "Read the original on sci.pitt.edu"],
-  ["https://www.registrar.pitt.edu/Calendar.pdf#page=5", "Open page 5 of the PDF on registrar.pitt.edu"],
-  ["https://www.registrar.pitt.edu/Calendar.pdf", "Open the PDF on registrar.pitt.edu"],
-])("labels %s by destination", (url, label) => {
-  expect(originalLabel(url)).toBe(label)
+  ["https://www.sci.pitt.edu/advising", "sci.pitt.edu", null],
+  ["https://www.registrar.pitt.edu/Calendar.pdf#page=5", "registrar.pitt.edu", "PDF page 5"],
+  ["https://www.registrar.pitt.edu/Calendar.pdf", "registrar.pitt.edu", "PDF"],
+])("%s names its site, and its page in a PDF", (url, site, page) => {
+  expect(siteOf(url)).toBe(site)
+  expect(pdfPage(url)).toBe(page)
 })
 
 test("a course listing is headed by its full name, without shouting", () => {

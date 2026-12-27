@@ -1,5 +1,6 @@
 import type { Answer, Claim, Source, SourceLink } from "./api"
 import { ADVISING_URL, MODE_TITLES } from "./content"
+import type { Span } from "./evidence"
 import { placeInDocument } from "./format"
 
 /** Shorter openings, such as "Yes.", stay with the sentence they introduce. */
@@ -31,6 +32,57 @@ function sentences(text: string): string[] {
     found.push(sentence)
   }
   return found
+}
+
+/** A "Yes." or "No." that stands alone at the start of an answer, and the words after it. */
+export function splitVerdict(text: string): [verdict: string | null, rest: string] {
+  const verdict = /^(?:Yes|No)\.(?=\s+\S)/.exec(text)?.[0]
+  return verdict ? [verdict, text.slice(verdict.length).trimStart()] : [null, text]
+}
+
+/** Something to do starts with what to do: "Complete the form." */
+const INSTRUCTION =
+  /^(?:(?:First|Next|Then|Finally|Also),? )?(?:apply|ask|attach|book|bring|call|check|choose|click|complete|contact|download|email|enroll|fill|find|get|go|log|make|meet|open|pick|print|register|request|return|schedule|select|send|sign|submit|talk|turn|upload|use|visit|wait|withdraw|write)\b(?! (?:is|are|was|were|has|must|may|can|will)\b)/i
+
+export type PointGroup = { steps: boolean; points: Claim[] }
+
+/** Two or more instructions in a row are steps to follow. Everything else is a point to know. */
+export function groupPoints(points: Claim[]): PointGroup[] {
+  const groups: PointGroup[] = []
+  for (const point of points) {
+    const steps = INSTRUCTION.test(point.text)
+    const last = groups.at(-1)
+    if (last?.steps === steps) last.points.push(point)
+    else groups.push({ steps, points: [point] })
+  }
+  return groups.reduce<PointGroup[]>((merged, { steps, points: own }) => {
+    const [certain, last] = [steps && own.length > 1, merged.at(-1)]
+    if (last && !certain && !last.steps) last.points.push(...own)
+    else merged.push({ steps: certain, points: own })
+    return merged
+  }, [])
+}
+
+const CONDITION = /^(?:If|When|After|Before|During|For|Until|Once|Unless)\b[^,.;:]{4,110}(?=,\s)/
+/** "If you are a junior, a senior, or …" has no clear end. */
+const LISTED = /^,[^,]*, (?:or|and)\b/
+const MONTH = "(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+const HARD_FACT = new RegExp(
+  [
+    `\\b${MONTH} \\d{1,2}(?!\\d)(?:, \\d{4})?`,
+    String.raw`\b\d{1,2}(?::\d{2})?\s[ap]\.?m\b\.?`,
+    String.raw`\$\d[\d,]*(?:\.\d+)?`,
+    String.raw`\b\d+(?:\.\d+)?(?:(?:-| to )\d+)?(?:%| (?:credits?|units?|hours?|days?|weeks?|months?|years?)\b)`,
+    String.raw`\bGPA (?:of |below |above |greater than )?\d\.\d+`,
+  ].join("|"),
+  "g",
+)
+
+/** What the eye should catch in a supporting point: the case it is about, or else its dates and amounts. */
+export function keyPhrases(text: string): Span[] {
+  const condition = CONDITION.exec(text)?.[0]
+  if (condition && !LISTED.test(text.slice(condition.length))) return [{ start: 0, end: condition.length }]
+  return [...text.matchAll(HARD_FACT)].map((fact) => ({ start: fact.index, end: fact.index + fact[0].length }))
 }
 
 /** A course, or courses joined by "and" or "or". */
@@ -176,10 +228,50 @@ export function mentionedEvents(claims: Claim[], sources: Source[]): CalendarEve
   })
 }
 
-/** Whether a text gives a date with its own year, or with none. */
-function mentions(text: string, date: Date): boolean {
-  const years = [...text.matchAll(written(date))].map(([, year]) => year)
-  return years.some((year) => !year || Number(year) % 100 === date.getUTCFullYear() % 100)
+/** Where a text gives a date with its own year, or with none. */
+function placesOf(text: string, date: Date): Span[] {
+  return [...text.matchAll(written(date))]
+    .filter(([, year]) => isYearOf(year, date))
+    .map((match) => ({ start: match.index, end: match.index + match[0].length }))
+}
+
+const mentions = (text: string, date: Date) => placesOf(text, date).length > 0
+const isYearOf = (year: string | undefined, date: Date) => !year || Number(year) % 100 === date.getUTCFullYear() % 100
+
+/** The words that give an event's dates, and which of its dates they give. */
+export type DatePhrase = Span & { gives: ("begins" | "ends")[] }
+
+/** Where a sentence gives an event's dates: together, as in "November 22 to 29, 2026", or each on its own. */
+export function datePhrases(text: string, { begins, ends }: CalendarEvent): DatePhrase[] {
+  if (+begins === +ends) return placesOf(text, begins).map((place) => ({ ...place, gives: ["begins", "ends"] }))
+  const lastDay = `${ends.getUTCDate()}(?!\\d)(?:,? (\\d{4})\\b)?`
+  const range = new RegExp(
+    `${written(begins).source}\\s*(?:to|through|until|and|[–—-])\\s*(?:${written(ends).source}|${lastDay})`,
+    "gi",
+  )
+  const together = [...text.matchAll(range)]
+  if (together.length > 0) {
+    // The same days in another year are another event.
+    return together
+      .filter(([, first, second, third]) => isYearOf(first, begins) && isYearOf(second ?? third, ends))
+      .map((match) => ({ start: match.index, end: match.index + match[0].length, gives: ["begins", "ends"] }))
+  }
+  return [
+    ...placesOf(text, begins).map((place): DatePhrase => ({ ...place, gives: ["begins"] })),
+    ...placesOf(text, ends).map((place): DatePhrase => ({ ...place, gives: ["ends"] })),
+  ].sort((a, b) => a.start - b.start)
+}
+
+/** Gives each event to the first sentence that says when it is, so no date has to be said twice. */
+export function eventsBySentence(sentences: Claim[], events: CalendarEvent[]): Map<Claim, CalendarEvent[]> {
+  const owners = new Map<Claim, CalendarEvent[]>()
+  for (const event of events) {
+    const owner = sentences.find(
+      ({ text, source_ids }) => source_ids.includes(event.sourceId) && datePhrases(text, event).length > 0,
+    )
+    if (owner) owners.set(owner, [...(owners.get(owner) ?? []), event])
+  }
+  return owners
 }
 
 /**
@@ -209,14 +301,18 @@ export function datedSource(question: string, sources: Source[]): Source | undef
 }
 
 const MOST_LINKS = 2
-const SOMETHING_TO_DO = /\b(form|forms|schedule|request|declaration|appointment|handshake)\b/i
+const TO_DO = /\b(form|request|declaration|appointment|handshake|schedule an?)\b/i
+const PAGE_OF_FORMS = /\bforms\b/i
 
-/** Where the cited pages send a student next, with anything to fill in or book first. */
+/**
+ * What a student fills in, books or opens next, from the cited pages. A page that only lists forms is left out
+ * once the form itself is known, and pages to read are left to the sources.
+ */
 export function usefulLinks(sources: Source[]): SourceLink[] {
   const unique = new Map(sources.flatMap((source) => source.links).map((link) => [link.url, link]))
   const links = [...unique.values()]
-  const isAction = (link: SourceLink) => SOMETHING_TO_DO.test(link.label)
-  return [...links.filter(isAction), ...links.filter((link) => !isAction(link))].slice(0, MOST_LINKS)
+  const toDo = links.filter(({ label }) => TO_DO.test(label))
+  return (toDo.length > 0 ? toDo : links.filter(({ label }) => PAGE_OF_FORMS.test(label))).slice(0, MOST_LINKS)
 }
 
 /** The answer as plain text, with a link for each source, for an email or a note to an advisor. */

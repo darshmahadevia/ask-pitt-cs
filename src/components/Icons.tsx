@@ -8,9 +8,9 @@ function Icon({ className = "icon", children }: { className?: string; children: 
   )
 }
 
-export const SendIcon = () => (
-  <Icon>
-    <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />
+export const ArrowIcon = () => (
+  <Icon className="icon arrow">
+    <path d="M3 8h9.5M8.75 4 12.75 8l-4 4" />
   </Icon>
 )
 

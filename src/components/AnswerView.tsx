@@ -1,6 +1,6 @@
-import { memo, useState } from "react"
+import { memo } from "react"
 import type { Answer } from "../api"
-import { ADVISING_URL, MODE_TITLES, sourcesOnlyNote } from "../content"
+import { ADVISING_URL, MODE_TITLES, MODE_WINDOWS, sourcesOnlyNote } from "../content"
 import { calendarEvents, datedSource, plainText, usefulLinks } from "../structure"
 import { CopyButton } from "./CopyButton"
 import { ExternalLink } from "./ExternalLink"
@@ -9,6 +9,7 @@ import { KeyDates } from "./KeyDates"
 import { Positions } from "./Positions"
 import { ResultSection } from "./ResultSection"
 import { SourceList } from "./SourceList"
+import { Sources } from "./Sources"
 import { UsefulLinks } from "./UsefulLinks"
 
 type AnswerViewProps = {
@@ -19,73 +20,52 @@ type AnswerViewProps = {
 /** Every answer keeps one order: what Pitt says, what to watch for, where to go next, then the evidence. */
 export const AnswerView = memo(function AnswerView({ question, answer }: AnswerViewProps) {
   const { mode, claims, sources, reason } = answer
-  const [openIds, setOpenIds] = useState(() => initiallyOpen(question, answer))
 
   if (mode === "no_match") {
     const pages = sources.map(({ section, title, url }) => ({ label: `${section}, ${title}`, url }))
     const links = [...pages, ...usefulLinks(sources), { label: "SCI advising", url: ADVISING_URL }]
       .filter(({ url }, index, all) => all.findIndex((link) => link.url === url) === index)
     return (
-      <ResultSection title={MODE_TITLES[mode]}>
+      <ResultSection title={MODE_TITLES[mode]} hideTitle>
         <p className="lead">The Pitt pages collected here don't answer this.</p>
-        <p className="note">Try naming a course, term or policy, or ask Pitt directly.</p>
+        <p className="note">Try naming a course, term or policy.</p>
         <UsefulLinks links={links} />
       </ResultSection>
     )
   }
 
-  const sourceList = (
-    <SourceList
-      sources={sources}
-      openIds={openIds}
-      onOpenIdsChange={setOpenIds}
-      showPreviews={mode === "sources"}
-    />
-  )
-
   if (mode === "sources") {
     const dated = datedSource(question, sources)
     const events = dated ? calendarEvents(dated) : []
     return (
-      <ResultSection title={MODE_TITLES[mode]}>
+      <ResultSection title={MODE_TITLES[mode]} windows={MODE_WINDOWS[mode]}>
         <p className="note">{sourcesOnlyNote(reason)}</p>
-        {events.length === 1 && reason !== "insufficient" && <KeyDates events={events} />}
-        {sourceList}
+        {events.length === 1 && reason !== "insufficient" && <KeyDates events={events} sources={sources} />}
+        <SourceList sources={sources} openId={(dated ?? sources[0])?.id} />
       </ResultSection>
     )
   }
 
+  const links = usefulLinks(sources)
   const Body = mode === "conflict" ? Positions : Findings
   return (
-    <>
-      <ResultSection title={MODE_TITLES[mode]} hideTitle={mode === "answer"}>
-        <Body claims={claims} sources={sources} />
-        {mode === "partial" && (
-          <p className="note">
-            Pitt's pages settle only part of this. Add a detail to your question, or confirm the rest with{" "}
-            <ExternalLink href={ADVISING_URL}>SCI advising</ExternalLink>.
-          </p>
-        )}
-        {mode === "conflict" && (
-          <p className="note">
-            Compare the passages below, then confirm with{" "}
-            <ExternalLink href={ADVISING_URL}>SCI advising</ExternalLink> before you rely on either.
-          </p>
-        )}
-        <UsefulLinks links={usefulLinks(sources)} />
-        <div className="answer-foot">
-          <p>AI-written. Check the sources before you rely on it.</p>
-          <CopyButton text={plainText(question, answer)} />
-        </div>
-      </ResultSection>
-      <ResultSection title="Sources">{sourceList}</ResultSection>
-    </>
+    <ResultSection title={MODE_TITLES[mode]} windows={MODE_WINDOWS[mode]} hideTitle={mode === "answer"}>
+      <Body claims={claims} sources={sources} />
+      {mode === "partial" && (
+        <p className="note caveat">
+          Confirm the rest with{" "}
+          <ExternalLink href={ADVISING_URL}>SCI advising</ExternalLink>.
+        </p>
+      )}
+      {mode === "conflict" && (
+        <p className="note caveat">
+          Confirm with <ExternalLink href={ADVISING_URL}>SCI advising</ExternalLink> before you rely on either.
+        </p>
+      )}
+      <UsefulLinks links={links} />
+      <Sources sources={sources} shown={links}>
+        <CopyButton text={plainText(question, answer)} />
+      </Sources>
+    </ResultSection>
   )
 })
-
-/** Passages open by themselves only when reading them is the answer. */
-function initiallyOpen(question: string, { mode, claims, sources }: Answer): string[] {
-  if (mode === "sources") return [datedSource(question, sources) ?? sources[0]].flatMap((source) => source?.id ?? [])
-  if (mode === "conflict") return [...new Set(claims.flatMap((claim) => claim.source_ids))]
-  return []
-}
