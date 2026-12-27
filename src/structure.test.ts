@@ -4,6 +4,8 @@ import type { Source } from "./api"
 import { citedCourseRules, datedSource, mentionedEvents, parseCourseRule, plainText, type Requirement, splitClaims, usefulLinks } from "./structure"
 
 const listings: Source[] = JSON.parse(readFileSync("data/courses.json", "utf8"))
+const policies: Source[] = JSON.parse(readFileSync("data/policies.json", "utf8"))
+const stored = (id: string) => [...listings, ...policies].find((page) => page.id === id)!
 
 const source = (fields: Partial<Source>): Source => ({
   id: "one",
@@ -39,6 +41,7 @@ test.each([
   "Submit it by 5:00 p.m. Eastern Time.",
   "You need a grade of C. MATH 0480 also counts.",
   "Contact Prof. Smith or Dr. Jones for help.",
+  "It takes approx. Five days, etc. Spring is busier.",
 ])("%s stays whole", (text) => {
   expect(splitClaims([claim(text)])).toHaveLength(1)
 })
@@ -98,6 +101,7 @@ test("a course rule shows however the answer words it, once for each course", ()
     citedCourseRules(claims, [first, second]).map(({ course }) => course)
   expect(courses(claim("You need CS 0441 first.", "one"))).toEqual(["CS 1502"])
   expect(courses(claim("CS 1502 is three credits.", "one"), claim("Take CS 0441 before it.", "one"))).toEqual(["CS 1502"])
+  expect(courses(claim("You need a C in CS 441 or CS 406.", "one"))).toEqual(["CS 1502"])
   expect(courses(claim("Both courses have prerequisites.", "one", "two"))).toEqual(["CS 1502", "CS 1555"])
 })
 
@@ -116,21 +120,24 @@ test("only calendar dates the answer mentions stand out", () => {
   expect(mentionedEvents([claim("It is January 11.", "other")], [calendar])).toEqual([])
 })
 
-test.each(["Mar. 19, 2027", "3/19/2027", "19 March 2027", "March 19"])("%s finds its calendar row", (date) => {
+test.each(["Mar. 19, 2027", "3/19/2027", "19 March 2027", "March 19", "03/19/27", "2027-03-19", "19th of March 2027"])("%s finds its calendar row", (date) => {
   const text = "Event: Withdrawal | Begins: 3/19/2027 Friday | Ends: 3/19/2027 Friday | Campus: All Campuses"
   expect(mentionedEvents([claim(`Submit by ${date}.`, "one")], [source({ text })])).toHaveLength(1)
-  expect(mentionedEvents([claim("Submit by 3/19/2026 or 13/19.", "one")], [source({ text })])).toEqual([])
+  const wrong = claim("Submit by 3/19/2026, 3/19/26, March 19th, 2026 or 13/19.", "one")
+  expect(mentionedEvents([wrong], [source({ text })])).toEqual([])
 })
 
-test("without an answer, only the calendar row a question is about stands out", () => {
-  const withdrawal = source({
-    period: "Spring 2027",
-    text: "Event: Deadline for Students to Submit Monitored Withdrawal Forms | Begins: 3/19/2027 Friday | Ends: 3/19/2027 Friday | Campus: All Campuses",
-  })
-  const sources = [source({ id: "form" }), withdrawal]
-  expect(datedSource("How do I withdraw in Spring 2027?", sources)).toBe(withdrawal)
-  expect(datedSource("When is my withdrawal deadline?", sources)).toBeUndefined()
-  expect(datedSource("When is the deadline for students to submit a graduation application in Spring 2027?", sources)).toBeUndefined()
+test.each([
+  ["When and how do I withdraw from a class in Spring 2027?", "calendar-spring-2027-monitored-withdrawal", true],
+  ["When is the final exam conflict form due in Spring 2027?", "calendar-spring-2027-exam-conflict", true],
+  // No term, another process, or a deadline the calendar row isn't about.
+  ["When is my withdrawal deadline?", "calendar-spring-2027-monitored-withdrawal", false],
+  ["When is the Spring 2027 deadline to withdraw from all classes?", "calendar-spring-2027-monitored-withdrawal", false],
+  ["How do I withdraw from the term in Spring 2027?", "calendar-spring-2027-monitored-withdrawal", false],
+  ["When do I submit a graduation application in Spring 2027?", "calendar-spring-2027-monitored-withdrawal", false],
+  ["How do I appeal a time conflict in Spring 2027?", "calendar-spring-2027-exam-conflict", false],
+])("without an answer, a date stands out only for its own event: %s", (question, id, shown) => {
+  expect(datedSource(question, [source({}), stored(id)])?.id).toBe(shown ? id : undefined)
 })
 
 test("useful links lead with something to do and never repeat", () => {

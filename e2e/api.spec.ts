@@ -31,3 +31,17 @@ for (const generated of [false, true]) {
     expect(violations).toEqual([])
   })
 }
+
+test("without an answer, the closest passage opens instead of another event's date", async ({ page }) => {
+  await page.route("**/api/ask", (route) => {
+    const body = execFileSync(python, ["-m", "e2e.api_fixture"], { input: route.request().postData()! })
+    return route.fulfill({ contentType: "application/json", body })
+  })
+  await page.goto("/")
+  await page.getByRole("textbox", { name: "Your question" }).fill("How do I appeal a time conflict in Spring 2027?")
+  await page.keyboard.press("Enter")
+  await expect(page.getByRole("heading", { name: "Sources only" })).toBeVisible()
+  await expect(page.locator(".source-trigger").first()).toHaveAttribute("aria-expanded", "true")
+  await expect(page.locator(".source-trigger").first()).toContainText("Course Time Conflict")
+  await expect(page.locator(".dates")).toHaveCount(0)
+})

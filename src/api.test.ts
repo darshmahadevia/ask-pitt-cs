@@ -56,7 +56,7 @@ test("tells a timeout, a lost connection and a broken reply apart", async () => 
 })
 
 test.each([
-  ["a claim citing a missing source", { ...answer, sources: [] }],
+  ["a claim citing a missing source", { ...answer, claims: [{ text: "Yes", source_ids: ["b"] }] }],
   ["an unknown mode", { ...answer, mode: "guess" }],
   ["a script link", { ...answer, sources: [{ ...source, url: "javascript:alert(1)" }] }],
   ["missing claims", { ...answer, claims: undefined }],

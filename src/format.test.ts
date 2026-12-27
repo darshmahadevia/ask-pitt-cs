@@ -15,6 +15,11 @@ test("the closest heading leads and its parents join the document title", () => 
     heading: "Capstone Course",
     location: "CS major › Required Courses",
   })
+  // Only a course listing repeats its section in its title.
+  expect(placeInDocument({ title: "Technology Help Desk (Pitt Digital)", section: "Technology Help Desk" })).toEqual({
+    heading: "Technology Help Desk",
+    location: "Technology Help Desk (Pitt Digital)",
+  })
   expect(placeInDocument({ title: "Student Success", section: "CS Peer Tutoring" })).toEqual({
     heading: "CS Peer Tutoring",
     location: "Student Success",

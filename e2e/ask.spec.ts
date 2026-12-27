@@ -299,7 +299,8 @@ test("a missing question is forgotten once an example is asked", async ({ page }
   await expect(page.getByText("Type a question first.")).toBeVisible()
   await examples(page).first().click()
   await expect(answerHeadings(page)).toBeAttached()
-  await expect(page.getByText("Type a question first.")).toHaveCount(0)
+  // The library's hidden announcement of the same words may stay a little longer.
+  await expect(page.locator(".ask-problem")).toHaveCount(0)
 })
 
 test("starting over keeps focus on the page", async ({ page }) => {

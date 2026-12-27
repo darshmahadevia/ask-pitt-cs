@@ -14,7 +14,7 @@ export function splitClaims(claims: Claim[]): Claim[] {
 }
 
 function sentences(text: string): string[] {
-  const pieces = text.trim().split(/([\p{Ll}\p{N})”]{2}(?:[!?]|(?<!\b(?:Prof|Dept|Mrs))\.))\s+(?=\p{Lu})/u)
+  const pieces = text.trim().split(/([\p{Ll}\p{N})”]{2}(?:[!?]|(?<!\b(?:[Pp]rof|Dept|Mrs|approx|etc|vs))\.))\s+(?=\p{Lu})/u)
   const found: string[] = []
   let opening = ""
   // The split alternates between the body of a sentence and the few characters that end it.
@@ -105,6 +105,10 @@ function parseRequirement(text: string): Requirement | null {
   return position === tokens.length ? requirement : null
 }
 
+/** "CS 441" and "CS 0441" are both 0441. */
+const courseNumbers = (text: string) =>
+  (text.match(/\b\d{4}\b|(?<=[A-Z]{2}[ -]?)\d{3}\b/g) ?? []).map((number) => number.padStart(4, "0"))
+
 export type PublishedRule = { course: string; rule: string; sourceId: string }
 
 /** The rule of each cited listing whose requirements the answer talks about, by keyword or by course. */
@@ -113,12 +117,12 @@ export function citedCourseRules(claims: Claim[], sources: Source[]): PublishedR
     const course = /^[A-Z]{2,8} \d{4}\b/.exec(title)?.[0]
     const rule = /^Course Requirements:[ \t]*(.+)$/m.exec(text)?.[1]
     if (!course || !rule) return []
-    const listed = rule.match(/\d{4}/g) ?? []
+    const listed = courseNumbers(rule)
     const explained = claims.some(
       (claim) =>
         claim.source_ids.includes(id) &&
         (/\b(?:prereq|coreq|eligib|requirement|requires|enrollment)/i.test(claim.text) ||
-          listed.some((number) => claim.text.includes(number))),
+          courseNumbers(claim.text).some((number) => listed.includes(number))),
     )
     return explained ? [{ course, rule, sourceId: id }] : []
   })
@@ -131,13 +135,18 @@ const EVENT =
 
 const monthName = new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" })
 
-/** "March 19, 2027", "Mar. 19", "19 March 2027" or "3/19/2027", capturing any year. */
+/** "March 19, 2027", "Mar. 19", "19th of March 2027", "03/19/27" or "2027-03-19", capturing any year. */
 function written(date: Date): RegExp {
   const name = monthName.format(date)
-  const month = `(?:${name}|${name.slice(0, 3)}\\.?)`
-  const day = date.getUTCDate()
-  const forms = `${month} ${day}|${day} ${month}|${date.getUTCMonth() + 1}/${day}`
-  return new RegExp(`(?<![\\d/])(?:${forms})(?!\\d)(?:(?:,? |/)(\\d{4})\\b)?`, "gi")
+  const month = `(?:${name}|${name.slice(0, 3)}\\.?${name === "September" ? "|Sept\\.?" : ""})`
+  const day = `${date.getUTCDate()}(?:st|nd|rd|th)?`
+  const forms = [
+    `${month} ${day}`,
+    `${day} (?:of )?${month}`,
+    `0?${date.getUTCMonth() + 1}/0?${date.getUTCDate()}`,
+    date.toISOString().slice(0, 10),
+  ].join("|")
+  return new RegExp(`(?<![\\d/])(?:${forms})(?!\\d)(?:(?:,? |/)(\\d{4}|(?<=/)\\d\\d)\\b)?`, "gi")
 }
 
 /** The rows of Pitt's academic calendar that a passage holds. */
@@ -160,7 +169,7 @@ export function mentionedEvents(claims: Claim[], sources: Source[]): CalendarEve
     const events = calendarEvents(source)
     return events.filter(({ begins, ends }) =>
       [begins, ends].some((date) => {
-        if (![...said.matchAll(written(date))].some(([, year]) => !year || Number(year) === date.getUTCFullYear())) {
+        if (![...said.matchAll(written(date))].some(([, year]) => !year || Number(year) % 100 === date.getUTCFullYear() % 100)) {
           return false
         }
         // Multiple calendar rows may share a date. Don't pick an unrelated one.
@@ -170,21 +179,30 @@ export function mentionedEvents(claims: Claim[], sources: Source[]): CalendarEve
   })
 }
 
-/** The start of each telling word, so "withdraw" meets "Withdrawal" but not another deadline. */
-const topics = (text: string) =>
-  new Set(text.toLowerCase().match(/\b(?!deadline|student|submi)[a-z]{7,}/g)?.map((word) => word.slice(0, 6)))
+/**
+ * The deadlines that can stand out without a written answer, and the questions each one settles.
+ * Other events are left to the passages, because a date for the wrong event is worse than none.
+ */
+const DEADLINES: { event: RegExp; asked: RegExp; not: RegExp }[] = [
+  {
+    event: /monitored withdrawal/i,
+    asked: /\bwithdr[ae]w/i,
+    // Leaving every class is a resignation, which has its own rules.
+    not: /\b(?:all|every|everything|entire|completely)\b|\bfrom (?:the |this |my )?(?:term|semester|school|pitt|university)\b/i,
+  },
+  // "Time conflict" is about overlapping classes.
+  { event: /final exam conflict/i, asked: /\b(?:exam|final)s?\b.*\bconflict|\bconflict.*\b(?:exam|final)s?\b/i, not: /\btime\b/i },
+]
 
-/** The calendar passage for the event and term a question names, when it is one of the two closest matches. */
+/** The calendar passage for the deadline and term a question names, when it is one of the two closest matches. */
 export function datedSource(question: string, sources: Source[]): Source | undefined {
-  const asked = topics(question)
-  return sources.slice(0, 2).find((source) => {
-    const names = calendarEvents(source).map(({ name }) => name)
-    return (
+  const asked = DEADLINES.filter((deadline) => deadline.asked.test(question) && !deadline.not.test(question))
+  return sources.slice(0, 2).find(
+    (source) =>
       source.period &&
       question.toLowerCase().includes(source.period.toLowerCase()) &&
-      [...topics(names.join(" "))].some((topic) => asked.has(topic))
-    )
-  })
+      calendarEvents(source).some(({ name }) => asked.some(({ event }) => event.test(name))),
+  )
 }
 
 const MOST_LINKS = 2

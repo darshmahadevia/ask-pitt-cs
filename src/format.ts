@@ -24,7 +24,7 @@ export function placeInDocument({ title, section }: Pick<Source, "title" | "sect
   const parents = section.split(" › ")
   const heading = parents.pop() ?? section
   // A course listing is titled by its course, and filed under the course code again.
-  if (title.startsWith(`${heading} `)) return { heading: calmTitle(title), location: parents.join(" › ") }
+  if (/^[A-Z]{2,8} \d{4}$/.test(heading) && title.startsWith(`${heading} `)) return { heading: calmTitle(title), location: parents.join(" › ") }
   return { heading, location: [title, ...parents].join(" › ") }
 }
 
