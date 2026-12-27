@@ -6,7 +6,8 @@ from contextlib import suppress
 from datetime import date
 
 from .dates import TERM, expand_terms
-from .search import COURSE, STOP, UNITS, repeat_subjects, vocabulary
+from .search import COURSE, repeat_subjects, vocabulary
+from .text import STOP, UNITS, plain
 
 MONTHS = {m.lower(): i for i, month in enumerate(month_name) if i for m in (month, month[:3])}
 MONTHS["sept"] = 9
@@ -16,7 +17,7 @@ DAY = r"\d{1,2}(?:st|nd|rd|th)?"
 YEAR = r"(?:,?\s+((?:19|20)\d\d))?"
 DATE = re.compile(rf"\b(?:({MONTH})\s+({DAY})|({DAY})\s+(?:of\s+)?({MONTH})){YEAR}\b", re.I)
 DATE_RANGE = re.compile(
-    rf"\b({MONTH}\s+)({DAY})(\s*(?:-|to|through|until)\s*)({DAY}){YEAR}\b(?!:|\s*[ap]\.?m\b|[ -]+{UNITS}\b)",
+    rf"\b({MONTH}\s+)({DAY})(\s*(?:-|to|through|until)\s*)({DAY})\b{YEAR}\b(?!:|\s*[ap]\.?m\b|[ -]+{UNITS}\b)",
     re.I,
 )
 LONE_MONTH = re.compile(rf"\b(?!(?<![a-z,] )May\b|(?-i:may|mar|march)\b)({MONTH})", re.I)
@@ -26,18 +27,40 @@ TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
 VALUES = {word: n for n, word in enumerate(ONES)} | {w: 20 + 10 * n for n, w in enumerate(TENS)}
 SMALL = rf"(?:(?:{'|'.join(TENS)})(?:[ -](?:{'|'.join(ONES[1:10])}))?|{'|'.join(ONES)})"
 NUMBER_WORDS = re.compile(rf"\b(?:(?:{SMALL}|a) hundred(?:(?: and)? {SMALL})?|{SMALL})\b", re.I)
-# "120 passing credits" and "three total attempts" are still counts of credits and attempts.
-QUANTITY = re.compile(
-    r"\b(\d+(?:\.\d+)?)(?:\+| or (?:more|fewer))?"
-    rf"(?:[ -]+(?!(?:{'|'.join(STOP)}|per|each|every)\b)[a-z][a-z-]*){{0,2}}?[ -]+({UNITS})\b",
+# "One" is often a pronoun, so it only counts before a unit, as in "one more course".
+ONE_UNIT = re.compile(
+    rf"(?: or (?:more|fewer))?(?:[ -]+(?:academic|additional|calendar|cross|extra|full|more|registration|single|total))*[ -]+{UNITS}\b",
     re.I,
 )
-SAME_UNIT = {"unit": "credit", "classe": "course", "clas": "course", "elective": "course"}
-SAME_UNIT["semester"] = "term"
+# Each kind of number stands only for itself: 25 hours isn't $25, and three credits aren't three courses.
+MONEY = re.compile(r"\$ ?(\d[\d,]*(?:\.\d+)?)|\b(\d+(?:\.\d+)?)(?= dollars\b)", re.I)
+PERCENT = re.compile(r"\b(\d+(?:\.\d+)?)(?:%| percent\b)", re.I)
+# Pitt writes GPAs and grade points as decimals. Models also write "a GPA of 3" and "3 points".
+GPA = re.compile(
+    r"\b(\d+\.\d+)\b(?![ -](?:credit|unit|hour)s?\b)"
+    r"|\b(\d)(?=(?: or (?:above|better|higher))?(?: (?:cumulative|minimum|overall|semester|term))? GPA\b"
+    r"| (?:grade |quality )?points?\b)"
+    r"|(?<=\bGPA )(?:(?:of|is|at|least|above|below|over|under) )*(\d)\b(?!\.\d)",
+    re.I,
+)
+# "120 passing credits" and "three total attempts" are still counts of credits and attempts.
+QUANTITY = re.compile(
+    r"\b(?!20\d\d\b)(\d+(?:\.\d+)?)(?:\+| or (?:more|fewer))?"
+    rf"(?:[ -]+(?!(?:{'|'.join(STOP)}|per|each|every)\b)[a-z]+){{0,3}}?"
+    rf"[ -]+(?<!full.)(?<!part.)({UNITS})\b",
+    re.I,
+)
+SAME_UNIT = {"unit": "credit", "course": "class", "elective": "class", "term": "semester"}
+# Taking a course three times is three attempts, but only two repeats.
+SAME_UNIT["time"] = "attempt"
+REPEATS = re.compile(r"\b((?:repeat|retak)[^.;|\d]{0,60})\b(\d+) (?:[a-z]+ )?times?\b", re.I)
+ORDINALS = "third fourth fifth sixth seventh eighth ninth tenth".split()
+NTH = re.compile(rf"\b(?:({'|'.join(ORDINALS)})|([3-9])(?:rd|th))(?= (?:attempts?|times?)\b)", re.I)
 
 EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.\w+")
 LINK = re.compile(
-    r"\b\w+://\S+|\bwww\.\S+|\b(?:[\w-]+\.)+(?:com|edu|gov|io|net|org|tech|wiki)\b(?:/\S*)?", re.I
+    r"\b\w+://\S+|\bwww\.\S+|\b(?:[\w-]+\.)+(?:(?:com|edu|gov|io|net|org|tech|wiki)\b(?:/\S*)?|[a-z]{2,}/\S*)",
+    re.I,
 )
 # Other subjects must also have evidence. Never match HIST 1501 just because 1501 appears.
 OTHER_CODE = re.compile(r"\b([A-Z]{2,8}|[a-zA-Z]{2,8}(?=[ -]?[01]\d{3}\b))[ -]?(\d{3,4})\b")
@@ -45,14 +68,14 @@ NOT_SUBJECTS = set("gpa term fall spring summer in by of for and or".split())
 
 
 def number(digits: str) -> str:
-    """0447 is 447 and 2.00 is 2.0. A GPA of 2.0 stays apart from a count of 2."""
-    return re.sub(r"(\.\d+?)0+$", r"\1", digits.lstrip("0") or "0")
+    """0447 is 447, and 2.00 is 2."""
+    whole, _, part = digits.replace(",", "").partition(".")
+    return ".".join(filter(None, [whole.lstrip("0") or "0", part.rstrip("0")]))
 
 
 def in_digits(match: re.Match) -> str:
     words = re.split(r"[ -]", match[0].lower())
-    # "One" is often a pronoun or an article, so it only counts right before a unit.
-    if words == ["one"] and not re.match(rf"[ -]+{UNITS}\b", match.string[match.end() :], re.I):
+    if words == ["one"] and not ONE_UNIT.match(match.string, match.end()):
         return match[0]
     total = 0
     for word in words:
@@ -71,7 +94,7 @@ def facts(text: str) -> set[str]:
 
         return replace
 
-    text = expand_terms(text.translate(str.maketrans("‑–−", "---")))
+    text = expand_terms(plain(text).translate(str.maketrans("–−", "--")))
     text = EMAIL.sub(take("email", lambda m: m[0].lower()), text)
     text = LINK.sub(take("link", lambda m: m[0].lower().rstrip(".,;:!?)")), text)
     text = TERM.sub(take("term", lambda m: f"{m[1]} {m[2]}".lower()), text)
@@ -88,8 +111,9 @@ def facts(text: str) -> set[str]:
         return " "
 
     text = re.sub(r"\b(20\d\d)-(\d{1,2})-(\d{1,2})\b", r"\2/\3/\1", text)
+    # "3/19" is a date, but "3/4 of your electives" isn't.
     text = re.sub(
-        r"\b(1[0-2]|0?[1-9])/(\d{1,2})(?:/((?:20)?\d{2}))?\b",
+        rf"\b(1[0-2]|0?[1-9])/(\d{{1,2}})(?:/((?:20)?\d{{2}}))?\b(?! (?:of|{UNITS})\b)",
         lambda m: f"{month_name[int(m[1])]} {m[2]}" + (f", 20{m[3][-2:]}" if m[3] else ""),
         text,
     )
@@ -108,9 +132,11 @@ def facts(text: str) -> set[str]:
     text = re.sub(r"\bmidnight\b", "12am", text, flags=re.I)
     text = re.sub(r"\bnoon\b", "12pm", text, flags=re.I)
     text = re.sub(
-        r"\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b\.?", take("time", clock), text, flags=re.I
+        r"(?<![\d.])(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b\.?", take("time", clock), text, flags=re.I
     )
     text = re.sub(r"\b(\d{1,2}):(\d\d)\b", take("time", clock), text)
+    text = MONEY.sub(take("money", lambda m: number(m[1] or m[2])), text)
+    text = PERCENT.sub(take("percent", lambda m: number(m[1])), text)
 
     def code(m: re.Match) -> str:
         subject = m[1].lower()
@@ -126,71 +152,100 @@ def facts(text: str) -> set[str]:
     # SCI shortens its rules: "(0406 and 0456)", "CS or COE 0447", "CS 0447 and 0449".
     text = re.sub(r"\((?=\d{4} (?:and|or)\b)", "(CS ", text)
     text = re.sub(r"\b([A-Z]{2,8})(?= or [A-Z]{2,8} (\d{4})\b)", r"\1 \2", text)
+    # In "CS 0445 or COE 0445 or 0458", the last number may belong to either subject.
+    text = re.sub(
+        r"\b([A-Z]{2,8}) (\d{4}) or ([A-Z]{2,8}) \2 or (\d{4})\b",
+        r"\1 \2 or \3 \2 or \1 \4 or \3 \4",
+        text,
+    )
     text = OTHER_CODE.sub(code, COURSE.sub(code, repeat_subjects(text)))
 
     text = re.sub(
-        r"\b([A-DF]|[b-df])[ -](plus|minus)\b",
-        lambda m: m[1].upper() + ("+" if m[2] == "plus" else "-"),
+        r"\b([A-DF]|[b-df]|(?<=an )a)[ -]((?i:plus|minus))\b",
+        lambda m: m[1].upper() + ("+" if m[2].lower() == "plus" else "-"),
         text,
     )
     grades = re.findall(r"(?<!\w)[A-DF][+-](?![\w+])|\b[B-DF]\b(?![+-]|\.[A-Z])", text)
     grades += re.findall(r"\b(?:an?|grade of|grade:)\s+([a-df][+-]?)(?![\w+-]|\.\w)", text, re.I)
+    grades += re.findall(r"\bgrade\s+([b-df][+-]?)(?![\w+-]|\.\w)", text, re.I)
+    # W, R, N, G, S and NC are grades too. "I" is only one after an article, in quotes or before "grade".
+    grades += re.findall(r"(?<![\w.&])(?:NC|[GNRSW])(?![\w&]|-\d|\.\w|/A)", text)
+    if re.search(r"""(?:\b[Aa]n |\bgrade of )I\b(?!['’])|["“]I["”]|\(I grade|\bI-Grade""", text):
+        grades.append("I")
     # A capital A inside a sentence is a grade. At the start it may be an article.
     grades += re.findall(r"""(?:(?<=[a-z:] )|(?<=GRADE )|(?<=['"‘]))A\b(?![+-])""", text)
     grades += re.findall(
-        r"(?m)^A(?=\s*\||$)|\bA(?= (?:or better|or higher|is required|is the minimum)\b|['’]s\b)",
+        r"(?m)^A(?=\s*\||$)|\bA(?= (?:or better|or higher|in|is required|is the minimum)\b|['’]s\b)",
         text,
     )
     found.update(f"grade:{grade.upper()}" for grade in grades)
 
+    def quantity(m: re.Match) -> str:
+        unit = re.sub(r"(?<=class)es$|(?<!s)s$", "", m[2].lower())
+        found.add(f"{SAME_UNIT.get(unit, unit)}:{number(m[1])}")
+        return " "
+
+    def repeats(m: re.Match) -> str:
+        found.add(f"repeat:{number(m[2])}")
+        return m[1]
+
+    def nth(m: re.Match) -> str:
+        return m[2] or str(ORDINALS.index(m[1].lower()) + 3)
+
+    # "Once you withdraw" and "more than once" aren't limits.
+    text = re.sub(r"(?<!than )(?<!at )\bonce(?=[.,;)]|$| per\b)", "1 time", text, flags=re.I)
+    text = re.sub(r"\btwice\b(?! as\b)", "2 times", text, flags=re.I)
     # Policies sometimes give the same quantity twice, as in "three (3) credits".
     text = re.sub(r"\((\d+)\)", r"\1", NUMBER_WORDS.sub(in_digits, text))
-    text = re.sub(r"\b(\d+)(st|nd|rd|th)\b", r"\1", text)
-    for amount, unit in QUANTITY.findall(text):
-        name = unit.lower().rstrip("s")
-        found.add(f"{SAME_UNIT.get(name, name)}:{number(amount)}")
-    found.update(
-        f"credit:{number(n)}" for n in re.findall(r"\bCredits?:\s*(\d+(?:\.\d+)?)", text, re.I)
-    )
-    found.update(f"number:{number(n)}" for n in re.findall(r"\b\d+(?:\.\d+)?\b", text))
+    text = GPA.sub(take("gpa", lambda m: number(m[1] or m[2] or m[3])), text)
+    text = NTH.sub(take("nth", nth), text)
+    text = QUANTITY.sub(quantity, REPEATS.sub(repeats, text))
+    text = re.sub(r"\bCredits?: ?(\d+)\b", take("credit", lambda m: number(m[1])), text, flags=re.I)
+    # Whatever is left has no unit, as in "up to 18".
+    found.update(f"number:{number(n)}" for n in re.findall(r"\b\d+", text))
     return found
 
 
 def implied(known: set[str]) -> set[str]:
-    """What cited details also settle: a date's weekday, month and year, or a course's number."""
+    """What details also settle: a date's weekday, month and year, or the number in "18 credits"."""
     found = set()
     for fact in known:
         kind, value = fact.split(":", 1)
-        if kind == "date" and "/" in value:
-            month, day, *year = map(int, value.split("/"))
+        if kind == "date":
+            month, *rest = map(int, value.split("/"))
             found.add(f"date:{month}")
-            if year:
-                found.add(f"number:{year[0]}")
+            if len(rest) == 2:
+                found.add(f"number:{rest[1]}")
                 # A page may still name a day that doesn't exist.
                 with suppress(ValueError):
-                    found.add(f"weekday:{day_name[date(year[0], month, day).weekday()]}")
-        elif kind == "term":
-            found.add(f"number:{value[-4:]}")
-        elif kind == "course":
+                    found.add(f"weekday:{day_name[date(rest[1], month, rest[0]).weekday()]}")
+        elif kind in {"term", "course"}:
             found.add(f"number:{number(value[-4:])}")
+        elif kind not in {"gpa", "nth"} and value.isdigit():
+            found.add(f"number:{value}")
+        if kind == "attempt":
+            found.add(f"nth:{value}")
     return found
 
 
 # Naming the course or term a student asked about claims nothing about it.
 CONTEXT = {"course", "term"}
+# An address or link from a question is never safe to pass on.
+NEVER_REPEATED = {"email", "link"}
 
 
 def unsupported(claim: str, evidence: list[str], question: str) -> set[str]:
     """Details of a claim that neither the cited text nor the question accounts for."""
-    # A page's "one calendar year" is still one year.
-    counted = [
-        re.sub(rf"\bone(?! of)(?=(?: [a-z-]+){{1,2}} {UNITS}\b)", "1", text, flags=re.I)
+    # A page's "up to a month" is one month.
+    counted = (
+        re.sub(r"\ban?(?= (?:hour|day|week|month|year|term|semester)\b)", "1", text, flags=re.I)
         for text in evidence
-    ]
+    )
     known = set().union(*map(facts, counted))
     known |= implied(known)
     stated, asked = facts(claim), facts(question)
-    # A student's own detail may be repeated beside the rule's, as in "3.249 is below 3.25".
-    # Alone, it would only agree with the student.
-    repeatable = CONTEXT | {fact.split(":")[0] for fact in stated & known}
-    return {f for f in stated - known if f not in asked or f.split(":")[0] not in repeatable}
+    # A student's own detail may be repeated beside the rule's detail of the same kind, as in
+    # "3.249 is below 3.25". Alone, it would only agree with the student.
+    repeatable = CONTEXT | {fact.split(":")[0] for fact in stated & known} - NEVER_REPEATED
+    own = {fact for fact in asked | implied(asked) if fact.split(":")[0] in repeatable}
+    return stated - known - own - implied(own)

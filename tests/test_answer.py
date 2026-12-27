@@ -1,6 +1,7 @@
 import asyncio
 import json
 import re
+import time
 from pathlib import Path
 from unittest.mock import AsyncMock
 
@@ -563,6 +564,21 @@ def test_abbreviated_course_numbers_are_preserved(text):
         ("cs-1501", "CS 1501 is one of the courses you need."),
         ("cs-1501", "Yes. A C in CS 0445 is enough."),
         ("jobs-find", "Log in at join.pitt.edu."),
+        ("registrar-cross-registration", "You may take one class per term."),
+        ("appeals-late-withdrawal", "You may withdraw from 1 class."),
+        ("provost-course-repeat-attempts", "You can take a course at most three times."),
+        ("forms-withdrawal-counts-as-attempt", "You can repeat a course only two times."),
+        ("provost-course-repeat-attempts", "Yes, you can take it a third time."),
+        ("forms-repeat-course", "A 4th attempt needs approval from your home school."),
+        ("jobs-hours-pay", "Pitt pays student workers at least $10 an hour."),
+        ("grading-points", "A B is worth 3 points."),
+        ("standing-good", "You need a 2.0 term GPA and a cumulative GPA of 2."),
+        ("internship-cs1900-deadlines", "Approval can take up to one month."),
+        ("cs-0445", "CS 0445 accepts CS 0401, COE 0401 or CS 0422."),
+        ("cs-0447", "CS 0447 accepts CS 0458 as a corequisite."),
+        ("registrar-monitored-withdrawal", "You get a W on your transcript."),
+        ("registrar-repeat-faq-attempts", "An R grade doesn't count, but a W or an I does."),
+        ("grading-s-nc", "You receive S or NC instead of a letter."),
     ],
 )
 def test_supported_policy_wording(key, claim):
@@ -590,6 +606,20 @@ def test_supported_policy_wording(key, claim):
         ("sci-deans-list", "The Fall Dean's List is posted in July."),
         ("cs-1501", "See www.fake-pitt.com for the form."),
         ("cs-1501", "See fake-pitt.com/form."),
+        ("cs-1501", "See bit.ly/pitt-cs."),
+        ("cs-1501", "CS 1501 is worth one academic credit."),
+        ("cs-major-capstone", "You need one additional course."),
+        ("provost-course-repeat-attempts", "You get one total attempt."),
+        ("provost-course-repeat-attempts", "You can repeat a course three times."),
+        ("forms-withdrawal-counts-as-attempt", "You can repeat a course only once."),
+        ("forms-repeat-course", "Only a fifth attempt needs approval."),
+        # The page gives 25 as a number of hours.
+        ("jobs-hours-pay", "Student workers are paid at least $25 an hour."),
+        ("forms-monitored-withdrawal", "You will receive an R grade."),
+        ("forms-monitored-withdrawal", 'You will get an "I" on your transcript.'),
+        ("grading-s-nc", "You can receive S, NC or W."),
+        ("cs-1645", "CS 1645 needs a B-Minus."),
+        ("cs-1645", "You need grade C-."),
     ],
 )
 def test_invented_policy_details(key, claim):
@@ -612,7 +642,39 @@ WITHDRAWAL = "calendar-spring-2027-monitored-withdrawal"
             True,
         ),
         ("cs-1501", "Is it worth 4 credits?", "No, CS 1501 is 3 credits, not 4 credits.", True),
+        ("cs-1501", "Is it worth 4 credits?", "No, CS 1501 is 3 credits, not 4.", True),
+        ("waitlist-join", "is 1501 waitlisted?", "For CS 1501, you can waitlist 8 units.", True),
+        (
+            "standing-good",
+            "My GPA is 1.8 am I on probation",
+            "You need a 2.0 GPA. A 1.8 is below it.",
+            True,
+        ),
         # Any other detail only comes from Pitt, whatever else the claim gets right.
+        (
+            "cs-major-degree-requirements",
+            "Do I need a 1.5 GPA and 120 credits to graduate?",
+            "You need 120 credits and a 1.5 GPA.",
+            False,
+        ),
+        (
+            "cs-major-upper-level-electives",
+            "Can I take four semesters to finish my 18 credits of CS electives?",
+            "You must complete the 18 credits in four semesters.",
+            False,
+        ),
+        (
+            "cs-1501",
+            "Do I need three courses before CS 1501?",
+            "CS 1501 requires three courses.",
+            False,
+        ),
+        (
+            "jobs-find",
+            "Should I log in at fake-pitt.com?",
+            "Yes, log in at fake-pitt.com or join.pitt.edu.",
+            False,
+        ),
         ("cs-1501", "Is CS 1501 worth 4 credits?", "CS 1501 is worth 4 credits.", False),
         ("cs-1501", "Is a 1.5 GPA enough?", "Yes, a 1.5 GPA is enough for CS 1501.", False),
         ("cs-1501", "Do I email a@evil.com?", "Yes, email a@evil.com about CS 1501.", False),
@@ -633,11 +695,36 @@ def test_a_question_does_not_establish_a_fact(key, question, claim, kept):
     ("text", "found"),
     [
         ("only 3 may be a repeat", {"number:3"}),
-        ("CS 1501 or 120 credits", {"course:cs1501", "credit:120", "number:120"}),
+        ("CS 1501 or 120 credits", {"course:cs1501", "credit:120"}),
         ("CS 1501, 2027", {"course:cs1501", "number:2027"}),
-        ("the summer 12-week session", {"week:12", "number:12"}),
+        ("the summer 12-week session", {"week:12"}),
         ("C++", set()),
+        ("If I grade papers, I am paid", set()),
+        ("May 10 - 12 credits", {"date:5/10", "credit:12"}),
+        ("3/4 of your electives", {"number:3", "number:4"}),
+        ("a GPA of 1.8 am I on probation", {"gpa:1.8"}),
+        ("a fall 21-credit load", {"credit:21"}),
+        ("Once you withdraw more than once", set()),
+        ("In 2027 classes begin", {"number:2027"}),
     ],
 )
 def test_details_that_look_like_something_else(text, found):
     assert facts(text) == found
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "1 xy" + "-" * 248 + "zw" + "-" * 246,
+        *(
+            (part * 500)[:500]
+            for part in ("1 a-", "one ", "a hundred ", "repeat 1 ", "CS 0445 or ", "a.", "March 1-")
+        ),
+    ],
+)
+def test_a_repetitive_question_is_read_quickly(text):
+    """The slow hyphen pattern took about 400 ms. The rest take a few."""
+    start = time.perf_counter()
+    facts(text)
+    get_index().search(text)
+    assert time.perf_counter() - start < 0.15
