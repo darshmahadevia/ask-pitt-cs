@@ -2,58 +2,67 @@
 
 [![Checks](https://github.com/darshmahadevia/ask-pitt-cs/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/darshmahadevia/ask-pitt-cs/actions/workflows/check.yml)
 
-Ask about a Pitt computer science deadline, prerequisite, form or degree rule. Get a short answer and open each citation to read the exact passage from Pitt. This free, unofficial student project requires no sign-in.
+Ask about a University of Pittsburgh computer science deadline, prerequisite, form or degree rule and get a short answer. Every claim links to the Pitt passage it cites, so you can check the wording yourself. It's a free, unofficial student project with no sign-in.
 
 [**Try Ask Pitt CS**](https://askpittcs.darshmahadevia.tech) · [Watch the 32-second walkthrough](docs/walkthrough.mp4)
 
-[![Ask Pitt CS home screen with the headline “Pitt CS answers you can check,” a question box and five example questions on deep blue that dissolves into white pixels](docs/ask-pitt-cs.png)](https://askpittcs.darshmahadevia.tech)
+**Stack:** React 19, TypeScript, Vite, FastAPI, `rank-bm25`, Snowball stemmer, Pydantic, Groq (`openai/gpt-oss-20b` and `openai/gpt-oss-120b`), Vercel.
 
-## Can my internship count as both my capstone and an upper-level CS elective?
-
-**No.** An approved three-credit academic internship can satisfy your capstone. Internships cannot count toward the 18 credits of upper-level CS electives.
-
-Both rules are on the [CS major page](https://www.sci.pitt.edu/academics/undergraduate-degrees/computer-science). Try **Internship as capstone** in the app and check the supporting passages. You can keep **Capstone Course** and **Upper-Level Elective Courses** open together to compare the wording.
-
-## What you can check
-
-The December 25, 2026 snapshot covers Pittsburgh campus undergraduates. It includes [62 CS course listings](data/courses.md) and [144 passages from 44 Pitt documents](data/policies.md) on topics such as registration, grading, graduation and tutoring. Calendar entries run from Fall 2026 through registration for Fall 2027.
-
-Prerequisites come from the School of Computing and Information (SCI). The app can't compare them with the catalog or confirm your eligibility. Check the [live schedule](https://courses.sci.pitt.edu/) for seats and [SCI advising](https://www.sci.pitt.edu/student-resources/academic-advising) for exceptions. Financial aid, scholarships, study abroad and AP score charts are outside the collection.
-
-**Privacy.** The app doesn't save your questions. Each question stands alone. To generate an answer, the server sends the current question and relevant public excerpts to [Groq](https://console.groq.com/docs/your-data). Leave out names, student IDs and private records.
+[![Ask Pitt CS home screen showing the headline "Pitt CS answers you can check," a question box, five example pills and a privacy notice over a blue-to-white pixelated gradient](docs/ask-pitt-cs.png)](https://askpittcs.darshmahadevia.tech)
 
 ## How it works
 
-The React 19 and TypeScript interface runs on Vite during development. Vercel hosts the built site and the [FastAPI endpoint](api/ask.py).
+The app finds the Pitt passages that fit the question, asks a language model to answer from them alone, then checks the citations in code before showing anything. This is retrieval-augmented generation (RAG).
 
-1. **Find passages.** [Search](pitt/search.py) ranks the collection in memory with BM25, a keyword method. It matches word endings, fixes small typos, treats `cs445` and `CS 0445` alike and filters calendar events by term. Up to five passages go on, and any scoring far below the best match is left out.
-2. **Write the answer.** Every question with matching evidence, including the five examples, follows the same path. The [server](pitt/answer.py) sends the original question, the current Pittsburgh date and complete public passages to Groq. The request must fit a 6,000-byte budget, including instructions and schema. One short prompt asks for at most three sentences, each with its citations. A second model steps in if the first is unavailable or its answer fails validation. Each attempt has a 10-second deadline.
-3. **Check the citations.** The server drops sentences without a citation. It rejects the answer if a citation is unknown, or if a date, grade, number or course code isn't in the cited text. These checks cannot prove that a claim follows from its sources. If generation is unavailable or the answer fails validation, the app shows excerpts. For unsupported questions it can point to resources such as the live schedule.
+```mermaid
+flowchart TD
+  Browser["Browser"] --> API["FastAPI (/api/ask)"]
+  API --> Search["BM25 search (in memory)"]
+  Search -->|"no match or live query"| NoMatch["No match + Pitt links"]
+  Search -->|"up to 5 passages"| Model1["Model 1 (gpt-oss-20b)"]
+  Search -->|"no key or 6,000-byte cap"| Sources["Sources only (excerpts)"]
+  Model1 -->|"error, timeout or 429"| Model2["Second model (gpt-oss-120b)"]
+  Model1 -->|"draft"| Check1["Citation check"]
+  Check1 -->|"rejected"| Model2
+  Check1 -->|"no cited claims"| Sources
+  Check1 -->|"passed"| Answer["Answer with sources"]
+  Model2 -->|"draft"| Check2["Citation check"]
+  Model2 -->|"failed"| Sources
+  Check2 -->|"passed"| Answer
+  Check2 -->|"rejected or empty"| Sources
+```
 
-## How often is it right?
+1. **Search.** [search.py](pitt/search.py) ranks 206 stored passages with BM25, a keyword-scoring method. It matches word endings, fixes small typos, treats `cs445` and `CS 0445` alike and filters by term. Up to five passages go on. Questions about open seats or class times get a link to Pitt's live schedule instead.
+2. **Write.** [answer.py](pitt/answer.py) sends the question, the date in Pittsburgh and the passages to Groq. The model returns at most three claims, each listing its sources. If the first model fails or its answer is rejected, a second one tries. Each gets 10 seconds.
+3. **Check.** Claims without a citation are dropped. The answer is rejected if it cites an unknown source or states a date, grade, number or course code that isn't in the cited text. The one exception is a detail repeated from the student's own question beside a matching detail from the source. If no answer passes, the app shows the passages themselves.
 
-On 130 student-style questions, **79 answers were fully right**, 23 were incomplete, 16 were wrong and 12 questions got no written answer.
+The check compares details, not meaning. A model can still drop a condition or turn a maximum into a promise, and the check won't notice.
 
-That test ran `qwen3.5:4b` (4-bit) through Ollama on a 16 GB Apple M4, so it's free to repeat. The live site uses larger models on Groq that haven't had this test.
+## Engineering decisions
 
-Simplifying the app improved it. Same model, same questions, before and after replacing hand-written search rules and most answer checks:
+- **BM25 in memory, not a vector database.** With 206 passages, search runs inside the API with no database or embeddings to host. It sent every needed passage for 27 of 30 unseen questions.
+- **Fewer passages per question.** Policy passages scoring under 45% of the best match are left out, because unrelated text distracts the model. On those 30 questions, the new search sends 2.9 passages each instead of 3.7 and finds just as many pages.
+- **Claims before the label.** The model used to choose "insufficient" before writing anything. The response format now asks for the claims first and the label after.
+- **Citations checked in code.** Rules catch invented dates and numbers the same way every time, whichever model wrote the answer.
+- **Fewer hand-written rules.** Testing showed that long prompts and topic-specific rules led to padded and blocked answers, so most of them are gone.
 
-| | Before | After |
-| --- | ---: | ---: |
-| Fully right | 46 | **79** |
-| Fully right, with every claim supported by its citation | 33 | **72** |
-| Incomplete | 11 | 23 |
-| Wrong | 12 | 16 |
-| No written answer | 61 | 12 |
-| Median time to answer | 10.1 s | 4.6 s |
+## What it covers
 
-It now answers far more questions, so the number of wrong answers rose while their share of written answers fell from 18% to 14%. A typical mistake drops a condition or turns a maximum into a promise. Open the source before you rely on an answer.
+The December 25, 2026 snapshot covers Pittsburgh campus undergraduates with 206 passages in all: [62 CS course listings](data/courses.md) and [144 passages from 44 Pitt documents](data/policies.md) covering registration, grading, graduation and tutoring. Calendar entries run from Fall 2026 through registration for Fall 2027.
 
-Two AI graders scored each version separately, and where they disagreed the lower grade counts. No person has checked the grades, and these questions were used during development. [Read the method, every grade and the known failures](evaluation/README.md).
+Prerequisites come from the School of Computing and Information (SCI); the app cannot compare them with the university catalog or confirm your eligibility. Check the [live schedule](https://courses.sci.pitt.edu/) for open seats, times and instructors, and [SCI advising](https://www.sci.pitt.edu/student-resources/academic-advising) for approvals and exceptions. Financial aid, scholarships, study abroad rules, AP score charts, graduate programs and other campuses or majors are outside the collection.
+
+**Privacy.** The app does not save questions; each question stands alone. To generate an answer, the [API endpoint](api/ask.py) sends the current question and matching public passages to [Groq](https://console.groq.com/docs/your-data). Leave out names, student IDs and private records.
+
+## Evaluation
+
+I tested the app on 130 student-style questions before and after simplifying its search, prompt and citation check. Fully right answers rose from **46 to 79**, incomplete ones from 11 to 23 and wrong ones from 12 to 16. Questions left without a written answer fell from 61 to 12.
+
+Read those numbers with care. They come from a small model running locally (`qwen3.5:4b`), so they compare two versions of the code and don't measure the live site, which runs larger models on Groq. AI models wrote the questions and graded the answers, no person has checked the grades, and I used the questions during development. [Read the method, every grade and the known failures](evaluation/README.md).
 
 ## Run locally
 
-Use Python 3.12 and Node.js 24. Without an API key, search still works and the five examples show source excerpts. For generated answers, set `GROQ_API_KEY` in the server environment before starting Uvicorn.
+Use Python 3.12 and Node.js 24 (`package.json` allows Node `>=22.12`). Without `GROQ_API_KEY`, search still works and questions return source excerpts. For generated answers, export `GROQ_API_KEY` before starting Uvicorn.
 
 ```sh
 git clone https://github.com/darshmahadevia/ask-pitt-cs.git
@@ -64,19 +73,18 @@ python -m pip install -r requirements-dev.txt
 python -m uvicorn api.ask:app --reload
 ```
 
-In a second terminal, run these commands from the repository root.
+In a second terminal from the repository root:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the URL Vite prints and try **Internship as capstone**. Look for the capstone and upper-level elective passages. Generated wording can vary.
+Open the URL Vite prints and try **Internship as capstone** to compare **Capstone Course** and **Upper-Level Elective Courses**. Generated wording can vary.
 
-<details>
-<summary>Run tests and repeat the evaluation</summary>
+## Run the checks
 
-From the repository root with the Python environment active, run the [GitHub Actions checks](.github/workflows/check.yml).
+With the Python environment active, run the [GitHub Actions checks](.github/workflows/check.yml):
 
 ```sh
 ruff check .
@@ -90,14 +98,23 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-To ask all 130 questions on your own computer, install [Ollama](https://ollama.com) and follow the [evaluation steps](evaluation/README.md#reproduce). It took 10 minutes on the M4.
+<details>
+<summary>Repeat the evaluation</summary>
+
+Install [Ollama](https://ollama.com) and follow [evaluation/README.md#reproduce](evaluation/README.md#reproduce) (10 minutes on the 16 GB M4):
+
+```sh
+ollama pull qwen3.5:4b-q4_K_M
+python -m evaluation.graded_run qwen3.5:4b-q4_K_M graded-questions.json mine
+python -m evaluation.graded_run qwen3.5:4b-q4_K_M new-questions.json mine
+```
 
 </details>
 
 <details>
 <summary>Refresh Pitt documents</summary>
 
-Read the [policy notes](data/policies.md) and [course notes](data/courses.md) first. Run from the repository root with the Python environment active.
+Read [data/policies.md](data/policies.md) and [data/courses.md](data/courses.md) first, then run with the Python environment active:
 
 ```sh
 python scripts/check_policies.py
@@ -106,19 +123,19 @@ python scripts/refresh_courses.py
 git diff -- data
 ```
 
-The policy checker flags changes for manual review. Compare each flagged passage and PDF calendar entry with the original before updating its text or review date. The course refresh checks the index and individual pages before writing either output. A missing course, lost field or changed requirement blocks a normal refresh. If the change is intentional, check it against the original and rerun with `--reviewed-changes`. This flag does not waive structural errors. The unverified 2026–27 catalog link expires on refresh from August 2027. Review any replacement separately. Review the diff and rerun the tests.
+`check_policies.py` flags changed text and lists PDF and catalog sources for manual review; compare each flagged item against the original before editing `policies.json`. `refresh_courses.py` blocks output on missing courses, lost fields or changed requirements; after verifying intentional changes, rerun with `--reviewed-changes` (which does not waive structural errors). The unverified 2026–27 catalog link on `cs-1501` expires on refresh starting August 2027. Review the diff and rerun the checks.
 
 </details>
 
 <details>
 <summary>Verify a deployment</summary>
 
-The repository sets response headers in [vercel.json](vercel.json). Playwright exercises those headers on the local build, including the bundled fonts and UI components that use inline styles. Check the deployed homepage with `curl -I` and compare the headers with that file. Confirm that POST responses use `Cache-Control: no-store` and that question bodies stay out of application logs.
+Playwright checks the headers in [vercel.json](vercel.json) on the local preview build, including bundled fonts and inline styles. On the live deployment, run `curl -I` on the homepage to compare headers against `vercel.json`, and confirm `POST /api/ask` returns `Cache-Control: no-store` with question bodies omitted from logs.
 
-The following controls live outside the repository. Local tests cannot confirm their status.
+These controls live outside the repository:
 
-1. In the deployed project’s [Vercel firewall](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting), check for an enabled per-IP rate limit on POST requests to `/api/ask`. Record the environment, request threshold, time window and enforcement action. In a staging environment with matching rules and no provider key, send synthetic questions from one IP up to the threshold and once more. Check for HTTP 429, the matching firewall event and recovery after the window. Confirm ordinary page requests still load.
-2. Identify the Groq organization and project used by the server without copying or logging its key. Check [Groq’s data controls](https://console.groq.com/docs/your-data) and verify that zero data retention covers the endpoint and both configured models. Record the scope and verification date. If the settings are unavailable, request confirmation from the account owner before making a retention claim.
+1. **Rate limit.** In the [Vercel firewall](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting), verify a per-IP rate limit is active on `POST /api/ask`; record the environment, request threshold, time window and enforcement action. In staging with matching rules and no provider key, send synthetic requests from one IP up to the threshold plus one and verify HTTP 429, the matching firewall event, recovery after the window and unaffected page loads.
+2. **Groq retention.** Identify the server's Groq organization and project without copying or logging the key. Check [Groq data controls](https://console.groq.com/docs/your-data) to verify whether zero data retention covers the endpoint and both configured models (`openai/gpt-oss-20b` and `openai/gpt-oss-120b`), and record the scope and verification date. If settings are unavailable, get confirmation from the account owner before claiming retention is disabled.
 
 </details>
 

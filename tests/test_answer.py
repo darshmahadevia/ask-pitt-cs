@@ -263,6 +263,23 @@ def test_navigation_link_does_not_override_answerable_part(monkeypatch):
     assert result.mode == "partial" and result.claims == [Claim(**claim)]
 
 
+def test_a_failed_model_never_hides_the_passages_behind_a_link(monkeypatch):
+    question = "How hard is CS 1501 and what are its prerequisites?"
+    result, _ = ask(monkeypatch, question, [reply([], status=429)] * 2)
+    assert result.mode == "sources" and result.reason == "limit"
+    assert result.sources[0].id == "cs-1501"
+    assert result.sources[-1].id == "pitt-cs-wiki"
+
+
+def test_a_date_that_does_not_exist_does_not_block_the_answer(monkeypatch):
+    question = "Can I withdraw from CS 1501 on February 30, 2027?"
+    key = "calendar-spring-2027-monitored-withdrawal"
+    claim = {"text": "The deadline is March 19, 2027.", "source_ids": [key]}
+    result, models = ask(monkeypatch, question, [reply([claim])])
+    assert models == [MODELS[0]]
+    assert result.mode == "answer" and result.claims == [Claim(**claim)]
+
+
 def test_the_student_wiki_is_labelled_and_never_indexed(monkeypatch):
     for question in ("course prerequisite graph", "What are the easiest CS electives?"):
         result, _ = ask(monkeypatch, question, [reply([])])

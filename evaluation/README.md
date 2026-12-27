@@ -2,7 +2,7 @@
 
 ## Current results
 
-`qwen3.5:4b-q4_K_M` answered all 130 questions through Ollama on a 16 GB Apple M4 on December 26, 2026, before and after the app was simplified. It is the project's reference model because repeating the test costs nothing. The live site uses `openai/gpt-oss-20b` and `openai/gpt-oss-120b` on Groq, and this version hasn't been graded on them.
+`qwen3.5:4b-q4_K_M` answered all 130 questions through Ollama on a 16 GB Apple M4 on December 26, 2026, before and after the app was simplified (commit `c56b7e8`). It is the project's reference model because repeating the test costs nothing. The live site uses `openai/gpt-oss-20b` and `openai/gpt-oss-120b` on Groq, and this version hasn't been graded on them.
 
 | Same model, 130 questions | [Before](local-2026-12-26/README.md) | [After](local-2026-12-26-simplified/grades.json) |
 | --- | ---: | ---: |
@@ -13,15 +13,18 @@
 | No written answer | 61 | 12 |
 | Wrong, as a share of written answers | 18% | 14% |
 | Drafts rejected by the citation check | 44 | 6 |
-| Median request | 10.1 s | 4.6 s |
+| Median model request | 10.1 s | 4.6 s |
 
 38 questions became correct and 5 stopped being correct (G017, G044, N13, N15 and N29).
 
-**What changed.** Three things explain most of the gain.
+**What changed.** Four changes shipped together and weren't tested one at a time, so their separate effects aren't known.
 
 - The old prompt allowed five claims, and the model padded a right first sentence with facts from unrelated passages. The new one asks for a direct answer and at most three sentences.
 - The model used to choose “insufficient” before writing anything. It now writes the claims first and labels them after.
 - Search dropped topic-specific word lists for stemmed BM25 with one relevance floor, so fewer unrelated passages reach the model.
+- The citation check became less strict. It now drops an uncited sentence instead of rejecting the whole draft, lets an answer repeat a student's own grade or date beside the rule's, and no longer requires a deadline's term to be named. Replaying the first run's drafts shows the cost: 34 of the 44 it had blocked now pass, 13 of them correct, 3 incomplete and 18 wrong.
+
+**Since this run.** One prompt sentence was added on December 27, telling the model not to assume a student lacks a requirement they didn't mention. An ungraded rerun changed the wording of 76 of the 130 answers. A quick read against the answer key found about as many better as worse. The scores above belong to the earlier prompt.
 
 **What still goes wrong.** 16 answers are wrong. Most drop a condition or change the strength of a rule. G063 says a student has a year to finish an incomplete, when a year is the maximum. G058 still says a C is needed to pass any class. G086 applies the exam conflict deadline to disability accommodations. The citation check can't catch these, because every detail does appear in the cited passage. Most incomplete answers leave out a second requirement, which is the cost of shorter answers.
 

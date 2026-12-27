@@ -2,6 +2,7 @@
 
 import re
 from calendar import day_name, month_name
+from contextlib import suppress
 from datetime import date
 
 from .dates import TERM, expand_terms
@@ -76,7 +77,9 @@ def facts(text: str) -> set[str]:
         found.add(f"date:{month}/{day}")
         if m[5]:
             found.add(f"date:{month}/{day}/{m[5]}")
-            found.add(day_name[date(int(m[5]), month, day).weekday()])
+            # A student may type a day that doesn't exist, such as February 30.
+            with suppress(ValueError):
+                found.add(day_name[date(int(m[5]), month, day).weekday()])
         return " "
 
     text = re.sub(r"\b(20\d\d)-(\d{1,2})-(\d{1,2})\b", r"\2/\3/\1", text)
