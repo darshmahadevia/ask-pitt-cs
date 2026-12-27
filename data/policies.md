@@ -8,7 +8,7 @@ Each record has `id`, `title`, `section`, `text`, `url`, `checked`, `period`, `l
 
 - **text** is verbatim apart from whitespace. List items are separated by newlines. ` … ` marks omitted text between two verbatim fragments. Each fragment appears in the source in the order shown. Markdown link syntax is removed and only the link label is kept.
 - **section** gives the page's heading path, with `›` between levels. Dates printed on the page, such as "Updated December 2025", go here. They are not part of `text`.
-- **period** is the term a passage applies to: `Fall 2026`, `Spring 2027`, `Effective Fall 2025`, `Fall 2025 onward`, `Effective Spring 2018 term` or the FAQ's `Fall 2026` edition. It is `null` for undated SCI pages, which the UI should label "Undated, checked on 2026-12-25".
+- **period** is when a passage applies. A bare term, such as `Fall 2026` or `Summer 2027`, marks events of that term, and search hides them from questions about another. Anything longer is shown but never filters: `Effective Fall 2025`, `Effective Spring 2018 term`, `Effective Fall 2025 · applies to Fall 2026 and Spring 2027`, `Effective May 1, 2024 · updated August 24, 2026` or an FAQ's `Fall 2026 edition`. It is `null` for undated SCI pages, which the UI should label "Undated, checked on 2026-12-25".
 - **links** contains only URLs that appear on the source page or that the source page links to. Every URL returned HTTP 200 on 2026-12-25 except `catalog.upp.pitt.edu`, which returns an AWS WAF challenge (HTTP 202) to scripts. The catalog URLs were copied exactly from the SCI pages that link to them.
 - **keywords** are search synonyms and both forms of course codes (`cs 1900`, `cs1900`). They are not evidence.
 

@@ -1,10 +1,12 @@
 import asyncio
 import json
+from datetime import date
 
 import pytest
 
 from evaluation.run import ROOT, cases
-from pitt.answer import MAX_BYTES, answer, request_body, within_budget
+from pitt.answer import MAX_BYTES, answer, checked_result, request_body, within_budget
+from pitt.models import Generated
 from pitt.search import get_index, tidy
 
 
@@ -55,11 +57,17 @@ def test_student_questions_reach_the_right_page(monkeypatch, case):
     from evaluation.coverage import SNAPSHOT
 
     question = case["question"]
-    result = asyncio.run(answer(question, get_index().search(question, as_of=SNAPSHOT)))
+    hits = get_index().search(question, as_of=SNAPSHOT)
+    result = asyncio.run(answer(question, hits))
     shown = [source.id for source in result.sources]
     assert {key.removeprefix("@") for key in case["required"]} <= set(shown)
     if not case["required"]:
-        assert not result.claims
+        # Nothing here answers it, so a model that says so has to be believed.
+        silent = checked_result(Generated(claims=[], mode="partial"), hits, question)
+        assert (silent.mode, silent.reason) == (
+            "sources" if hits else "no_match",
+            "insufficient",
+        )
 
 
 @pytest.mark.parametrize(
@@ -69,6 +77,8 @@ def test_student_questions_reach_the_right_page(monkeypatch, case):
         ("sprng break", "spring break"),
         ("intership captsone withdrawl", "internship capstone withdrawal"),
         ("pre req for the wait list", "prerequisite for the waitlist"),
+        ("changed remote class on string matching", "changed remote class on string matching"),
+        ("cs07, cs 8 and 2 more", "cs 0007, cs 0008 and 2 more"),
         ("best dorm for cs grads, seats or parking", "best dorm for cs grads, seats or parking"),
     ],
 )
@@ -202,8 +212,6 @@ def test_no_unrelated_deadline(question):
 
 
 def test_bare_season_does_not_reuse_past_deadline():
-    from datetime import date
-
     hits = get_index().search("When is spring break?", as_of=date(2028, 1, 1))
     assert not any(p.id.startswith("calendar-") for p in hits)
 
@@ -218,6 +226,11 @@ def test_prerequisite_in_a_policy_does_not_make_it_a_course_listing():
         "Are there any seats left?",
         "What time does CS 1501 start?",
         "Is a seat available on the CS 1501 waitlist?",
+        "how long is the wait list",
+        "Who teaches CS 1501 this spring?",
+        "Is CS 1501 full?",
+        "What time is CS 1501?",
+        "What time does the Spring 2027 section of CS 1501 meet?",
     ],
 )
 def test_live_requests_point_to_the_schedule(question):
@@ -225,6 +238,58 @@ def test_live_requests_point_to_the_schedule(question):
 
     assert not ids(question)
     assert [s.id for s in pointer(question)] == ["schedule"]
+
+
+@pytest.mark.parametrize(
+    ("question", "needed"),
+    [
+        ("When I finish CS 0445, do I meet the prereqs for CS 1501?", "cs-1501"),
+        ("When does spring term 2027 start?", "calendar-spring-2027-classes-begin-add-drop"),
+        ("What day in 2027 does spring break start?", "calendar-spring-2027-breaks"),
+        (
+            "When do I need CS 1900 approved before my internship starts?",
+            "internship-cs1900-deadlines",
+        ),
+        (
+            "Can I get a permission number if no seats are left in CS 1501?",
+            "registrar-permission-numbers",
+        ),
+        ("What happens if there are no open spots left in a class?", "waitlist-how-it-works"),
+    ],
+)
+def test_answerable_questions_are_not_taken_for_live_ones(question, needed):
+    assert needed in ids(question)
+
+
+@pytest.mark.parametrize(
+    ("question", "as_of", "shown", "hidden"),
+    [
+        ("When is Thanksgiving break?", "2026-11-01", "Thanksgiving", None),
+        ("When is the winter recess?", "2026-12-27", "Winter Recess", "Thanksgiving"),
+        ("When does the winter recess end in 2027?", "2026-12-27", "Winter Recess", "Thanksgiving"),
+        ("When is the summer withdrawal deadline?", "2027-07-20", "Summer Term Ends", "7/9/2027"),
+        ("When is the summer 2027 withdrawal deadline?", "2027-07-20", "7/9/2027", None),
+        ("When is the summer 12-week withdrawal deadline?", "2026-12-27", "7/9/2027", None),
+        ("When can I withdraw in sping 27?", "2027-04-01", "3/19/2027", None),
+    ],
+)
+def test_past_events_leave_a_shared_passage(question, as_of, shown, hidden):
+    hits = get_index().search(question, as_of=date.fromisoformat(as_of))
+    text = "\n".join(p.text for p in hits)
+    assert shown in text
+    assert not hidden or hidden not in text
+
+
+def test_an_faq_edition_is_not_a_term():
+    question = (
+        "Are withdrawal exceptions made for a documented medical reason or administrative error?"
+    )
+    assert "registrar-withdrawal-faq-late-exceptions" in ids(question)
+
+
+def test_a_repeated_subject_can_be_left_out():
+    found = ids("What are the prerequisites for CS 1501, 1502 and 1555?")
+    assert found[:3] == ["cs-1501", "cs-1502", "cs-1555"]
 
 
 def test_a_course_question_still_reaches_the_policy_it_asks_about():

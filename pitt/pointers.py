@@ -6,18 +6,27 @@ from .models import Source
 
 MAP = r"(?:graph|flow ?chart|diagram|map|tree)"
 SUBJECT = r"(?:class(?:es)?|courses?|electives?|cs|[a-z]{2,6}[ -]?\d{3,4})"
-# "Spring 2027" has the shape of a course code.
-CODE = r"(?!fall|spring|summer)[a-z]{2,6}[ -]?\d{3,4}"
+# Known subjects only. "In 2027" also has the shape of a course code.
+SUBJECTS = "cs|cmpinf|math|infsci|stat|coe|ece|cist|biosc|engr"
+CODE = rf"(?:{SUBJECTS})[ -]?\d{{3,4}}"
+WAITLIST = r"wait(?:ing)?[ -]?list"
 
 # Keep waitlist policies searchable even when they mention seats or credit limits.
 LIVE = re.compile(
     rf"\b(?:seats?|open spots?|enrollment counts?)\b.*\b(?:{CODE}|right now|today|available|left|remaining)\b"
     rf"|\b(?:{CODE}|available|open)\b.*\b(?:seats?|open spots?|enrollment counts?)\b"
-    r"|\bhow (?:long|full|many (?:students|people))\b.*\bwaitlist"
-    rf"|\bwaitlist (?:for|in) {CODE}\b.*\b(?:like|today|right now|full|long)\b"
-    rf"|\b(?:what (?:time|days?)|when|where)\b.*\b{CODE}\b.*\b(?:meet(?:s|ing)?|start(?:s)?)\b",
+    rf"|\bhow (?:long|full|many (?:students|people))\b.*\b{WAITLIST}"
+    rf"|\b{WAITLIST} (?:for|in) {CODE}\b.*\b(?:like|today|right now|full|long)\b"
+    # "When does CS 1501 meet", but not "when I finish CS 0445, do I meet the rule".
+    r"|\b(?:what (?:time|days?|room)|when|where)(?:['’]s| is| are| does| do| will)\b"
+    rf".*\b{CODE}(?: \w+)? (?:meet(?:s|ing)?(?! (?:the|a|all|its|my|pre\w*|req\w*)\b)|starts?)\b"
+    rf"|\bwhat (?:time|room) (?:is|are) (?:my )?{CODE}\b"
+    rf"|\bis {CODE} (?:already |still )?(?:full|closed)\b"
+    rf"|\bwho(?:['’]s| is| will)? (?:teach\w*|(?:the )?(?:professor|instructor) (?:for|of|in)) {CODE}\b",
     re.I,
 )
+# Asking what happens in a situation, not whether it is so today.
+SUPPOSED = re.compile(r"\b(?:if|when)\b.*\b(?:seats?|spots?)\b", re.I)
 PREREQ_MAP = re.compile(
     rf"\bpre[ -]?req\w*.{{0,40}}\b{MAP}\b"
     rf"|\b(?:courses?|class|curriculum|major|cs) {MAP}\b"
@@ -88,10 +97,11 @@ WIKI_TEACHING = Source(
 
 
 def live_query(question: str) -> bool:
-    if re.search(r"\bwait(?:ing)?[ -]?list", question, re.I) and re.search(
-        r"\b(?:process|works?|when a seat|when seats|if a seat|if seats|credits?|units?|limits?|automatically)\b",
-        question,
-        re.I,
+    if SUPPOSED.search(question) or (
+        re.search(rf"\b{WAITLIST}", question, re.I)
+        and re.search(
+            r"\b(?:process|works?|credits?|units?|limits?|automatically)\b", question, re.I
+        )
     ):
         return False
     return bool(LIVE.search(question))

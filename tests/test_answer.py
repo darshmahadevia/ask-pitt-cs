@@ -12,10 +12,10 @@ from pitt.answer import (
     MODELS,
     answer,
     checked_result,
-    facts,
     request_body,
     within_budget,
 )
+from pitt.literals import facts
 from pitt.models import Claim, Generated, Passage
 from pitt.search import get_index
 
@@ -184,8 +184,14 @@ BAD = [{"text": "Book by March 3.", "source_ids": ["success-cs-peer-tutoring"]}]
 
 @pytest.mark.parametrize(
     "first",
-    [reply([], status=429), reply([], status=503), reply(BAD), httpx.ReadTimeout("slow")],
-    ids=["quota", "outage", "unsupported", "timeout"],
+    [
+        reply([], status=429),
+        reply([], status=503),
+        reply(BAD),
+        httpx.Response(200, request=httpx.Request("POST", "https://test.invalid"), json={}),
+        httpx.ReadTimeout("slow"),
+    ],
+    ids=["quota", "outage", "unsupported", "malformed", "timeout"],
 )
 def test_the_second_model_steps_in(monkeypatch, first):
     result, models = ask(monkeypatch, QUESTION, [first, reply(GOOD)])
@@ -395,6 +401,10 @@ def test_calendar_year_in_title_cannot_substitute_for_the_event_year(source):
         checked_result(draft, [source])
 
 
+def passage(key):
+    return next(p for p in get_index().passages if p.id == key)
+
+
 def check_claim(source, text, question=""):
     draft = Generated(mode="answer", claims=[Claim(text=text, source_ids=[source.id])])
     return checked_result(draft, [source], question)
@@ -540,8 +550,94 @@ def test_abbreviated_course_numbers_are_preserved(text):
         ("jobs-find", "Students must be registered for at least three credits."),
         ("registrar-cross-registration", "Cross-registration allows one course per term."),
         ("forms-repeat-course", "You may take a class a fourth time only with approval."),
+        ("cs-major-degree-requirements", "You need 120 credits and at least a 2.0 GPA."),
+        ("internship-undergrad-eligibility", "You need a GPA of 2.00 or above."),
+        ("provost-course-repeat-attempts", "You have 3 attempts."),
+        ("cs-major-upper-level-electives", "You need six classes, or 18 credits."),
+        ("standing-leave", "You can't enroll for up to one year."),
+        ("calendar-spring-2027-breaks", "Spring recess is March 7–14, 2027."),
+        ("calendar-spring-2027-breaks", "Spring recess runs from March 7 to 14, 2027."),
+        ("calendar-spring-2027-monitored-withdrawal", "The deadline is in March."),
+        ("cs-1622", "CS 1622 accepts CS 0447."),
+        ("cs-1550", "CS 1550 accepts CS 0456 and CS 1750."),
+        ("cs-1501", "CS 1501 is one of the courses you need."),
+        ("cs-1501", "Yes. A C in CS 0445 is enough."),
+        ("jobs-find", "Log in at join.pitt.edu."),
     ],
 )
 def test_supported_policy_wording(key, claim):
-    page = next(p for p in get_index().passages if p.id == key)
-    check_claim(page, claim)
+    check_claim(passage(key), claim)
+
+
+@pytest.mark.parametrize(
+    ("key", "claim"),
+    [
+        ("cs-major-upper-level-electives", "You need eight classes."),
+        ("cs-major-upper-level-electives", "You need eight upper-level electives."),
+        ("cs-major-upper-level-electives", "You must take them over four semesters."),
+        ("cs-major-degree-requirements", "You need one hundred thirty credits."),
+        ("provost-course-repeat-attempts", "You have five total attempts."),
+        ("cs-1501", "CS 1501 is twenty-three credits."),
+        ("cs-1501", "CS 1501 is thirty credits."),
+        ("cs-1645", "CS 1645 needs a B-minus."),
+        ("cs-1645", "CS 1645 needs a B-plus or better."),
+        ("cs-1645", "CS 1645 needs straight A's."),
+        ("cs-1645", "You must earn A in CS 1501."),
+        # The title of this page says "B.S."
+        ("cs-major-capstone", "You need a B to take a capstone."),
+        ("calendar-spring-2027-breaks", "Spring recess is March 7–15, 2027."),
+        ("calendar-spring-2027-monitored-withdrawal", "The deadline is in April."),
+        ("sci-deans-list", "The Fall Dean's List is posted in July."),
+        ("cs-1501", "See www.fake-pitt.com for the form."),
+        ("cs-1501", "See fake-pitt.com/form."),
+    ],
+)
+def test_invented_policy_details(key, claim):
+    with pytest.raises(ValueError, match="Unsupported"):
+        check_claim(passage(key), claim)
+
+
+WITHDRAWAL = "calendar-spring-2027-monitored-withdrawal"
+
+
+@pytest.mark.parametrize(
+    ("key", "question", "claim", "kept"),
+    [
+        # The course or term asked about may be named.
+        ("cs-1501", "Is MATH 0480 required?", "No, CS 1501 doesn't list MATH 0480.", True),
+        (
+            "waitlist-join",
+            "last day to waitlist, spring 2027?",
+            "For Spring 2027, it is the day before add/drop ends.",
+            True,
+        ),
+        ("cs-1501", "Is it worth 4 credits?", "No, CS 1501 is 3 credits, not 4 credits.", True),
+        # Any other detail only comes from Pitt, whatever else the claim gets right.
+        ("cs-1501", "Is CS 1501 worth 4 credits?", "CS 1501 is worth 4 credits.", False),
+        ("cs-1501", "Is a 1.5 GPA enough?", "Yes, a 1.5 GPA is enough for CS 1501.", False),
+        ("cs-1501", "Do I email a@evil.com?", "Yes, email a@evil.com about CS 1501.", False),
+        (WITHDRAWAL, "Is it due by 6 pm?", "The Spring 2027 deadline is March 19 at 6 pm.", False),
+        (WITHDRAWAL, "Is it on a Monday?", "The Spring 2027 deadline is a Monday.", False),
+        (WITHDRAWAL, "Is that a Monday?", "Yes, March 19, 2027 is a Monday.", False),
+    ],
+)
+def test_a_question_does_not_establish_a_fact(key, question, claim, kept):
+    if kept:
+        check_claim(passage(key), claim, question)
+    else:
+        with pytest.raises(ValueError, match="Unsupported"):
+            check_claim(passage(key), claim, question)
+
+
+@pytest.mark.parametrize(
+    ("text", "found"),
+    [
+        ("only 3 may be a repeat", {"number:3"}),
+        ("CS 1501 or 120 credits", {"course:cs1501", "credit:120", "number:120"}),
+        ("CS 1501, 2027", {"course:cs1501", "number:2027"}),
+        ("the summer 12-week session", {"week:12", "number:12"}),
+        ("C++", set()),
+    ],
+)
+def test_details_that_look_like_something_else(text, found):
+    assert facts(text) == found

@@ -9,7 +9,7 @@ import httpx
 from pydantic import ValidationError
 
 from .dates import today
-from .literals import facts, kind
+from .literals import unsupported
 from .models import FallbackReason, Generated, Passage, Result
 from .pointers import pointer
 
@@ -49,24 +49,17 @@ def checked_result(generated: Generated, passages: list[Passage], question: str 
     claims = [c for c in generated.claims if c.source_ids and c.text.strip()][:MOST_CLAIMS]
     if not claims:
         return excerpts(question, passages, "insufficient")
-    asked = facts(plain(question))
     cited: dict[str, Passage] = {}
     for claim in claims:
         claim.text = plain(claim.text)
         claim.source_ids = list(dict.fromkeys(claim.source_ids))
-        if re.search(r"https?://", claim.text, re.I):
-            raise ValueError("Link in claim")
         if not by_id.keys() >= set(claim.source_ids):
             raise ValueError("Unknown citation")
         evidence = {key: by_id[key] for key in claim.source_ids}
         cited |= evidence
-        known = set().union(*(facts(evidence_text(p)) for p in evidence.values()))
-        stated = facts(claim.text)
-        # A student's own detail may be repeated beside the rule's, as in "3.249 is below 3.25".
-        # Alone, it would only agree with the student.
-        sourced = {kind(detail) for detail in stated & known}
-        if any(d not in asked or kind(d) not in sourced for d in stated - known):
-            raise ValueError("Unsupported detail")
+        texts = [evidence_text(p) for p in evidence.values()]
+        if details := unsupported(claim.text, texts, plain(question)):
+            raise ValueError(f"Unsupported detail {sorted(details)}")
     mode = generated.mode
     if mode == "conflict" and len({p.url for p in cited.values()}) < 2:
         mode = "partial"

@@ -8,12 +8,22 @@ import snowballstemmer
 from pydantic import TypeAdapter
 from rank_bm25 import BM25Okapi
 
-from .dates import TERM, expand_terms, matches_period, today
+from .dates import TERM, expand_terms, in_scope, today
 from .models import Passage
-from .pointers import live_query
+from .pointers import SUBJECTS, WAITLIST, live_query
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-COURSE = re.compile(r"\b(cs|cmpinf|math|infsci|stat|coe|ece|cist|biosc|engr)[ -]?(\d{3,4})\b", re.I)
+COURSE = re.compile(rf"\b({SUBJECTS})[ -]?(\d{{3,4}})\b", re.I)
+# "CS 0447, 0449 and 1501". Years and amounts, as in "CS 1501 and 12 credits", aren't courses.
+UNITS = (
+    r"(?:credits?|units?|attempts?|rotations?|courses?|class(?:es)?|electives?|times?|days?"
+    r"|weeks?|hours?|months?|years?|terms?|semesters?)"
+)
+LISTED = re.compile(
+    r"\b(?!(?:and|or)\b)([A-Z]{2,8})([ -]?\d{3,4})(\s*(?:,|/|&)\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)"
+    rf"(?!20\d\d)(\d{{3,4}})\b(?![ -]+{UNITS}\b)",
+    re.I,
+)
 STEM = snowballstemmer.stemmer("english").stemWord
 LIMIT = 5
 MIN_SCORE = 2.0
@@ -25,11 +35,11 @@ TERM_WEIGHT = 0.75
 # Everyday words the passages may not use, so they are never "corrected" into Pitt's words.
 COMMON = set(
     """
-anyone back best better cheap cost dining dorm dorms during easy enough every food free game good
-hard here just keep know last late like live long lunch make many meal more most much never next
-only open other over parking people really same seeing grads semester should some someone soon still such sure
-tell than them then they think this time today together tonight very want week well while without
-work worst write year
+anyone back began best better cheap cost death dining dorm dorms during easy enough every food free game good
+hard here intro just keep know last late like live long lunch make many meal more most much never next
+only open other over parking people profs ranking really remote same scared seeing grads semester should some
+someone soon spend spots still string such sure tell than them then they think this time today together tonight
+trips very want week well while without work worst write year
 """.split()
 )
 STOP = set(
@@ -42,11 +52,23 @@ id im ive many much whats whens
 )
 
 
+def repeat_subjects(text: str) -> str:
+    """Write "CS 0447 and 0449" as "CS 0447 and CS 0449"."""
+    while (longer := LISTED.sub(r"\1\2\3\1 \4", text)) != text:
+        text = longer
+    return text
+
+
 def tidy(question: str) -> str:
     """Join the words students split in different ways and fix small typos."""
     question = re.sub(r"\b(pre|co)[ -]?req(?:uisite)?s?\b", r"\1requisite", question, flags=re.I)
-    question = re.sub(r"\bwait(?:ing)?[ -]list", "waitlist", question, flags=re.I)
-    return spelled(question)
+    question = re.sub(rf"\b{WAITLIST}", "waitlist", question, flags=re.I)
+    question = re.sub(r"\bopen spot", "open seat", question, flags=re.I)
+    # "CS 7" and "cs07" are CS 0007.
+    question = re.sub(
+        rf"\bcs ?(\d\d?)\b(?! {UNITS}\b)", lambda m: f"cs {m[1]:0>4}", question, flags=re.I
+    )
+    return repeat_subjects(spelled(question))
 
 
 def one_edit_apart(word: str, other: str) -> bool:
@@ -77,6 +99,11 @@ def vocabulary() -> Counter:
     return words + Counter(STOP | COMMON)
 
 
+@lru_cache(maxsize=1)
+def known_stems() -> set[str]:
+    return set(map(STEM, vocabulary()))
+
+
 def spelled(question: str) -> str:
     """Fix a typo when one of Pitt's words is a single slip away. The first letter has to match, and
     a four-letter word only counts when two letters are swapped."""
@@ -84,7 +111,7 @@ def spelled(question: str) -> str:
 
     def fix(match: re.Match) -> str:
         word = match[0].lower()
-        if word in known:
+        if STEM(word) in known_stems():
             return match[0]
         near = [
             other
@@ -154,7 +181,7 @@ class Index:
         """Listings of the courses a question names, then the policies that match it best."""
         if live_query(question):
             return []
-        question = tidy(expand_terms(question))
+        question = expand_terms(tidy(question))
         asked = {word: None for word in terms(question) if word not in SUBJECT}
         topic = asked.keys() - term_words(question) or asked.keys()
         codes = [word for word in asked if re.fullmatch(r"[a-z]+\d{4}", word)]
@@ -172,14 +199,13 @@ class Index:
         ranked = [
             i
             for i in sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
-            if i not in skipped
-            and topic & self.corpus[i]
-            and scores[i] >= MIN_SCORE
-            and matches_period(self.passages[i].period, question, self.passages[i].text, as_of)
+            if i not in skipped and topic & self.corpus[i] and scores[i] >= MIN_SCORE
         ]
+        scoped = {i: in_scope(self.passages[i], question, as_of) for i in ranked}
+        ranked = [i for i in ranked if scoped[i]]
         best = max((scores[i] for i in [*named, *ranked]), default=0)
-        close = [i for i in ranked if scores[i] >= RELATIVE_FLOOR * best]
-        return [self.passages[i] for i in [*named, *close][:LIMIT]]
+        close = [scoped[i] for i in ranked if scores[i] >= RELATIVE_FLOOR * best]
+        return [*(self.passages[i] for i in named), *close][:LIMIT]
 
 
 def load_passages() -> list[Passage]:
