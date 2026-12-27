@@ -1,5 +1,5 @@
 import { expect, test } from "vitest"
-import { calmTitle, keepTogether, originalLabel, passageText, placeInDocument, provenance, widenSpaces } from "./format"
+import { calmTitle, keepTogether, originalLabel, passageText, placeInDocument, provenance } from "./format"
 
 test("provenance states the period, or says the page is undated", () => {
   expect(provenance({ period: "Spring 2027", checked: "2026-12-01" })).toBe("Spring 2027, checked Dec 1, 2026")
@@ -43,10 +43,6 @@ test.each([
   ["https://www.registrar.pitt.edu/Calendar.pdf", "Open the PDF on registrar.pitt.edu"],
 ])("labels %s by destination", (url, label) => {
   expect(originalLabel(url)).toBe(label)
-})
-
-test("narrow spaces from the model become full ones", () => {
-  expect(widenSpaces("March\u202f19")).toBe("March\u00a019")
 })
 
 test("a course listing is headed by its full name, without shouting", () => {

@@ -1,11 +1,11 @@
 import type { Claim } from "../api"
-import { keepTogether, widenSpaces } from "../format"
+import { keepTogether } from "../format"
 import { citedCourseRules, mentionedEvents, splitClaims } from "../structure"
 import { Citations, type CitationsProps } from "./Citations"
 import { CourseRequirement } from "./CourseRequirement"
 import { KeyDates } from "./KeyDates"
 
-type FindingsProps = Omit<CitationsProps, "claim"> & {
+export type FindingsProps = Omit<CitationsProps, "claim"> & {
   claims: Claim[]
 }
 
@@ -24,28 +24,23 @@ export function Findings({ claims, ...evidence }: FindingsProps) {
         </CourseRequirement>
       ))}
       <KeyDates events={mentionedEvents(claims, evidence.sources)} />
-      <Points claims={points} {...evidence} />
+      {points.length > 0 && (
+        <ul className="points">
+          {points.map((claim, index) => (
+            <li key={index}>
+              <Statement claim={claim} {...evidence} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
-  )
-}
-
-function Points({ claims, ...evidence }: FindingsProps) {
-  if (claims.length === 0) return null
-  return (
-    <ul className="points">
-      {claims.map((claim, index) => (
-        <li key={index}>
-          <Statement claim={claim} {...evidence} />
-        </li>
-      ))}
-    </ul>
   )
 }
 
 export function Statement({ claim, ...evidence }: CitationsProps) {
   return (
     <>
-      {keepTogether(widenSpaces(claim.text))}
+      {keepTogether(claim.text)}
       <Citations claim={claim} {...evidence} />
     </>
   )

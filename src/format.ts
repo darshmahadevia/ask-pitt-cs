@@ -24,7 +24,9 @@ export function placeInDocument({ title, section }: Pick<Source, "title" | "sect
   const parents = section.split(" › ")
   const heading = parents.pop() ?? section
   // A course listing is titled by its course, and filed under the course code again.
-  if (/^[A-Z]{2,8} \d{4}$/.test(heading) && title.startsWith(`${heading} `)) return { heading: calmTitle(title), location: parents.join(" › ") }
+  if (/^[A-Z]{2,8} \d{4}$/.test(heading) && title.startsWith(`${heading} `)) {
+    return { heading: calmTitle(title), location: parents.join(" › ") }
+  }
   return { heading, location: [title, ...parents].join(" › ") }
 }
 
@@ -49,11 +51,6 @@ export function keepTogether(text: string): string {
   return text
     .replace(/\b([A-Z]{2,8}) (\d{4})\b/g, `$1${NO_BREAK_SPACE}$2`)
     .replace(/(\d) ([ap]\.?m\b)/gi, `$1${NO_BREAK_SPACE}$2`)
-}
-
-/** The model writes dates with narrow spaces, which nearly close up in this typeface. */
-export function widenSpaces(text: string): string {
-  return text.replaceAll("\u202f", NO_BREAK_SPACE)
 }
 
 /** Names the destination, including the page when the link opens a PDF at one. */

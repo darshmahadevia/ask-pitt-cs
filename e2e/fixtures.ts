@@ -118,7 +118,7 @@ export const answers = {
   detailed: {
     mode: "answer",
     claims: [
-      { text: "The withdrawal deadline for Spring 2027 is March\u202f19, 2027.", source_ids: ["calendar-withdraw"] },
+      { text: "The withdrawal deadline for Spring 2027 is March 19, 2027.", source_ids: ["calendar-withdraw"] },
       {
         text: "Complete the Monitored Withdrawal Request form. Submit it to the Dean's Office before 5:00 p.m. Eastern Time.",
         source_ids: ["forms-withdraw"],
@@ -166,6 +166,15 @@ export const answers = {
     reason: "insufficient",
   },
 } satisfies Record<string, Answer>
+
+/** Something to wait for, until the test releases it. */
+export function pause() {
+  let release = () => {}
+  const hold = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  return { hold, release }
+}
 
 /** Answers every question with `body`, after `hold` settles when given. */
 export async function mockAsk(page: Page, body: unknown, options: { status?: number; hold?: Promise<void> } = {}) {

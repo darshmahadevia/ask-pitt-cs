@@ -41,14 +41,13 @@ export type Failure = "offline" | "timeout" | "busy" | "rejected" | "server"
 
 export type AskResult = { ok: true; answer: Answer } | { ok: false; failure: Failure }
 
-export async function ask(question: string, signal?: AbortSignal): Promise<AskResult> {
+export async function ask(question: string, signal: AbortSignal): Promise<AskResult> {
   try {
-    const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS)
     const response = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      signal: AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
     })
     if (!response.ok) return { ok: false, failure: failureForStatus(response.status) }
     return { ok: true, answer: parseAnswer(await response.json()) }
@@ -140,7 +139,7 @@ function webUrl(value: unknown): string {
   const url = text(value)
   if (!/^https:\/\/[^/\s\\]/i.test(url) || /[\s\\]/.test(url)) throw new TypeError("Expected an HTTPS address")
   const parsed = new URL(url)
-  if (!parsed.hostname || parsed.username || parsed.password) throw new TypeError("Invalid web address")
+  if (parsed.username || parsed.password) throw new TypeError("Invalid web address")
   return url
 }
 

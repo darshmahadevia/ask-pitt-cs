@@ -112,15 +112,22 @@ test("only calendar dates the answer mentions stand out", () => {
       "Event: Add/Drop Ends | Begins: 1/2/2027 Saturday | Ends: 1/2/2027 Saturday | Campus: All Campuses",
     ].join("\n"),
   })
-  // The narrow space is how the model writes dates.
-  expect(mentionedEvents([claim("It is January\u202f11, 2027.", "one")], [calendar]).map(({ name }) => name)).toEqual([
+  expect(mentionedEvents([claim("It is January  11, 2027.", "one")], [calendar]).map(({ name }) => name)).toEqual([
     "Classes Begin",
   ])
   expect(mentionedEvents([claim("It is January 21.", "one")], [calendar])).toEqual([])
   expect(mentionedEvents([claim("It is January 11.", "other")], [calendar])).toEqual([])
 })
 
-test.each(["Mar. 19, 2027", "3/19/2027", "19 March 2027", "March 19", "03/19/27", "2027-03-19", "19th of March 2027"])("%s finds its calendar row", (date) => {
+test.each([
+  "Mar. 19, 2027",
+  "3/19/2027",
+  "19 March 2027",
+  "March 19",
+  "03/19/27",
+  "2027-03-19",
+  "19th of March 2027",
+])("%s finds its calendar row", (date) => {
   const text = "Event: Withdrawal | Begins: 3/19/2027 Friday | Ends: 3/19/2027 Friday | Campus: All Campuses"
   expect(mentionedEvents([claim(`Submit by ${date}.`, "one")], [source({ text })])).toHaveLength(1)
   const wrong = claim("Submit by 3/19/2026, 3/19/26, March 19th, 2026 or 13/19.", "one")
@@ -159,7 +166,6 @@ test("a different year and a date shared by two events do not highlight a row", 
   const shared = source({ text: text + "\n" + text.replace("Classes Begin", "Enrollment Ends") })
   expect(mentionedEvents([claim("January 11, 2027", "one")], [shared])).toEqual([])
 })
-
 
 test.each(["partial", "conflict"] as const)("the copy preserves %s warnings", (mode) => {
   const text = plainText("Question", { mode, claims: [claim("Statement", "one")], sources: [source({})], reason: null })

@@ -1,13 +1,7 @@
-import { Statement } from "./Findings"
-import type { CitationsProps } from "./Citations"
-import type { Claim } from "../api"
-
-type PositionsProps = Omit<CitationsProps, "claim"> & {
-  claims: Claim[]
-}
+import { type FindingsProps, Statement } from "./Findings"
 
 /** Sets conflicting rules side by side under the page each comes from, so they never read as one voice. */
-export function Positions({ claims, ...evidence }: PositionsProps) {
+export function Positions({ claims, ...evidence }: FindingsProps) {
   return (
     <div className="findings positions">
       {claims.map((claim, index) => {

@@ -27,9 +27,11 @@ function respond(response: () => Promise<Response>) {
   return fetch
 }
 
+const send = () => ask("Capstone?", new AbortController().signal)
+
 test("posts the question and returns the parsed answer", async () => {
   const fetch = respond(async () => Response.json(answer))
-  expect(await ask("Capstone?")).toEqual({ ok: true, answer })
+  expect(await send()).toEqual({ ok: true, answer })
   expect(fetch.mock.calls[0]?.[0]).toBe("/api/ask")
   expect(fetch.mock.calls[0]?.[1]).toMatchObject({ method: "POST", body: '{"question":"Capstone?"}' })
 })
@@ -40,19 +42,19 @@ test.each([
   [500, "server"],
 ])("maps HTTP %i to %s", async (status, failure) => {
   respond(async () => new Response("{}", { status }))
-  expect(await ask("Capstone?")).toEqual({ ok: false, failure })
+  expect(await send()).toEqual({ ok: false, failure })
 })
 
 test("tells a timeout, a lost connection and a broken reply apart", async () => {
   respond(async () => Promise.reject(new DOMException("", "TimeoutError")))
-  expect(await ask("Capstone?")).toEqual({ ok: false, failure: "timeout" })
+  expect(await send()).toEqual({ ok: false, failure: "timeout" })
 
   respond(async () => new Response("<html>"))
-  expect(await ask("Capstone?")).toEqual({ ok: false, failure: "server" })
+  expect(await send()).toEqual({ ok: false, failure: "server" })
 
   respond(async () => Promise.reject(new TypeError("Failed to fetch")))
   vi.stubGlobal("navigator", { onLine: false })
-  expect(await ask("Capstone?")).toEqual({ ok: false, failure: "offline" })
+  expect(await send()).toEqual({ ok: false, failure: "offline" })
 })
 
 test.each([
@@ -60,15 +62,6 @@ test.each([
   ["an unknown mode", { ...answer, mode: "guess" }],
   ["a script link", { ...answer, sources: [{ ...source, url: "javascript:alert(1)" }] }],
   ["missing claims", { ...answer, claims: undefined }],
-])("rejects %s", (_, payload) => {
-  expect(() => parseAnswer(payload)).toThrow(TypeError)
-})
-
-test("counts an emoji as one character", () => {
-  expect(questionLength("Hi 👋")).toBe(4)
-})
-
-test.each([
   ["an empty answer", { ...answer, claims: [] }],
   ["a blank claim", { ...answer, claims: [{ text: " ", source_ids: ["a"] }] }],
   ["a claim without citations", { ...answer, claims: [{ text: "Yes", source_ids: [] }] }],
@@ -78,6 +71,10 @@ test.each([
   ["a claim on a fallback", { ...answer, mode: "no_match" }],
   ["an empty hostname", { ...answer, sources: [{ ...source, url: "https://" }] }],
   ["an invalid related link", { ...answer, sources: [{ ...source, links: [{ url: "https://a b", label: "Page" }] }] }],
-])("rejects %s at the API boundary", (_, payload) => {
+])("rejects %s", (_, payload) => {
   expect(() => parseAnswer(payload)).toThrow(TypeError)
+})
+
+test("counts an emoji as one character", () => {
+  expect(questionLength("Hi 👋")).toBe(4)
 })

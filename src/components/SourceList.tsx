@@ -31,13 +31,7 @@ export function SourceList({
   showPreviews,
 }: SourceListProps) {
   return (
-    <Accordion
-      className="sources"
-      multiple
-      hiddenUntilFound
-      value={openIds}
-      onValueChange={onOpenIdsChange}
-    >
+    <Accordion className="sources" multiple hiddenUntilFound value={openIds} onValueChange={onOpenIdsChange}>
       {sources.map((source, index) => (
         <SourceItem
           key={source.id}
@@ -65,7 +59,7 @@ function SourceItem({ source, number, elementId, cited, showPreview }: SourceIte
 
   return (
     <AccordionItem id={elementId} className="source" value={source.id} data-cited={cited || undefined}>
-      <AccordionHeader className="source-header">
+      <AccordionHeader>
         <AccordionTrigger className="source-trigger">
           <span className="marker">
             <span className="visually-hidden">Source </span>

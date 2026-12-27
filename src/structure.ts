@@ -33,7 +33,7 @@ function sentences(text: string): string[] {
 /** A course, or courses joined by "and" or "or". */
 export type Requirement = string | { join: "and" | "or"; of: Requirement[] }
 
-export type CourseRule = { requirement: Requirement; grade: string | null }
+type CourseRule = { requirement: Requirement; grade: string | null }
 
 const GRADE =
   /[\s;,(]*(?:with a )?min(?:imum)? grade(?: of)?:? *'?([A-D])'?( or transfer)?((?: credit)? for all [a-z ]+)?[\s).]*$/i
@@ -55,7 +55,7 @@ function describeGrade([, letter, transfer, everyCourse]: RegExpExecArray): stri
 }
 
 function parseRequirement(text: string): Requirement | null {
-  const tokens = text.match(/[()[\]]|[A-Za-z]+|\d+|[^\s]/g) ?? []
+  const tokens = text.match(/[()[\]]|[A-Za-z]+|\d+|\S/g) ?? []
   let position = 0
   let subject: string | null = null
 
@@ -65,7 +65,6 @@ function parseRequirement(text: string): Requirement | null {
     for (;;) {
       const part = term()
       if (!part) return null
-      // "A and (B and C)" says the same as "A and B and C".
       parts.push(part)
       const word = tokens[position]?.toLowerCase()
       if (word !== "and" && word !== "or") break
@@ -75,6 +74,7 @@ function parseRequirement(text: string): Requirement | null {
     }
     if (!join) return parts[0] ?? null
     const kind = join
+    // "A and (B and C)" says the same as "A and B and C".
     return { join: kind, of: parts.flatMap((part) => (typeof part !== "string" && part.join === kind ? part.of : part)) }
   }
 
@@ -109,7 +109,7 @@ function parseRequirement(text: string): Requirement | null {
 const courseNumbers = (text: string) =>
   (text.match(/\b\d{4}\b|(?<=[A-Z]{2}[ -]?)\d{3}\b/g) ?? []).map((number) => number.padStart(4, "0"))
 
-export type PublishedRule = { course: string; rule: string; sourceId: string }
+type PublishedRule = { course: string; rule: string; sourceId: string }
 
 /** The rule of each cited listing whose requirements the answer talks about, by keyword or by course. */
 export function citedCourseRules(claims: Claim[], sources: Source[]): PublishedRule[] {
@@ -167,16 +167,16 @@ export function mentionedEvents(claims: Claim[], sources: Source[]): CalendarEve
       .map((claim) => claim.text.replace(/\s+/g, " "))
       .join(" ")
     const events = calendarEvents(source)
-    return events.filter(({ begins, ends }) =>
-      [begins, ends].some((date) => {
-        if (![...said.matchAll(written(date))].some(([, year]) => !year || Number(year) % 100 === date.getUTCFullYear() % 100)) {
-          return false
-        }
-        // Multiple calendar rows may share a date. Don't pick an unrelated one.
-        return events.filter((row) => +row.begins === +date || +row.ends === +date).length === 1
-      }),
-    )
+    // Multiple calendar rows may share a date. Don't pick an unrelated one.
+    const isShared = (date: Date) => events.filter((row) => +row.begins === +date || +row.ends === +date).length > 1
+    return events.filter(({ begins, ends }) => [begins, ends].some((date) => mentions(said, date) && !isShared(date)))
   })
+}
+
+/** Whether a text gives a date with its own year, or with none. */
+function mentions(text: string, date: Date): boolean {
+  const years = [...text.matchAll(written(date))].map(([, year]) => year)
+  return years.some((year) => !year || Number(year) % 100 === date.getUTCFullYear() % 100)
 }
 
 /**

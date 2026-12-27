@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, type Page, test } from "@playwright/test"
 import { CAN_ANSWER, CANNOT_ANSWER, EXAMPLES } from "../src/content"
-import { answers, mockAsk } from "./fixtures"
+import { answers, mockAsk, pause } from "./fixtures"
 
 const QUESTION = EXAMPLES[0].question
 
@@ -151,7 +151,7 @@ test("no match offers a next step and any helpful pages", async ({ page }) => {
 
 test("an answer leads with its point, then the date, the steps and the forms", async ({ page }) => {
   await askQuestion(page, answers.detailed)
-  await expect(page.locator(".lead")).toContainText("The withdrawal deadline for Spring 2027 is March\u00a019, 2027.")
+  await expect(page.locator(".lead")).toContainText("The withdrawal deadline for Spring 2027 is March 19, 2027.")
   await expect(page.locator(".dates")).toContainText("Friday, March 19, 2027")
   await expect(page.locator(".points li")).toHaveCount(2)
   await expect(page.locator(".points li").last()).toContainText("before 5:00\u00a0p.m. Eastern Time.")
@@ -211,10 +211,7 @@ for (const name of ["detailed", "rule", "conflict", "sources"] as const) {
 }
 
 test("loading and completion are announced, and a second submit is ignored", async ({ page }) => {
-  let release = () => {}
-  const hold = new Promise<void>((resolve) => {
-    release = resolve
-  })
+  const { hold, release } = pause()
   let requests = 0
   page.on("request", (request) => {
     if (request.url().endsWith("/api/ask")) requests += 1
@@ -420,10 +417,7 @@ test("enlarged evidence reflows without scrolling sideways", async ({ page }) =>
 })
 
 test("starting over works even while an answer is on its way", async ({ page }) => {
-  let release = () => {}
-  const hold = new Promise<void>((resolve) => {
-    release = resolve
-  })
+  const { hold, release } = pause()
   await askQuestion(page, answers.answer, { hold })
   await expect(page.getByText("Checking pages")).toBeVisible()
   const aborted = page.waitForEvent("requestfailed", (request) => request.url().endsWith("/api/ask"))
@@ -550,24 +544,23 @@ test("retrying an earlier turn locks competing actions, preserves focus and anno
   const retry = page.getByRole("button", { name: "Try again" })
   await expect(retry).toBeVisible()
   await page.unroute("**/api/ask")
-  let release = () => {}
-  const hold = new Promise<void>((resolve) => { release = resolve })
-  await mockAsk(page, answers.answer, { hold })
+  const second = pause()
+  await mockAsk(page, answers.answer, { hold: second.hold })
   await questionBox(page).fill("Second question")
   await askButton(page).click()
   await expect(retry).toBeDisabled()
-  release()
+  second.release()
   await expect(answerHeadings(page)).toBeAttached()
   await page.unroute("**/api/ask")
-  const retryHold = new Promise<void>((resolve) => { release = resolve })
-  await mockAsk(page, answers.partial, { hold: retryHold })
+  const retried = pause()
+  await mockAsk(page, answers.partial, { hold: retried.hold })
   await retry.press("Enter")
   const status = page.locator(".app > [role=status]")
   await expect(status).toHaveText("Checking Pitt pages")
   await expect(page.getByRole("article").first()).toBeFocused()
   await expect(examples(page)).toHaveCount(0)
   await expect(askButton(page)).toHaveAttribute("aria-disabled", "true")
-  release()
+  retried.release()
   await expect(status).toHaveText("Partial answer, 1 source")
   await expect(page.getByRole("article").first()).toBeFocused()
   await expect(examples(page)).toHaveCount(3)
