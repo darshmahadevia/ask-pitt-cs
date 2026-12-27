@@ -21,9 +21,8 @@ def replay(run: Path) -> None:
         checked += 1
         try:
             draft = json.loads(rejected) if rejected else row
-            result = checked_result(
-                Generated(mode=draft["mode"], claims=draft["claims"]), evidence, row["question"]
-            )
+            draft = Generated.model_validate({key: draft.get(key) for key in ("mode", "claims")})
+            result = checked_result(draft, evidence, row["question"])
             if not result.claims:
                 raise ValueError("No cited claims")
         except ValueError as error:

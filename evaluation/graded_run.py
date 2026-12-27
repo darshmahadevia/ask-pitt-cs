@@ -22,6 +22,7 @@ from pathlib import Path
 import httpx
 
 import pitt.answer
+from evaluation.coverage import SNAPSHOT
 from pitt.search import get_index
 
 HERE = Path(__file__).parent
@@ -76,6 +77,8 @@ def record(question: dict, hits: list, result) -> dict:
 
 async def run(model: str, source: str = "graded-questions.json", name: str = "graded") -> None:
     pitt.answer.MODELS = (model,)
+    # Runs on different days have to see the same calendar to be compared.
+    pitt.answer.today = lambda: SNAPSHOT
     local = "/" not in model
     pitt.answer.httpx.AsyncClient = LocalRecorder if local else Recorder
     if local:
@@ -90,7 +93,7 @@ async def run(model: str, source: str = "graded-questions.json", name: str = "gr
     while waiting:
         question = waiting[0]
         Recorder.last = None
-        hits = get_index().search(question["question"])
+        hits = get_index().search(question["question"], as_of=SNAPSHOT)
         result = await pitt.answer.answer(question["question"], hits)
         if result.reason in ("limit", "unavailable"):
             status = Recorder.last.status_code if Recorder.last is not None else None
