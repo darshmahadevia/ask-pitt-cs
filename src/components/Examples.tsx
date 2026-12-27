@@ -29,7 +29,7 @@ export function ExampleMenu({ onAsk }: ExampleMenuProps) {
         collisionPadding={12}
         finalFocus={chosen ? "none" : undefined}
       >
-        {EXAMPLES.map((question) => (
+        {EXAMPLES.map(({ question }) => (
           <MenuItem key={question} value={question} className="example">
             {keepTogether(question)}
           </MenuItem>
@@ -48,13 +48,13 @@ type SuggestionsProps = {
 
 /** What to ask next. They wait on the student's side of a thread, as messages ready to send. */
 export function Suggestions({ asked, limit, onAsk }: SuggestionsProps) {
-  const examples = EXAMPLES.filter((question) => !asked.includes(question)).slice(0, limit)
+  const examples = EXAMPLES.filter(({ question }) => !asked.includes(question)).slice(0, limit)
   if (examples.length === 0) return null
   return (
     <section className="next">
       <h3 className="visually-hidden">Ask next</h3>
       <ul className="examples">
-        {examples.map((question) => (
+        {examples.map(({ question }) => (
           <li key={question}>
             <button type="button" className="button quiet" onClick={() => onAsk(question)}>
               {keepTogether(question)}

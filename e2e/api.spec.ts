@@ -23,7 +23,7 @@ for (const generated of [false, true]) {
     const response = await page.goto("/")
     expect(response?.headers()["content-security-policy"]).toContain("frame-ancestors 'none'")
     await page.getByRole("button", { name: "Examples", exact: true }).click()
-    await page.getByRole("menuitem", { name: EXAMPLES[2] }).click()
+    await page.getByRole("menuitem", { name: EXAMPLES[2].question }).click()
     await expect(page.locator(".dates")).toContainText("March 19, 2027")
     await expect(page.locator(".dates")).toContainText("Friday")
     if (generated) {

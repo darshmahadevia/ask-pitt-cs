@@ -3,7 +3,7 @@ import { expect, type Page, test } from "@playwright/test"
 import { CAN_ANSWER, CANNOT_ANSWER, EXAMPLES } from "../src/content"
 import { answers, mockAsk, pause } from "./fixtures"
 
-const QUESTION = EXAMPLES[0]
+const QUESTION = EXAMPLES[0].question
 
 const questionBox = (page: Page) => page.getByRole("textbox", { name: "Your question" })
 const askButton = (page: Page) => page.getByRole("button", { name: "Ask", exact: true })
@@ -41,7 +41,7 @@ test("an example is asked in full as soon as it is chosen", async ({ page }) => 
   await page.goto("/")
   await expect(page.getByRole("menuitem")).toHaveCount(0)
   await examplesButton(page).click()
-  await expect(page.getByRole("menuitem")).toHaveText([...EXAMPLES])
+  await expect(page.getByRole("menuitem")).toHaveText(EXAMPLES.map(({ question }) => question))
 
   await example(page, QUESTION).click()
   await expect(asked(page)).toHaveText([QUESTION])
@@ -223,7 +223,7 @@ test("a deadline stands out even without a written answer", async ({ page }) => 
   await mockAsk(page, { ...answers.sources, sources: [...answers.sources.sources].reverse() })
   await page.goto("/")
   await examplesButton(page).click()
-  await example(page, EXAMPLES[2]).click()
+  await example(page, EXAMPLES[2].question).click()
   await expect(page.locator(".dates")).toContainText("Friday, March 19, 2027")
 })
 
@@ -450,8 +450,8 @@ test("examples that were asked are not suggested again", async ({ page }) => {
   await expect(page.getByRole("button", { name: QUESTION })).toHaveCount(0)
   await suggestions(page).first().focus()
   await page.keyboard.press("Enter")
-  await expect(asked(page)).toHaveText([QUESTION, EXAMPLES[1]])
-  await expect(suggestions(page).first()).toHaveText(EXAMPLES[2])
+  await expect(asked(page)).toHaveText([QUESTION, EXAMPLES[1].question])
+  await expect(suggestions(page).first()).toHaveText(EXAMPLES[2].question)
 })
 
 test("a press anywhere on the box starts a question", async ({ page }) => {
@@ -486,7 +486,7 @@ test("the examples open and close from the keyboard, and one can be asked with i
   await page.goto("/")
   await examplesButton(page).focus()
   await page.keyboard.press("Enter")
-  await expect(example(page, EXAMPLES[0])).toBeFocused()
+  await expect(example(page, EXAMPLES[0].question)).toBeFocused()
   await expectAccessible(page, "examples")
   await page.keyboard.press("Escape")
   await expect(page.getByRole("menuitem")).toHaveCount(0)
@@ -495,7 +495,7 @@ test("the examples open and close from the keyboard, and one can be asked with i
   await page.keyboard.press("Enter")
   await page.keyboard.press("ArrowDown")
   await page.keyboard.press("Enter")
-  await expect(asked(page)).toHaveText([EXAMPLES[1]])
+  await expect(asked(page)).toHaveText([EXAMPLES[1].question])
   // Focus lands somewhere useful, not on a button that is gone.
   const focused = await page.evaluate(() => document.activeElement?.tagName)
   expect(focused).toBe((await page.evaluate(() => matchMedia("(pointer: fine)").matches)) ? "TEXTAREA" : "BODY")

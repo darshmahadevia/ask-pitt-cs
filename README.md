@@ -6,7 +6,7 @@ Ask about a University of Pittsburgh computer science deadline, prerequisite, fo
 
 [**Try Ask Pitt CS**](https://askpittcs.darshmahadevia.tech)
 
-[![Ask Pitt CS home screen showing the headline "Pitt CS answers you can check," a question box, five example pills and a privacy notice over a blue-to-white pixelated gradient](docs/ask-pitt-cs.png)](https://askpittcs.darshmahadevia.tech)
+[![Ask Pitt CS home screen showing the headline "Pitt CS answers you can check," a question box and an Examples menu beside a pixel drawing of the Cathedral of Learning rising from clouds](docs/ask-pitt-cs.png)](https://askpittcs.darshmahadevia.tech)
 
 **Stack:** React 19, TypeScript, Vite, FastAPI, `rank-bm25`, Snowball stemmer, Pydantic, Groq (`openai/gpt-oss-20b` and `openai/gpt-oss-120b`), Vercel.
 
@@ -14,7 +14,7 @@ Ask about a University of Pittsburgh computer science deadline, prerequisite, fo
 
 > **Can my internship count as both my capstone and an upper-level CS elective?** No. An approved three-credit academic internship can satisfy the capstone, but internships can't count toward upper-level electives.
 
-Both rules come from separate sections of the CS major page (`Capstone Course` and `Upper-Level Elective Courses`). Clicking a citation opens its excerpt under the claim, with the supporting sentence marked.
+Both rules come from separate sections of the CS major page (`Capstone Course` and `Upper-Level Elective Courses`). Clicking a citation opens its excerpt next to the claim, with the supporting sentence marked.
 
 ## How it works
 

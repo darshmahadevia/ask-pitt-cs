@@ -6,11 +6,11 @@ export const EVALUATION_URL =
 export const ADVISING_URL = "https://www.sci.pitt.edu/student-resources/academic-advising"
 
 export const EXAMPLES = [
-  "Can my internship count as both my capstone and an upper-level CS elective?",
-  "How do I book CS peer tutoring?",
-  "When and how do I withdraw from a full-term CS class in Spring 2027?",
-  "What are the prerequisites for CS 1501?",
-  "Does a withdrawal in Fall 2026 count as a course attempt?",
+  { question: "Can my internship count as both my capstone and an upper-level CS elective?" },
+  { question: "How do I book CS peer tutoring?" },
+  { question: "When and how do I withdraw from a full-term CS class in Spring 2027?" },
+  { question: "What are the prerequisites for CS 1501?" },
+  { question: "Does a withdrawal in Fall 2026 count as a course attempt?" },
 ] as const
 
 /** Shown in turn inside the empty box, to suggest what is worth asking. */
