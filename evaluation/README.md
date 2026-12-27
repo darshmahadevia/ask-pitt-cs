@@ -30,7 +30,7 @@ Search and the citation check were also fixed after two rounds of audits on Dece
 
 **What still goes wrong.** 16 answers are wrong. Most drop a condition or change the strength of a rule. G063 says a student has a year to finish an incomplete, when a year is the maximum. G058 still says a C is needed to pass any class. G086 applies the exam conflict deadline to disability accommodations. The citation check can't catch these, because every detail does appear in the cited passage. Most incomplete answers leave out a second requirement, which is the cost of shorter answers.
 
-**Grading.** [graded-questions.md](graded-questions.md) lists 100 questions with the points a right answer must make, and [new-questions.json](new-questions.json) holds 30 more. An answer is correct only if it makes every point and says nothing false. Opus 5.6 and Gemini Helium graded separately, without knowing which version wrote an answer or what the other decided. They gave the same grade on 106 of the 118 answers and notices. Where they differ, the lower grade counts. The Before column applies that rule to the same two graders' earlier ratings, so it differs from that run's own report, which settled disagreements case by case.
+**Grading.** [graded-questions.json](graded-questions.json) lists 100 questions with the points a right answer must make, and [new-questions.json](new-questions.json) holds 30 more. An answer is correct only if it makes every `must` point and says nothing false. It is incomplete when a point is missing, and wrong when anything in it is false or listed under `must_not`. Opus 5.6 and Gemini Helium graded separately, without knowing which version wrote an answer or what the other decided. They gave the same grade on 106 of the 118 answers and notices. Where they differ, the lower grade counts. The Before column applies that rule to the same two graders' earlier ratings, so it differs from that run's own report, which settled disagreements case by case.
 
 To check that the graders hadn't become more lenient, 30 answers from the first run were hidden among the new ones. Helium repeated its earlier grade on all 30 and Opus on 27, with its other three moving up.
 
@@ -54,12 +54,10 @@ On the sealed questions the new search finds no more pages than the old one, but
 Run from the project root with the Python environment activated.
 
 ```sh
-python -m evaluation.run --split tune
-python -m evaluation.run --output /tmp/ask-pitt-results.json
 python -m evaluation.coverage
 ```
 
-Both programs fail if a question loses a needed passage that isn't a listed miss. They measure what the model is sent, not what it writes.
+It fails if a question loses a needed passage that isn't a listed miss. It measures what the model is sent, not what it writes.
 
 To repeat the 130 questions, install [Ollama](https://ollama.com), run `ollama pull qwen3.5:4b-q4_K_M`, then:
 
@@ -76,7 +74,7 @@ Search and the prompt use December 26, 2026 as today's date, so runs on differen
 
 ## Regression questions
 
-`evaluation.run` scores 30 [questions](questions.csv) against the passages in [required.json](required.json) and compares the search with plain BM25. [coverage.json](coverage.json) lists 43 more questions and the passages they should reach, and `tests/test_search.py` runs them. Both sets were used while building the search, so they catch regressions and say nothing about new questions.
+[regression-questions.json](regression-questions.json) lists 97 more questions and the passages the model has to be sent for each. `tests/test_search.py` runs them. They were used while building the search, so they catch regressions and say nothing about new questions.
 
 ## Earlier versions
 

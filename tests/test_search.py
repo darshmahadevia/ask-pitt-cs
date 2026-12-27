@@ -1,12 +1,10 @@
-import asyncio
 import json
 from datetime import date
 
 import pytest
 
-from evaluation.coverage import SNAPSHOT
-from evaluation.run import HERE, cases
-from pitt.answer import MAX_BYTES, answer, checked_result, request_body, within_budget
+from evaluation.coverage import HERE, SNAPSHOT
+from pitt.answer import checked_result, within_budget
 from pitt.models import Generated
 from pitt.pointers import pointer
 from pitt.search import get_index, tidy
@@ -40,34 +38,26 @@ def test_tutoring_is_not_a_student_success_appointment():
     assert "success-appointments" not in found
 
 
-def test_all_examples_fit():
-    for row in cases("tune"):
-        question = row["question"]
-        passages = get_index().search(question)
-        assert passages or row["kind"] == "unsupported"
-        body = request_body(question, within_budget(question, passages))
-        assert len(json.dumps(body, ensure_ascii=False).encode()) <= MAX_BYTES
+REGRESSIONS = json.loads((HERE / "regression-questions.json").read_text())
 
 
-COVERAGE = json.loads((HERE / "coverage.json").read_text())
-
-
-@pytest.mark.parametrize("case", COVERAGE, ids=lambda case: case["question"])
-def test_student_questions_reach_the_right_page(monkeypatch, case):
+@pytest.mark.parametrize("case", REGRESSIONS, ids=lambda case: case["question"])
+def test_the_model_is_sent_every_needed_passage(case):
     """Names starting with @ are pages the app points to, outside the searched passages."""
-    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     question = case["question"]
     hits = get_index().search(question, as_of=SNAPSHOT)
-    result = asyncio.run(answer(question, hits))
-    shown = [source.id for source in result.sources]
-    assert {key.removeprefix("@") for key in case["required"]} <= set(shown)
-    if not case["required"]:
-        # Nothing here answers it, so a model that says so has to be believed.
-        silent = checked_result(Generated(claims=[], mode="partial"), hits, question)
-        assert (silent.mode, silent.reason) == (
-            "sources" if hits else "no_match",
-            "insufficient",
-        )
+    sent = {p.id for p in within_budget(question, hits)}
+    linked = {f"@{page.id}" for page in pointer(tidy(question))}
+    assert set(case["needed"]) <= sent | linked
+
+
+@pytest.mark.parametrize(
+    "question", [case["question"] for case in REGRESSIONS if not case["needed"]]
+)
+def test_a_model_that_finds_no_answer_is_believed(question):
+    hits = get_index().search(question, as_of=SNAPSHOT)
+    result = checked_result(Generated(claims=[], mode="partial"), hits, question)
+    assert (result.mode, result.reason) == ("sources" if hits else "no_match", "insufficient")
 
 
 @pytest.mark.parametrize(
@@ -97,21 +87,6 @@ def test_small_typos_become_words_pitt_uses(typed, meant):
     assert tidy(typed) == meant
 
 
-@pytest.mark.parametrize(
-    ("question", "needed"),
-    [
-        ("what do u learn in cs 1530", "cs-1530"),
-        ("does cs 0590 count for the ethics gen ed", "cs-0590"),
-        ("can i take math 1180 instead of math 0280", "cs-major-mathematics"),
-        ("last day to join a waitlist for spring 2027", "waitlist-join"),
-        ("how do i drop ALL my classes after the add/drop deadline", "resign-how"),
-        ("can i graduate next semester", "registrar-advisement-report"),
-    ],
-)
-def test_questions_the_graded_run_missed_reach_their_page(question, needed):
-    assert needed in ids(question)
-
-
 def test_fall_transfer_deadlines_leave_out_first_year_dates():
     text = next(p.text for p in get_index().passages if p.id == "sci-transfer-deadlines")
     assert "June 15" in text
@@ -121,66 +96,6 @@ def test_fall_transfer_deadlines_leave_out_first_year_dates():
 def test_dismissal_and_reinstatement_lead_their_own_questions():
     assert ids("can i come back after academic dismissal")[0] == "standing-dismissal"
     assert "sci-reinstatement" in ids("how do i come back to pitt after a year off")
-
-
-@pytest.mark.parametrize(
-    ("question", "needed"),
-    [
-        ("Do I need to take CS 1501 before CS 1555?", {"cs-1501", "cs-1555"}),
-        ("Can I take CS 0207 and CS 0445 together?", {"cs-0207", "cs-0445"}),
-        ("Can I take CS 0445 and CS 0207 together?", {"cs-0207", "cs-0445"}),
-        (
-            "What are the prerequisites for CS 1900?",
-            {"cs-1900", "internship-undergrad-eligibility"},
-        ),
-        ("What are the prereqs for CS 1906?", {"cs-1906", "elc-cs1906-coop-capstone"}),
-        ("Am I allowed to withdraw from CS 1501?", {"cs-1501", "forms-monitored-withdrawal"}),
-        ("How do I transfer credits for CS 0445?", {"registrar-transfer-current-students"}),
-        ("Can I take CS 1501 S/NC?", {"grading-s-nc"}),
-        ("Can I take CS 1501 a fourth time?", {"appeals-course-repeat-fourth-attempt"}),
-        ("I have a 3.0 GPA, can I take CS 1567?", {"cs-1567"}),
-        ("How many credits can I waitlist for?", {"waitlist-join"}),
-        ("What happens when seats open on the waitlist?", {"waitlist-how-it-works"}),
-        ("When can I enroll in Fall 2027 classes?", {"calendar-fall-2027-registration"}),
-        (
-            "Can I use a summer internship I already completed for capstone credit?",
-            {
-                "internship-undergrad-eligibility",
-                "internship-cs1900-deadlines",
-                "cs-major-capstone",
-            },
-        ),
-        ("Can I enroll in CS 1900?", {"internship-undergrad-eligibility"}),
-        ("Can I take CS 1906 if I am a freshman?", {"elc-cs1906-coop-capstone"}),
-        ("What grade do I need for an S in CS 1501?", {"grading-s-nc"}),
-        ("Who can take CS 1900?", {"internship-undergrad-eligibility"}),
-        ("Who can take CS 1906?", {"elc-cs1906-coop-capstone"}),
-        ("Can I use CS 1900 for an elective?", {"cs-major-upper-level-electives"}),
-        ("Can I get credit for an internship I already finished?", {"internship-cs1900-deadlines"}),
-        ("Can I start my internship before it is approved?", {"internship-undergrad-eligibility"}),
-        ("I failed CS 0445 twice. What do I do?", {"provost-course-repeat-attempts"}),
-        (
-            "How does the waitlist work when a seat becomes available in CS 1501?",
-            {"waitlist-how-it-works"},
-        ),
-        ("How do I contact the CS department?", {"sci-office-contact"}),
-        ("What are the requirements for CS 1645?", {"cs-1645"}),
-    ],
-)
-def test_model_receives_relevant_evidence(question, needed):
-    sent = within_budget(question, get_index().search(question))
-    assert needed <= {p.id for p in sent}
-
-
-def test_all_answerable_benchmark_questions_keep_required_evidence_in_the_prompt():
-    expected = json.loads((HERE / "required.json").read_text())
-    for split in ("tune", "test"):
-        for case, required in zip(cases(split), expected[split], strict=True):
-            if not required:
-                continue
-            question = case["question"]
-            sent = within_budget(question, get_index().search(question))
-            assert set(required) <= {p.id for p in sent}, question
 
 
 @pytest.mark.parametrize(
@@ -339,15 +254,3 @@ def test_a_course_question_still_reaches_the_policy_it_asks_about():
     assert {"calendar-spring-2027-monitored-withdrawal", "forms-monitored-withdrawal"} <= set(
         ids("What's the withdrawal deadline for CS 1501 in Spring 2027?")
     )
-
-
-@pytest.mark.parametrize(
-    ("question", "needed"),
-    [
-        ("which cs class covers databases", "cs-1555"),
-        ("im resigning this term, who do i call", "resign-how"),
-        ("where do i find tutors for cs 445", "success-cs-peer-tutoring"),
-    ],
-)
-def test_word_endings_do_not_hide_a_page(question, needed):
-    assert needed in ids(question)

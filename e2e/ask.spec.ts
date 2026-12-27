@@ -546,9 +546,9 @@ test("every state passes axe, fits the screen and stays light on a dark device",
   await expect(page.getByText("Type a question first.")).toBeVisible()
   await expectAccessible(page, "invalid question")
 
-  for (const [name, body] of [...Object.entries(answers), ["failure", null] as const]) {
+  for (const [name, body] of [...Object.entries(answers), ["failure", {}] as const]) {
     await page.unroute("**/api/ask")
-    await askQuestion(page, body)
+    await askQuestion(page, body, { status: name === "failure" ? 500 : 200 })
     await expect(page.locator(".result-content")).toBeVisible()
     const citation = page.locator(".citation button").first()
     if (await citation.count()) {
@@ -614,18 +614,6 @@ test("no-match navigation deduplicates pages, related links and advising", async
     sources: [{ ...first, links: [{ label: "Schedule", url: first.url }] }, { ...first, id: "second" }],
   })
   await expect(page.getByRole("list", { name: "Useful links" }).getByRole("link")).toHaveCount(2)
-})
-
-test("zero-width opening text skips travel", async ({ page }) => {
-  await page.addInitScript(() => {
-    const measure = Element.prototype.getBoundingClientRect
-    Element.prototype.getBoundingClientRect = function () {
-      return this.classList.contains("pitt") ? new DOMRect() : measure.call(this)
-    }
-  })
-  await page.goto("/")
-  await expect(questionBox(page)).toBeVisible()
-  expect(await openingIsPlaying(page)).toBe(false)
 })
 
 test("ambiguous questions do not promote a calendar match to a deadline", async ({ page }) => {

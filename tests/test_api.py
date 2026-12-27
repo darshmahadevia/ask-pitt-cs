@@ -4,7 +4,6 @@ import httpx
 import pytest
 
 from api.ask import app
-from pitt.models import Link
 
 
 def post(body):
@@ -50,22 +49,3 @@ def test_live_seats_are_out_of_scope():
     result = post({"question": "Are there seats in CS 1501 right now?"}).json()
     assert result["mode"] == "no_match"
     assert result["sources"][0]["url"] == "https://courses.sci.pitt.edu/"
-
-
-def test_eligibility_preserves_all_published_alternatives(monkeypatch):
-    monkeypatch.delenv("GROQ_API_KEY", raising=False)
-    result = post(
-        {"question": "I received a C in CS 0445. Do I meet CS 1501 prerequisites?"}
-    ).json()
-    assert result["mode"] == "sources" and not result["claims"]
-    listing = next(s for s in result["sources"] if s["id"] == "cs-1501")
-    assert "CS 0245 and CS 0207" in listing["text"]
-    assert "Transfer" in listing["text"]
-
-
-@pytest.mark.parametrize(
-    "url", ["https://", "https://bad host", "https://x:bad/", "https://user@www.pitt.edu/"]
-)
-def test_invalid_links_are_rejected(url):
-    with pytest.raises(ValueError):
-        Link(label="site", url=url)

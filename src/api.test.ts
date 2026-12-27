@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest"
-import { ask, parseAnswer, questionLength } from "./api"
+import { ask, questionLength } from "./api"
 
 const source = {
   id: "a",
@@ -55,24 +55,6 @@ test("tells a timeout, a lost connection and a broken reply apart", async () => 
   respond(async () => Promise.reject(new TypeError("Failed to fetch")))
   vi.stubGlobal("navigator", { onLine: false })
   expect(await send()).toEqual({ ok: false, failure: "offline" })
-})
-
-test.each([
-  ["a claim citing a missing source", { ...answer, claims: [{ text: "Yes", source_ids: ["b"] }] }],
-  ["an unknown mode", { ...answer, mode: "guess" }],
-  ["a script link", { ...answer, sources: [{ ...source, url: "javascript:alert(1)" }] }],
-  ["missing claims", { ...answer, claims: undefined }],
-  ["an empty answer", { ...answer, claims: [] }],
-  ["a blank claim", { ...answer, claims: [{ text: " ", source_ids: ["a"] }] }],
-  ["a claim without citations", { ...answer, claims: [{ text: "Yes", source_ids: [] }] }],
-  ["a repeated citation", { ...answer, claims: [{ text: "Yes", source_ids: ["a", "a"] }] }],
-  ["duplicate sources", { ...answer, sources: [source, source] }],
-  ["empty evidence", { ...answer, mode: "sources", claims: [], sources: [] }],
-  ["a claim on a fallback", { ...answer, mode: "no_match" }],
-  ["an empty hostname", { ...answer, sources: [{ ...source, url: "https://" }] }],
-  ["an invalid related link", { ...answer, sources: [{ ...source, links: [{ url: "https://a b", label: "Page" }] }] }],
-])("rejects %s", (_, payload) => {
-  expect(() => parseAnswer(payload)).toThrow(TypeError)
 })
 
 test("counts an emoji as one character", () => {

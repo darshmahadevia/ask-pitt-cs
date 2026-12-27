@@ -10,9 +10,7 @@ import pytest
 from scripts import refresh_courses as rc
 from scripts.check_policies import compact, in_order
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "courses.json"
-MARKDOWN = ROOT / "data" / "courses.md"
+DATA = Path(__file__).resolve().parents[1] / "data" / "courses.json"
 
 URL_1501 = f"{rc.INDEX_URL}/view/CS-1501"
 
@@ -210,12 +208,6 @@ def test_cs_1501_prerequisites_as_published_by_sci(records):
     assert all("unavailable" in link["label"] for link in catalog)
 
 
-def test_markdown_matches_json(records):
-    md = MARKDOWN.read_text()
-    assert md == rc.render_markdown(records, records[0]["checked"])
-    assert "SCI listing only. Catalog comparison unavailable." in md
-
-
 def test_nested_field_values_do_not_swallow_the_rule():
     page = PAGE_1501.replace(
         "PREQ: (CS 0441 or CS 0406)", "<span>PREQ:</span> <span>(CS 0441 <b>or</b> CS 0406)</span>"
@@ -245,17 +237,16 @@ def test_unverified_catalog_is_not_carried_into_next_year():
         (PAGE_1501.replace("Credits:</span> 3", "Credits:</span> 4"), "review changed credits"),
     ],
 )
-def test_invalid_refresh_preserves_both_outputs(monkeypatch, tmp_path, capsys, page, message):
+def test_invalid_refresh_changes_nothing(monkeypatch, tmp_path, capsys, page, message):
     original = rc.without(rc.parse_course(PAGE_1501, URL_1501, "2026-12-25"), "_fields")
-    outputs = {"courses.json": json.dumps([original]), "courses.md": "unchanged"}
-    for file, text in outputs.items():
-        (tmp_path / file).write_text(text)
+    output = tmp_path / "courses.json"
+    before = json.dumps([original])
+    output.write_text(before)
     index = '<a href="/courses/view/CS-1501">course</a>'
     monkeypatch.setattr(rc, "fetch", lambda client, url: index if url == rc.INDEX_URL else page)
     assert rc.main(["--out-dir", str(tmp_path), "--delay", "0"]) == 1
     assert message in capsys.readouterr().err
-    for file, text in outputs.items():
-        assert (tmp_path / file).read_text() == text
+    assert output.read_text() == before
 
 
 def test_a_first_rule_needs_review():
@@ -281,4 +272,4 @@ def test_smaller_index_and_duplicate_records_fail(monkeypatch, tmp_path, capsys)
     assert rc.main(["--out-dir", str(tmp_path), "--delay", "0"]) == 1
     errors = capsys.readouterr().err
     assert "cs-0445: missing" in errors and "duplicate course IDs" in errors
-    assert old.read_text() == before and not (tmp_path / "courses.md").exists()
+    assert old.read_text() == before

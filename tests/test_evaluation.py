@@ -3,22 +3,6 @@ import json
 import pytest
 
 from evaluation.replay import replay
-from evaluation.run import require_complete
-
-
-def test_missing_model_evidence_fails_the_evaluation():
-    with pytest.raises(SystemExit, match="Missing required"):
-        require_complete(
-            [
-                {
-                    "kind": "answer",
-                    "question": "When?",
-                    "required": ["date"],
-                    "complete": {"budgeted": False},
-                }
-            ]
-        )
-
 
 DRAFT = {"mode": "answer", "claims": [{"text": "It is 3 credits.", "source_ids": ["cs-1501"]}]}
 

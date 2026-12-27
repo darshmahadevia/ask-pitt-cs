@@ -4,7 +4,7 @@
 
 Ask about a University of Pittsburgh computer science deadline, prerequisite, form or degree rule and get a short, cited answer. Every claim links to the Pitt passage it cites, and code checks the details before anything is shown. If no answer passes that check, you see the Pitt passages instead of a guess. It's a free, unofficial student project with no sign-in.
 
-[**Try Ask Pitt CS**](https://askpittcs.darshmahadevia.tech) · [32-second walkthrough](docs/walkthrough.mp4)
+[**Try Ask Pitt CS**](https://askpittcs.darshmahadevia.tech)
 
 [![Ask Pitt CS home screen showing the headline "Pitt CS answers you can check," a question box, five example pills and a privacy notice over a blue-to-white pixelated gradient](docs/ask-pitt-cs.png)](https://askpittcs.darshmahadevia.tech)
 
@@ -54,7 +54,7 @@ The check compares details, not meaning, and a number without a unit only has to
 
 ## Coverage and privacy
 
-The December 25, 2026 snapshot covers Pittsburgh campus undergraduates with 206 passages: [62 CS course listings](data/courses.md) and [144 passages from 44 Pitt documents](data/policies.md) on registration, grading, graduation and tutoring. Calendar entries span Fall 2026 through Fall 2027 registration.
+The December 25, 2026 snapshot covers Pittsburgh campus undergraduates with 206 passages: [62 CS course listings](data/courses.json) and [144 passages from 44 Pitt documents](data/policies.md) on registration, grading, graduation and tutoring. Calendar entries span Fall 2026 through Fall 2027 registration.
 
 Prerequisites come from SCI listings alone, with no catalog comparison. The model may also treat a course you didn't mention as one you haven't taken, so it can't confirm eligibility; the page notes this under each course rule. Check the [live schedule](https://courses.sci.pitt.edu/) for seats, times and instructors, and [SCI advising](https://www.sci.pitt.edu/student-resources/academic-advising) for approvals and exceptions. Financial aid, scholarships, study abroad, AP score charts, graduate programs and other campuses or majors are outside the collection.
 
@@ -96,7 +96,6 @@ With the Python environment active, run the [GitHub Actions checks](.github/work
 ruff check .
 ruff format --check .
 python -m pytest -q
-python -m evaluation.run
 python -m evaluation.coverage
 npm test
 npm run build
@@ -109,8 +108,6 @@ To repeat the 130-question evaluation, follow [its instructions](evaluation/READ
 <details>
 <summary>Refresh Pitt documents</summary>
 
-Read [data/policies.md](data/policies.md) and [data/courses.md](data/courses.md) first, then run:
-
 ```sh
 python scripts/check_policies.py
 python scripts/refresh_courses.py --dry-run
@@ -118,7 +115,7 @@ python scripts/refresh_courses.py
 git diff -- data
 ```
 
-`check_policies.py` flags changed text and lists PDF and catalog sources for manual review; compare each item before editing `policies.json`. `refresh_courses.py` stops on missing courses, lost fields or changed requirements and credits; rerun with `--reviewed-changes` after checking intentional changes (structural errors stay blocked). The unverified 2026-27 catalog link on `cs-1501` expires on refresh starting August 2027. Rerun the checks afterward.
+`check_policies.py` only reports. [data/policies.md](data/policies.md#refresh-procedure) says how to review what it flags. `refresh_courses.py` stops on missing courses, lost fields or changed requirements and credits; rerun with `--reviewed-changes` after checking intentional changes (structural errors stay blocked). The unverified 2026-27 catalog link on `cs-1501` expires on refresh starting August 2027. Rerun the checks afterward.
 </details>
 
 <details>

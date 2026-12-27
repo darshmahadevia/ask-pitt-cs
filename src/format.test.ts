@@ -6,10 +6,6 @@ test("provenance states the period, or says the page is undated", () => {
   expect(provenance({ period: null, checked: "2026-12-01" })).toBe("Undated, checked on Dec 1, 2026")
 })
 
-test("provenance shows an unreadable date as it was given", () => {
-  expect(provenance({ period: null, checked: "last week" })).toBe("Undated, checked on last week")
-})
-
 test("the closest heading leads and its parents join the document title", () => {
   expect(placeInDocument({ title: "CS major", section: "Required Courses › Capstone Course" })).toEqual({
     heading: "Capstone Course",

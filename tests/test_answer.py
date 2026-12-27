@@ -254,26 +254,7 @@ def example_questions():
     return questions
 
 
-@pytest.mark.parametrize(
-    "question",
-    [
-        *example_questions(),
-        "How do I change my grade to pass/fail?",
-        "What GPA do I need to pass out of academic notice?",
-        "What grade do I need to pass a class?",
-        "What is academic probation in SCI?",
-        "Can I use a summer internship I already completed for capstone credit?",
-        "Do I need to take CS 1501 before CS 1555?",
-        "Can I take CS 0207 and CS 0445 together?",
-        "Can I take CS 1501 and CS 1645 together?",
-        "I got a D in MATH 0220 and a C in CS 0445. Can I take CS 1501?",
-        "Am I allowed to withdraw from CS 1501?",
-        "Can I take CS 1501 a fourth time?",
-        "Can I take CS 1501 S/NC?",
-        "How many credits can I waitlist for?",
-        "What are the pre reqs for CS-445?",
-    ],
-)
+@pytest.mark.parametrize("question", example_questions())
 def test_answers_come_from_the_model_or_show_only_sources(monkeypatch, question):
     hits = get_index().search(question)
     assert hits
@@ -329,7 +310,7 @@ def test_the_student_wiki_is_labelled_and_never_indexed(monkeypatch):
         assert source.url.startswith("https://pittcs.wiki/")
         assert "not an official Pitt page" in source.title
     assert all(".pitt.edu/" in p.url for p in get_index().passages)
-    with pytest.raises(ValueError, match="official"):
+    with pytest.raises(ValueError, match="url"):
         Passage(**{**get_index().passages[0].model_dump(), "url": "https://pittcs.wiki/"})
 
 

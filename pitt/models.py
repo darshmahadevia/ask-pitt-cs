@@ -1,9 +1,7 @@
+from datetime import date
 from typing import Literal
-from urllib.parse import urlparse
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
-
-STUDENT_SITE = "pittcs.wiki"
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Question(BaseModel):
@@ -11,30 +9,9 @@ class Question(BaseModel):
     question: str = Field(min_length=1, max_length=500)
 
 
-def https_host(value: str) -> str:
-    url = urlparse(value)
-    if (
-        url.scheme != "https"
-        or not url.hostname
-        or url.username is not None
-        or url.password is not None
-        or url.port == 0
-        or "\\" in value
-        or any(c.isspace() for c in value)
-    ):
-        raise ValueError("Expected an absolute HTTPS link")
-    return url.hostname
-
-
 class Link(BaseModel):
     label: str
-    url: str
-
-    @field_validator("url")
-    @classmethod
-    def https_only(cls, value: str) -> str:
-        https_host(value)
-        return value
+    url: str = Field(pattern="^https://")
 
 
 class Source(BaseModel):
@@ -43,28 +20,15 @@ class Source(BaseModel):
     section: str
     text: str
     url: str
-    checked: str
+    checked: date
     period: str | None
     links: list[Link]
 
-    @field_validator("url")
-    @classmethod
-    def known_site(cls, value: str) -> str:
-        host = https_host(value)
-        if not (host.endswith(".pitt.edu") or host == STUDENT_SITE):
-            raise ValueError("Only official Pitt sources and the student wiki may be shown")
-        return value
-
 
 class Passage(Source):
+    # Only official Pitt pages may support an answer.
+    url: str = Field(pattern=r"^https://([\w-]+\.)+pitt\.edu/")
     keywords: list[str]
-
-    @field_validator("url")
-    @classmethod
-    def pitt_only(cls, value: str) -> str:
-        if not https_host(value).endswith(".pitt.edu"):
-            raise ValueError("Only official Pitt sources may be indexed")
-        return value
 
 
 class Claim(BaseModel):

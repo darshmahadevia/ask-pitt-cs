@@ -11,8 +11,7 @@ const NO_BREAK_SPACE = "\u00a0"
 
 /** "2026–27 catalog, checked Dec 24, 2026", or "Undated, checked on Dec 24, 2026". */
 export function provenance({ period, checked }: Pick<Source, "period" | "checked">): string {
-  const date = new Date(`${checked}T00:00:00Z`)
-  const day = Number.isNaN(date.getTime()) ? checked : checkedDate.format(date)
+  const day = checkedDate.format(new Date(checked))
   return period ? `${period}, checked ${day}` : `Undated, checked on ${day}`
 }
 

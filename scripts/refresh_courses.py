@@ -1,4 +1,4 @@
-"""Refresh SCI undergraduate CS course descriptions into data/courses.json and data/courses.md.
+"""Refresh SCI undergraduate CS course descriptions into data/courses.json.
 
 Source: the public SCI course listing at https://courses.sci.pitt.edu/courses.
 Only descriptions, requirement clauses and credits are kept. "Current Sections"
@@ -141,7 +141,7 @@ def parse_course(html: str, url: str, checked: str) -> dict:
     links = [
         {"label": "SCI class schedule (all current sections)", "url": SCHEDULE_URL},
     ]
-    if record_id in CATALOG_LINKS and "2026-08-01" <= checked < "2027-08-01":
+    if record_id in CATALOG_LINKS and checked < "2027-08-01":
         links.append(CATALOG_LINKS[record_id])
 
     return {
@@ -192,48 +192,6 @@ def validate(record: dict) -> list[str]:
     return problems
 
 
-def render_markdown(records: list[dict], checked: str) -> str:
-    out = [
-        "# SCI undergraduate CS course descriptions",
-        "",
-        f"Source: [SCI course descriptions]({INDEX_URL}). Checked {checked}. "
-        f"{len(records)} undergraduate CS courses.",
-        "",
-        f"**Coverage:** {NO_CATALOG} Descriptions are undated on the SCI site. "
-        "Current sections (times, rooms, instructors) and term-specific topic lists are "
-        "excluded; follow each course link or the "
-        f"[SCI class schedule]({SCHEDULE_URL}) for live sections.",
-        "",
-        "## Refreshing",
-        "",
-        "Generated from `data/courses.json`; do not edit by hand. From the repository root:",
-        "",
-        "```sh",
-        "python scripts/refresh_courses.py --dry-run   # fetch, validate, print added/removed/changed ids",
-        "python scripts/refresh_courses.py             # same, then rewrite data/courses.json and data/courses.md",
-        "python -m pytest tests/test_courses.py        # offline checks of the parser and committed data",
-        "```",
-        "",
-        "The command makes one request for the index plus one per CS course numbered below 2000, "
-        "sequentially with a 1.5 s delay (`--delay`). It keeps only pages whose Academic Career is "
-        "Undergraduate. Failed downloads, bad headings, missing careers, invalid credits and incomplete "
-        "rules block output. Review removed courses, lost fields and changed requirements in a dry run "
-        "before accepting intentional changes with `--reviewed-changes`. Review the "
-        "printed changes and `git diff data/` before committing. `--checked YYYY-MM-DD` sets the "
-        "date stamp (default today).",
-        "",
-        "## Courses",
-        "",
-    ]
-    for r in records:
-        out += [f"### {r['title']}", "", f"[Course description and sections]({r['url']})", ""]
-        for line in r["text"].splitlines():
-            out += [line, ""]
-        out += [f"- [{link['label']}]({link['url']})" for link in r["links"]]
-        out += [""]
-    return "\n".join(out)
-
-
 def without(record: dict, *keys: str) -> dict:
     return {k: v for k, v in record.items() if k not in keys}
 
@@ -246,7 +204,7 @@ def summarize_changes(old: list[dict], new: list[dict]) -> list[str]:
     notes += [
         f"changed {i}"
         for i in sorted(after.keys() & before.keys())
-        if without(after[i], "checked", "period") != without(before[i], "checked", "period")
+        if without(after[i], "checked") != without(before[i], "checked")
     ]
     return notes
 
@@ -328,7 +286,6 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out-dir", type=Path, default=DATA)
     parser.add_argument("--delay", type=float, default=1.5, help="seconds between requests")
-    parser.add_argument("--checked", default=dt.date.today().isoformat(), help="YYYY-MM-DD")
     parser.add_argument("--dry-run", action="store_true", help="fetch and report without writing")
     parser.add_argument(
         "--reviewed-changes",
@@ -336,10 +293,9 @@ def main(argv: list[str] | None = None) -> int:
         help="accept reported removals and changed clauses after reviewing a dry run",
     )
     args = parser.parse_args(argv)
-    dt.date.fromisoformat(args.checked)
 
     try:
-        new, failures = download(args.delay, args.checked)
+        new, failures = download(args.delay, dt.date.today().isoformat())
     except (httpx.HTTPError, ValueError) as exc:
         print(f"FAILED {INDEX_URL}: {exc}", file=sys.stderr)
         return 1
@@ -364,11 +320,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if args.dry_run:
         return 0
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    markdown = render_markdown(new, args.checked)
     out_json.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n")
-    (args.out_dir / "courses.md").write_text(markdown)
-    print(f"wrote {out_json} and {args.out_dir / 'courses.md'}")
+    print(f"wrote {out_json}")
     return 0
 
 
