@@ -10,11 +10,7 @@ from urllib.parse import urldefrag
 import httpx
 from bs4 import BeautifulSoup
 
-if __name__ == "__main__" and not __package__:
-    from common import USER_AGENT
-else:
-    from scripts.common import USER_AGENT
-
+USER_AGENT = "ask-pitt-cs/0.1 (unofficial student project)"
 POLICIES = Path(__file__).resolve().parents[1] / "data" / "policies.json"
 
 

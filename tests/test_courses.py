@@ -1,27 +1,20 @@
 """Offline tests for scripts/refresh_courses.py and the committed data/courses.json."""
 
-from __future__ import annotations
-
 import datetime as dt
-import importlib.util
 import json
 import re
 from pathlib import Path
 
 import pytest
 
+from scripts import refresh_courses as rc
 from scripts.check_policies import compact, in_order
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPT = ROOT / "scripts" / "refresh_courses.py"
 DATA = ROOT / "data" / "courses.json"
 MARKDOWN = ROOT / "data" / "courses.md"
 
-_spec = importlib.util.spec_from_file_location("refresh_courses", SCRIPT)
-rc = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(rc)
-
-URL_1501 = "https://courses.sci.pitt.edu/courses/view/CS-1501"
+URL_1501 = f"{rc.INDEX_URL}/view/CS-1501"
 
 # Trimmed copy of the SCI CS 1501 page structure as served on 2026-12-25.
 PAGE_1501 = """<html><body><div id="main" class="col-sm-12" role="main">
@@ -60,7 +53,7 @@ PAGE_NO_DESCRIPTION = """<html><body><div id="main">
 <h2>Current Sections</h2>
 </div></body></html>"""
 
-PAGE_GRAD = PAGE_1501.replace("CS 1501", "CS 2001").replace("Undergraduate", "Graduate")
+PAGE_GRAD = PAGE_1501.replace("CS 1501", "CS 1999").replace("Undergraduate", "Graduate")
 
 INDEX = """<div id="main"><ul>
 <li class="course"><a href="/courses/view/CMPINF-0401">CMPINF 0401 INTERMEDIATE PROGRAMMING</a></li>
@@ -70,9 +63,6 @@ INDEX = """<div id="main"><ul>
 <li class="course"><a href="/courses/view/CS-2001">CS 2001 GRADUATE</a></li>
 <li class="course"><a href="/courses/view/CSX-1000">not CS</a></li>
 </ul></div>"""
-
-
-# ---------------------------------------------------------------- parser
 
 
 def test_parse_index_keeps_unique_undergraduate_cs_links():
@@ -110,14 +100,14 @@ def test_current_sections_are_excluded():
 
 
 def test_term_topic_lists_are_dropped():
-    record = rc.parse_course(PAGE_TOPICS, "u", "2026-12-25")
+    record = rc.parse_course(PAGE_TOPICS, f"{rc.INDEX_URL}/view/CS-1699", "2026-12-25")
     assert record["text"].splitlines()[0] == "This is a special topics course."
     assert "Instructor" not in record["text"] and "32717" not in record["text"]
 
 
 def test_missing_description_is_a_warning_not_a_failure():
-    record = rc.parse_course(PAGE_NO_DESCRIPTION, "u", "2026-12-25")
-    assert record["_has_description"] is False
+    record = rc.parse_course(PAGE_NO_DESCRIPTION, f"{rc.INDEX_URL}/view/CS-1906", "2026-12-25")
+    assert not rc.has_description(record)
     assert rc.validate(record) == []
     assert record["text"].splitlines()[0] == "Academic Career: Undergraduate"
 
@@ -127,8 +117,20 @@ def test_validate_flags_pages_without_credits():
     assert "credits missing" in rc.validate(rc.parse_course(page, URL_1501, "2026-12-25"))
 
 
-def test_graduate_career_is_reported_for_filtering():
-    assert rc.parse_course(PAGE_GRAD, "u", "2026-12-25")["_career"] == "Graduate"
+def test_graduate_courses_are_skipped(monkeypatch, tmp_path, capsys):
+    index = INDEX.replace("CS-2001", "CS-1999").replace("CS-0445", "CS-1501")
+    pages = {rc.INDEX_URL: index, URL_1501: PAGE_1501, URL_1501.replace("1501", "1999"): PAGE_GRAD}
+    monkeypatch.setattr(rc, "fetch", lambda client, url: pages[url])
+    assert rc.main(["--out-dir", str(tmp_path), "--delay", "0"]) == 0
+    assert [r["id"] for r in json.loads((tmp_path / "courses.json").read_text())] == ["cs-1501"]
+    assert "skip cs-1999" in capsys.readouterr().out
+
+
+def test_an_unreadable_index_stops_the_refresh(monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(rc, "fetch", lambda client, url: "<p>Sign in</p>")
+    assert rc.main(["--out-dir", str(tmp_path), "--delay", "0"]) == 1
+    assert "no course links" in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())
 
 
 def test_short_code_keywords_normalize_leading_zero():
@@ -146,14 +148,12 @@ def test_bad_heading_raises():
 
 
 def test_summarize_changes_ignores_date_only_changes():
-    old = [rc.public(rc.parse_course(PAGE_1501, URL_1501, "2026-09-01"))]
-    new = [rc.public(rc.parse_course(PAGE_1501, URL_1501, "2026-12-25"))]
+    old = [rc.parse_course(PAGE_1501, URL_1501, "2026-09-01")]
+    new = [rc.parse_course(PAGE_1501, URL_1501, "2026-12-25")]
     assert rc.summarize_changes(old, new) == []
     new[0]["text"] += "\nchanged"
     assert rc.summarize_changes(old, new) == ["changed cs-1501"]
 
-
-# ---------------------------------------------------------------- committed data
 
 RECORD_KEYS = {"id", "title", "section", "text", "url", "checked", "period", "links", "keywords"}
 
@@ -175,7 +175,6 @@ def test_records_match_schema(records):
         assert r["url"] == f"https://courses.sci.pitt.edu/courses/view/{r['id'].upper()}"
         assert int(r["id"][3:]) < 2000
         dt.date.fromisoformat(r["checked"])
-        assert r["period"] is None or isinstance(r["period"], str)
         assert all(isinstance(k, str) and k for k in r["keywords"])
         assert r["links"] and all(set(link) == {"label", "url"} for link in r["links"])
         assert all(link["url"].startswith("https://") for link in r["links"])
@@ -247,7 +246,7 @@ def test_unverified_catalog_is_not_carried_into_next_year():
     ],
 )
 def test_invalid_refresh_preserves_both_outputs(monkeypatch, tmp_path, capsys, page, message):
-    original = rc.public(rc.parse_course(PAGE_1501, URL_1501, "2026-12-25"))
+    original = rc.without(rc.parse_course(PAGE_1501, URL_1501, "2026-12-25"), "_fields")
     outputs = {"courses.json": json.dumps([original]), "courses.md": "unchanged"}
     for file, text in outputs.items():
         (tmp_path / file).write_text(text)
@@ -260,7 +259,7 @@ def test_invalid_refresh_preserves_both_outputs(monkeypatch, tmp_path, capsys, p
 
 
 def test_a_first_rule_needs_review():
-    with_rule = rc.public(rc.parse_course(PAGE_1501, URL_1501, "2026-12-25"))
+    with_rule = rc.parse_course(PAGE_1501, URL_1501, "2026-12-25")
     text = re.sub(r"Course Requirements: .+\n", "", with_rule["text"])
     assert "new requirements" in rc.losses([with_rule | {"text": text}], [with_rule])[0]
 

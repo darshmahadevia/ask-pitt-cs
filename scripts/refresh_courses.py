@@ -16,8 +16,6 @@ answers scripted requests with an empty AWS WAF challenge and asks for a
 120-second crawl delay, so catalog comparison is labeled unavailable.
 """
 
-from __future__ import annotations
-
 import argparse
 import datetime as dt
 import json
@@ -29,11 +27,7 @@ from pathlib import Path
 import httpx
 from bs4 import BeautifulSoup, Tag
 
-if __name__ == "__main__" and not __package__:
-    from common import USER_AGENT
-else:
-    from scripts.common import USER_AGENT
-
+USER_AGENT = "ask-pitt-cs/0.1 (unofficial student project)"
 BASE_URL = "https://courses.sci.pitt.edu"
 INDEX_URL = f"{BASE_URL}/courses"
 SCHEDULE_URL = f"{BASE_URL}/"
@@ -51,12 +45,11 @@ CATALOG_LINKS = {
     },
 }
 
-ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_OUT = ROOT / "data"
+DATA = Path(__file__).resolve().parents[1] / "data"
 
 TERM_TOPICS = re.compile(r"\b(?:Spring|Summer|Fall)\s+\d{4}\s+topics\s*:", re.IGNORECASE)
 
-_STOPWORDS = {"and", "of", "the", "to", "for", "in", "a", "an", "on", "with", "&"}
+TITLE_STOPWORDS = {"and", "of", "the", "to", "for", "in", "a", "an", "on", "with", "&"}
 
 
 def clean(text: str) -> str:
@@ -64,42 +57,37 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text.replace("\xa0", " ")).strip()
 
 
-def parse_index(html: str, subject: str = SUBJECT, max_number: int = UNDERGRAD_MAX) -> list[str]:
-    """Return absolute course-page URLs for `subject` courses numbered below `max_number`."""
-    soup = BeautifulSoup(html, "html.parser")
-    pattern = re.compile(rf"^/courses/view/{re.escape(subject)}-(\d{{4}})$")
-    urls: list[str] = []
-    for a in soup.select("a[href]"):
-        match = pattern.match(a["href"])
-        if match and int(match.group(1)) < max_number:
-            url = BASE_URL + a["href"]
-            if url not in urls:
-                urls.append(url)
-    return urls
+def parse_index(html: str) -> list[str]:
+    """Return absolute page URLs of the undergraduate CS courses, each once."""
+    links = [a["href"] for a in BeautifulSoup(html, "html.parser").select("a[href]")]
+    pattern = re.compile(rf"^/courses/view/{SUBJECT}-(\d{{4}})$")
+    return list(
+        dict.fromkeys(
+            BASE_URL + link
+            for link in links
+            if (match := pattern.match(link)) and int(match[1]) < UNDERGRAD_MAX
+        )
+    )
 
 
 def course_code(heading: str) -> tuple[str, str, str]:
     """Split 'CS 1501 ALGORITHMS ...' into ('CS', '1501', 'ALGORITHMS ...')."""
-    match = re.match(r"^([A-Z]+)\s+(\d{4})\s+(.*)$", clean(heading))
+    match = re.match(r"^([A-Z]+)\s+(\d{4})\s+(.*)$", heading)
     if not match:
         raise ValueError(f"unexpected course heading: {heading!r}")
-    return match.group(1), match.group(2), match.group(3)
+    return match[1], match[2], match[3]
 
 
 def keywords_for(subject: str, number: str, name: str) -> list[str]:
-    short = number.lstrip("0") or "0"
+    subject, short = subject.lower(), number.lstrip("0")
     codes = [
         f"{subject} {number}",
         f"{subject}{number}",
         f"{subject} {short}",
         f"{subject}{short}",
     ]
-    words = [w for w in re.findall(r"[a-z0-9]+", name.lower()) if w not in _STOPWORDS]
-    out: list[str] = []
-    for item in [c.lower() for c in codes] + words:
-        if item not in out:
-            out.append(item)
-    return out
+    words = [w for w in re.findall(r"[a-z0-9]+", name.lower()) if w not in TITLE_STOPWORDS]
+    return list(dict.fromkeys(codes + words))
 
 
 FIELD = re.compile(
@@ -118,9 +106,8 @@ def parse_course(html: str, url: str, checked: str) -> dict:
     if not isinstance(h1, Tag):
         raise ValueError(f"{url}: no course heading")
     subject, number, name = course_code(clean(h1.get_text(" ")))
-    expected = url.removeprefix(f"{INDEX_URL}/view/")
-    if url.startswith(f"{INDEX_URL}/view/") and expected != f"{subject}-{number}":
-        raise ValueError(f"heading {subject} {number} does not match {expected}")
+    if url != f"{INDEX_URL}/view/{subject}-{number}":
+        raise ValueError(f"heading {subject} {number} does not match {url}")
 
     # Collect top-level content between the heading and the "Current Sections" heading.
     blocks: list[Tag] = []
@@ -155,7 +142,7 @@ def parse_course(html: str, url: str, checked: str) -> dict:
         {"label": "SCI class schedule (all current sections)", "url": SCHEDULE_URL},
     ]
     if record_id in CATALOG_LINKS and "2026-08-01" <= checked < "2027-08-01":
-        links.append(dict(CATALOG_LINKS[record_id]))
+        links.append(CATALOG_LINKS[record_id])
 
     return {
         "id": record_id,
@@ -168,9 +155,12 @@ def parse_course(html: str, url: str, checked: str) -> dict:
         "links": links,
         "keywords": keywords_for(subject, number, name),
         "_fields": fields,
-        "_career": fields.get("Academic Career", ""),
-        "_has_description": bool(description),
     }
+
+
+def has_description(record: dict) -> bool:
+    """A record's text starts with its description, or with its first field when it has none."""
+    return not FIELD.match(record["text"])
 
 
 def validate(record: dict) -> list[str]:
@@ -179,8 +169,9 @@ def validate(record: dict) -> list[str]:
     if not record["text"].strip():
         problems.append("empty text")
     fields = record["_fields"]
-    if record["_career"] != "Undergraduate":
-        problems.append(f"missing or unexpected Academic Career {record['_career']!r}")
+    career = fields.get("Academic Career", "")
+    if career != "Undergraduate":
+        problems.append(f"missing or unexpected Academic Career {career!r}")
     if not fields.get("Minimum Credits") or not fields.get("Maximum Credits"):
         problems.append("credits missing")
     elif not all(fields[name].isdecimal() for name in ("Minimum Credits", "Maximum Credits")):
@@ -243,8 +234,8 @@ def render_markdown(records: list[dict], checked: str) -> str:
     return "\n".join(out)
 
 
-def public(record: dict) -> dict:
-    return {k: v for k, v in record.items() if not k.startswith("_")}
+def without(record: dict, *keys: str) -> dict:
+    return {k: v for k, v in record.items() if k not in keys}
 
 
 def summarize_changes(old: list[dict], new: list[dict]) -> list[str]:
@@ -255,8 +246,7 @@ def summarize_changes(old: list[dict], new: list[dict]) -> list[str]:
     notes += [
         f"changed {i}"
         for i in sorted(after.keys() & before.keys())
-        if {k: v for k, v in after[i].items() if k not in {"checked", "period"}}
-        != {k: v for k, v in before[i].items() if k not in {"checked", "period"}}
+        if without(after[i], "checked", "period") != without(before[i], "checked", "period")
     ]
     return notes
 
@@ -279,8 +269,8 @@ def losses(old: list[dict], new: list[dict]) -> list[str]:
             continue
         text = after[key]["text"]
         rule = r"^Course Requirements: (.+)$"
-        if (new := re.search(rule, text, re.M)) and not re.search(rule, before["text"], re.M):
-            problems.append(f"{key}: review new requirements {new[1]!r}")
+        if (added := re.search(rule, text, re.M)) and not re.search(rule, before["text"], re.M):
+            problems.append(f"{key}: review new requirements {added[1]!r}")
         for line in before["text"].splitlines():
             if not FIELD.match(line):
                 continue
@@ -292,7 +282,7 @@ def losses(old: list[dict], new: list[dict]) -> list[str]:
                 problems.append(
                     f"{key}: review changed {REVIEWED[label]} {value.strip()!r} -> {match[1]!r}"
                 )
-        if not FIELD.match(before["text"]) and FIELD.match(text):
+        if has_description(before) and not has_description(after[key]):
             problems.append(f"{key}: lost description")
     return problems
 
@@ -305,9 +295,38 @@ def fetch(client: httpx.Client, url: str) -> str:
     return response.text
 
 
+def download(delay: float, checked: str) -> tuple[list[dict], list[str]]:
+    """Fetch every undergraduate course. Returns the records, and what went wrong with single pages.
+    Raises when the index itself can't be read."""
+    records, failures = [], []
+    with httpx.Client(
+        headers={"User-Agent": USER_AGENT}, timeout=30, follow_redirects=True
+    ) as client:
+        urls = parse_index(fetch(client, INDEX_URL))
+        if not urls:
+            raise ValueError("no course links")
+        print(f"index: {len(urls)} {SUBJECT} course pages below {UNDERGRAD_MAX}")
+        for url in urls:
+            time.sleep(delay)
+            try:
+                record = parse_course(fetch(client, url), url, checked)
+            except (httpx.HTTPError, ValueError) as exc:
+                failures.append(f"{url}: {exc}")
+                continue
+            if record["_fields"].get("Academic Career") == "Graduate":
+                print(f"skip {record['id']}: Academic Career 'Graduate'")
+                continue
+            if not has_description(record):
+                print(f"warning {record['id']}: no description on the SCI page")
+            if problems := validate(record):
+                failures.append(f"{url}: {', '.join(problems)}")
+            records.append(without(record, "_fields"))
+    return sorted(records, key=lambda r: r["id"]), failures
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--out-dir", type=Path, default=DATA)
     parser.add_argument("--delay", type=float, default=1.5, help="seconds between requests")
     parser.add_argument("--checked", default=dt.date.today().isoformat(), help="YYYY-MM-DD")
     parser.add_argument("--dry-run", action="store_true", help="fetch and report without writing")
@@ -319,40 +338,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     dt.date.fromisoformat(args.checked)
 
-    failures: list[str] = []
-    records: list[dict] = []
-    with httpx.Client(
-        headers={"User-Agent": USER_AGENT}, timeout=30, follow_redirects=True
-    ) as client:
-        try:
-            urls = parse_index(fetch(client, INDEX_URL))
-            if not urls:
-                raise ValueError("no course links")
-        except (httpx.HTTPError, ValueError) as exc:
-            print(f"FAILED {INDEX_URL}: {exc}", file=sys.stderr)
-            return 1
-        print(f"index: {len(urls)} {SUBJECT} course pages below {UNDERGRAD_MAX}")
-        for url in urls:
-            time.sleep(args.delay)
-            try:
-                record = parse_course(fetch(client, url), url, args.checked)
-            except (httpx.HTTPError, ValueError) as exc:
-                failures.append(f"{url}: {exc}")
-                continue
-            if record["_career"] == "Graduate":
-                print(f"skip {record['id']}: Academic Career {record['_career']!r}")
-                continue
-            if not record["_has_description"]:
-                print(f"warning {record['id']}: no description on the SCI page")
-            problems = validate(record)
-            if problems:
-                failures.append(f"{url}: {', '.join(problems)}")
-            records.append(record)
-
-    records.sort(key=lambda r: r["id"])
+    try:
+        new, failures = download(args.delay, args.checked)
+    except (httpx.HTTPError, ValueError) as exc:
+        print(f"FAILED {INDEX_URL}: {exc}", file=sys.stderr)
+        return 1
     out_json = args.out_dir / "courses.json"
     old = json.loads(out_json.read_text()) if out_json.exists() else []
-    new = [public(r) for r in records]
     for group in (old, new):
         if len({r["id"] for r in group}) != len(group):
             failures.append("duplicate course IDs")
