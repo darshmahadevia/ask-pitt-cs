@@ -1,13 +1,14 @@
-import type { ReactNode } from "react"
+import type { Source } from "../api"
 import { keepTogether } from "../format"
 import { parseCourseRule, type Requirement } from "../structure"
+import { Cited } from "./Cited"
 
 type CourseRequirementProps = {
   course: string
   /** The rule as Pitt publishes it. */
   rule: string
-  /** The citation for it. */
-  children: ReactNode
+  sourceId: string
+  sources: Source[]
 }
 
 /** The model may treat a course the student didn't mention as one they haven't taken. */
@@ -16,14 +17,15 @@ const OwnRecord = () => (
 )
 
 /** A published prerequisite as a checklist, or in Pitt's own words when it can't be read for certain. */
-export function CourseRequirement({ course, rule, children }: CourseRequirementProps) {
+export function CourseRequirement({ course, rule, sourceId, sources }: CourseRequirementProps) {
+  const claim = { text: rule, source_ids: [sourceId] }
   const parsed = parseCourseRule(rule)
   if (!parsed) {
     return (
       <>
-        <p>
-          SCI lists this rule for {keepTogether(course)}.{children}
-        </p>
+        <Cited claim={claim} sources={sources}>
+          SCI lists this rule for {keepTogether(course)}.
+        </Cited>
         <blockquote className="facts quoted-rule">{keepTogether(rule)}</blockquote>
         <OwnRecord />
       </>
@@ -36,10 +38,10 @@ export function CourseRequirement({ course, rule, children }: CourseRequirementP
   const rows = single ? [requirement] : requirement.of
   return (
     <>
-      <p>
+      <Cited claim={claim} sources={sources}>
         SCI lists {single ? "this" : either ? "any one of these" : "all of these"} as required for{" "}
-        {keepTogether(course)}.{children}
-      </p>
+        {keepTogether(course)}.
+      </Cited>
       <div className="facts">
         <ul className="requirements">
           {rows.map((row, index) => (

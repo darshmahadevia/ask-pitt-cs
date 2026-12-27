@@ -13,14 +13,17 @@ export function splitClaims(claims: Claim[]): Claim[] {
   return claims.flatMap((claim) => sentences(claim.text).map((text) => ({ ...claim, text })))
 }
 
+/** The space between two sentences, or around words left out of a passage. */
+export const SENTENCE_GAP =
+  /(?<=[\p{Ll}\p{N})”]{2}(?:[!?]|(?<!\b(?:[Pp]rof|Dept|Mrs|approx|etc|vs))\.))\s+(?=\p{Lu})|\s*…\s*/u
+
 function sentences(text: string): string[] {
-  const pieces = text.trim().split(/([\p{Ll}\p{N})”]{2}(?:[!?]|(?<!\b(?:[Pp]rof|Dept|Mrs|approx|etc|vs))\.))\s+(?=\p{Lu})/u)
   const found: string[] = []
   let opening = ""
-  // The split alternates between the body of a sentence and the few characters that end it.
-  for (let index = 0; index < pieces.length; index += 2) {
-    const sentence = `${opening}${pieces[index]}${pieces[index + 1] ?? ""}`
-    if (sentence.length < SHORTEST_SENTENCE && index + 2 < pieces.length) {
+  const pieces = text.trim().split(SENTENCE_GAP)
+  for (const [index, piece] of pieces.entries()) {
+    const sentence = opening + piece
+    if (sentence.length < SHORTEST_SENTENCE && index + 1 < pieces.length) {
       opening = `${sentence} `
       continue
     }

@@ -20,6 +20,8 @@
   --on-blue-quiet: #dbe5fb;
   --gold: #ffb81c;
   --gold-bright: #ffcb57;
+  /* Behind words to read. */
+  --highlight: #ffdc8a;
   --on-gold: #0a1a3f;
 
   --paper: #ffffff;
@@ -842,7 +844,7 @@ footer {
   inset-inline-start: -0.3125rem;
 }
 
-.citation .marker[data-current] {
+.citation .marker[aria-expanded="true"] {
   color: var(--paper);
 
   &::before {
@@ -850,17 +852,78 @@ footer {
   }
 }
 
-/* Draws a highlighter across the cited heading. */
-.mark {
-  padding-inline: 0.1875em;
-  margin-inline: -0.1875em;
-  border-radius: 0.1875em;
-  background: linear-gradient(var(--gold) 0 0) no-repeat 0 0 / 0% 100%;
+/* What Pitt says, opened under the claim it supports. */
+.evidence-panel {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition:
+    height var(--duration-enter) var(--ease-travel),
+    opacity var(--duration-enter) var(--ease-out);
 }
 
-.source[data-cited] .mark {
-  background-size: 100% 100%;
-  color: var(--on-gold);
+.evidence-panel:is([data-starting-style], [data-ending-style]) {
+  height: 0;
+  opacity: 0;
+}
+
+.evidence-panel[data-ending-style] {
+  transition-duration: var(--duration-exit);
+}
+
+.evidence {
+  margin-top: 0.75rem;
+  padding: 0.875rem 1.125rem 0.375rem;
+  border-radius: var(--radius-surface);
+  background: var(--paper-shade);
+}
+
+.position .evidence {
+  background: var(--paper);
+}
+
+.evidence-source {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-quiet);
+}
+
+.evidence-source b {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.evidence .passage {
+  /* Room for the ends of a mark that fills its line. */
+  margin: 0.5rem -0.15em 0;
+  padding-inline: 0.15em;
+}
+
+.evidence .origin {
+  gap: 0 1.25rem;
+  margin-top: 0.25rem;
+  padding-bottom: 0;
+}
+
+.evidence .original a {
+  padding-inline: 0;
+  background: none;
+}
+
+mark {
+  padding: 0.0625em 0.15em;
+  margin-inline: -0.15em;
+  border-radius: 0.1875em;
+  background: var(--highlight);
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.whole {
+  min-height: var(--touch-target);
+  color: var(--link);
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 /* Answers. The direct answer leads, facts worth acting on sit on a tint, and the rest is a list. */
@@ -1122,8 +1185,6 @@ footer {
 }
 
 .source-section {
-  /* Room for the end of the highlighter when a line fills the column. */
-  padding-inline-end: 0.1875em;
   font-size: 1.0625rem;
   font-weight: 650;
   line-height: 1.4;
@@ -1355,10 +1416,6 @@ footer {
       visibility var(--duration-exit);
   }
 
-  .source[data-cited] .mark {
-    transition: background-size 420ms var(--ease-travel) 80ms;
-  }
-
   .searching:not([data-done]) .marker::before {
     animation: search 1.5s ease-in-out infinite;
   }
@@ -1518,7 +1575,7 @@ footer {
   }
 
   .ask-button[data-ready]:hover:not([data-disabled]),
-  .citation .marker:not([data-current]):hover::before {
+  .citation .marker[aria-expanded="false"]:hover::before {
     background-color: var(--gold-bright);
   }
 
@@ -1537,12 +1594,17 @@ footer {
     background: rgb(255 255 255 / 0.22);
   }
 
-  .original a:hover {
+  .source .original a:hover {
     background: var(--paper-press);
   }
 
   .source-trigger:hover .source-section {
     text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .whole:hover {
+    text-decoration: underline;
     text-underline-offset: 0.2em;
   }
 
@@ -1558,7 +1620,7 @@ footer {
     transition: none;
   }
 
-  .source-panel {
+  :is(.source-panel, .evidence-panel) {
     transition-property: opacity;
   }
 }
@@ -1581,12 +1643,12 @@ footer {
     outline: 3px solid;
   }
 
-  /* The highlighter's color is gone here, so a line marks what was cited. */
-  .citation .marker[data-current] {
+  /* Colors are gone here, so a line marks the words that support a claim. */
+  .citation .marker[aria-expanded="true"] {
     border-width: 3px;
   }
 
-  .source[data-cited] .mark {
+  mark {
     text-decoration: underline;
   }
 }

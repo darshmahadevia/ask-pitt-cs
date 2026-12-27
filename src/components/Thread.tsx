@@ -48,7 +48,7 @@ function TurnView({ turn, pending, onRetry, children }: TurnViewProps) {
         <Searching done={turn.status !== "loading"} />
         {turn.status === "answered" && (
           <div className="result-content">
-            <AnswerView turnId={turn.id} question={turn.question} answer={turn.answer} />
+            <AnswerView question={turn.question} answer={turn.answer} />
           </div>
         )}
         {turn.status === "failed" && (

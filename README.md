@@ -14,7 +14,7 @@ Ask about a University of Pittsburgh computer science deadline, prerequisite, fo
 
 > **Can my internship count as both my capstone and an upper-level CS elective?** No. An approved three-credit academic internship can satisfy the capstone, but internships can't count toward upper-level electives.
 
-Both rules come from separate sections of the CS major page (`Capstone Course` and `Upper-Level Elective Courses`). Clicking a citation opens its excerpt below.
+Both rules come from separate sections of the CS major page (`Capstone Course` and `Upper-Level Elective Courses`). Clicking a citation opens its excerpt under the claim, with the supporting sentence marked.
 
 ## How it works
 

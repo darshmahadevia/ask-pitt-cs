@@ -1,7 +1,6 @@
 import { memo, useState } from "react"
 import type { Answer } from "../api"
 import { ADVISING_URL, MODE_TITLES, sourcesOnlyNote } from "../content"
-import { followIntoView } from "../motion"
 import { calendarEvents, datedSource, plainText, usefulLinks } from "../structure"
 import { CopyButton } from "./CopyButton"
 import { ExternalLink } from "./ExternalLink"
@@ -13,27 +12,14 @@ import { SourceList } from "./SourceList"
 import { UsefulLinks } from "./UsefulLinks"
 
 type AnswerViewProps = {
-  turnId: number
   question: string
   answer: Answer
 }
 
 /** Every answer keeps one order: what Pitt says, what to watch for, where to go next, then the evidence. */
-export const AnswerView = memo(function AnswerView({ turnId, question, answer }: AnswerViewProps) {
+export const AnswerView = memo(function AnswerView({ question, answer }: AnswerViewProps) {
   const { mode, claims, sources, reason } = answer
   const [openIds, setOpenIds] = useState(() => initiallyOpen(question, answer))
-  const [citedId, setCitedId] = useState<string | null>(null)
-
-  const elementId = (number: number) => `source-${turnId}-${number}`
-
-  function openCitation(id: string) {
-    setOpenIds((ids) => (ids.includes(id) ? ids : [...ids, id]))
-    setCitedId(id)
-    const source = document.getElementById(elementId(sources.findIndex((candidate) => candidate.id === id) + 1))
-    if (!source) return
-    source.querySelector("button")?.focus({ preventScroll: true })
-    followIntoView(source)
-  }
 
   if (mode === "no_match") {
     const pages = sources.map(({ section, title, url }) => ({ label: `${section}, ${title}`, url }))
@@ -51,10 +37,8 @@ export const AnswerView = memo(function AnswerView({ turnId, question, answer }:
   const sourceList = (
     <SourceList
       sources={sources}
-      elementId={elementId}
       openIds={openIds}
       onOpenIdsChange={setOpenIds}
-      citedId={citedId}
       showPreviews={mode === "sources"}
     />
   )
@@ -75,7 +59,7 @@ export const AnswerView = memo(function AnswerView({ turnId, question, answer }:
   return (
     <>
       <ResultSection title={MODE_TITLES[mode]} hideTitle={mode === "answer"}>
-        <Body claims={claims} sources={sources} citedId={citedId} onCite={openCitation} />
+        <Body claims={claims} sources={sources} />
         {mode === "partial" && (
           <p className="note">
             Pitt's pages settle only part of this. Add a detail to your question, or confirm the rest with{" "}

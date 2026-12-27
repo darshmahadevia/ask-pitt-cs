@@ -41,9 +41,12 @@ export function calmTitle(title: string): string {
   })
 }
 
-/** Puts each field of a calendar row, "Event: … | Begins: …", on its own line, with a gap between events. */
-export function passageText(text: string): string {
-  return text.startsWith("Event: ") ? text.replaceAll("\n", "\n\n").replaceAll(" | ", "\n") : text
+/**
+ * Puts each field of a calendar row, "Event: … | Begins: …", on its own line, with a gap between events.
+ * Part of a passage is laid out like the whole.
+ */
+export function passageText(text: string, whole = text): string {
+  return whole.startsWith("Event: ") ? text.replaceAll("\n", "\n\n").replaceAll(" | ", "\n") : text
 }
 
 /** Keeps course codes such as "CS 0445", and times such as "5:00 p.m.", on one line. */

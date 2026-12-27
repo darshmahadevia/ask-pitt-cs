@@ -1,47 +1,34 @@
-import type { Claim } from "../api"
-import { keepTogether } from "../format"
+import type { Claim, Source } from "../api"
 import { citedCourseRules, mentionedEvents, splitClaims } from "../structure"
-import { Citations, type CitationsProps } from "./Citations"
+import { Cited } from "./Cited"
 import { CourseRequirement } from "./CourseRequirement"
 import { KeyDates } from "./KeyDates"
 
-export type FindingsProps = Omit<CitationsProps, "claim"> & {
+export type FindingsProps = {
   claims: Claim[]
+  sources: Source[]
 }
 
 /** The direct answer first, then what it depends on, one point to a line. */
-export function Findings({ claims, ...evidence }: FindingsProps) {
+export function Findings({ claims, sources }: FindingsProps) {
   const [lead, ...points] = splitClaims(claims)
   if (!lead) return null
   return (
     <div className="findings">
-      <p className="lead">
-        <Statement claim={lead} {...evidence} />
-      </p>
-      {citedCourseRules(claims, evidence.sources).map(({ course, rule, sourceId }) => (
-        <CourseRequirement key={sourceId} course={course} rule={rule}>
-          <Citations claim={{ text: rule, source_ids: [sourceId] }} {...evidence} />
-        </CourseRequirement>
+      <Cited className="lead" claim={lead} sources={sources} />
+      {citedCourseRules(claims, sources).map((published) => (
+        <CourseRequirement key={published.sourceId} {...published} sources={sources} />
       ))}
-      <KeyDates events={mentionedEvents(claims, evidence.sources)} />
+      <KeyDates events={mentionedEvents(claims, sources)} />
       {points.length > 0 && (
         <ul className="points">
           {points.map((claim, index) => (
             <li key={index}>
-              <Statement claim={claim} {...evidence} />
+              <Cited claim={claim} sources={sources} />
             </li>
           ))}
         </ul>
       )}
     </div>
-  )
-}
-
-export function Statement({ claim, ...evidence }: CitationsProps) {
-  return (
-    <>
-      {keepTogether(claim.text)}
-      <Citations claim={claim} {...evidence} />
-    </>
   )
 }

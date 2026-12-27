@@ -12,6 +12,8 @@ const answerHeadings = (page: Page) => page.getByRole("heading", { name: "Answer
 const examples = (page: Page) => page.locator(".examples button")
 const sourceToggle = (page: Page, name: RegExp) => page.getByRole("heading", { level: 3 }).getByRole("button", { name })
 
+const evidence = (page: Page) => page.locator(".evidence")
+
 const openingIsPlaying = (page: Page) => page.locator(".pitt").evaluate((name) => name.getAnimations().length > 0)
 
 async function askQuestion(page: Page, body: unknown, options?: Parameters<typeof mockAsk>[2]) {
@@ -90,29 +92,46 @@ test("the site opens on Pitt's name, and a resize or reduced motion skips that",
   expect(await openingIsPlaying(page)).toBe(false)
 })
 
-test("citations open their own passage, stay open and take focus", async ({ page }) => {
+test("a citation opens Pitt's words under its claim, with the supporting sentence marked", async ({ page }) => {
   await askQuestion(page, answers.answer)
-  const capstone = sourceToggle(page, /Capstone Course/)
-  const electives = sourceToggle(page, /Upper-Level Elective Courses/)
-  await expect(capstone).toHaveAttribute("aria-expanded", "false")
+  const first = page.getByRole("button", { name: "Source 1, Capstone Course", exact: true })
+  const second = page.getByRole("button", { name: "Source 2, Upper-Level Elective Courses", exact: true })
+  await expect(first).toHaveAttribute("aria-expanded", "false")
+  await expect(evidence(page)).toHaveCount(0)
 
-  const secondCitation = page.getByRole("button", { name: "Source 2, Upper-Level Elective Courses", exact: true })
-  await secondCitation.click()
-  await expect(electives).toBeFocused()
-  await expect(page.getByText("Internships and directed studies may not be counted")).toBeVisible()
+  await second.click()
+  await expect(second).toBeFocused()
+  await expect(second).toHaveAttribute("aria-expanded", "true")
+  await expect(page.locator(".points .evidence mark")).toHaveText(
+    "Internships and directed studies may not be counted as upper-level electives.",
+  )
+  await expect(evidence(page)).not.toContainText("six upper-level electives")
+  await expect(evidence(page).getByText("Undated, checked on Dec 24, 2026")).toBeVisible()
 
-  await secondCitation.click()
-  await expect(electives).toHaveAttribute("aria-expanded", "true")
+  // Both can stay open, to compare.
+  await first.click()
+  await expect(evidence(page)).toHaveCount(2)
+  const whole = page.getByRole("button", { name: "Show full passage" }).first()
+  await whole.click()
+  await expect(evidence(page).first()).toContainText("Students need approval before the internship begins.")
+  await page.getByRole("button", { name: "Show less" }).click()
+  await expect(evidence(page).first()).not.toContainText("Students need approval")
 
-  await page.getByRole("button", { name: "Source 1, Capstone Course", exact: true }).click()
-  await expect(capstone).toBeFocused()
-  await expect(capstone).toHaveAttribute("aria-expanded", "true")
-  await expect(electives).toHaveAttribute("aria-expanded", "true")
-  await expect(page.getByText("Undated, checked on Dec 24, 2026").first()).toBeVisible()
-  await expect(page.locator("#source-1-1")).toBeInViewport()
+  await first.press("Enter")
+  await expect(first).toHaveAttribute("aria-expanded", "false")
+  await expect(evidence(page)).toHaveCount(1)
 
-  await capstone.press("Enter")
-  await expect(capstone).toHaveAttribute("aria-expanded", "false")
+  // The list of sources is left as it was.
+  await expect(sourceToggle(page, /Capstone Course/)).toHaveAttribute("aria-expanded", "false")
+})
+
+test("the whole passage shows, unmarked, when no sentence clearly matches", async ({ page }) => {
+  const [claim] = answers.answer.claims
+  await askQuestion(page, { ...answers.answer, claims: [{ ...claim, text: "Ask your advisor first." }] })
+  await page.locator(".citation button").click()
+  await expect(evidence(page)).toContainText("No single sentence clearly matches this")
+  await expect(evidence(page)).toContainText("Students must complete a capstone course.")
+  await expect(evidence(page).locator("mark")).toHaveCount(0)
 })
 
 test("sources only opens the best passage and previews the rest", async ({ page }) => {
@@ -171,7 +190,7 @@ test("an answer leads with its point, then the date, the steps and the forms", a
 
   // Every line of the answer still opens the passage it came from.
   await page.locator(".points li").last().getByRole("button", { name: /^Source 2,/ }).click()
-  await expect(sourceToggle(page, /Withdraw from a Course/)).toBeFocused()
+  await expect(page.locator(".points li").last().locator(".evidence")).toContainText("Withdraw from a Course")
 })
 
 test("a course rule becomes a checklist, with Pitt's wording in its source", async ({ page }) => {
@@ -205,12 +224,13 @@ for (const name of ["detailed", "rule", "conflict", "sources"] as const) {
     await expect(page.locator(".result-content")).toBeVisible()
     // The invisible touch area around a citation may reach past the end of its line.
     await page.addStyleTag({ content: ".citation .marker::after { inset: 0 !important }" })
+    for (const citation of await page.locator(".citation button").all()) await citation.click()
     for (const width of [320, 360, 390, 512, 640, 768, 1024, 1280, 1920]) {
       await page.setViewportSize({ width, height: 844 })
       for (const scale of [100, 150, 200]) {
         const problems = await page.evaluate((percent) => {
           document.documentElement.style.fontSize = `${percent}%`
-          const parts = document.querySelectorAll(".bubble, .lead, .facts, .position, .points li, .useful-links a, .source-heading")
+          const parts = document.querySelectorAll(".bubble, .lead, .facts, .position, .points li, .evidence, .evidence .passage, .useful-links a, .source-heading")
           return {
             sideways: document.documentElement.scrollWidth > innerWidth,
             clipped: [...parts].filter((part) => part.scrollWidth > part.clientWidth + 1).map((part) => part.textContent),
@@ -271,9 +291,10 @@ test("each new question joins the thread and rises to the top of it", async ({ p
   await expect.poll(below).toBeLessThan(60)
   expect(await below()).toBeGreaterThan(0)
 
-  // Both answers cite the same pages, and each citation still opens the source under its own answer.
+  // Both answers cite the same pages, and each citation still opens the passage under its own claim.
   await page.getByRole("button", { name: "Source 1, Capstone Course", exact: true }).click()
-  await expect(page.locator("#source-2-1 .source-trigger")).toBeFocused()
+  await expect(page.locator(".turn").last().locator(".evidence")).toHaveCount(1)
+  await expect(evidence(page)).toHaveCount(1)
 })
 
 test("examples that were asked are not suggested again", async ({ page }) => {
@@ -333,6 +354,10 @@ test("reduced motion keeps fades but nothing travels, grows or loops", async ({ 
   })
   await askQuestion(page, answers.answer)
   await page.locator(".citation button").first().click()
+  await expect(evidence(page)).toBeVisible()
+  await page.locator(".citation button").first().click()
+  await expect(evidence(page)).toHaveCount(0)
+  await sourceToggle(page, /Capstone Course/).click()
   await expect(page.getByText("Students must complete a capstone course.")).toBeVisible()
   await sourceToggle(page, /Capstone Course/).click()
   await expect(page.getByText("Students must complete a capstone course.")).toBeHidden()
@@ -388,7 +413,7 @@ test("citations and controls are at least 44px to touch", async ({ page }) => {
   expect(reach).toBe(true)
 
   await citation.click()
-  const controls = page.locator(".ask-button, .new-chat, .copy, .useful-links a, .source-trigger, .source-panel:visible a, .examples button")
+  const controls = page.locator(".ask-button, .new-chat, .copy, .useful-links a, .evidence .whole, .evidence a, .source-trigger, .examples button")
   for (const control of await controls.all()) {
     expect((await control.boundingBox())?.height, await control.innerText()).toBeGreaterThanOrEqual(44)
   }
@@ -450,18 +475,18 @@ test("starting over works even while an answer is on its way", async ({ page }) 
   await expect(answerHeadings(page)).toBeAttached()
 })
 
-test("a cited source scrolls fully into view as it opens", async ({ page }) => {
+test("opened evidence scrolls into view without losing its claim", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 640 })
   await askQuestion(page, answers.answer)
   await page.getByRole("button", { name: "Source 2, Upper-Level Elective Courses", exact: true }).click()
-  await expect(page.locator("#source-1-2 .source-panel")).toHaveCSS("opacity", "1")
+  await expect(page.locator(".evidence-panel")).toHaveCSS("opacity", "1")
   await expect
     .poll(() =>
       page.evaluate(() => {
-        const source = document.querySelector("#source-1-2")!.getBoundingClientRect()
+        const point = document.querySelector(".points li")!.getBoundingClientRect()
         const bar = document.querySelector(".masthead")!.getBoundingClientRect()
         const box = document.querySelector(".ask-tray")!.getBoundingClientRect()
-        return source.top >= bar.bottom && source.bottom <= box.top
+        return point.top >= bar.bottom && point.bottom <= box.top
       }),
     )
     .toBe(true)
@@ -472,10 +497,10 @@ test("nothing covers the answer on a phone held sideways", async ({ page }) => {
   await askQuestion(page, answers.answer)
   const claim = page.locator(".lead")
   await expect(claim).toBeInViewport({ ratio: 1 })
-  const source = page.locator("#source-1-2")
+  const point = page.locator(".points li")
   await page.locator(".citation button").last().click()
-  await expect(source.locator(".source-panel")).toHaveCSS("opacity", "1")
-  await expect(source).toBeInViewport({ ratio: 0.95 })
+  await expect(point.locator(".evidence-panel")).toHaveCSS("opacity", "1")
+  await expect(point).toBeInViewport({ ratio: 0.95 })
   expect(await page.locator(".ask").evaluate((box) => getComputedStyle(box).position)).toBe("relative")
 })
 
@@ -528,7 +553,7 @@ test("every state passes axe, fits the screen and stays light on a dark device",
     const citation = page.locator(".citation button").first()
     if (await citation.count()) {
       await citation.click()
-      await expect(page.locator("[data-cited] .source-panel")).toHaveCSS("opacity", "1")
+      await expect(page.locator(".evidence-panel")).toHaveCSS("opacity", "1")
     }
     await expectAccessible(page, name)
   }
@@ -539,7 +564,7 @@ async function expectAccessible(page: Page, state: string) {
   // animation yet, so its opacity and the SDK's transition markers have to be settled as well.
   await page.waitForFunction(() => {
     const fading = [
-      ...document.querySelectorAll(".section-head, .findings, .lead, .note, .sources, .useful-links, .source-panel, .next"),
+      ...document.querySelectorAll(".section-head, .findings, .lead, .note, .sources, .useful-links, .source-panel, .evidence-panel, .next"),
     ]
     return (
       document.getAnimations().length === 0 &&
