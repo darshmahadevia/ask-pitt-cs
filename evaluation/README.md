@@ -24,7 +24,7 @@
 - Search dropped topic-specific word lists for stemmed BM25 with one relevance floor, so fewer unrelated passages reach the model.
 - The citation check became less strict. It now drops an uncited sentence instead of rejecting the whole draft, lets an answer repeat a student's own grade or date beside the rule's, and no longer requires a deadline's term to be named. Replaying the first run's drafts shows the cost: 34 of the 44 it had blocked now pass, 13 of them correct, 3 incomplete and 18 wrong.
 
-**Since this run.** One prompt sentence was added on December 27, telling the model not to assume a student lacks a requirement they didn't mention. An ungraded rerun changed the wording of 76 of the 130 answers. A quick read against the answer key found about as many better as worse. The scores above belong to the earlier prompt.
+**Since this run.** On December 27 the prompt's instructions for eligibility questions changed. The model now says which requirements a student's details meet and what else is needed, because it had been telling students they lacked courses they simply hadn't mentioned. The scores above belong to the earlier prompt.
 
 **What still goes wrong.** 16 answers are wrong. Most drop a condition or change the strength of a rule. G063 says a student has a year to finish an incomplete, when a year is the maximum. G058 still says a C is needed to pass any class. G086 applies the exam conflict deadline to disability accommodations. The citation check can't catch these, because every detail does appear in the cited passage. Most incomplete answers leave out a second requirement, which is the cost of shorter answers.
 
