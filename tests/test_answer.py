@@ -18,7 +18,7 @@ from pitt.answer import (
     within_budget,
 )
 from pitt.dates import EASTERN
-from pitt.literals import facts
+from pitt.literals import facts, unsupported
 from pitt.models import Claim, Generated, Passage
 from pitt.pointers import pointer
 from pitt.search import get_index
@@ -185,6 +185,38 @@ def test_a_sentence_joining_two_passages_must_cite_both(monkeypatch, cited, mode
     ]
     result, _ = ask(monkeypatch, "How do I withdraw from a class in Spring 2027?", replies * 2)
     assert result.mode == mode
+
+
+@pytest.mark.parametrize(
+    ("text", "kept"),
+    [
+        ("Book CS peer tutoring through Navigate360.", True),
+        ("Appointments can be scheduled through Navigate360.", True),
+        ("Feel free to book through Navigate360.", True),
+        ("The page doesn't say whether it is free or an appointment is required.", True),
+        ("You can get free help through CS peer tutoring.", False),
+        ("CS peer tutoring is available at no cost.", False),
+        ("An appointment is required.", False),
+        ("Yes, you need to book an appointment.", False),
+    ],
+)
+def test_tutoring_claims_only_what_the_page_says(text, kept):
+    # The question asks about both, and asking doesn't make either true.
+    question = "Where can I get free help with CS 0445? Do I need an appointment?"
+    passages = [p for p in get_index().passages if p.id == "success-cs-peer-tutoring"]
+    draft = Generated(claims=[Claim(text=text, source_ids=[passages[0].id])], mode="answer")
+    if kept:
+        assert checked_result(draft, passages, question).claims
+    else:
+        with pytest.raises(ValueError, match="Unsupported"):
+            checked_result(draft, passages, question)
+
+
+def test_a_price_or_booking_rule_the_page_states_is_kept():
+    claim = "Tutoring is free, but an appointment is required."
+    assert not unsupported(claim, ["Free of charge. Students must make an appointment."], "")
+    assert unsupported(claim, ["Students should make an appointment."], "")
+    assert not facts("Wait until your enrollment appointment, then add free electives.")
 
 
 QUESTION = "What are the prerequisites for the peer tutoring appointment?"

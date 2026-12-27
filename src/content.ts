@@ -11,8 +11,8 @@ export const EXAMPLES = [
     question: "Can my internship count as both my capstone and an upper-level CS elective?",
   },
   {
-    label: "CS 0445 help",
-    question: "Where can I get free help with CS 0445? Do I need an appointment?",
+    label: "CS tutoring",
+    question: "How do I book CS peer tutoring?",
   },
   {
     label: "How to withdraw",
@@ -34,7 +34,7 @@ export const HINTS = [
   "Who can take CS 1550?",
   "Are there student jobs?",
   "Where can I get tutoring?",
-  "Does retaking a class replace the grade?",
+  "Does retaking replace the grade?",
   "How do I declare CS?",
 ] as const
 
@@ -62,7 +62,7 @@ export const MODE_TITLES: Record<Mode, string> = {
   no_match: "No match",
 }
 
-const SOURCES_ONLY_DEFAULT = "These Pitt passages match your question best, closest first."
+const SOURCES_ONLY_DEFAULT = "These are the closest Pitt passages found. Some may not be related."
 
 /** Why the reader is seeing passages in place of a written answer. */
 const SOURCES_ONLY_NOTES: Record<Reason, string> = {

@@ -59,9 +59,19 @@ test("the question mark says what can be asked, fits the screen and gives focus 
     await expect(button).toBeFocused()
   }
 
+  // It stays within reach once a question has been asked, and doesn't disturb the thread.
+  await page.setViewportSize({ width: 390, height: 640 })
   await askQuestion(page, answers.answer)
   await expect(answerHeadings(page)).toBeAttached()
-  await expect(button).toHaveCount(0)
+  await expect(page.locator(".new-chat span")).toBeInViewport({ ratio: 1 })
+  await button.press("Enter")
+  await expect(panel).toBeFocused()
+  await panel.evaluate((element) => element.scrollTo(0, element.scrollHeight))
+  await expect(panel.getByRole("button", { name: "Close" })).toBeInViewport({ ratio: 1 })
+  await expectAccessible(page, "help in a thread")
+  await panel.getByRole("button", { name: "Close" }).click()
+  await expect(button).toBeFocused()
+  await expect(asked(page)).toHaveText([QUESTION])
 })
 
 test("the site opens on Pitt's name, and a resize or reduced motion skips that", async ({ page }) => {
@@ -112,8 +122,10 @@ test("sources only opens the best passage and previews the rest", async ({ page 
   await expect(sourceToggle(page, /Upper-Level/)).toHaveAttribute("aria-expanded", "true")
   await expect(sourceToggle(page, /Capstone/)).toHaveAttribute("aria-expanded", "false")
 
+  await expect(page.locator(".source-preview").last()).not.toContainText("|")
+
   await sourceToggle(page, /Spring Term 2027/).click()
-  await expect(page.getByText("Ends: 3/19/2027 Friday\nCampus: All Campuses")).toBeVisible()
+  await expect(page.locator(".passage", { hasText: "Ends: 3/19/2027 Friday\nCampus: All Campuses" })).toBeVisible()
   await expect(page.getByRole("link", { name: /Open page 5 of the PDF on registrar.pitt.edu/ })).toBeVisible()
   await expect(page.getByRole("link", { name: /SCI Undergraduate Forms/ })).toBeVisible()
 })
@@ -230,6 +242,7 @@ test("loading and completion are announced, and a second submit is ignored", asy
 test("a failed question can be tried again in place", async ({ page }) => {
   await askQuestion(page, {}, { status: 500 })
   await expect(page.getByRole("heading", { name: "Couldn't answer" })).toBeVisible()
+  await expect(examples(page)).toHaveCount(0)
 
   await page.unroute("**/api/ask")
   await mockAsk(page, answers.answer)
@@ -284,8 +297,10 @@ test("empty and overlong questions are explained before sending", async ({ page 
   await questionBox(page).fill("a".repeat(501))
   await expect(page.getByText("Shorten your question by 1 character.")).toBeVisible()
   await expect(page.getByText("501 of 500 characters")).toBeVisible()
+  await expect(askButton(page)).not.toHaveAttribute("data-ready")
 
   await questionBox(page).fill("a".repeat(500))
+  await expect(askButton(page)).toHaveAttribute("data-ready")
   await expect(questionBox(page)).not.toHaveAttribute("aria-invalid", "true")
 })
 

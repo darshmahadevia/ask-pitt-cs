@@ -19,7 +19,7 @@ export function Thread({ turns, pending, onRetry, onAsk }: ThreadProps) {
     <div className="thread">
       {turns.map((turn) => (
         <TurnView key={turn.id} turn={turn} pending={pending} onRetry={onRetry}>
-          {!pending && turn === turns.at(-1) && (
+          {!pending && turn.status === "answered" && turn === turns.at(-1) && (
             <div className="next">
               <Examples asked={turns.map(({ question }) => question)} limit={3} onAsk={onAsk} />
             </div>

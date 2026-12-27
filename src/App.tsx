@@ -72,14 +72,13 @@ export function App() {
             )}
           </h1>
           <p className="tagline">Unofficial student project</p>
-          {chatting ? (
+          {chatting && (
             <button type="button" className="new-chat" onClick={startOver}>
               <NewChatIcon />
               <span>New chat</span>
             </button>
-          ) : (
-            <Help />
           )}
+          <Help />
         </div>
       </header>
       <main ref={mainRef} tabIndex={-1}>

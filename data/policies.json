@@ -193,11 +193,11 @@
   {
     "id": "internship-undergrad-eligibility",
     "title": "Internship Policies & Procedures",
-    "section": "Undergraduate Internships › Participation (page updated December 2025)",
+    "section": "Undergraduate Internships › Participation",
     "text": "Undergraduate students are eligible to earn credit for internships if they:\nAre a declared computer science or information science major (CS 1900, INFSCI 1720) or in a related major looking to gain technical experience (CS 1901); joint majors require special approval\nAre in good academic standing (GPA 2.0 or above)\nHave successfully completed 60+ credits prior to the internship, as well as all 400 level CS courses with a C or better, CS 1501 with a C or better (CS 1900) or successfully completed five Information Science courses with a C or better (INFSCI 1720) … Have submitted an internship for credit application via Handshake prior to working\nHave an application approved before the internship begins and be enrolled in the internship course before add/drop ends",
     "url": "https://www.sci.pitt.edu/student-resources/experiential-learning/internship-policies-procedures",
     "checked": "2026-12-25",
-    "period": null,
+    "period": "Page updated December 2025",
     "links": [
       {
         "label": "Handshake",
@@ -1637,11 +1637,11 @@
   {
     "id": "integrity-student-obligations",
     "title": "Academic Integrity Policy",
-    "section": "Academic Integrity: Student Obligations (page dated: effective August 2018, last revised February 2018)",
+    "section": "Academic Integrity: Student Obligations",
     "text": "a student may be found to have violated this obligation if they:* … Refers during an academic evaluation to materials or sources or employs devices not authorized by the instructor. … Receives assistance during academic evaluation from another person in a manner not authorized by the instructor. … Presents as one’s own, for academic evaluation, the ideas, representations, or words of another person or persons without customary and proper acknowledgement of sources.\nSubmits the work of another person in a manner which represents the work to be one’s own.",
     "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
     "checked": "2026-12-25",
-    "period": null,
+    "period": "Page dated effective August 2018, last revised February 2018",
     "links": [],
     "keywords": [
       "academic integrity",
@@ -1663,11 +1663,11 @@
   {
     "id": "integrity-process",
     "title": "Academic Integrity Policy",
-    "section": "Academic Integrity: Student Obligations › Procedures for Adjudication (page dated: effective August 2018, last revised February 2018)",
+    "section": "Academic Integrity: Student Obligations › Procedures for Adjudication",
     "text": "the instructor will advise the student that they have reason to believe that the student has committed an offense related to academic integrity, and the student will be afforded an opportunity to respond. If the accused student and the instructor accept a specific resolution offered by either of them, the matter shall be considered closed if both parties sign a written agreement to that effect and submit it to the Office of the Dean. … If a resolution between the instructor and the student cannot be reached, a meeting should be scheduled with the student, instructor, and department chair",
     "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
     "checked": "2026-12-25",
-    "period": null,
+    "period": "Page dated effective August 2018, last revised February 2018",
     "links": [],
     "keywords": [
       "academic integrity",
@@ -1684,11 +1684,11 @@
   {
     "id": "integrity-sanctions",
     "title": "Academic Integrity Policy",
-    "section": "Sanctions (page dated: effective August 2018, last revised February 2018)",
+    "section": "Sanctions",
     "text": "While all sanctions indicated above may be considered in each particular case, the sanction for a first violation of the Academic Integrity Code will normally be a failing grade in the course. Furthermore, once the Dean’s Office learns of a second offense, even if a sanction has been agreed upon by the instructor and the student, an additional sanction may be imposed by the School. A second violation will normally result in suspension or dismissal from the School.",
     "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
     "checked": "2026-12-25",
-    "period": null,
+    "period": "Page dated effective August 2018, last revised February 2018",
     "links": [],
     "keywords": [
       "academic integrity",
@@ -1704,11 +1704,11 @@
   {
     "id": "integrity-grade-grievance",
     "title": "Academic Integrity Policy",
-    "section": "Student grievance procedures › Procedures (page dated: effective August 2018, last revised February 2018)",
+    "section": "Student grievance procedures › Procedures",
     "text": "Serious academic injury includes, but is not necessarily limited to, the awarding of a lower course grade than that which the student has earned or suspension from a class. However, this is not intended to address normal grading decisions of faculty in exercising good-faith professional judgment in evaluating a student’s work.",
     "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
     "checked": "2026-12-25",
-    "period": null,
+    "period": "Page dated effective August 2018, last revised February 2018",
     "links": [],
     "keywords": [
       "grade appeal",
@@ -1725,11 +1725,11 @@
   {
     "id": "integrity-grade-grievance-steps",
     "title": "Academic Integrity Policy",
-    "section": "Student grievance procedures › Procedures › Steps before a hearing (page dated: effective August 2018, last revised February 2018)",
+    "section": "Student grievance procedures › Procedures › Steps before a hearing",
     "text": "It is the responsibility of the student, before seeking to have a grievance adjudicated, to attempt to resolve the matter by personal conference with the faculty member concerned, and, if such attempts are unavailing, to call the matter to the attention of the Department Chair (or her/his designated representative) for consideration and adjustment by informal means. If unsatisfied with the outcome at that level, the student or faculty member may take the case to the Associate Dean for Academic Programs.",
     "url": "https://www.sci.pitt.edu/student-resources/academic-integrity-policy",
     "checked": "2026-12-25",
-    "period": null,
+    "period": "Page dated effective August 2018, last revised February 2018",
     "links": [],
     "keywords": [
       "grade appeal",

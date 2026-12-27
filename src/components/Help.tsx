@@ -11,14 +11,17 @@ import { Coverage } from "./Coverage"
 import { ExternalLink } from "./ExternalLink"
 import { CrossIcon, QuestionIcon } from "./Icons"
 
-/** A question mark in the corner of the first screen that says what the site can do and where a question goes. */
+/** A question mark in the corner that says what the site can do and where a question goes. */
 export function Help() {
   return (
     <Popover>
       <PopoverTrigger className="help-button" aria-label="What you can ask">
         <QuestionIcon />
       </PopoverTrigger>
-      <PopoverContent className="help" side="bottom" align="end" sideOffset={8} collisionPadding={12}>
+      <PopoverContent className="help" side="bottom" align="end" sideOffset={8} collisionPadding={12} initialFocus="content">
+        <PopoverClose className="help-close" aria-label="Close">
+          <CrossIcon />
+        </PopoverClose>
         <PopoverTitle className="help-title">What you can ask</PopoverTitle>
         <PopoverDescription className="help-intro">
           Ask in your own words. Every answer links to the Pitt page behind it.
@@ -40,9 +43,6 @@ export function Help() {
             student IDs and private records.
           </p>
         </div>
-        <PopoverClose className="help-close" aria-label="Close">
-          <CrossIcon />
-        </PopoverClose>
       </PopoverContent>
     </Popover>
   )

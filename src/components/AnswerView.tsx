@@ -89,10 +89,12 @@ export const AnswerView = memo(function AnswerView({ turnId, question, answer }:
           </p>
         )}
         <UsefulLinks links={usefulLinks(sources)} />
+        <div className="answer-foot">
+          <p>AI-written. Check the sources before you rely on it.</p>
+          <CopyButton text={plainText(question, answer)} />
+        </div>
       </ResultSection>
-      <ResultSection title="Sources" action={<CopyButton text={plainText(question, answer)} />}>
-        {sourceList}
-      </ResultSection>
+      <ResultSection title="Sources">{sourceList}</ResultSection>
     </>
   )
 })

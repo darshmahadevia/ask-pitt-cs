@@ -28,6 +28,9 @@ test("the closest heading leads and its parents join the document title", () => 
 
 test("only calendar rows are split into lines", () => {
   expect(passageText("Event: Deadline | Begins: 3/19/2027")).toBe("Event: Deadline\nBegins: 3/19/2027")
+  expect(passageText("Event: A | Begins: 1/1/2027\nEvent: B | Begins: 1/2/2027")).toBe(
+    "Event: A\nBegins: 1/1/2027\n\nEvent: B\nBegins: 1/2/2027",
+  )
   expect(passageText("Choose A | B.")).toBe("Choose A | B.")
 })
 

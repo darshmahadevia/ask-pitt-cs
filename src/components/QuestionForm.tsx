@@ -72,23 +72,25 @@ export function QuestionForm({ ref, draft, onDraftChange, onSubmit, pending, cha
               type="submit"
               className="ask-button"
               aria-label="Ask"
-              data-ready={length > 0 || undefined}
+              data-ready={(length > 0 && length <= MAX_QUESTION_LENGTH) || undefined}
               disabled={pending}
               focusableWhenDisabled
             >
               <SendIcon />
             </Button>
           </div>
-          {problem && (
-            <FieldError match className="ask-problem">
-              {problem}
-            </FieldError>
-          )}
-          {length >= SHOW_COUNT_FROM && (
-            <p className="ask-count">
-              {length} of {MAX_QUESTION_LENGTH} characters
-            </p>
-          )}
+          <div className="ask-status">
+            {problem && (
+              <FieldError match className="ask-problem">
+                {problem}
+              </FieldError>
+            )}
+            {length >= SHOW_COUNT_FROM && (
+              <p className="ask-count">
+                {length} of {MAX_QUESTION_LENGTH} characters
+              </p>
+            )}
+          </div>
           {/* The first screen has its own, under the examples. */}
           {chatting && (
             <p className="privacy">
@@ -124,7 +126,7 @@ function Hints() {
   const [index, setIndex] = useState(0)
   return (
     <p className="hint" key={index} aria-hidden="true" onAnimationEnd={() => setIndex(index + 1)}>
-      {HINTS[index % HINTS.length]}
+      Try: {HINTS[index % HINTS.length]}
     </p>
   )
 }

@@ -75,7 +75,7 @@ function SourceItem({ source, number, elementId, cited, showPreview }: SourceIte
           {showPreview && (
             <span className="source-preview" aria-hidden="true">
               <span>
-                <span>{source.text}</span>
+                <span>{passageText(source.text)}</span>
               </span>
             </span>
           )}

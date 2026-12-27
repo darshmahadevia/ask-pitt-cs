@@ -76,6 +76,23 @@ LINK = re.compile(
 )
 # Other subjects must also have evidence. Never match HIST 1501 just because 1501 appears.
 OTHER_CODE = re.compile(r"\b([A-Z]{2,8}|[a-zA-Z]{2,8}(?=[ -]?[01]\d{3}\b))[ -]?(\d{3,4})\b")
+# Whether help costs anything or needs booking decides what a student does, so Pitt has to say so.
+# "Feel free", "free electives" and "sugar-free" aren't prices.
+NO_COST = re.compile(
+    r"(?<!feel )(?<!-)\bfree\b(?![ -]+(?:electives?|to|time)\b)|\b(?:no|without) (?:cost|charge)\b",
+    re.I,
+)
+# An enrollment appointment is assigned by Pitt, and waiting for it isn't a booking.
+MUST_BOOK = re.compile(
+    r"\b(?:must|needs?|has to|have to|requires?|required to)\b[^.;:]{0,40}(?<!enrollment )\bappointments?\b"
+    r"|(?<!enrollment )\bappointments? (?:is|are) (?:mandatory|necessary|needed|required)\b"
+    r"|\bby appointment only\b",
+    re.I,
+)
+# "The page doesn't say whether it is free" states a gap, not a price.
+GAP = re.compile(
+    r"\bwhether\b|(?:\bnot|n['’]t) (?:confirm|establish|list|mention|say|specify|state)\b", re.I
+)
 NOT_SUBJECTS = set("gpa term fall spring summer in by of for and or".split())
 
 
@@ -200,6 +217,10 @@ def facts(text: str) -> set[str]:
         return m[2] or str(ORDINALS.index(m[1].lower()) + 3)
 
     text = expand_terms(plain(text).translate(str.maketrans("–−", "--")))
+    for sentence in re.split(r"(?<=[.;!?])\s", text):
+        if not GAP.search(sentence):
+            found.update(["cost:free"] if NO_COST.search(sentence) else [])
+            found.update(["booking:required"] if MUST_BOOK.search(sentence) else [])
     text = EMAIL.sub(take("email", lambda m: m[0].lower()), text)
     text = LINK.sub(take("link", lambda m: m[0].lower().rstrip(".,;:!?)")), text)
 
