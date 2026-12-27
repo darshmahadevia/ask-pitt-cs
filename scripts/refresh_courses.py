@@ -261,6 +261,13 @@ def summarize_changes(old: list[dict], new: list[dict]) -> list[str]:
     return notes
 
 
+REVIEWED = {
+    "Course Requirements": "requirements",
+    "Minimum Credits": "credits",
+    "Maximum Credits": "credits",
+}
+
+
 def losses(old: list[dict], new: list[dict]) -> list[str]:
     """Flag lost data even when an otherwise valid download still has credits."""
     problems = []
@@ -271,6 +278,9 @@ def losses(old: list[dict], new: list[dict]) -> list[str]:
             problems.append(f"{key}: missing from refreshed index")
             continue
         text = after[key]["text"]
+        rule = r"^Course Requirements: (.+)$"
+        if (new := re.search(rule, text, re.M)) and not re.search(rule, before["text"], re.M):
+            problems.append(f"{key}: review new requirements {new[1]!r}")
         for line in before["text"].splitlines():
             if not FIELD.match(line):
                 continue
@@ -278,9 +288,9 @@ def losses(old: list[dict], new: list[dict]) -> list[str]:
             match = re.search(rf"^{label}: (.+)$", text, re.M)
             if not match:
                 problems.append(f"{key}: lost {label}")
-            elif label == "Course Requirements" and clean(value) not in match[1]:
+            elif label in REVIEWED and clean(value) != match[1]:
                 problems.append(
-                    f"{key}: review changed requirements {value.strip()!r} -> {match[1]!r}"
+                    f"{key}: review changed {REVIEWED[label]} {value.strip()!r} -> {match[1]!r}"
                 )
         if not FIELD.match(before["text"]) and FIELD.match(text):
             problems.append(f"{key}: lost description")

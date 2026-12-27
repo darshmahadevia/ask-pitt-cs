@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from scripts.check_policies import compact, in_order
+
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "refresh_courses.py"
 DATA = ROOT / "data" / "courses.json"
@@ -204,7 +206,9 @@ def test_cs_1501_prerequisites_as_published_by_sci(records):
     # The SCI listing does not mention MATH 0480; the catalog could not be verified.
     assert "MATH 0480" not in cs1501["text"]
     catalog = [link for link in cs1501["links"] if "catalog.upp.pitt.edu" in link["url"]]
-    assert len(catalog) == 1 and "unavailable" in catalog[0]["label"]
+    # The unverified link covers one catalog year, so a later refresh drops it.
+    assert len(catalog) == (cs1501["checked"] < "2027-08-01")
+    assert all("unavailable" in link["label"] for link in catalog)
 
 
 def test_markdown_matches_json(records):
@@ -238,6 +242,8 @@ def test_unverified_catalog_is_not_carried_into_next_year():
         (PAGE_1501.replace("Credits:</span> 3", "Credits:</span> several"), "invalid credit"),
         (re.sub(r"PREQ: .*?<br>", "PREQ:<br>", PAGE_1501), "incomplete Course Requirements"),
         (PAGE_1501.replace(" or COE 0445", ""), "review changed requirements"),
+        (PAGE_1501.replace("LISTED)", "LISTED) and CS 1502"), "review changed requirements"),
+        (PAGE_1501.replace("Credits:</span> 3", "Credits:</span> 4"), "review changed credits"),
     ],
 )
 def test_invalid_refresh_preserves_both_outputs(monkeypatch, tmp_path, capsys, page, message):
@@ -251,6 +257,20 @@ def test_invalid_refresh_preserves_both_outputs(monkeypatch, tmp_path, capsys, p
     assert message in capsys.readouterr().err
     for file, text in outputs.items():
         assert (tmp_path / file).read_text() == text
+
+
+def test_a_first_rule_needs_review():
+    with_rule = rc.public(rc.parse_course(PAGE_1501, URL_1501, "2026-12-25"))
+    text = re.sub(r"Course Requirements: .+\n", "", with_rule["text"])
+    assert "new requirements" in rc.losses([with_rule | {"text": text}], [with_rule])[0]
+
+
+@pytest.mark.parametrize(
+    ("page", "kept"),
+    [("first middle second", True), ("second first", False), ("first only", False)],
+)
+def test_policy_fragments_must_keep_their_order(page, kept):
+    assert in_order("first … second", compact(page)) is kept
 
 
 def test_smaller_index_and_duplicate_records_fail(monkeypatch, tmp_path, capsys):

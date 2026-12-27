@@ -22,6 +22,17 @@ def compact(text: str) -> str:
     return re.sub(r"\s+", "", text)
 
 
+def in_order(text: str, page: str) -> bool:
+    """Whether every fragment of a stored passage is still on the page, in the stored order."""
+    position = 0
+    for part in map(compact, text.split("…")):
+        found = page.find(part, position)
+        if found < 0:
+            return False
+        position = found + len(part)
+    return True
+
+
 def main() -> int:
     pages = defaultdict(list)
     for source in json.loads(POLICIES.read_text()):
@@ -43,7 +54,7 @@ def main() -> int:
                 continue
             page = compact(BeautifulSoup(response.text, "html.parser").get_text(" "))
             for record in records:
-                if any(compact(part) not in page for part in record["text"].split("…")):
+                if not in_order(record["text"], page):
                     print("Review:", record["id"], url)
                     failures += 1
     print(f"{len(pages)} pages, {failures} automatic checks require review.")
