@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from evaluation.run import ROOT, cases
+from evaluation.run import HERE, cases
 from pitt.answer import MAX_BYTES, answer, checked_result, request_body, within_budget
 from pitt.models import Generated
 from pitt.search import get_index, tidy
@@ -47,7 +47,7 @@ def test_all_examples_fit():
         assert len(json.dumps(body, ensure_ascii=False).encode()) <= MAX_BYTES
 
 
-COVERAGE = json.loads((ROOT / "coverage.json").read_text())
+COVERAGE = json.loads((HERE / "coverage.json").read_text())
 
 
 @pytest.mark.parametrize("case", COVERAGE, ids=lambda case: case["question"])
@@ -165,7 +165,7 @@ def test_resignation_deadline_excludes_other_terms(term):
 
 
 def test_all_answerable_benchmark_questions_keep_required_evidence_in_the_prompt():
-    expected = json.loads((ROOT / "required.json").read_text())
+    expected = json.loads((HERE / "required.json").read_text())
     for split in ("tune", "test"):
         for case, required in zip(cases(split), expected[split], strict=True):
             if not required:

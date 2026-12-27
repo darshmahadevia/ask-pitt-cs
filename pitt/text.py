@@ -13,6 +13,8 @@ so take that the there this to was what when where which who why will with would
 id im ive many much whats whens
 """.split()
 )
+# Known subjects only. "In 2027" also has the shape of a course code.
+SUBJECTS = "cs|cmpinf|math|infsci|stat|coe|ece|cist|biosc|engr"
 UNITS = (
     r"(?:credits?|units?|attempts?|rotations?|courses?|class(?:es)?|electives?|times?|days?"
     r"|weeks?|hours?|months?|years?|terms?|semesters?)"

@@ -7,14 +7,14 @@ from pathlib import Path
 from pitt.answer import within_budget
 from pitt.search import get_index
 
-ROOT = Path(__file__).parent
+HERE = Path(__file__).parent
 SNAPSHOT = date(2026, 12, 26)
 # Reviewed misses. Any other miss fails the check.
 KNOWN_MISSES = {"G047", "S17", "S48", "S50", "S73"}
 
 
 def questions(name):
-    rows = json.loads((ROOT / f"{name}.json").read_text())
+    rows = json.loads((HERE / f"{name}.json").read_text())
     # Navigation targets (e.g. @pitt-cs-wiki) aren't searchable Pitt passages.
     return [
         q

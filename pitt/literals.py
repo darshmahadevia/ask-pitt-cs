@@ -21,6 +21,13 @@ DATE_RANGE = re.compile(
     re.I,
 )
 LONE_MONTH = re.compile(rf"\b(?!(?<![a-z,] )May\b|(?-i:may|mar|march)\b)({MONTH})", re.I)
+# "3/19" is a date, but "3/4 of your electives" isn't.
+SLASH_DATE = re.compile(
+    rf"\b(1[0-2]|0?[1-9])/(\d{{1,2}})(?:/((?:20)?\d{{2}}))?\b(?! (?:of|{UNITS})\b)"
+)
+WEEKDAY = re.compile(rf"\b({'|'.join(day_name)})s?\b", re.I)
+CLOCK_12 = re.compile(r"(?<![\d.])(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b\.?", re.I)
+CLOCK_24 = re.compile(r"\b(\d{1,2}):(\d\d)\b")
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -50,9 +57,14 @@ QUANTITY = re.compile(
     rf"[ -]+(?<!full.)(?<!part.)({UNITS})\b",
     re.I,
 )
-SAME_UNIT = {"unit": "credit", "course": "class", "elective": "class", "term": "semester"}
-# Taking a course three times is three attempts, but only two repeats.
-SAME_UNIT["time"] = "attempt"
+SAME_UNIT = {
+    "unit": "credit",
+    "course": "class",
+    "elective": "class",
+    "term": "semester",
+    # Taking a course three times is three attempts, but only two repeats.
+    "time": "attempt",
+}
 REPEATS = re.compile(r"\b((?:repeat|retak)[^.;|\d]{0,60})\b(\d+) (?:[a-z]+ )?times?\b", re.I)
 ORDINALS = "third fourth fifth sixth seventh eighth ninth tenth".split()
 NTH = re.compile(rf"\b(?:({'|'.join(ORDINALS)})|([3-9])(?:rd|th))(?= (?:attempts?|times?)\b)", re.I)
@@ -83,8 +95,67 @@ def in_digits(match: re.Match) -> str:
     return str(total)
 
 
+def month_number(name: str) -> int:
+    return MONTHS[name.lower().rstrip(".")]
+
+
+def spell_out_dates(text: str) -> str:
+    """Write "2027-03-19" and "3/19/27" as "March 19, 2027", and "March 7-14" as two dates."""
+
+    def slashed(m: re.Match) -> str:
+        year = f", 20{m[3][-2:]}" if m[3] else ""
+        return f"{month_name[int(m[1])]} {m[2]}{year}"
+
+    def both_ends(m: re.Match) -> str:
+        month, first, to, last, year = m.groups()
+        year = f", {year}" if year else ""
+        return f"{month}{first}{year}{to}{month}{last}{year}"
+
+    text = re.sub(r"\b(20\d\d)-(\d{1,2})-(\d{1,2})\b", r"\2/\3/\1", text)
+    return DATE_RANGE.sub(both_ends, SLASH_DATE.sub(slashed, text))
+
+
+def spell_out_courses(text: str) -> str:
+    """SCI shortens its rules: "(0406 and 0456)", "CS or COE 0447", "CS 0447 and 0449"."""
+    text = re.sub(r"\((?=\d{4} (?:and|or)\b)", "(CS ", text)
+    text = re.sub(r"\b([A-Z]{2,8})(?= or [A-Z]{2,8} (\d{4})\b)", r"\1 \2", text)
+    # In "CS 0445 or COE 0445 or 0458", the last number may belong to either subject.
+    text = re.sub(
+        r"\b([A-Z]{2,8}) (\d{4}) or ([A-Z]{2,8}) \2 or (\d{4})\b",
+        r"\1 \2 or \3 \2 or \1 \4 or \3 \4",
+        text,
+    )
+    return repeat_subjects(text)
+
+
+def spell_out_counts(text: str) -> str:
+    # "Once you withdraw" and "more than once" aren't limits.
+    text = re.sub(r"(?<!than )(?<!at )\bonce(?=[.,;)]|$| per\b)", "1 time", text, flags=re.I)
+    text = re.sub(r"\btwice\b(?! as\b)", "2 times", text, flags=re.I)
+    # Policies sometimes give the same quantity twice, as in "three (3) credits".
+    return re.sub(r"\((\d+)\)", r"\1", NUMBER_WORDS.sub(in_digits, text))
+
+
+def letter_grades(text: str) -> list[str]:
+    found = re.findall(r"(?<!\w)[A-DF][+-](?![\w+])|\b[B-DF]\b(?![+-]|\.[A-Z])", text)
+    found += re.findall(r"\b(?:an?|grade of|grade:)\s+([a-df][+-]?)(?![\w+-]|\.\w)", text, re.I)
+    found += re.findall(r"\bgrade\s+([b-df][+-]?)(?![\w+-]|\.\w)", text, re.I)
+    # W, R, N, G, S and NC are grades too. "I" is only one after an article, in quotes or before "grade".
+    found += re.findall(r"(?<![\w.&])(?:NC|[GNRSW])(?![\w&]|-\d|\.\w|/A)", text)
+    if re.search(r"""(?:\b[Aa]n |\bgrade of )I\b(?!['’])|["“]I["”]|\(I grade|\bI-Grade""", text):
+        found.append("I")
+    # A capital A inside a sentence is a grade. At the start it may be an article.
+    found += re.findall(r"""(?:(?<=[a-z:] )|(?<=GRADE )|(?<=['"‘]))A\b(?![+-])""", text)
+    found += re.findall(
+        r"(?m)^A(?=\s*\||$)|\bA(?= (?:or better|or higher|in|is required|is the minimum)\b|['’]s\b)",
+        text,
+    )
+    return found
+
+
 def facts(text: str) -> set[str]:
-    """The checkable details of a text, each written as kind:value."""
+    """The checkable details of a text, each written as kind:value. Each step takes out what it
+    recognizes, so "March 19" can't count as the number 19 later on."""
     found = set()
 
     def take(kind: str, value):
@@ -94,51 +165,15 @@ def facts(text: str) -> set[str]:
 
         return replace
 
-    text = expand_terms(plain(text).translate(str.maketrans("–−", "--")))
-    text = EMAIL.sub(take("email", lambda m: m[0].lower()), text)
-    text = LINK.sub(take("link", lambda m: m[0].lower().rstrip(".,;:!?)")), text)
-    text = TERM.sub(take("term", lambda m: f"{m[1]} {m[2]}".lower()), text)
-    text = re.sub(
-        rf"\b({'|'.join(day_name)})s?\b", take("weekday", lambda m: m[1].title()), text, flags=re.I
-    )
-
-    def date_match(m: re.Match) -> str:
-        month = MONTHS[(m[1] or m[4]).lower().rstrip(".")]
+    def take_date(m: re.Match) -> str:
         day = int(re.sub(r"\D", "", m[2] or m[3]))
-        found.add(f"date:{month}/{day}")
+        date_found = f"date:{month_number(m[1] or m[4])}/{day}"
+        found.add(date_found)
         if m[5]:
-            found.add(f"date:{month}/{day}/{m[5]}")
+            found.add(f"{date_found}/{m[5]}")
         return " "
 
-    text = re.sub(r"\b(20\d\d)-(\d{1,2})-(\d{1,2})\b", r"\2/\3/\1", text)
-    # "3/19" is a date, but "3/4 of your electives" isn't.
-    text = re.sub(
-        rf"\b(1[0-2]|0?[1-9])/(\d{{1,2}})(?:/((?:20)?\d{{2}}))?\b(?! (?:of|{UNITS})\b)",
-        lambda m: f"{month_name[int(m[1])]} {m[2]}" + (f", 20{m[3][-2:]}" if m[3] else ""),
-        text,
-    )
-    text = DATE_RANGE.sub(
-        lambda m: "{0}{1}{4}{2}{0}{3}{4}".format(*m.groups()[:4], f", {m[5]}" if m[5] else ""), text
-    )
-    text = DATE.sub(date_match, text)
-    text = LONE_MONTH.sub(take("date", lambda m: MONTHS[m[1].lower().rstrip(".")]), text)
-
-    def clock(m: re.Match) -> str:
-        hour = int(m[1])
-        if m.lastindex == 3:
-            hour = hour % 12 + (12 if m[3].lower() == "p" else 0)
-        return f"{hour}:{m[2] or '00'}"
-
-    text = re.sub(r"\bmidnight\b", "12am", text, flags=re.I)
-    text = re.sub(r"\bnoon\b", "12pm", text, flags=re.I)
-    text = re.sub(
-        r"(?<![\d.])(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\b\.?", take("time", clock), text, flags=re.I
-    )
-    text = re.sub(r"\b(\d{1,2}):(\d\d)\b", take("time", clock), text)
-    text = MONEY.sub(take("money", lambda m: number(m[1] or m[2])), text)
-    text = PERCENT.sub(take("percent", lambda m: number(m[1])), text)
-
-    def code(m: re.Match) -> str:
+    def take_course(m: re.Match) -> str:
         subject = m[1].lower()
         # Only guess whether a word is prose ("requires 0447") for unknown
         # subjects. Known subjects such as "math" also occur in ordinary prose.
@@ -149,57 +184,49 @@ def facts(text: str) -> set[str]:
         found.add(f"course:{subject}{m[2].zfill(4)}")
         return " "
 
-    # SCI shortens its rules: "(0406 and 0456)", "CS or COE 0447", "CS 0447 and 0449".
-    text = re.sub(r"\((?=\d{4} (?:and|or)\b)", "(CS ", text)
-    text = re.sub(r"\b([A-Z]{2,8})(?= or [A-Z]{2,8} (\d{4})\b)", r"\1 \2", text)
-    # In "CS 0445 or COE 0445 or 0458", the last number may belong to either subject.
-    text = re.sub(
-        r"\b([A-Z]{2,8}) (\d{4}) or ([A-Z]{2,8}) \2 or (\d{4})\b",
-        r"\1 \2 or \3 \2 or \1 \4 or \3 \4",
-        text,
-    )
-    text = OTHER_CODE.sub(code, COURSE.sub(code, repeat_subjects(text)))
+    def take_repeats(m: re.Match) -> str:
+        found.add(f"repeat:{number(m[2])}")
+        return m[1]
+
+    def take_quantity(m: re.Match) -> str:
+        unit = re.sub(r"(?<=class)es$|(?<!s)s$", "", m[2].lower())
+        found.add(f"{SAME_UNIT.get(unit, unit)}:{number(m[1])}")
+        return " "
+
+    def hour_24(m: re.Match) -> int:
+        return int(m[1]) % 12 + (12 if m[3].lower() == "p" else 0)
+
+    def nth(m: re.Match) -> str:
+        return m[2] or str(ORDINALS.index(m[1].lower()) + 3)
+
+    text = expand_terms(plain(text).translate(str.maketrans("–−", "--")))
+    text = EMAIL.sub(take("email", lambda m: m[0].lower()), text)
+    text = LINK.sub(take("link", lambda m: m[0].lower().rstrip(".,;:!?)")), text)
+
+    text = TERM.sub(take("term", lambda m: f"{m[1]} {m[2]}".lower()), text)
+    text = WEEKDAY.sub(take("weekday", lambda m: m[1].title()), text)
+    text = DATE.sub(take_date, spell_out_dates(text))
+    text = LONE_MONTH.sub(take("date", lambda m: month_number(m[1])), text)
+    text = re.sub(r"\bmidnight\b", "12am", text, flags=re.I)
+    text = re.sub(r"\bnoon\b", "12pm", text, flags=re.I)
+    text = CLOCK_12.sub(take("time", lambda m: f"{hour_24(m)}:{m[2] or '00'}"), text)
+    text = CLOCK_24.sub(take("time", lambda m: f"{int(m[1])}:{m[2]}"), text)
+
+    text = MONEY.sub(take("money", lambda m: number(m[1] or m[2])), text)
+    text = PERCENT.sub(take("percent", lambda m: number(m[1])), text)
+    text = OTHER_CODE.sub(take_course, COURSE.sub(take_course, spell_out_courses(text)))
 
     text = re.sub(
         r"\b([A-DF]|[b-df]|(?<=an )a)[ -]((?i:plus|minus))\b",
         lambda m: m[1].upper() + ("+" if m[2].lower() == "plus" else "-"),
         text,
     )
-    grades = re.findall(r"(?<!\w)[A-DF][+-](?![\w+])|\b[B-DF]\b(?![+-]|\.[A-Z])", text)
-    grades += re.findall(r"\b(?:an?|grade of|grade:)\s+([a-df][+-]?)(?![\w+-]|\.\w)", text, re.I)
-    grades += re.findall(r"\bgrade\s+([b-df][+-]?)(?![\w+-]|\.\w)", text, re.I)
-    # W, R, N, G, S and NC are grades too. "I" is only one after an article, in quotes or before "grade".
-    grades += re.findall(r"(?<![\w.&])(?:NC|[GNRSW])(?![\w&]|-\d|\.\w|/A)", text)
-    if re.search(r"""(?:\b[Aa]n |\bgrade of )I\b(?!['’])|["“]I["”]|\(I grade|\bI-Grade""", text):
-        grades.append("I")
-    # A capital A inside a sentence is a grade. At the start it may be an article.
-    grades += re.findall(r"""(?:(?<=[a-z:] )|(?<=GRADE )|(?<=['"‘]))A\b(?![+-])""", text)
-    grades += re.findall(
-        r"(?m)^A(?=\s*\||$)|\bA(?= (?:or better|or higher|in|is required|is the minimum)\b|['’]s\b)",
-        text,
-    )
-    found.update(f"grade:{grade.upper()}" for grade in grades)
+    found.update(f"grade:{grade.upper()}" for grade in letter_grades(text))
 
-    def quantity(m: re.Match) -> str:
-        unit = re.sub(r"(?<=class)es$|(?<!s)s$", "", m[2].lower())
-        found.add(f"{SAME_UNIT.get(unit, unit)}:{number(m[1])}")
-        return " "
-
-    def repeats(m: re.Match) -> str:
-        found.add(f"repeat:{number(m[2])}")
-        return m[1]
-
-    def nth(m: re.Match) -> str:
-        return m[2] or str(ORDINALS.index(m[1].lower()) + 3)
-
-    # "Once you withdraw" and "more than once" aren't limits.
-    text = re.sub(r"(?<!than )(?<!at )\bonce(?=[.,;)]|$| per\b)", "1 time", text, flags=re.I)
-    text = re.sub(r"\btwice\b(?! as\b)", "2 times", text, flags=re.I)
-    # Policies sometimes give the same quantity twice, as in "three (3) credits".
-    text = re.sub(r"\((\d+)\)", r"\1", NUMBER_WORDS.sub(in_digits, text))
+    text = spell_out_counts(text)
     text = GPA.sub(take("gpa", lambda m: number(m[1] or m[2] or m[3])), text)
     text = NTH.sub(take("nth", nth), text)
-    text = QUANTITY.sub(quantity, REPEATS.sub(repeats, text))
+    text = QUANTITY.sub(take_quantity, REPEATS.sub(take_repeats, text))
     text = re.sub(r"\bCredits?: ?(\d+)\b", take("credit", lambda m: number(m[1])), text, flags=re.I)
     # Whatever is left has no unit, as in "up to 18".
     found.update(f"number:{number(n)}" for n in re.findall(r"\b\d+", text))
@@ -216,7 +243,7 @@ def implied(known: set[str]) -> set[str]:
             found.add(f"date:{month}")
             if len(rest) == 2:
                 found.add(f"number:{rest[1]}")
-                # A page may still name a day that doesn't exist.
+                # A question may name a day that doesn't exist, such as February 30.
                 with suppress(ValueError):
                     found.add(f"weekday:{day_name[date(rest[1], month, rest[0]).weekday()]}")
         elif kind in {"term", "course"}:

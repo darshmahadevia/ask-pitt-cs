@@ -6,14 +6,12 @@ Every function here expects a question that has been through search.tidy.
 import re
 
 from .models import Source
+from .text import SUBJECTS
 
 MAP = r"(?:graph|flow ?chart|diagram|map|tree)"
-SUBJECT = r"(?:class(?:es)?|courses?|electives?|cs|[a-z]{2,6}[ -]?\d{3,4})"
-# Known subjects only. "In 2027" also has the shape of a course code.
-SUBJECTS = "cs|cmpinf|math|infsci|stat|coe|ece|cist|biosc|engr"
+CLASSES = r"(?:class(?:es)?|courses?|electives?|cs|[a-z]{2,6}[ -]?\d{3,4})"
 CODE = rf"(?:{SUBJECTS})[ -]?\d{{3,4}}"
 
-# Keep waitlist policies searchable even when they mention seats or credit limits.
 LIVE = re.compile(
     rf"\b(?:seats?|enrollment counts?)\b.*\b(?:{CODE}|right now|today|available|left|remaining)\b"
     rf"|\b(?:{CODE}|available|open)\b.*\b(?:seats?|enrollment counts?)\b"
@@ -48,10 +46,10 @@ PREREQ_MAP = re.compile(
 )
 DIFFICULTY = re.compile(
     r"\bhow (?:hard|difficult|tough|easy|challenging) (?:is|are|was|will)\b"
-    rf"(?! it to (?!pass|take|get an? [ab]\b)).*\b{SUBJECT}\b"
-    rf"|\b(?:hardest|easy|easiest|difficulty)(?: \w+){{0,2}} {SUBJECT}\b"
-    rf"|\bhard {SUBJECT}\b"
-    rf"|\b{SUBJECT} (?:hard|difficult|tough|easy|difficulty)\b",
+    rf"(?! it to (?!pass|take|get an? [ab]\b)).*\b{CLASSES}\b"
+    rf"|\b(?:hardest|easy|easiest|difficulty)(?: \w+){{0,2}} {CLASSES}\b"
+    rf"|\bhard {CLASSES}\b"
+    rf"|\b{CLASSES} (?:hard|difficult|tough|easy|difficulty)\b",
     re.I,
 )
 TEACHING = re.compile(

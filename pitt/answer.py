@@ -5,7 +5,6 @@ import json
 import os
 
 import httpx
-from pydantic import ValidationError
 
 from .dates import today
 from .literals import unsupported
@@ -39,8 +38,6 @@ def evidence_text(p: Passage) -> str:
 def checked_result(generated: Generated, passages: list[Passage], question: str = "") -> Result:
     """Keep the answer only if its citations exist and its details appear in them."""
     by_id = {p.id: p for p in passages}
-    if len(by_id) != len(passages):
-        raise ValueError("Duplicate evidence ID")
     # A sentence without a source, such as a note on what is missing, can't be checked.
     claims = [c for c in generated.claims if c.source_ids and c.text.strip()][:MOST_CLAIMS]
     if not claims:
@@ -143,10 +140,8 @@ async def answer(question: str, passages: list[Passage]) -> Result:
                 return checked_result(Generated.model_validate_json(content), evidence, question)
             except (httpx.HTTPError, TimeoutError):
                 failures.add("unavailable")
-            except (ValidationError, ValueError, TypeError, KeyError, IndexError):
+            except (ValueError, TypeError, KeyError, IndexError):
                 failures.add("invalid")
     # A rejected draft is more informative than an outage on the other attempt.
-    reason = (
-        "invalid" if "invalid" in failures else "limit" if "limit" in failures else "unavailable"
-    )
+    reason = next(r for r in ("invalid", "limit", "unavailable") if r in failures)
     return excerpts(question, passages, reason)

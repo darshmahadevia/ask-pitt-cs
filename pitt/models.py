@@ -62,7 +62,7 @@ class Passage(Source):
     @field_validator("url")
     @classmethod
     def pitt_only(cls, value: str) -> str:
-        if not (urlparse(value).hostname or "").endswith(".pitt.edu"):
+        if not https_host(value).endswith(".pitt.edu"):
             raise ValueError("Only official Pitt sources may be indexed")
         return value
 

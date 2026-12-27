@@ -11,9 +11,10 @@ from rank_bm25 import BM25Okapi
 
 from pitt.answer import within_budget
 from pitt.models import Passage
-from pitt.search import LIMIT, STOP, Index, load_passages
+from pitt.search import LIMIT, Index, load_passages
+from pitt.text import STOP
 
-ROOT = Path(__file__).parent
+HERE = Path(__file__).parent
 
 
 class PlainIndex:
@@ -36,7 +37,7 @@ class PlainIndex:
 
 
 def cases(split: str):
-    with (ROOT / "questions.csv").open() as file:
+    with (HERE / "questions.csv").open() as file:
         return [row for row in csv.DictReader(file) if row["split"] == split]
 
 
@@ -50,7 +51,9 @@ def score(rows, expected, indexes):
             **row,
             "required": needed,
             "retrieved": ids,
-            "complete": {k: set(needed) <= set(hits) for k, hits in ids.items()} if needed else {},
+            "complete": {label: set(needed) <= set(found) for label, found in ids.items()}
+            if needed
+            else {},
         }
 
 
@@ -70,7 +73,7 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     passages = load_passages()
-    expected = json.loads((ROOT / "required.json").read_text())[args.split]
+    expected = json.loads((HERE / "required.json").read_text())[args.split]
     unknown = {key for group in expected for key in group} - {p.id for p in passages}
     if unknown:
         raise ValueError(f"Missing evidence in the index: {unknown}")

@@ -9,8 +9,8 @@ from rank_bm25 import BM25Okapi
 
 from .dates import TERM, expand_terms, in_scope, today
 from .models import Passage
-from .pointers import SUBJECTS, live_query
-from .text import STEM, STOP, UNITS, plain
+from .pointers import live_query
+from .text import STEM, STOP, SUBJECTS, UNITS, plain
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 COURSE = re.compile(rf"\b({SUBJECTS})[ -]?(\d{{3,4}})\b", re.I)
@@ -34,15 +34,17 @@ RELATIVE_FLOOR = 0.45
 PHRASE_BONUS = 4
 # A named term already filters the calendar. At full weight it would outrank the topic.
 TERM_WEIGHT = 0.75
+# Words nearly every passage is about, so sharing them says little.
+EVERYWHERE = {"cs", "pitt", "sci", "student"}
 # Everyday words the passages may not use, so they are never "corrected" into Pitt's words.
 COMMON = set(
     """
-along anyone back began best better boring cause chance chances chart cheap chose cost death depend dining dorm dorms
-during easy enough every expensive food free funding game good graders hard heard here intro just keep know last
-late lawyer like live long lunch make many meal more most movie much never next older only open other over
-parking people profs ranking really remote same scared seeing grads semester should some someone soon spend spots
-still string such sure tell than thank them then they think this time today together tonight tough trips unable
-very want week well while whole without work worst write year
+along anyone back began best better boring cause chance chances chart cheap chose cost death depend dining dorm
+dorms during easy enough every expensive food free funding game good graders hard heard here intro just keep
+know last late lawyer like live long lunch make meal more most movie never next older only open other over
+parking people profs ranking really remote same scared seeing grads semester some someone soon spend spots still
+string such sure tell than thank them then they think time today together tonight tough trips unable very want
+week well while whole without work worst write year
 """.split()
 )
 
@@ -69,7 +71,8 @@ def name_courses(question: str) -> str:
     """Write "CS 7" as "CS 0007" and "1501" as "CS 1501" when SCI lists that course."""
 
     def short(m: re.Match) -> str:
-        return f"{m[1]} {m[2]:0>4}" if m[2].zfill(4) in listed_numbers() else m[0]
+        number = m[2].zfill(4)
+        return f"{m[1]} {number}" if number in listed_numbers() else m[0]
 
     def bare(m: re.Match) -> str:
         before = (m[1] or "").lower()
@@ -145,18 +148,11 @@ def normalize_codes(text: str) -> str:
     return COURSE.sub(lambda m: m[1].lower() + m[2].zfill(4), text)
 
 
-# Words nearly every passage is about, so sharing them says little.
-SUBJECT = {"cs", "pitt", "sci", "student"}
-
-
-def words(text: str) -> list[str]:
-    text = re.sub(r"['’](?:s|t|m|re|ve|d|ll)\b", "", normalize_codes(text).lower())
-    return re.findall(r"[a-z]+\d{4}|\d+|[a-z]+", text)
-
-
 def terms(text: str) -> list[str]:
     """Reduce words to their stems, so "withdrawal" matches "withdraw"."""
-    return [STEM(word) for word in words(text) if word not in STOP]
+    text = re.sub(r"['’](?:s|t|m|re|ve|d|ll)\b", "", normalize_codes(text).lower())
+    words = re.findall(r"[a-z]+\d{4}|\d+|[a-z]+", text)
+    return [STEM(word) for word in words if word not in STOP]
 
 
 def term_words(question: str) -> set[str]:
@@ -176,7 +172,7 @@ class Index:
             {tuple(pair) for k in p.keywords if len(pair := terms(k)) == 2} for p in passages
         ]
         self.listings = {
-            normalize_codes(match[0]).lower(): i
+            normalize_codes(match[0]): i
             for i, p in enumerate(passages)
             if (match := COURSE.match(p.title))
         }
@@ -199,7 +195,7 @@ class Index:
         if live_query(question):
             return []
         question = expand_terms(question)
-        asked = {word: None for word in terms(question) if word not in SUBJECT}
+        asked = dict.fromkeys(word for word in terms(question) if word not in EVERYWHERE)
         topic = asked.keys() - term_words(question) or asked.keys()
         codes = [word for word in asked if re.fullmatch(r"[a-z]+\d{4}", word)]
         named = [self.listings[code] for code in codes if code in self.listings]

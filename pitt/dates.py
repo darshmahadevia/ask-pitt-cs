@@ -19,6 +19,7 @@ SHORT_TERM = re.compile(
 SEASONS = {"fa": "Fall", "sp": "Spring", "su": "Summer"}
 # Students and the calendar name the same events differently.
 EVENT_WORDS = {"recess": "break", "start": "begin", "mlk": "martin luther king"}
+HOLIDAY = re.compile(r"\b(?:thanksgiving|mlk|martin luther king|winter (?:break|recess))\b", re.I)
 
 
 def today() -> date:
@@ -29,12 +30,14 @@ def expand_terms(text: str) -> str:
     return SHORT_TERM.sub(lambda m: f"{SEASONS[m[1][:2].lower()]} 20{m[2] or m[3]}", text)
 
 
-HOLIDAY = re.compile(r"\b(?:thanksgiving|mlk|martin luther king|winter (?:break|recess))\b", re.I)
-
-
 def event_words(text: str) -> set[str]:
     found = re.findall(r"[a-z]+", text.lower())
     return {STEM(w) for word in found for w in EVENT_WORDS.get(word, word).split()} - STOP
+
+
+def closeness(asked: set[str], rows: list[str]) -> int:
+    """The most words of the question that the name of any one event shares."""
+    return max((len(asked & event_words(row.split("|")[0])) for row in rows), default=0)
 
 
 def in_scope(passage: Passage, question: str, as_of: date) -> Passage | None:
@@ -62,15 +65,11 @@ def in_scope(passage: Passage, question: str, as_of: date) -> Passage | None:
     rows, dropped = [], []
     for row in passage.text.splitlines():
         if end := re.search(r"Ends: (\d+)/(\d+)/(\d{4})", row):
-            month, day, ends = map(int, end.groups())
-            fits = str(ends) in years if years else date(ends, month, day) >= as_of
+            month, day, end_year = map(int, end.groups())
+            fits = str(end_year) in years if years else date(end_year, month, day) >= as_of
             (rows if fits else dropped).append(row)
     # When the closest event is gone, the rest would answer a question nobody asked.
     asked = event_words(question)
-    closest, gone = (
-        max((len(asked & event_words(row.split("|")[0])) for row in group), default=0)
-        for group in (rows, dropped)
-    )
-    if not rows or gone > closest:
+    if not rows or closeness(asked, dropped) > closeness(asked, rows):
         return None
     return passage.model_copy(update={"text": "\n".join(rows)})
