@@ -20,7 +20,7 @@ export const EXAMPLES = [
   },
   {
     label: "CS 1501 prereqs",
-    question: "I got a C in both CS 0445 and MATH 0480. Do I meet the CS 1501 prerequisites?",
+    question: "What are the prerequisites for CS 1501?",
   },
   {
     label: "Do W grades count?",

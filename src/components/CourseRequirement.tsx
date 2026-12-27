@@ -10,6 +10,11 @@ type CourseRequirementProps = {
   children: ReactNode
 }
 
+/** The model may treat a course the student didn't mention as one they haven't taken. */
+const OwnRecord = () => (
+  <p className="note">This app only knows what you typed. A course you didn't mention may already count.</p>
+)
+
 /** A published prerequisite as a checklist, or in Pitt's own words when it can't be read for certain. */
 export function CourseRequirement({ course, rule, children }: CourseRequirementProps) {
   const parsed = parseCourseRule(rule)
@@ -20,6 +25,7 @@ export function CourseRequirement({ course, rule, children }: CourseRequirementP
           SCI lists this rule for {keepTogether(course)}.{children}
         </p>
         <blockquote className="facts quoted-rule">{keepTogether(rule)}</blockquote>
+        <OwnRecord />
       </>
     )
   }
@@ -44,6 +50,7 @@ export function CourseRequirement({ course, rule, children }: CourseRequirementP
         </ul>
         {grade && <p className="requirement-grade">{grade}.</p>}
       </div>
+      <OwnRecord />
     </>
   )
 }

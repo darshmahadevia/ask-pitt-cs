@@ -166,6 +166,7 @@ test("a course rule becomes a checklist, with Pitt's wording in its source", asy
   await askQuestion(page, answers.rule)
   await expect(page.locator(".lead")).toContainText("CS\u00a01501 has two prerequisite groups.")
   await expect(page.getByText("SCI lists all of these as required for CS 1501.")).toBeVisible()
+  await expect(page.getByText("This app only knows what you typed.")).toBeVisible()
   await expect(page.locator(".requirements li")).toHaveText([
     "CS\u00a00441 or CS\u00a00406",
     "CS\u00a00445 or CS\u00a00455 or COE\u00a00445 or (CS\u00a00245 and CS\u00a00207)",
