@@ -20,8 +20,12 @@ def replay(run: Path) -> None:
         evidence = [passages[key] for key in row["sent"]]
         checked += 1
         try:
-            draft = json.loads(rejected) if rejected else row
-            draft = Generated.model_validate({key: draft.get(key) for key in ("mode", "claims")})
+            # Saved answers carry other fields. A rejected draft is what the model wrote, as it is.
+            draft = (
+                Generated.model_validate_json(rejected)
+                if rejected
+                else Generated(mode=row["mode"], claims=row["claims"])
+            )
             result = checked_result(draft, evidence, row["question"])
             if not result.claims:
                 raise ValueError("No cited claims")
