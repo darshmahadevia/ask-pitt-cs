@@ -47,7 +47,7 @@ To check that the graders hadn't become more lenient, 30 answers from the first 
 | 82 graded questions with indexed sources | 82 | 81 |
 | Passages sent per sealed question | 3.7 | 2.9 |
 
-On the sealed questions the new search finds no more pages than the old one. It sends 22% fewer passages and needs about a third less code. The misses are listed in [coverage.py](coverage.py).
+On the sealed questions the new search finds no more pages than the old one, but it sends 22% fewer passages. The misses are listed in [coverage.py](coverage.py).
 
 ## Reproduce
 
@@ -59,9 +59,9 @@ python -m evaluation.run --output /tmp/ask-pitt-results.json
 python -m evaluation.coverage
 ```
 
-Both commands fail if a question loses a needed passage that isn't a listed miss. They measure what the model is sent, not what it writes.
+Both programs fail if a question loses a needed passage that isn't a listed miss. They measure what the model is sent, not what it writes.
 
-To repeat the 130 questions, install Ollama, run `ollama pull qwen3.5:4b-q4_K_M`, then:
+To repeat the 130 questions, install [Ollama](https://ollama.com), run `ollama pull qwen3.5:4b-q4_K_M`, then:
 
 ```sh
 python -m evaluation.graded_run qwen3.5:4b-q4_K_M graded-questions.json mine

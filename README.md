@@ -4,7 +4,7 @@
 
 Ask about a University of Pittsburgh computer science deadline, prerequisite, form or degree rule and get a short, cited answer. Every claim links to the Pitt passage it cites, and code checks the details before anything is shown. If no answer passes that check, you see the Pitt passages instead of a guess. It's a free, unofficial student project with no sign-in.
 
-[**Try Ask Pitt CS**](https://askpittcs.darshmahadevia.tech) · [32-second walkthrough](docs/walkthrough.mp4) · [GitHub](https://github.com/darshmahadevia/ask-pitt-cs)
+[**Try Ask Pitt CS**](https://askpittcs.darshmahadevia.tech) · [32-second walkthrough](docs/walkthrough.mp4)
 
 [![Ask Pitt CS home screen showing the headline "Pitt CS answers you can check," a question box, five example pills and a privacy notice over a blue-to-white pixelated gradient](docs/ask-pitt-cs.png)](https://askpittcs.darshmahadevia.tech)
 
@@ -49,7 +49,7 @@ The check compares details, not meaning, and a number without a unit only has to
 - **BM25 in memory, no vector database.** At 206 passages, search runs inside the API with no embeddings or database to host. It sent every needed passage for 27 of 30 unseen questions.
 - **Fewer passages per question.** Policy passages below 45% of the top score are dropped so unrelated text doesn't distract the model (2.9 per unseen question instead of 3.7).
 - **Claims before the label.** The schema asks for claims first and the label (`answer`, `partial`, `conflict`) last, so the model doesn't pick "insufficient" before writing.
-- **Facts from Pitt text.** Calendar dates and parsed prerequisite rules render from stored Pitt data rather than model wording, and code checks citations the same way for every model.
+- **Facts from Pitt text.** Calendar dates and parsed prerequisite rules render from stored Pitt data rather than model wording.
 - **Fewer prompt rules.** Long prompts and topic-specific rules padded or blocked answers in testing, so most were removed.
 
 ## Coverage and privacy
@@ -104,17 +104,7 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-<details>
-<summary>Repeat the evaluation</summary>
-
-Install [Ollama](https://ollama.com) and follow [evaluation/README.md#reproduce](evaluation/README.md#reproduce) (10 minutes on a 16 GB M4):
-
-```sh
-ollama pull qwen3.5:4b-q4_K_M
-python -m evaluation.graded_run qwen3.5:4b-q4_K_M graded-questions.json mine
-python -m evaluation.graded_run qwen3.5:4b-q4_K_M new-questions.json mine
-```
-</details>
+To repeat the 130-question evaluation, follow [its instructions](evaluation/README.md#reproduce). It needs [Ollama](https://ollama.com) and took 10 minutes on a 16 GB M4.
 
 <details>
 <summary>Refresh Pitt documents</summary>
